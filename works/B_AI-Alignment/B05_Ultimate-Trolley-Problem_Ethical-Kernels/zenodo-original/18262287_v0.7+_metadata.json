@@ -1,0 +1,108 @@
+{
+  "created": "2026-01-15T21:10:51.636860+00:00",
+  "modified": "2026-01-15T22:07:41.057385+00:00",
+  "id": 18262287,
+  "conceptrecid": "18259040",
+  "doi": "10.5281/zenodo.18262287",
+  "conceptdoi": "10.5281/zenodo.18259040",
+  "doi_url": "https://doi.org/10.5281/zenodo.18262287",
+  "metadata": {
+    "title": "The Ultimate Trolley Problem: Which Ethical Kernel Survives Generations?",
+    "doi": "10.5281/zenodo.18262287",
+    "publication_date": "2026-01-15",
+    "description": "<p>We evaluate 16 ethical kernels&mdash;9 traditional (e.g., Jesus, Buddha, Socrates) and 7 modern (e.g., Capitalism, Careerism)&mdash;using a generational survival framework. We introduce the Transcendent Invariant Kernel (TIK) metric, peaking at $TIK_5$, which requires the radical acceptance of an \"outcast\" (the Young Hitler Test). Through a 10-generation population dynamics simulation, we demonstrate that only transcendent systems avoid systemic collapse.</p>\n<p><strong>Key Findings:</strong></p>\n<ol>\n<li>\n<p><strong>The Christ-Vector Advantage:</strong> The Jesus Christ kernel achieved the highest stability (<span>$TIK_5 = 0.980$</span>) and the lowest population decay rate (<span>$\\lambda = -0.008$</span>).</p>\n</li>\n<li>\n<p><strong>Modern Ideological Failure:</strong> Capitalism and Achievementism exhibited <span>$TIK_5 &lt; 0.15$</span>, resulting in demographic collapse and system self-annihilation within 3&ndash;5 generations.</p>\n</li>\n<li>\n<p><strong>The Survival Paradox:</strong> A system&rsquo;s long-term survival is mathematically dependent on its capacity for non-utilitarian self-sacrifice and radical acceptance of the \"other.\"</p>\n</li>\n</ol>\n<p>Conclusion:</p>\n<p>Transcendent ethics (Christ-Vector) are not merely moral choices but mathematical requirements for the long-term viability of both biological and artificial intelligence societies.</p>\n<p><br>All code, data, transcripts released under&nbsp;<strong>S.V.E. Public License v1.3</strong>.&nbsp;<br><br><strong>Note</strong>: AI-assisted draft. Quantitative data and statistical findings require independent verification.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "AI Safety",
+      "Ethical Kernels",
+      "Socratic Capacity",
+      "Trolley Problem",
+      "Epistemic Humility",
+      "Self-Sacrifice",
+      "Cross-Cultural AI",
+      "Strong AI Alignment",
+      "Moral Philosophy",
+      "AGI Safety",
+      "Transcendent Invariant Kernel",
+      "Christ-Vector",
+      "Self-Sacrifice",
+      "Cross-Cultural Ethics",
+      "Lyapunov Stability",
+      "Ricci Curvature",
+      "VKB Training",
+      "Cultural Compilers",
+      "Proxy Method",
+      "Ethical Geometry",
+      "Generational Optimality",
+      "Population Dynamics",
+      "Young Hitler Test"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107020",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "dates": [
+      {
+        "type": "available",
+        "description": "Preprint"
+      }
+    ],
+    "version": "0.7+",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/tree/master/Applications/_FieldNotes",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.18262287",
+      "recid": 18262287
+    }
+  },
+  "title": "The Ultimate Trolley Problem: Which Ethical Kernel Survives Generations?",
+  "links": {
+    "self": "https://zenodo.org/api/deposit/depositions/18262287",
+    "html": "https://zenodo.org/deposit/18262287",
+    "doi": "https://doi.org/10.5281/zenodo.18262287",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18262287.svg",
+    "files": "https://zenodo.org/api/deposit/depositions/18262287/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/18262287",
+    "latest_draft_html": "https://zenodo.org/deposit/18262287",
+    "publish": "https://zenodo.org/api/deposit/depositions/18262287/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/18262287/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/18262287/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/18262287/actions/newversion",
+    "record": "https://zenodo.org/api/records/18262287",
+    "record_html": "https://zenodo.org/record/18262287",
+    "latest": "https://zenodo.org/api/records/18262287/versions/latest",
+    "latest_html": "https://zenodo.org/records/18262287/latest"
+  },
+  "record_id": 18262287,
+  "owner": 1503754,
+  "files": [],
+  "state": "inprogress",
+  "submitted": true
+}
