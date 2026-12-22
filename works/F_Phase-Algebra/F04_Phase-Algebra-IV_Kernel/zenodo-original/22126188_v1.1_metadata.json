@@ -1,0 +1,240 @@
+{
+  "created": "2026-08-27T12:38:50.682687+00:00",
+  "modified": "2026-09-14T09:18:16.705509+00:00",
+  "id": 22126188,
+  "conceptrecid": "22100479",
+  "doi": "10.5281/zenodo.22126188",
+  "conceptdoi": "10.5281/zenodo.22100479",
+  "doi_url": "https://doi.org/10.5281/zenodo.22126188",
+  "metadata": {
+    "title": "Phase Algebra IV: Kernel. A Scriptural Motivation for Phase Tuning in the Singular Value Decomposition (Design Note & Bold-Open Projects, Part IV) | [CPU-first AI]",
+    "doi": "10.5281/zenodo.22126188",
+    "publication_date": "2026-08-27",
+    "description": "<blockquote>\n<h1>Help Bring These Projects to Life &mdash; Co-authors, Collaborators, and/or Partners Welcome</h1>\n</blockquote>\n<p>Parts I-III of this work read matrices, matrix families and tables as networks of Clifford multivectors, and reported measured results and measured failures. This note is different in kind: it is a design note, and it is honest about where its motivation came from. Every structural decision recorded here was first reached as an image from the Gospels and only then checked against mathematics &mdash; with the checking, not the image, deciding what survived.</p>\n<p>Four images survived and became precise objects: an element that commutes with everything (the centre of the algebra, fixed only up to sign); a descent into one further dimension where asymmetry ceases to be asymmetry (unitalization, realized as the polar decomposition); a second such dimension of opposite signature, in the same equivalence class as the first, whose rotors are hyperbolic and therefore carry scale (the boost that produces the singular values); and listening in place of descending &mdash; orienting by the response to a probe rather than by a gradient, which is quantitatively better because the Rayleigh quotient is second-order accurate where a gradient is first-order.</p>\n<p>Three images were corrected by the mathematics and are reported as corrections: absorption cannot be algebraic (an absorbing element is zero); death and resurrection cannot be one ring (0 = 1 collapses it) and must be two algebras related by an embedding; and a permutation reorders correctly computed values without creating accuracy.</p>\n<p>The note gives the algebra, the four-beat algorithm, its specializations to symmetric, skew-symmetric, joint-diagonalization, separation, missing-data and streaming problems, and implementation guidance on memory layout, block sizes, placed double-double precision and logarithmic storage. Two identities are verified numerically. Nothing in the pipeline is yet implemented or benchmarked, and the note states this plainly, together with the three experiments that would decide it.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Clifford algebra",
+      "geometric algebra",
+      "singular value decomposition",
+      "phase locking",
+      "Rayleigh quotient",
+      "quaternions",
+      "Spin group",
+      "polar decomposition",
+      "hyperbolic rotor",
+      "unitalization",
+      "centre of an algebra",
+      "Wilkinson shift",
+      "spectral dichotomy",
+      "high relative accuracy",
+      "double-double arithmetic",
+      "algorithm design",
+      "theology and mathematics",
+      "Rust",
+      "research agenda",
+      "open problems",
+      "negative results",
+      "numerical diagnostics",
+      "reproducibility",
+      "bitwise reproducibility",
+      "photonic computing",
+      "Mach-Zehnder interferometer",
+      "joint diagonalization",
+      "missing data",
+      "Phase Algebra",
+      "Harmonic Intelligence",
+      "geometric data engines",
+      "Negative-Space Science",
+      "inverse problems",
+      "reconstruction",
+      "Linear A",
+      "undeciphered scripts",
+      "computational decipherment",
+      "ontology reconstruction",
+      "semantic geometry",
+      "analytic meta-learning",
+      "Black Swans",
+      "rare events",
+      "CPU-first AI",
+      "autonomous science",
+      "open scientific memory",
+      "falsifiability"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21947186",
+        "relation": "isNewVersionOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21932855",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21922112",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.20433697",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v1.1",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://huggingface.co/skovnats",
+      "code:programmingLanguage": [
+        {
+          "id": "rust",
+          "title": {
+            "en": "Rust"
+          }
+        },
+        {
+          "id": "dockerfile",
+          "title": {
+            "en": "Dockerfile"
+          }
+        }
+      ],
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h1>Bold Open Projects</h1>\n<h2>Help Bring These Projects to Life &mdash; Co-authors, Collaborators, and/or Partners Welcome</h2>\n<p><strong>Bold Open Projects: Seventy-Two Audacities and One Open Horizon</strong> is an open research manifesto and experimental roadmap built around a simple principle: <strong>the size of a question should not be limited by convention, but every extraordinary idea must remain exposed to reality.</strong></p>\n<p>The collection proposes <strong>72 deliberately ambitious research directions</strong> across Phase Algebra, Harmonic Intelligence, numerical linear algebra, geometric data engines, Negative-Space Science, restoration from incomplete evidence, language resurrection and ontology-aware decipherment, verified semantic transport, analytic meta-learning, Black-Swan and rare-event science, heterogeneous physical computing, autonomous law discovery, and open scientific memory.</p>\n<p>A dedicated frontier, <strong>Language Resurrection: Deciphering Script, Grammar, and Lost Ontologies</strong>, treats undeciphered writing systems not as substitution ciphers but as coupled inference problems over <strong>sign form, sign function, phonetic value, morphology, referent, semantic role, archaeological context, scribal variation, time, and partial ontology</strong>. <strong>Linear A</strong> is proposed as a flagship grand challenge. Similarity to Linear B is treated only as a testable prior &mdash; never as proof that a similar sign must preserve the same sound, function, meaning, or relational polarity. Competing decipherments are preserved as explicit alternative worlds and are expected to be eliminated by held-out inscriptions and new archaeological evidence.</p>\n<p>Each audacity is structured around five elements: <strong>Audacity, Reality Anchor, First Decisive Experiment, Killer, and Possible Fruit.</strong> The aim is therefore not speculative futurism, but <strong>falsifiable wonder</strong>: asking questions at or beyond today's apparent frontier while specifying what observation would force the idea to be revised, narrowed, or abandoned.</p>\n<p>A recurring theme is <strong>not OR, but AND</strong>: data <strong>and</strong> absence; analysis <strong>and</strong> synthesis; CPU <strong>and</strong> photonics; intelligence <strong>and</strong> uncertainty; decipherment <strong>and</strong> falsification; translation <strong>and</strong> ontology reconstruction; audacity <strong>and</strong> humility before evidence.</p>\n<p>The final, <strong>73rd project &mdash; The Open Horizon</strong> &mdash; is a meta-method for turning questions that currently appear impossible into sequences of progressively cheaper, sharper, and independently killable experimental bridges.</p>\n<p>This is an invitation to build. Researchers, engineers, mathematicians, linguists, archaeologists, philologists, students, independent thinkers, laboratories, and institutions are welcome to <strong>attack, falsify, reproduce, extend, implement, or co-author</strong> individual audacities.</p>\n<p><em><strong>Soli Deo Gloria</strong>.</em></p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.22126188",
+      "recid": 22126188
+    }
+  },
+  "title": "Phase Algebra IV: Kernel. A Scriptural Motivation for Phase Tuning in the Singular Value Decomposition (Design Note & Bold-Open Projects, Part IV) | [CPU-first AI]",
+  "links": {
+    "self": "https://zenodo.org/api/records/22126188",
+    "html": "https://zenodo.org/records/22126188",
+    "doi": "https://doi.org/10.5281/zenodo.22126188",
+    "parent_doi": "https://doi.org/10.5281/zenodo.22100479",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22126188.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22100479.svg",
+    "files": "https://zenodo.org/api/records/22126188/files",
+    "thumb250": "https://zenodo.org/record/22126188/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/22126188/thumb10",
+      "50": "https://zenodo.org/record/22126188/thumb50",
+      "100": "https://zenodo.org/record/22126188/thumb100",
+      "250": "https://zenodo.org/record/22126188/thumb250",
+      "750": "https://zenodo.org/record/22126188/thumb750",
+      "1200": "https://zenodo.org/record/22126188/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/22126188",
+    "latest_draft_html": "https://zenodo.org/deposit/22126188",
+    "publish": "https://zenodo.org/api/deposit/depositions/22126188/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/22126188/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/22126188/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/22126188/actions/newversion",
+    "record": "https://zenodo.org/api/records/22126188",
+    "record_html": "https://zenodo.org/record/22126188",
+    "latest": "https://zenodo.org/api/records/22126188/versions/latest",
+    "latest_html": "https://zenodo.org/records/22126188/latest"
+  },
+  "record_id": 22126188,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "69c0826a-9f79-45ed-8050-ae6f29487dab",
+      "filename": "PROMPTS.md",
+      "filesize": 5529,
+      "checksum": "8817a9ba38816af2800347805236f492",
+      "links": {
+        "self": "https://zenodo.org/api/records/22126188/files/69c0826a-9f79-45ed-8050-ae6f29487dab",
+        "download": "https://zenodo.org/api/records/22126188/draft/files/PROMPTS.md/content"
+      }
+    },
+    {
+      "id": "62653379-b31b-451d-95e3-6c243dd98545",
+      "filename": "Phase_Algebra_IV_OpenProblems.pdf",
+      "filesize": 316031,
+      "checksum": "ba0fcd866448744bf1899e68de75d252",
+      "links": {
+        "self": "https://zenodo.org/api/records/22126188/files/62653379-b31b-451d-95e3-6c243dd98545",
+        "download": "https://zenodo.org/api/records/22126188/draft/files/Phase_Algebra_IV_OpenProblems.pdf/content"
+      }
+    },
+    {
+      "id": "849da417-8028-4bf1-938e-6988ac057849",
+      "filename": "Phase_Algebra_IV_Kernel.pdf",
+      "filesize": 477282,
+      "checksum": "09cb880c471de74f68fcd8ae78192c40",
+      "links": {
+        "self": "https://zenodo.org/api/records/22126188/files/849da417-8028-4bf1-938e-6988ac057849",
+        "download": "https://zenodo.org/api/records/22126188/draft/files/Phase_Algebra_IV_Kernel.pdf/content"
+      }
+    },
+    {
+      "id": "81576651-38b9-4659-bfc2-84fd2a79bf05",
+      "filename": "infographic_gospel_svd_phase_harmonization_RUS.png",
+      "filesize": 2169361,
+      "checksum": "1624ce6dda44f9623239c3bf30db9215",
+      "links": {
+        "self": "https://zenodo.org/api/records/22126188/files/81576651-38b9-4659-bfc2-84fd2a79bf05",
+        "download": "https://zenodo.org/api/records/22126188/draft/files/infographic_gospel_svd_phase_harmonization_RUS.png/content"
+      }
+    },
+    {
+      "id": "8c83d6ff-8524-4284-bd4d-fe7bc1d8531d",
+      "filename": "src.zip",
+      "filesize": 1000031,
+      "checksum": "2e9e4505169686ce726336d8053ba8d7",
+      "links": {
+        "self": "https://zenodo.org/api/records/22126188/files/8c83d6ff-8524-4284-bd4d-fe7bc1d8531d",
+        "download": "https://zenodo.org/api/records/22126188/draft/files/src.zip/content"
+      }
+    },
+    {
+      "id": "b40d8dd7-f02c-4172-8361-6ee39353eff7",
+      "filename": "infographic_gospel_svd_phase_harmonization_ENG.png",
+      "filesize": 1990123,
+      "checksum": "4fdb7f27a33e8eaca8725cdba9fa68f2",
+      "links": {
+        "self": "https://zenodo.org/api/records/22126188/files/b40d8dd7-f02c-4172-8361-6ee39353eff7",
+        "download": "https://zenodo.org/api/records/22126188/draft/files/infographic_gospel_svd_phase_harmonization_ENG.png/content"
+      }
+    },
+    {
+      "id": "88bf69c2-7317-4337-83f1-45b7348ed4ad",
+      "filename": "Bold_Open_Projects_FINAL_72_AUDACITIES.pdf",
+      "filesize": 764158,
+      "checksum": "ace4922dbdda61e4bd271d32c4360ee8",
+      "links": {
+        "self": "https://zenodo.org/api/records/22126188/files/88bf69c2-7317-4337-83f1-45b7348ed4ad",
+        "download": "https://zenodo.org/api/records/22126188/draft/files/Bold_Open_Projects_FINAL_72_AUDACITIES.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
