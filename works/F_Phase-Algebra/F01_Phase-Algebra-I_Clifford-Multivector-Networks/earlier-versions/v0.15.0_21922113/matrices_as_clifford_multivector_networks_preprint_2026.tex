@@ -1,0 +1,681 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Matrices as Clifford Multivector Networks: Phase-Rotor Methods for SVD and Joint Diagonalization (A Rust Prototype)},
+  pdfauthor={Artiom A. Kovnatsky},
+  pdfsubject={Numerical linear algebra; Clifford algebra; SVD; joint diagonalization},
+  pdfkeywords={SVD, Jacobi rotations, Kogbetliantz, Clifford algebra, geometric algebra, joint diagonalization, JADE, phase locking, Rust, photonic computing, Mach-Zehnder interferometer}
+}
+\usepackage{xcolor}
+
+\newcommand{\offdiag}{\operatorname{offdiag}}
+\newcommand{\atantwo}{\operatorname{atan2}}
+\newcommand{\Cl}{\mathcal{C}\ell}
+\newcommand{\crate}{\texttt{lie\_cliffalg\_analog\_svd}}
+\newcommand{\T}{\mathsf{T}}
+
+\title{\textbf{Matrices as Clifford Multivector Networks:\\
+Phase-Rotor Methods for SVD and Joint Diagonalization\\
+\large (A Rust Prototype)}}
+\author{Dr.\ Artiom A. Kovnatsky\\
+Independent Researcher\thanks{Licensed under SVE Meta-License v5.0 (Share-Alike, Attribution Required)}\\
+\texttt{artiomkovnatsky@pm.me}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Dense SVD is usually presented as a numerical routine acting on a flat array of
+matrix entries. This note describes \crate{}, a Rust research prototype that
+keeps ordinary \texttt{f64} storage but organizes the computation around a
+different mental model of the operator: rows and columns are read as two
+independent families of generators, every selected $2\times 2$ restriction is
+identified with a full multivector of the Clifford algebra $\Cl_{2,0}$, and
+two-sided plane rotations act as independent phase rotations on the two complex
+lines (even and odd parts) of that multivector. SVD then reads as phase
+locking: each rotor pair annihilates two local phases, while two local moduli
+are invariants that combine into the singular values. On top of this kernel the
+crate provides Gram-free row/column phase diagnostics
+(\texttt{PhaseSignature}), an active phase-locking solver (\texttt{PhaseFlow})
+with in-place rotor acceptance and export of accepted rotors as Mach--Zehnder
+interferometer (MZI) phase events, a conservative adaptive dispatcher, and a Phase-JADE prototype for joint diagonalization of
+matrix families. We report unit-test status and reproducible smoke results, and
+we state explicitly which parts remain experimental. The prototype is a testbed
+for phase-native scheduling on difficult spectra, not a replacement for
+LAPACK-class libraries.
+\end{abstract}
+
+\section{Introduction and motivation}
+
+Dense SVD implementations are conventionally organized in one of three ways:
+bidiagonalization followed by QR or divide-and-conquer iteration; an
+eigendecomposition of the Gram matrices $A^\T A$ or $AA^\T$; or a
+Jacobi/Kogbetliantz-style sequence of local plane rotations
+\cite{golub2013,jacobi1846,kogbetliantz1955,forsythe1960}. Each framing has a
+well-known pressure point. The Gram route squares the condition number,
+$\kappa(A^\T A)=\kappa(A)^2$, before any rotation is applied. One-sided
+high-accuracy methods exist precisely because Jacobi-type rotations can be more
+accurate than QR on graded matrices \cite{demmel1992}. And in all classical
+presentations the matrix itself remains a mute table of numbers: when an
+iteration stagnates on a degenerate spectrum or on a non-normal, Jordan-like
+operator, the solver has no vocabulary for \emph{where} the obstruction sits.
+
+A second, newer pressure comes from hardware. Photonic meshes of Mach--Zehnder
+interferometers and analog/neuromorphic crossbars implement unitary and
+orthogonal maps as products of local $2\times 2$ rotation cells
+\cite{reck1994,clements2016,shen2017}. Their native instruction is the rotation
+angle, not the fused BLAS kernel. An SVD algorithm whose internal state is
+literally a schedule of $(\theta_L,\theta_R)$ rotor events is, from that
+perspective, already half-compiled.
+
+This note documents a prototype that takes both pressures seriously while
+staying deliberately modest in its claims. The package \crate{} (Rust,
+Linux/CPU, version 0.14.0) explores dense \texttt{f64} SVD and joint
+diagonalization under one organizing principle: \emph{ordinary matrix storage,
+geometric structure in the update laws}. The matrix is stored once, as a plain
+\texttt{ndarray::Array2<f64>}. The Clifford reading below is not materialized
+in memory; it lives in the diagnostics, the pair schedules, the rotor update
+rules, and the acceptance laws.
+
+The conceptual proposal is a change of mental model rather than a new
+asymptotic bound. A matrix is read as a \emph{network of Clifford
+multivectors}: rows and columns are independent generator families, each
+$2\times 2$ restriction is a full multivector with four named coordinates, and
+diagonalization is the phase-locking of that multivector field
+(Figures~\ref{fig:network} and \ref{fig:phase}). Concretely, the prototype
+contributes:
+
+\begin{itemize}\itemsep2pt
+  \item an exact multivector reading of the $2\times 2$ SVD microkernel, with
+        two conserved moduli and two annihilated phases
+        (Section~\ref{sec:model});
+  \item Gram-free $O(n^2)$ row/column phase diagnostics compressed into a
+        four-component \texttt{PhaseSignature} passport
+        (Section~\ref{sec:diag});
+  \item an active phase-locking solver, \texttt{PhaseFlow}, with in-place
+        trial rotors, local energy-delta acceptance, and export of the accepted
+        rotor stream as MZI-style phase events (Section~\ref{sec:flow});
+  \item a conservative adaptive dispatcher that enables the geometric routes
+        only when a cheap triage supports them (Section~\ref{sec:dispatch});
+  \item a Phase-JADE prototype for symmetric joint diagonalization of matrix
+        families under one shared rotor field (Section~\ref{sec:joint}).
+\end{itemize}
+
+Throughout, the target objectives are the standard ones,
+\begin{equation}
+A \approx U\,\Sigma\,V^{\T},
+\qquad
+\min_{U,V\in O(n)} \big\| \offdiag\!\big(U^{\T} A V\big) \big\|_F^{2},
+\label{eq:svd}
+\end{equation}
+and, for a family $\{M_k\}_{k=1}^{K}$ of symmetric matrices,
+\begin{equation}
+\min_{V\in O(n)} \sum_{k=1}^{K}
+\big\| \offdiag\!\big(V^{\T} M_k V\big) \big\|_F^{2}.
+\label{eq:joint}
+\end{equation}
+What differs is the bookkeeping used to decide which rotation to apply, when,
+and why.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_network.pdf}
+  \caption{The mental model. (a)~An $n\times m$ operator is read as a weighted
+  coupling network between row generators $e_i$ and column generators $f_j$;
+  the drawing shows a $6\times 6$ matrix with two coupling clusters.
+  (b)~Diagonalization is executed as sweeps of two-sided rotor cells organized
+  in round-robin conflict-free layers: each layer touches $\lfloor n/2\rfloor$
+  disjoint index pairs, and one sweep has depth $n-1$. This schedule is the
+  same wiring as systolic Jacobi arrays \cite{brent1985} and rectangular MZI
+  meshes \cite{clements2016}, which is what makes the accepted rotor stream
+  directly exportable as photonic phase events.}
+  \label{fig:network}
+\end{figure}
+
+\paragraph{Scope.} This is a research prototype. It does not replace
+LAPACK-class solvers, it is not claimed to be universally faster than classical
+dense methods, and the Clifford interpretation is an organizing principle
+rather than a proof of dominance. The value we claim is narrower: a coherent
+geometric vocabulary, measurable diagnostics attached to that vocabulary, a
+tested implementation, and a schedule format that maps naturally onto emerging
+rotation-native hardware.
+
+\section{A matrix as a network of multivectors}
+\label{sec:model}
+
+\subsection{Generator families and the four global views}
+
+Attach an abstract generator $e_i$ to each row and an independent generator
+$f_j$ to each column, and read the operator as
+\begin{equation}
+A \;=\; \sum_{i,j} a_{ij}\; e_i \otimes f_j ,
+\label{eq:tensor}
+\end{equation}
+a weighted bipartite network of oriented couplings between two generator
+families (Figure~\ref{fig:network}a). Around this primal object the package
+keeps four global \emph{views} as an explicit audit: (i)~the primal row-column
+tensor $A$ itself; (ii)~the row-dual metric view $AA^\T$; (iii)~the column-dual
+metric view $A^\T A$; and (iv)~the mismatch between the dual views. We stress
+the epistemic status of this list: it is a conceptual and diagnostic framework,
+implemented as an energy audit (\texttt{lie\_svd\_quadenergy}), not a claim
+that a Clifford algebra is stored in memory. In particular, the dual metric
+views are measured for diagnosis only; no solver route in the package
+materializes a Gram matrix as its primary factorization step, which avoids
+paying the $\kappa^2$ penalty up front.
+
+For local bookkeeping the package uses the exact decomposition
+$A=\mathrm{diag}(A)+\mathrm{sym}_{\mathrm{off}}(A)+\mathrm{skew}(A)$, which
+separates diagonal mass, symmetric off-diagonal strain, and torsion without
+double-counting the diagonal.
+
+\subsection{The \texorpdfstring{$2\times2$}{2x2} microkernel is exactly a multivector}
+\label{sec:kernel}
+
+The reading in \eqref{eq:tensor} becomes literal, not metaphorical, at the
+level of the pair kernel. Recall the algebra isomorphism
+$\mathrm{Mat}_2(\mathbb{R}) \cong \Cl_{2,0}$ realized by
+\begin{equation}
+\mathbf{1}=\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
+e_1=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+e_2=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+e_{12}=e_1e_2=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\end{equation}
+Under this isomorphism an arbitrary real $2\times2$ block is a \emph{full
+multivector},
+\begin{equation}
+B=\begin{pmatrix}a&b\\c&d\end{pmatrix}
+= E\,\mathbf{1} + F\,e_1 + G\,e_2 + H\,e_{12},
+\qquad
+\begin{aligned}
+E &= \tfrac{1}{2}(a+d), & F &= \tfrac{1}{2}(a-d),\\
+G &= \tfrac{1}{2}(b+c), & H &= \tfrac{1}{2}(b-c),
+\end{aligned}
+\label{eq:efgh}
+\end{equation}
+with the four coordinates carrying distinct roles: scalar mass $E$, diagonal
+gap $F$, symmetric strain $G$, and bivector torsion $H$. All four are
+necessary; dropping the gap $F$, for example, produces wrong rotor angles. Now
+group the coordinates into two complex phasors, one on the even part
+$\mathrm{span}\{\mathbf{1},e_{12}\}\cong\mathbb{C}$ and one on the odd (vector)
+part $\mathrm{span}\{e_1,e_2\}$:
+\begin{equation}
+c_+ = E + \mathrm{i}H, \qquad c_- = F + \mathrm{i}G,
+\qquad \rho_\pm = |c_\pm| .
+\end{equation}
+Two elementary identities show that these are the natural invariant
+coordinates:
+\begin{equation}
+\|B\|_F^2 = 2\big(\rho_+^2+\rho_-^2\big),
+\qquad
+\det B = \rho_+^2-\rho_-^2 .
+\label{eq:invariants}
+\end{equation}
+Let $R(\theta)=\big(\begin{smallmatrix}\cos\theta&-\sin\theta\\
+\sin\theta&\cos\theta\end{smallmatrix}\big)$ and consider the two-sided rotor
+update $B' = R(\theta_L)\, B\, R(\theta_R)^\T$, the elementary move of every
+Jacobi/Kogbetliantz-type method. A short computation gives the transformation
+law
+\begin{equation}
+c_+' = c_+\, e^{-\mathrm{i}(\theta_L-\theta_R)},
+\qquad
+c_-' = c_-\, e^{+\mathrm{i}(\theta_L+\theta_R)} .
+\label{eq:phaselaw}
+\end{equation}
+The two-sided rotor group acts as $U(1)\times U(1)$ \emph{phase rotations} on
+the two complex lines, and the moduli $\rho_\pm$ are conserved. Since $B'$ is
+diagonal precisely when $G'=H'=0$, i.e.\ when both phasors are real, the
+$2\times 2$ SVD is solved by simultaneous phase alignment:
+\begin{equation}
+\theta_L-\theta_R=\arg c_+ = \atantwo(b-c,\;a+d),
+\qquad
+\theta_L+\theta_R=-\arg c_- = \atantwo(-(b+c),\;a-d),
+\label{eq:angles}
+\end{equation}
+after which the diagonal holds
+\begin{equation}
+\sigma_1=\rho_++\rho_-,
+\qquad
+\sigma_2=\big|\rho_+-\rho_-\big| .
+\label{eq:sigmas}
+\end{equation}
+Equations \eqref{eq:angles} are the closed form implemented verbatim in the
+$N\le 4$ microkernels (\texttt{lie\_svd\_micro}); we verified
+\eqref{eq:invariants}--\eqref{eq:sigmas} numerically on $2000$ random blocks to
+$10^{-10}$ absolute tolerance against a reference SVD. The formula itself is
+classical \cite{kogbetliantz1955,brent1985}; the point of the exercise is the
+\emph{reading}. Each rotor pair annihilates exactly two phases and cannot touch
+the two moduli; singular values are sums and differences of conserved local
+quantities; and orthogonality of the accumulated bases holds by construction,
+because $U$ and $V$ are only ever multiplied by plane rotations
+(Figure~\ref{fig:phase}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figs/fig_phase_alignment.pdf}
+  \caption{The $2\times2$ microkernel in Clifford coordinates
+  \eqref{eq:efgh}. A real $2\times2$ block is a full multivector of
+  $\Cl_{2,0}$; its even part $c_+=E+\mathrm{i}H$ and odd part
+  $c_-=F+\mathrm{i}G$ transform under a two-sided rotor as pure phase
+  rotations \eqref{eq:phaselaw} with conserved moduli $\rho_\pm$.
+  Diagonalization aligns both phasors with the real axis; the singular values
+  are $\sigma_{1,2}=\rho_+\pm\rho_-$ (up to ordering and sign convention).}
+  \label{fig:phase}
+\end{figure}
+
+\subsection{From kernel to mesh}
+
+For an $n\times n$ operator, restricting \eqref{eq:tensor} to an index pair
+$\{i,j\}$ on both sides yields exactly such a multivector, and a sweep is a
+mesh of phase-locking cells. The package organizes sweeps in round-robin
+conflict-free layers: $n-1$ layers of $\lfloor n/2\rfloor$ disjoint pairs
+(Figure~\ref{fig:network}b). Disjointness within a layer means the cells of a
+layer commute and can be applied in any order or in parallel; the schedule
+coincides with the wiring of systolic Jacobi arrays \cite{brent1985} and of
+rectangular interferometer meshes \cite{clements2016}. Because the algorithmic
+state is a stream of $(\theta_L,\theta_R)$ events on that wiring,
+\texttt{PhaseFlow} can export its accepted rotor sequence directly as
+MZI-style phase events
+(\texttt{LieSvdPhaseFlow::to\_mzi\_phases}, recording pass index, pair
+$(i,j)$, both angles, and the rotor kind). We present this as a schedule
+compiler view, useful today for CPU cache-friendly scheduling and later as a
+hardware mapping target; we do not claim measured results on physical photonic
+or analog hardware.
+
+\section{Phase diagnostics and phase-locking flows}
+
+\subsection{Row/column phase health and the \texttt{PhaseSignature} passport}
+\label{sec:diag}
+
+The network reading suggests a question classical solvers do not ask: what is
+the internal state of each row and each column, viewed as its own local
+signal? For every row and column $x\in\mathbb{R}^n$ the package reports scalar
+mass (mean component), centered vector spread, normalized energy entropy, and
+a deterministic \emph{phase-delay twist} defined through the wedge with a
+one-step cyclic delay $Sx$:
+\begin{equation}
+\|x \wedge Sx\|^2 \;=\; \|x\|^2\,\|Sx\|^2 - \langle x, Sx\rangle^2 .
+\label{eq:wedge}
+\end{equation}
+A single vector has no canonical intrinsic bivector; a bivector needs a second
+direction. The cyclic delay is chosen as that second direction because it is
+cheap, reproducible, and requires no heap copies. We therefore present
+\eqref{eq:wedge} as a deterministic diagnostic proxy for internal phase twist,
+not as a coordinate-invariant construction.
+
+These per-axis quantities are compressed into a four-component passport,
+\begin{equation}
+\mathrm{PhaseSignature}(A) = \big(\texttt{mean\_stress},\;
+\texttt{max\_twist},\; \texttt{causal\_disbalance},\;
+\texttt{entropy\_gap}\big),
+\end{equation}
+computed in $O(n^2)$ directly from $A$, without materializing $A^\T A$. On the
+synthetic stress profiles the passport separates regimes cleanly: repeated or
+clustered spectra show high stress with high entropy; Jordan-like one-way flow
+shows high stress with low entropy and causal disbalance near one; nearly
+diagonal matrices show near-zero entropy and should not be disturbed by an
+expensive geometric route.
+
+\subsection{\texttt{PhaseFlow}: an active phase-locking SVD route}
+\label{sec:flow}
+
+\texttt{PhaseFlow} turns the phase portrait from a detector into an actuator.
+A pass consists of: a row/column phase scan; guarded small-angle global
+phase-jump rotors on adjacent axes (jump angles capped at $0.08$ rad);
+targeted unwrap rotors that pair high-stress axes with their strongest
+off-diagonal partners (angles capped at $1.20$ rad); a directed asymmetric
+pass when \texttt{causal\_disbalance} is high (aimed at Jordan-like one-way
+flow); and a full conflict-free sweep so the solver does not degenerate into a
+hot-spot preconditioner. Diagonal readout with sign absorption into $U$
+finishes the route.
+
+Acceptance is the load-bearing law. Since version 0.13.0 there is no cloned
+trial matrix in the hot path: a candidate rotor is applied in place, the local
+two-axis off-diagonal energy delta is evaluated in $O(n)$, and the inverse
+rotor rolls the update back on rejection. A proposed rotation is kept only if
+$\|\offdiag(U^\T A V)\|$ does not increase. We read this guard as a discrete
+energy law: a finite-precision phase jump is admitted only if it lowers the
+observable off-diagonal/torsion field, which prevents aggressive global
+operators from injecting energy into the wrong pair on adversarial inputs, at
+the cost of extra rejected trials. For large dimensions
+($n \ge 256$) the parameter policy switches to a hierarchical active set:
+roughly $4\sqrt{n}$ high-stress axes (clamped to $[32,128]$) seed candidate
+pairs and full sweeps are skipped, so large runs pay for $O(nk)$ candidate
+selection rather than forcing every pair through the route.
+
+\texttt{PhaseFlow::solve} returns the phase-locked result directly. A separate
+route, \texttt{solve\_with\_digital\_polish}, runs the robust baseline on the
+locked core $U_0^\T A V_0$ purely as a final audit-quality cleanup; it exists
+for precision comparisons and is deliberately not the definition of the
+solver. An experimental rectangular route,
+\texttt{phase\_lock\_rectangular\_with\_trace}, treats row generators $e_i$
+and column generators $f_j$ as spaces of genuinely different dimension and
+returns full SVD shapes ($U\!: n\times n$, $\sigma\!: \min(n,m)$,
+$V^\T\!: m\times m$); its current status is assessed honestly in
+Section~\ref{sec:results}.
+
+\subsection{Baseline solver and adaptive dispatch}
+\label{sec:dispatch}
+
+The conservative baseline, \texttt{LieSvdSmall}, computes the orthogonal polar
+factor by the inversion-free Newton--Schulz iteration
+$X_{k+1}=\tfrac12 X_k\,(3I - X_k^\T X_k)$, $X_0=A/\|A\|_F$, forms the
+symmetric positive semidefinite factor $P=Q^\T A$, diagonalizes $P$ by cyclic
+Jacobi sweeps, and sets $U=QV$ \cite{higham2008,golub2013}. Working through
+$A$ rather than $A^\T A$ avoids squaring the condition number in the primary
+route. \texttt{LieSvdMicro} handles $n\le 4$ with fixed rotor schedules built
+on \eqref{eq:angles}, checking residual off-diagonal energy and escalating to
+the baseline if a tiny schedule does not finish cleanly.
+
+\texttt{LieSvdAdaptive} runs a cheap $O(n^2)$ triage --- off-diagonal ratio,
+diagonal dominance, row/column norm spread and mass mismatch, symmetry and
+torsion ratios, entropies, and the phase passport --- and dispatches:
+\begin{center}
+\texttt{matrix} $\to$ \texttt{triage} $\to$
+\texttt{Micro} $\mid$ \texttt{Small} $\mid$ \texttt{PhaseFlow} $\mid$
+\texttt{CoreFlowTopo} $\mid$ \texttt{Hybrid}.
+\end{center}
+The dispatcher is deliberately conservative: geometric automatic routes are
+currently capped at $n\le 64$ (larger runs can request them explicitly), and
+on ordinary random, extreme ill-conditioned, sparse structured, and nearly
+diagonal profiles it keeps the fast baseline path. Restraint is a design
+result of this project, not an afterthought: the geometric views are enabled
+where the triage says they are likely to pay, primarily balanced-degenerate
+and causal/Jordan-like structure.
+
+\subsection{Phase-JADE: joint diagonalization under one shared rotor field}
+\label{sec:joint}
+
+The same phase-locking vocabulary extends from one matrix to a family. For
+symmetric $\{M_k\}$, \texttt{LieSvdJoint} minimizes \eqref{eq:joint} by
+shared Jacobi-type rotors in the spirit of Cardoso--Souloumiac
+\cite{cardoso1993,cardoso1996}: for a pair $(i,j)$ it forms the family-summed
+second-order statistics of the local coordinates
+$x_k=\tfrac12(m^{(k)}_{ii}-m^{(k)}_{jj})$ and
+$y_k=\tfrac12(m^{(k)}_{ij}+m^{(k)}_{ji})$, takes the closed-form angle
+\begin{equation}
+\theta^\star=\tfrac14\,
+\atantwo\!\Big(2\textstyle\sum_k x_k y_k,\;
+\sum_k y_k^2-\sum_k x_k^2\Big),
+\end{equation}
+checks a $\pi/4$-shifted alternative branch explicitly, and accepts through
+the same in-place, monotone, $O(Kn)$ two-axis energy-delta law with
+inverse-rotor rollback and a halving line search. Sweeps use the round-robin
+conflict-free layers of Figure~\ref{fig:network}b. In the network reading,
+each matrix carries its own phase field while one shared rotor field drives
+the whole family toward simultaneous diagonal resonance. The prototype targets
+symmetric joint diagonalization; two-sided nonsymmetric joint SVD
+($U^\T A_k V$) is a natural next step and is not claimed here.
+
+\section{Implementation}
+\label{sec:impl}
+
+\crate{} is a Rust crate for Linux/CPU with \texttt{ndarray} dense
+\texttt{f64} storage; the benchmark binary has no LAPACK, OpenBLAS, or
+\texttt{faer} dependency. Table~\ref{tab:modules} lists the main modules.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Main modules of \crate{} (version 0.14.0).}
+\label{tab:modules}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Module & Role \\
+\midrule
+\texttt{lie\_svd\_small} & baseline: Newton--Schulz polar factor + cyclic Jacobi on $P=Q^\T A$ \\
+\texttt{lie\_svd\_micro} & closed-form rotor schedules for $n\le 4$, with guarded escalation \\
+\texttt{lie\_svd\_quadenergy} & global four-view energy audit; local $(E,F,G,H)$ block coordinates \\
+\texttt{lie\_svd\_phasehealth} & row/column phase health; \texttt{PhaseSignature} passport \\
+\texttt{lie\_svd\_phaseflow} & active phase-locking SVD; rectangular route; MZI phase export \\
+\texttt{lie\_svd\_topowarm} & guarded landmark/graph warm start with orthogonal retraction \\
+\texttt{lie\_svd\_coreflow} & explicit two-sided core dynamics with monotone acceptance \\
+\texttt{lie\_svd\_adaptive} & triage and dispatch across the routes above \\
+\texttt{lie\_svd\_joint} & Phase-JADE symmetric joint diagonalization \\
+\texttt{stress\_cpu} & self-contained benchmark and diagnostics CLI \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The CLI drives all routes and diagnostics on seven synthetic stress profiles
+(uniform random, degenerate spectrum, extreme ill-conditioned, Jordan
+defective, sparse structured, nearly diagonal, Kronecker structured) with
+flags including \texttt{--phaseflow}, \texttt{--phaseflow-polish},
+\texttt{--phase-health}, \texttt{--auto-trace}, \texttt{--quad-energy},
+\texttt{--joint}, \texttt{--rect}, \texttt{--rect-cols}, and
+\texttt{--diagnostics-only}. Reported metrics deliberately go beyond
+reconstruction error: $U$ and $V$ orthogonality, known-spectrum tail recovery
+where available, allocation counts, and memory samples, because a failed SVD
+can reconstruct well while hiding a damaged basis in small or repeated
+singular directions. Tests use fixed seeds; a Docker image reproduces the
+release build (\texttt{-C target-cpu=native}) and the $n=64$ smoke benchmark.
+
+\section{Preliminary results}
+\label{sec:results}
+
+All numbers below are short, reproducible Linux/Docker smoke checks on the
+synthetic profiles, not tuned benchmark claims, and no wall-clock comparison
+against LAPACK-class solvers is asserted. The full release passes 58 library
+unit tests.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Active \texttt{PhaseFlow} smoke at $n=16$ (selected profiles).
+``Raw'' is the phase-locked route alone; ``polished'' adds the final digital
+cleanup. Orthogonality errors of $U,V$ are $\sim 10^{-15}$ throughout.}
+\label{tab:phaseflow}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Profile & $\|\offdiag\|_F$ before $\to$ after &
+Raw rel.\ recon. & Polished rel.\ recon. \\
+\midrule
+uniform random           & $1.523\mathrm{e}{1} \to 5.468\mathrm{e}{-3}$ & $3.462\mathrm{e}{-4}$ & $1.921\mathrm{e}{-15}$ \\
+degenerate spectrum      & $1.540\mathrm{e}{2} \to 3.402\mathrm{e}{-12}$ & $2.170\mathrm{e}{-14}$ & $1.316\mathrm{e}{-14}$ \\
+extreme ill-conditioned  & $9.721\mathrm{e}{-1} \to 2.011\mathrm{e}{-5}$ & $2.007\mathrm{e}{-5}$ & $2.442\mathrm{e}{-14}$ \\
+Jordan defective         & $7.769\mathrm{e}{1} \to 1.653\mathrm{e}{-1}$ & $2.126\mathrm{e}{-3}$ & $2.718\mathrm{e}{-15}$ \\
+nearly diagonal          & $1.093\mathrm{e}{-5} \to 4.549\mathrm{e}{-14}$ & $7.484\mathrm{e}{-15}$ & $3.611\mathrm{e}{-15}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Square SVD routes.} Table~\ref{tab:phaseflow} shows the $n=16$
+phase-flow smoke. Two observations matter. First, on the degenerate-spectrum
+profile the \emph{raw} phase route already reaches relative reconstruction
+error $\sim 2\times 10^{-14}$ without any classical polish, and drives the
+off-diagonal energy down by thirteen orders of magnitude; this is the profile
+family for which the phase reading was designed. Second, on generic profiles
+the raw route is a strong pre-locking stage but not audit-grade; with the
+digital polish, all listed profiles reach machine-precision reconstruction
+($10^{-14}$--$10^{-15}$) with basis orthogonality at the $10^{-15}$ level,
+consistent with bases that are touched only by products of plane rotations.
+At $n=64$ the adaptive dispatcher selects \texttt{PhaseFlow} automatically
+exactly where the passport indicates it (degenerate spectrum,
+$\texttt{causal\_disbalance}\approx 1$ Jordan-like flow), with polished
+reconstruction at $5.7\times 10^{-15}$ and $9.2\times 10^{-15}$ respectively,
+and keeps the conservative baseline elsewhere. Baseline Docker smoke at $n=64$
+shows reconstruction and orthogonality in the $10^{-13}$--$10^{-15}$ range
+across all seven profiles for the default routes.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Phase-JADE smoke: synthetic families of $K=6$ jointly diagonalizable
+symmetric matrices; joint off-diagonal Frobenius energy before $\to$ after,
+sweeps, accepted rotors, and wall time (single CPU).}
+\label{tab:jade}
+\begin{tabular}{@{}rrlrrr@{}}
+\toprule
+$n$ & $K$ & Joint $\|\offdiag\|_F$ & Sweeps & Rotors & Time \\
+\midrule
+16  & 6 & $2.537\mathrm{e}{0} \to 9.804\mathrm{e}{-14}$ & 6  & 681    & 0.002\,s \\
+64  & 6 & $5.835\mathrm{e}{0} \to 1.398\mathrm{e}{-12}$ & 8  & 14\,917  & 0.078\,s \\
+128 & 6 & $8.353\mathrm{e}{0} \to 2.695\mathrm{e}{-12}$ & 10 & 63\,520  & 0.66\,s \\
+256 & 6 & $1.198\mathrm{e}{1} \to 8.459\mathrm{e}{-12}$ & 11 & 270\,435 & 11.24\,s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Joint diagonalization.} Table~\ref{tab:jade} shows the Phase-JADE
+smoke on synthetic exactly-jointly-diagonalizable families: the shared rotor
+field reduces the ensemble off-diagonal energy by twelve to thirteen orders of
+magnitude up to $n=256$, $K=6$, with orthogonality of the shared basis
+maintained by construction. These inputs are consistent by design; behaviour
+on approximately jointly diagonalizable families is future work.
+
+\paragraph{Rectangular route.} The experimental rectangular phase route
+completed shape/stability runs at $256\times 384$ ($\sim$1.14\,s) and
+$512\times 768$ ($\sim$2.95\,s), producing orthogonal full bases with
+genuinely different row and column dimensions. In these runs the off-diagonal
+energy is essentially unchanged; the route currently validates that the
+row/column generator families need not have equal cardinality and serves as an
+active phase diagnostic and pre-locking stage, not as a production rectangular
+SVD.
+
+\paragraph{Reading.} The consistent picture across smoke tests is that the
+phase-geometric machinery pays on \emph{structured} difficulty ---
+repeated/clustered spectra and causal, Jordan-like one-way flow --- while on
+generic dense inputs the honest move is to keep the conservative baseline, and
+the dispatcher encodes exactly that restraint.
+
+\section{Limitations}
+
+This is a research prototype, and the boundaries are explicit. It is not a
+replacement for LAPACK-class libraries, and \texttt{PhaseFlow} is not
+universally faster than classical dense solvers. Raw phase flow is audit-grade
+on the degenerate-spectrum family but on many profiles still requires the
+digital polish stage for machine-precision output, so the current honest role
+of the raw route on generic inputs is an active geometric pre-locking stage.
+The rectangular route is a diagnostic, not a finished rectangular SVD. The
+joint-diagonalization smoke uses exactly consistent synthetic families. All
+reported numbers are smoke checks on synthetic profiles rather than
+application benchmarks, automatic geometric dispatch is capped at $n\le 64$
+pending a batched kernel, and the Clifford interpretation, while exact at the
+$2\times 2$ kernel level, is an organizing principle for the update laws --- it
+is not a theorem that the method dominates classical approaches.
+
+\section{Future work}
+
+The concrete next steps are engineering-first: cached pair-energy scheduling
+across passes; true conflict-free batched rotor application; explicit
+SIMD-friendly row/column kernels; a polished rectangular route; and two-sided
+nonsymmetric joint SVD ($U^\T A_k V$) as the natural extension of
+Section~\ref{sec:joint}. On the hardware side, the MZI phase-event export
+invites a mapping experiment onto interferometer meshes
+\cite{reck1994,clements2016,shen2017}, and the acceptance law suggests a
+natural noise model for analog rotation cells. On the theory side, the
+Riemannian-optimization reading of the flows on $O(n)\times O(n)$
+\cite{absil2008} and the accuracy theory of Jacobi-type methods
+\cite{demmel1992} are the right frames in which to place convergence and
+perturbation statements that the present note does not claim.
+
+\section{Conclusion}
+
+The contribution of this note is a change of vocabulary with a tested
+implementation behind it. Reading a matrix as a network of Clifford
+multivectors makes three things concrete: the $2\times 2$ SVD kernel is
+exactly a phase-alignment of two conserved-modulus phasors; row/column phase
+health is a measurable, Gram-free diagnostic that predicts where geometric
+effort pays; and the resulting computation is natively a schedule of rotor
+phases on a conflict-free mesh, the instruction format of emerging photonic
+and analog hardware. Within honestly stated limits --- a CPU prototype,
+conservative dispatch, polish still required for audit-grade output on generic
+inputs --- the phase-locking view already earns its keep on the difficult
+structured cases it was built for, and it does so while keeping storage as
+ordinary \texttt{f64} arrays: geometry in the update laws, not in the memory
+layout.
+
+\section*{Software availability}
+
+\crate{} version 0.14.0 (Rust, Linux/CPU) is available at
+\texttt{[insert repository URL]} under the license distributed with the
+repository (SVE Meta-License v5.0; see the repository for terms).
+Reproduction entry points: \texttt{cargo test --release --lib --locked}
+(58 tests); \texttt{docker build .\ \&\& docker run} for the $n=64$ smoke
+table; and the \texttt{stress\_cpu} flags listed in Section~\ref{sec:impl}
+for the phase-flow, joint, and rectangular smokes reported here. An archived
+snapshot of the exact version described in this note is deposited alongside
+this preprint on Zenodo.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{golub2013}
+G.~H. Golub and C.~F. Van Loan,
+\emph{Matrix Computations}, 4th ed., Johns Hopkins University Press, 2013.
+
+\bibitem{jacobi1846}
+C.~G.~J. Jacobi,
+\"Uber ein leichtes Verfahren, die in der Theorie der S\"acularst\"orungen
+vorkommenden Gleichungen numerisch aufzul\"osen,
+\emph{J. Reine Angew. Math.} 30 (1846) 51--94.
+
+\bibitem{kogbetliantz1955}
+E.~G. Kogbetliantz,
+Solution of linear equations by diagonalization of coefficients matrix,
+\emph{Quart. Appl. Math.} 13 (1955) 123--132.
+
+\bibitem{forsythe1960}
+G.~E. Forsythe and P.~Henrici,
+The cyclic Jacobi method for computing the principal values of a complex
+matrix, \emph{Trans. Amer. Math. Soc.} 94 (1960) 1--23.
+
+\bibitem{brent1985}
+R.~P. Brent and F.~T. Luk,
+The solution of singular-value and symmetric eigenvalue problems on
+multiprocessor arrays, \emph{SIAM J. Sci. Stat. Comput.} 6 (1985) 69--84.
+
+\bibitem{demmel1992}
+J.~Demmel and K.~Veseli\'c,
+Jacobi's method is more accurate than QR,
+\emph{SIAM J. Matrix Anal. Appl.} 13 (1992) 1204--1245.
+
+\bibitem{higham2008}
+N.~J. Higham,
+\emph{Functions of Matrices: Theory and Computation}, SIAM, 2008.
+
+\bibitem{cardoso1993}
+J.-F. Cardoso and A.~Souloumiac,
+Blind beamforming for non-Gaussian signals,
+\emph{IEE Proceedings F} 140 (1993) 362--370.
+
+\bibitem{cardoso1996}
+J.-F. Cardoso and A.~Souloumiac,
+Jacobi angles for simultaneous diagonalization,
+\emph{SIAM J. Matrix Anal. Appl.} 17 (1996) 161--164.
+
+\bibitem{absil2008}
+P.-A. Absil, R.~Mahony, and R.~Sepulchre,
+\emph{Optimization Algorithms on Matrix Manifolds},
+Princeton University Press, 2008.
+
+\bibitem{reck1994}
+M.~Reck, A.~Zeilinger, H.~J. Bernstein, and P.~Bertani,
+Experimental realization of any discrete unitary operator,
+\emph{Phys. Rev. Lett.} 73 (1994) 58--61.
+
+\bibitem{clements2016}
+W.~R. Clements, P.~C. Humphreys, B.~J. Metcalf, W.~S. Kolthammer, and
+I.~A. Walmsley,
+Optimal design for universal multiport interferometers,
+\emph{Optica} 3 (2016) 1460--1465.
+
+\bibitem{shen2017}
+Y.~Shen et al.,
+Deep learning with coherent nanophotonic circuits,
+\emph{Nature Photonics} 11 (2017) 441--446.
+
+\bibitem{dorst2007}
+L.~Dorst, D.~Fontijne, and S.~Mann,
+\emph{Geometric Algebra for Computer Science},
+Morgan Kaufmann, 2007.
+
+\end{thebibliography}
+
+\end{document}
