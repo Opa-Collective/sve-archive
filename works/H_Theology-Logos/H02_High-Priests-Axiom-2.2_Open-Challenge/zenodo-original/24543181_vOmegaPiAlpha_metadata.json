@@ -1,0 +1,81 @@
+{
+  "created": "2026-11-25T21:23:15.365270+00:00",
+  "modified": "2026-11-26T15:53:20.283949+00:00",
+  "id": 24543181,
+  "conceptrecid": "24543180",
+  "doi": "10.5281/zenodo.24543181",
+  "conceptdoi": "10.5281/zenodo.24543180",
+  "doi_url": "https://doi.org/10.5281/zenodo.24543181",
+  "metadata": {
+    "title": "The High Priests' Axiom 2.2: An Open Challenge from Artiom of the Korabelny District, Nikolaev — Systemic Verification Engineering Applied to Judaism, Islam, and Christianity; + Atheism",
+    "doi": "10.5281/zenodo.24543181",
+    "publication_date": "2026-11-25",
+    "description": "<blockquote>\n<p>[wAI ~ wErrors]</p>\n<p><strong>В этом широком смысле вера &mdash; не противоположность Разума, а его предпосылка.</strong></p>\n</blockquote>\n<p>A formal epistemological and theological audit of the trial of Jesus, Judaism, Islam, and Christianity through Systemic Verification Engineering (S.V.E.).</p>\n<p>The study integrates state-transition logic, Bayesian reasoning, semantic geometry, Absolute Phase Algebra, Christology, the Resurrection, and the Fractal Logos Hypothesis. Version 2.2 introduces the Judas Operator, a multiscale Gospel operator atlas, and a speculative whole-body transformation model with explicit falsifiers. It examines doctrinal tensions, competing interpretations, counterarguments, and falsifiability under a symmetric verification framework.</p>\n<p>The objective is Truth, not victory in religious debate.</p>\n<p><strong>Do not believe me &mdash; verify.</strong></p>\n<p>Soli Deo Gloria.</p>\n<p>&nbsp;</p>",
+    "access_right": "embargoed",
+    "embargo_date": "2027-03-22",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Systemic Verification Engineering",
+      "SVE",
+      "Jesus Christ",
+      "Judaism",
+      "Islam",
+      "Christianity",
+      "Resurrection",
+      "Logos",
+      "Christology",
+      "Formal Logic",
+      "Bayesian Epistemology",
+      "Semantic Geometry",
+      "Phase Algebra",
+      "Metanoia",
+      "Philosophy of Religion",
+      "Analytic Theology",
+      "Computational Theology"
+    ],
+    "version": "vΩπ.Α",
+    "language": "eng",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "publication",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.24543181",
+      "recid": 24543181
+    }
+  },
+  "title": "The High Priests' Axiom 2.2: An Open Challenge from Artiom of the Korabelny District, Nikolaev — Systemic Verification Engineering Applied to Judaism, Islam, and Christianity; + Atheism",
+  "links": {
+    "self": "https://zenodo.org/api/records/24543181",
+    "html": "https://zenodo.org/records/24543181",
+    "doi": "https://doi.org/10.5281/zenodo.24543181",
+    "parent_doi": "https://doi.org/10.5281/zenodo.24543180",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24543181.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24543180.svg",
+    "files": "https://zenodo.org/api/records/24543181/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/24543181",
+    "latest_draft_html": "https://zenodo.org/deposit/24543181",
+    "publish": "https://zenodo.org/api/deposit/depositions/24543181/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/24543181/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/24543181/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/24543181/actions/newversion",
+    "record": "https://zenodo.org/api/records/24543181",
+    "record_html": "https://zenodo.org/record/24543181",
+    "latest": "https://zenodo.org/api/records/24543181/versions/latest",
+    "latest_html": "https://zenodo.org/records/24543181/latest"
+  },
+  "record_id": 24543181,
+  "owner": 1503754,
+  "files": [],
+  "state": "done",
+  "submitted": true
+}
