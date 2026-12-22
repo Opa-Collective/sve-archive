@@ -1,0 +1,181 @@
+{
+  "created": "2026-07-28T13:14:53.188504+00:00",
+  "modified": "2026-07-28T13:14:54.044993+00:00",
+  "id": 21645029,
+  "conceptrecid": "21628614",
+  "doi": "10.5281/zenodo.21645029",
+  "conceptdoi": "10.5281/zenodo.21628614",
+  "doi_url": "https://doi.org/10.5281/zenodo.21645029",
+  "metadata": {
+    "title": "ANT 3.0: Angular-Norm Transport, Verified Whole-Object Digestion, and Living Colony Computation [CPU-First]",
+    "doi": "10.5281/zenodo.21645029",
+    "publication_date": "2026-07-28",
+    "description": "<blockquote>\n<p><em>ANT is not a new Taylor expansion. It is a mobile, route-aware and reliability-gated architecture for transporting and materializing local Taylor approximants.</em></p>\n<p><em>ANT является единым агентным протоколом для измерения, разделения, маршрутизации, проверки, реконструкции и сохранения информации в нейронных системах.</em></p>\n</blockquote>\n<p><strong>ANT 3.0 is an integrated research release on representing learning, routing, compression, persistent memory, and verified model transformation as the movement of finite-lifetime, provenance-carrying information agents. </strong>The framework begins with an exact angular/log-norm reparameterization of nonzero vectors and develops shared residual fields, scouts and harvesters, manifold transport, shortcut mosaics, sparse trail memories, spectral/native codecs, tangent-bundle route programs, and Queen codebooks of reusable generators.</p>\n<p>The v3.0 extension treats neural networks and graphs as typed causal multigraphs whose digestible units are whole functional organs rather than isolated tensors. Candidate detectors based on attention, activations, graph bottlenecks, curvature, or gradients are separated by a detection/selection firewall from causal auditors, atomic multi-site bite planners, rare/OOD Sentinels, named-shock fortifiers, and deterministic `.antcolony` serialization. A candidate is accepted only when it satisfies a declared quality contract together with real byte and latency accounting, checksum validation, and teacher-unloaded replay.</p>\n<p>Measured additions include: (i) a five-seed whole-organism Digits experiment with median 7.83&times; storage reduction and 1.86&times; measured speedup while preserving a rare subgroup that attention-only selection destroys; (ii) a planted shared rank-32 Queen runtime with 13.62&ndash;13.68&times; measured speedup when the native law exists; (iii) graph experiments separating bottleneck detection from functional selection, reconstructing repeated modules exactly at 6.04&times; transparent description reduction, and showing that maximizing algebraic connectivity need not repair a named rare function; and (iv) a 50-seed living-colony search experiment with an 88/10/2 risk prior, four-ant squads, decaying Historian memory, creator-built multi-site worlds, a budgeted private Queen gate, and a sealed final audit. Squads plus Historian recover the planted atomic synergy in all seeds, while more adaptive exploration is marginally worse than the fixed squad policy on this family.</p>\n<p>The release preserves negative results. The earlier Qwen2.5-3B pilot shows that independent aggressive low-rank replacement can produce apparent speedups while destroying perplexity and top-1 fidelity. The included Stage-III Qwen runner is therefore infrastructure and a self-tested protocol, not evidence of a successful large-language-model compression result. Likewise, the living-colony experiment is synthetic and does not establish a universal 88/10/2 optimum or mathematical antifragility.</p>\n<p>The package contains the 78-page PDF, full LaTeX source, all figures, reproducible code and raw results for the new experiment, a Stage-III Qwen runner, claims and limits, public-run status, study prompts, checksums, and prior companion experiment archives.</p>\n<p>&nbsp;</p>\n<div class=\"header\"><strong>S.V.E. Meta-License v4.0</strong></div>\n<div class=\"description\">[CC BY-NC-SA 4.0 + Symmetric Addendum]</div>\n<div class=\"description\">&nbsp;</div>\n<blockquote>\n<div class=\"description\">ANT_Preprint_v3_0_Final_Candidate.zip; <br>Experiments:<br>ANT_ariadne_labyrinth_addon_v0_1.zip<br>ANT_autonomous_native_metric_experiments_v0_1.zip<br>ANT_colony_format_addon_v0_1.zip<br>ANT_final_integrated_experiments_v1_0.zip<br>ANT_manifold_experiment_v0_1.zip<br>ANT_model_graph_digestion_v0_1.zip<br>ANT_multimetric_attention_experiment_v0_1.zip<br>ANT_oracle_digestion_digits_v1_0.zip<br>ANT_Preprint_v2_0_Final_Candidate.zip<br>ANT_queen_codebook_experiment_v0_1.zip<br>ANT_sparse_trail_model_v0_1.zip<br>ANT_spectral_phasor_addon_v0_1.zip<br>ANT_stage3_verified_qwen_digestion_v0_1.zip<br>ANT_tangent_path_experiment_v0_1.zip<br>ANT_taylor_shortcut_experiment_v0_1.zip<br>ANT_verified_smart_digestion_v0_1.zip<br>ANT_whitebox_digestion_digits_v1_0.zip</div>\n</blockquote>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Angular-Norm Transport",
+      "ANT optimization",
+      "neural network optimization",
+      "polar gradient representation",
+      "exact polar backpropagation",
+      "direction-magnitude decomposition",
+      "directional statistics",
+      "hyperspherical optimization",
+      "representation geometry",
+      "zeroth-order optimization",
+      "gradient-free optimization",
+      "hybrid first-order and zeroth-order optimization",
+      "mixed-precision training",
+      "quantized neural networks",
+      "gradient reliability",
+      "swarm refinement",
+      "manifold optimization",
+      "machine learning",
+      "deep learning",
+      "agentized credit assignment",
+      "angular-norm transport",
+      "polar backpropagation",
+      "graph-wave transport",
+      "discrete graph search",
+      "continuous-ray search",
+      "event-driven message passing",
+      "pheromone memory",
+      "reliability-gated optimization",
+      "discrete neural networks",
+      "graph bottlenecks",
+      "hardware-in-the-loop optimization",
+      "active learning",
+      "reliability-gated optimization",
+      "agentized credit assignment",
+      "distributed residual harvesting",
+      "partial observability",
+      "graph-wave transport",
+      "standardized bites",
+      "zeroth-order optimization",
+      "reliability-gated optimization"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.20433697",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v3.0",
+    "language": "eng",
+    "custom": {
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h1>The <code>.antcolony</code> Format: Typed Executable Memory for Angular-Norm Transport</h1>\n<p>This addon introduces and tests a prototype model container and reference runtime for Angular-Norm Transport (ANT). Unlike a weights-only checkpoint, an ANT colony may contain shared geometric charts, typed transport generators, sparse ordered genomes, metric summaries, Sentinel validation state, provenance, residual corrections and delta updates. The proposed <code>.antcolony</code> container is declarative and safe: it stores canonical metadata and numerical arrays without pickle or embedded executable code, while a trusted runtime interprets a restricted operator registry.</p>\n<p>Two experiments are included. First, a native program model combines Givens/phasor banks, diagonal metric scaling and low-rank residual trails without storing materialized dense matrices. The colony archive is compared with dense safetensors, NPZ and PyTorch packages for storage, loading, inference, deterministic hashing, corruption detection and delta checkpointing. Second, three trained Digits MLPs are digested into direct INT8, Euclidean low-rank and activation-SPD-aware low-rank colonies and evaluated for accuracy, teacher agreement, logit distortion, size and runtime.</p>\n<p>The results support a dedicated ANT schema and runtime contract, but not the categorical claim that existing tensor formats are unusable. Standard tensor encodings remain suitable as internal payload blocks or compatibility envelopes. The current NumPy runtime is a correctness reference rather than an optimized execution backend; fused CPU/GPU kernels, memory mapping, sharding, signatures and conformance tests remain future work.</p>\n<blockquote>\n<p>ANT_Colony_Format_Addon_v0_1.pdf<br>ANT_colony_format_addon_v0_1.zip</p>\n<p>То есть <code>.antcolony</code> &mdash; это не просто новый архив. Это <strong>типизированный контракт между памятью муравейника и его runtime</strong>.</p>\n<p>https://chatgpt.com/s/t_6a685a058ab88191bd7dbf29de589dad</p>\n</blockquote>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21645029",
+      "recid": 21645029
+    }
+  },
+  "title": "ANT 3.0: Angular-Norm Transport, Verified Whole-Object Digestion, and Living Colony Computation [CPU-First]",
+  "links": {
+    "self": "https://zenodo.org/api/records/21645029",
+    "html": "https://zenodo.org/records/21645029",
+    "doi": "https://doi.org/10.5281/zenodo.21645029",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21628614",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21645029.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21628614.svg",
+    "files": "https://zenodo.org/api/records/21645029/files",
+    "thumb250": "https://zenodo.org/record/21645029/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/21645029/thumb10",
+      "50": "https://zenodo.org/record/21645029/thumb50",
+      "100": "https://zenodo.org/record/21645029/thumb100",
+      "250": "https://zenodo.org/record/21645029/thumb250",
+      "750": "https://zenodo.org/record/21645029/thumb750",
+      "1200": "https://zenodo.org/record/21645029/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21645029",
+    "latest_draft_html": "https://zenodo.org/deposit/21645029",
+    "publish": "https://zenodo.org/api/deposit/depositions/21645029/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21645029/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21645029/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21645029/actions/newversion",
+    "record": "https://zenodo.org/api/records/21645029",
+    "record_html": "https://zenodo.org/record/21645029",
+    "latest": "https://zenodo.org/api/records/21645029/versions/latest",
+    "latest_html": "https://zenodo.org/records/21645029/latest"
+  },
+  "record_id": 21645029,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "f7d69595-6966-4f3d-bd01-e41a68a8f03a",
+      "filename": "PROMPTS.md",
+      "filesize": 7218,
+      "checksum": "4b75a532ed1477c4913d365bd31560c0",
+      "links": {
+        "self": "https://zenodo.org/api/records/21645029/files/f7d69595-6966-4f3d-bd01-e41a68a8f03a",
+        "download": "https://zenodo.org/api/records/21645029/draft/files/PROMPTS.md/content"
+      }
+    },
+    {
+      "id": "2b179c37-2f2d-4c02-b4fe-deba8d8b0117",
+      "filename": "ANT_Angular_Norm_Transport_v3_0.pdf",
+      "filesize": 2087057,
+      "checksum": "2f3396b2bb18484f8081926b68472286",
+      "links": {
+        "self": "https://zenodo.org/api/records/21645029/files/2b179c37-2f2d-4c02-b4fe-deba8d8b0117",
+        "download": "https://zenodo.org/api/records/21645029/draft/files/ANT_Angular_Norm_Transport_v3_0.pdf/content"
+      }
+    },
+    {
+      "id": "558b7c87-d210-4d78-9d3e-dc7fe133cb87",
+      "filename": "ANT_Preprint_v3_0_Final_Candidate.zip",
+      "filesize": 29956306,
+      "checksum": "cbe0d3c7ba18364af31566ff27047c88",
+      "links": {
+        "self": "https://zenodo.org/api/records/21645029/files/558b7c87-d210-4d78-9d3e-dc7fe133cb87",
+        "download": "https://zenodo.org/api/records/21645029/draft/files/ANT_Preprint_v3_0_Final_Candidate.zip/content"
+      }
+    },
+    {
+      "id": "e118e2e7-29a6-4a18-a782-cc2e754ad9d6",
+      "filename": "ANT_Colony_Format_Addon_v0_1.pdf",
+      "filesize": 485590,
+      "checksum": "0c7fcdea787ba9a6b5168641f1706e9f",
+      "links": {
+        "self": "https://zenodo.org/api/records/21645029/files/e118e2e7-29a6-4a18-a782-cc2e754ad9d6",
+        "download": "https://zenodo.org/api/records/21645029/draft/files/ANT_Colony_Format_Addon_v0_1.pdf/content"
+      }
+    },
+    {
+      "id": "519430a9-4b73-4db0-8d1d-a41cbc718a4a",
+      "filename": "ANT_colony_format_addon_v0_1.zip",
+      "filesize": 4953132,
+      "checksum": "a759171fcc52aafc943515d904623933",
+      "links": {
+        "self": "https://zenodo.org/api/records/21645029/files/519430a9-4b73-4db0-8d1d-a41cbc718a4a",
+        "download": "https://zenodo.org/api/records/21645029/draft/files/ANT_colony_format_addon_v0_1.zip/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
