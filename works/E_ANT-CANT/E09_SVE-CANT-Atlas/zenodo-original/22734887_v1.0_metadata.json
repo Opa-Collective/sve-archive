@@ -1,0 +1,156 @@
+{
+  "created": "2026-09-13T11:37:13.369640+00:00",
+  "modified": "2026-09-14T09:07:46.632300+00:00",
+  "id": 22734887,
+  "conceptrecid": "22734886",
+  "doi": "10.5281/zenodo.22734887",
+  "conceptdoi": "10.5281/zenodo.22734886",
+  "doi_url": "https://doi.org/10.5281/zenodo.22734887",
+  "metadata": {
+    "title": "SVE/CANT Atlas: Geometric Learning, Analytic Knowledge, Verification, and Executable Research",
+    "doi": "10.5281/zenodo.22734887",
+    "publication_date": "2026-09-13",
+    "description": "<div>\n<blockquote>\n<p>[wAI ~ wErrors]</p>\n<p><em>&laquo;All models are wrong, but some are useful.&raquo;</em> &mdash; <strong>George E. P. Box (1976)</strong></p>\n</blockquote>\n<p>This expanded preprint converts the extensive SVE/CANT idea archive into an addressable research atlas. The source register reports 680,279 input lines, 35,309 unique blocks, 225,423 occurrences, and 212 editorial cards across twenty-five categories. Near-duplicates, competing versions, and modality-specific variants are consolidated into 116 major idea families arranged as eleven themes. Each family is presented through a research proposition, formal or computational object, engineering route, decisive evidence programme, falsifier, and explicit subsystem interfaces.</p>\n<p>The atlas covers foundations and passports; spectral, matrix, and phase computation; metric, transport, and topological geometry; Clifford, hypercomplex, p-adic, Galois, and analytic algebra; ANT and CogOS; CANTGBoost, witnesses, calibration, and risk; CANTGit and knowledge lifecycle; multimodal data, missingness, and model digestion; systems, hardware, and distributed infrastructure; verification, governance, open science, and theology; and applications, benchmarks, education, publications, and portfolio strategy.</p>\n<p>The falsifiable experimental spine is: typed observation &rarr; local operators &rarr; preservation of symmetric and directed structure, optionally H=S+iW &rarr; compatibility proposals from commutators or competing diagnostics &rarr; held-out JAD and downstream verification &rarr; calibrated ALLOW/ABSTAIN/QUARANTINE gate &rarr; content-addressed law object with scope, residual, evidence, resource cost, provenance, replay, merge, rollback, and retirement.</p>\n<p>The paper explicitly rejects unsupported inferences: Perelman monotonicity does not prove universal semantic convergence; reverse Ricci flow is not generally well posed; commutativity is not truth; directed association is not causality; Abel&ndash;Ruffini does not impose a universal four-object cognitive limit; no fixed semantic dimension or golden threshold is established; and extreme compression, zero hallucinations, or universal superiority require independent end-to-end evidence.</p>\n<h2>Epistemic status</h2>\n<p>Expanded architecture and research-programme synthesis. Standard mathematics, source-reported measurements, designs, hypotheses, speculative frontiers, theological interpretations, negative results, NOT_RUN items, and explicit non-claims are separated. The work is not evidence of universal model superiority, guaranteed truth, zero hallucinations, a completed theory of intelligence, clinical safety, or realized custom hardware.</p>\n<h2>Related identifiers</h2>\n<ul>\n<li>\n<p>CANTGBoost candidate relation: <code>https://doi.org/10.5281/zenodo.21699806</code></p>\n</li>\n<li>\n<p>S.V.E. Meta-License: <code>https://doi.org/10.5281/zenodo.19373736</code></p>\n</li>\n</ul>\n<p><strong>S.V.E. Meta-License v5.0</strong></p>\n</div>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "SVE",
+      "CANT",
+      "CANTGBoost",
+      "CANTGit",
+      "ANT",
+      "CANTE",
+      "CogOS",
+      "Phase Algebra",
+      "geometric learning",
+      "analytic meta-learning",
+      "CPU-first machine learning",
+      "spectral methods",
+      "joint approximate diagonalization",
+      "commutator",
+      "magnetic Laplacian",
+      "Clifford algebra",
+      "geometric algebra",
+      "Galois theory",
+      "information geometry",
+      "optimal transport",
+      "Ricci flow",
+      "selective prediction",
+      "conformal prediction",
+      "abstention",
+      "quarantine",
+      "heavy tails",
+      "out-of-distribution detection",
+      "multimodal learning",
+      "missing data",
+      "knowledge versioning",
+      "provenance",
+      "reproducibility",
+      "AI safety",
+      "open science"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.22729682",
+        "relation": "continues",
+        "resource_type": "publication-milestone",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v1.0",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.5</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.5, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>\n<h3><strong>Brief Description:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md</a></p>\n<h3><strong>For Serious People:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md</a></p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.22734887",
+      "recid": 22734887
+    }
+  },
+  "title": "SVE/CANT Atlas: Geometric Learning, Analytic Knowledge, Verification, and Executable Research",
+  "links": {
+    "self": "https://zenodo.org/api/records/22734887",
+    "html": "https://zenodo.org/records/22734887",
+    "doi": "https://doi.org/10.5281/zenodo.22734887",
+    "parent_doi": "https://doi.org/10.5281/zenodo.22734886",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22734887.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22734886.svg",
+    "files": "https://zenodo.org/api/records/22734887/files",
+    "thumb250": "https://zenodo.org/record/22734887/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/22734887/thumb10",
+      "50": "https://zenodo.org/record/22734887/thumb50",
+      "100": "https://zenodo.org/record/22734887/thumb100",
+      "250": "https://zenodo.org/record/22734887/thumb250",
+      "750": "https://zenodo.org/record/22734887/thumb750",
+      "1200": "https://zenodo.org/record/22734887/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/22734887",
+    "latest_draft_html": "https://zenodo.org/deposit/22734887",
+    "publish": "https://zenodo.org/api/deposit/depositions/22734887/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/22734887/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/22734887/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/22734887/actions/newversion",
+    "record": "https://zenodo.org/api/records/22734887",
+    "record_html": "https://zenodo.org/record/22734887",
+    "latest": "https://zenodo.org/api/records/22734887/versions/latest",
+    "latest_html": "https://zenodo.org/records/22734887/latest"
+  },
+  "record_id": 22734887,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "30413712-5aee-4518-8c4a-69498720553f",
+      "filename": "SVE_CANT_Falsifiable_Architecture.tex",
+      "filesize": 277538,
+      "checksum": "5cdeb1c242b1255d63d3f331b7535a87",
+      "links": {
+        "self": "https://zenodo.org/api/records/22734887/files/30413712-5aee-4518-8c4a-69498720553f",
+        "download": "https://zenodo.org/api/records/22734887/draft/files/SVE_CANT_Falsifiable_Architecture.tex/content"
+      }
+    },
+    {
+      "id": "cdf6bcd6-d498-4c96-a5de-6d403f009ee4",
+      "filename": "PROMPTS_SVE_CANT.pdf",
+      "filesize": 121630,
+      "checksum": "f9e51a975bbd2983567ba9ba8154227a",
+      "links": {
+        "self": "https://zenodo.org/api/records/22734887/files/cdf6bcd6-d498-4c96-a5de-6d403f009ee4",
+        "download": "https://zenodo.org/api/records/22734887/draft/files/PROMPTS_SVE_CANT.pdf/content"
+      }
+    },
+    {
+      "id": "ac583013-11ec-4bbe-9210-2e7acffe6ea0",
+      "filename": "SVE_CANT_Falsifiable_Architecture.pdf",
+      "filesize": 798185,
+      "checksum": "7e4778f688abd974b70a29733cc0e3d8",
+      "links": {
+        "self": "https://zenodo.org/api/records/22734887/files/ac583013-11ec-4bbe-9210-2e7acffe6ea0",
+        "download": "https://zenodo.org/api/records/22734887/draft/files/SVE_CANT_Falsifiable_Architecture.pdf/content"
+      }
+    },
+    {
+      "id": "d3ca1670-b00a-41e5-a2ad-503d5a522848",
+      "filename": "PROMPTS_SVE_CANT.md",
+      "filesize": 8384,
+      "checksum": "0863c777b366d1fa91aea2da2df806e0",
+      "links": {
+        "self": "https://zenodo.org/api/records/22734887/files/d3ca1670-b00a-41e5-a2ad-503d5a522848",
+        "download": "https://zenodo.org/api/records/22734887/draft/files/PROMPTS_SVE_CANT.md/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
