@@ -1,0 +1,14 @@
+SINGLE-LIVE-ENVIRONMENT (SLE) — PRIOR-ART MANIFEST
+Version: 1.0
+Date: 2026-09-15
+Author: Dr. Artiom A. Kovnatsky
+
+Public-disclosure statement:
+This package is intended as a timestamped, citable public technical disclosure of the SLE architectural composition. Individual components have prior art and are cited in the manuscript. Legal prior-art effect depends on jurisdiction and claim construction.
+
+SHA-256:
+ea957a3110c76ce33e3cc2bd898722dfe71de5f7cad8148bc7b6d0d9dcc4595b  SLE_Single_Live_Environment_PREPRINT_v1_0.pdf
+223054e119ecc92a6f20d1d28d7124304569fbc422f56894335e486dc89ae4c7  SLE_Single_Live_Environment_PREPRINT_v1_0.tex
+21cd3b9a9e84f47c833e34ee495a915a87a4d262d7f722fa9164fc6b22d40bdb  SLE_comparative_analysis.md
+ddb26afeec8d20e109da4b72da556f92ab5e744bfbbcf33866169e763eea2439  zenodo_metadata_SLE.md
+bea4a72f207b040f694459ed4505fe8033d33d604a341f3577496160510041b4  README_SLE.md
