@@ -1,0 +1,68 @@
+{
+  "created": "2026-04-10T22:18:20.988288+00:00",
+  "modified": "2026-04-10T22:23:57.225006+00:00",
+  "id": 19502809,
+  "conceptrecid": "19502808",
+  "doi": "10.5281/zenodo.19502809",
+  "conceptdoi": "10.5281/zenodo.19502808",
+  "doi_url": "https://doi.org/10.5281/zenodo.19502809",
+  "metadata": {
+    "title": "Opa-Collective/SVE-Systemic-Verification-Engineering: SVE-Meta-License-v4.0 [Opa-Org mirror]",
+    "doi": "10.5281/zenodo.19502809",
+    "publication_date": "2026-04-10",
+    "description": "<p><strong>Full Changelog</strong>: https://github.com/Opa-Collective/SVE-Systemic-Verification-Engineering/compare/v0.44...v0.444</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Opa-Collective",
+        "affiliation": null
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/Opa-Collective/SVE-Systemic-Verification-Engineering/tree/v0.444",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "version": "v0.444",
+    "custom": {
+      "code:codeRepository": "https://github.com/Opa-Collective/SVE-Systemic-Verification-Engineering"
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "software",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.19502809",
+      "recid": 19502809
+    }
+  },
+  "title": "Opa-Collective/SVE-Systemic-Verification-Engineering: SVE-Meta-License-v4.0 [Opa-Org mirror]",
+  "links": {
+    "self": "https://zenodo.org/api/deposit/depositions/19502809",
+    "html": "https://zenodo.org/deposit/19502809",
+    "doi": "https://doi.org/10.5281/zenodo.19502809",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.19502809.svg",
+    "files": "https://zenodo.org/api/deposit/depositions/19502809/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/19502809",
+    "latest_draft_html": "https://zenodo.org/deposit/19502809",
+    "publish": "https://zenodo.org/api/deposit/depositions/19502809/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/19502809/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/19502809/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/19502809/actions/newversion",
+    "record": "https://zenodo.org/api/records/19502809",
+    "record_html": "https://zenodo.org/record/19502809",
+    "latest": "https://zenodo.org/api/records/19502809/versions/latest",
+    "latest_html": "https://zenodo.org/records/19502809/latest"
+  },
+  "record_id": 19502809,
+  "owner": 1503754,
+  "files": [],
+  "state": "inprogress",
+  "submitted": true
+}
