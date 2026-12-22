@@ -1,0 +1,82 @@
+{
+  "created": "2026-06-26T13:10:35.633978+00:00",
+  "modified": "2026-06-26T13:10:35.984753+00:00",
+  "id": 20930754,
+  "conceptrecid": "19502808",
+  "doi": "10.5281/zenodo.20930754",
+  "conceptdoi": "10.5281/zenodo.19502808",
+  "doi_url": "https://doi.org/10.5281/zenodo.20930754",
+  "metadata": {
+    "title": "Opa-Collective/SVE-Systemic-Verification-Engineering: SVE-Unicorns-Patch-v1.0",
+    "doi": "10.5281/zenodo.20930754",
+    "publication_date": "2026-06-26",
+    "description": "<p><strong>Full Changelog</strong>: https://github.com/Opa-Collective/SVE-Systemic-Verification-Engineering/compare/POZOR-arxiv.org-Plusik-prhps-POZOR-init-POZOR-UND-POZOR...SVE-Unicorns-Patch-v1.0</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Artiom Kovnatsky",
+        "affiliation": null
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/Opa-Collective/SVE-Systemic-Verification-Engineering/tree/SVE-Unicorns-Patch-v1.0",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "version": "SVE-Unicorns-Patch-v1.0",
+    "custom": {
+      "code:codeRepository": "https://github.com/Opa-Collective/SVE-Systemic-Verification-Engineering"
+    },
+    "license": "cc-by-4.0",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "software",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.20930754",
+      "recid": 20930754
+    }
+  },
+  "title": "Opa-Collective/SVE-Systemic-Verification-Engineering: SVE-Unicorns-Patch-v1.0",
+  "links": {
+    "self": "https://zenodo.org/api/records/20930754",
+    "html": "https://zenodo.org/records/20930754",
+    "doi": "https://doi.org/10.5281/zenodo.20930754",
+    "parent_doi": "https://doi.org/10.5281/zenodo.19502808",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.20930754.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.19502808.svg",
+    "files": "https://zenodo.org/api/records/20930754/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/20930754",
+    "latest_draft_html": "https://zenodo.org/deposit/20930754",
+    "publish": "https://zenodo.org/api/deposit/depositions/20930754/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/20930754/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/20930754/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/20930754/actions/newversion",
+    "record": "https://zenodo.org/api/records/20930754",
+    "record_html": "https://zenodo.org/record/20930754",
+    "latest": "https://zenodo.org/api/records/20930754/versions/latest",
+    "latest_html": "https://zenodo.org/records/20930754/latest"
+  },
+  "record_id": 20930754,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "5c800511-b68b-479f-99b1-d4c5c1e7b5c4",
+      "filename": "Opa-Collective/SVE-Systemic-Verification-Engineering-SVE-Unicorns-Patch-v1.0.zip",
+      "filesize": 6206671612,
+      "checksum": "06612dc5eb6ba7e933f9a1e11c1b228a",
+      "links": {
+        "self": "https://zenodo.org/api/records/20930754/files/5c800511-b68b-479f-99b1-d4c5c1e7b5c4",
+        "download": "https://zenodo.org/api/records/20930754/draft/files/Opa-Collective/SVE-Systemic-Verification-Engineering-SVE-Unicorns-Patch-v1.0.zip/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
