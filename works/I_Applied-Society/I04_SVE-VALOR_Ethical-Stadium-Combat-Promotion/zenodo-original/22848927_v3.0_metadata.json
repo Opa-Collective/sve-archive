@@ -1,0 +1,100 @@
+{
+  "created": "2026-09-19T19:02:43.962141+00:00",
+  "modified": "2026-09-20T07:58:51.788107+00:00",
+  "id": 22848927,
+  "conceptrecid": "22846294",
+  "doi": "10.5281/zenodo.22848927",
+  "conceptdoi": "10.5281/zenodo.22846294",
+  "doi_url": "https://doi.org/10.5281/zenodo.22848927",
+  "metadata": {
+    "title": "SVE VALOR: Ethical Stadium Combat Promotion, 1+3+1 Divisions, and ASCENSION",
+    "doi": "10.5281/zenodo.22848927",
+    "publication_date": "2026-09-19",
+    "description": "<p>Version 3.0 Pre-Art package for SVE ARENA / VALOR: PEMY 25/25/25/25 economics, fighter and family care, VALOR-BASTION-ARETE-MUJIK honors, 44-month Natural Competition Mass, four pilot divisions plus the multi-event ASCENSION Open tournament, SVE Academies, accessible live media, Covenant Partner integration, a lean launch plan, financial model, deck, and rules specification. This is not a securities offer, medical recommendation, regulatory approval, or operating business.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "PEMY Model",
+      "25/25/25/25 Distribution",
+      "Equitable Stakeholder Capitalism",
+      "Fighter Equity Ownership",
+      "Fan Dividend Governance",
+      "No-Predatory Sponsors Policy",
+      "Non-Voting Investor Capital",
+      "Sovereign Pankration",
+      "Minoan Boxing",
+      "Open-Air Stadium MMA",
+      "Non-Cage Fighting Arena",
+      "Colosseum Revival",
+      "The Last Standing Tournament",
+      "Openweight Redemption Bracket",
+      "44-Month Weighted Average Weight",
+      "Anti-Weight Cutting Protocol",
+      "Two-Witness Verification",
+      "1+3+1 Division Matrix",
+      "Honest Lot Boundary Protocol",
+      "Fighter Health Sovereignty",
+      "VALOR Championship",
+      "ARETE Civic Virtue Award",
+      "BASTION Defense Trophy",
+      "MUJIK Supreme Status",
+      "Purse Tripartition (1/3 Rule)",
+      "Lifelong Neurological & Medical Coverage",
+      "Skin in the Game Athletics",
+      "combat sports",
+      "MMA",
+      "pankration",
+      "fighter ownership",
+      "PEMY",
+      "athlete welfare",
+      "stadium event",
+      "weight cutting",
+      "ASCENSION",
+      "Pre-Art"
+    ],
+    "version": "v3.0",
+    "language": "eng",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v6.0</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.5, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>\n<h3><strong>Brief Description:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md</a></p>\n<h3><strong>For Serious People:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md</a></p>",
+    "upload_type": "publication",
+    "publication_type": "report",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.22848927",
+      "recid": 22848927
+    }
+  },
+  "title": "SVE VALOR: Ethical Stadium Combat Promotion, 1+3+1 Divisions, and ASCENSION",
+  "links": {
+    "self": "https://zenodo.org/api/deposit/depositions/22848927",
+    "html": "https://zenodo.org/deposit/22848927",
+    "doi": "https://doi.org/10.5281/zenodo.22848927",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22848927.svg",
+    "files": "https://zenodo.org/api/deposit/depositions/22848927/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/22848927",
+    "latest_draft_html": "https://zenodo.org/deposit/22848927",
+    "publish": "https://zenodo.org/api/deposit/depositions/22848927/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/22848927/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/22848927/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/22848927/actions/newversion",
+    "record": "https://zenodo.org/api/records/22848927",
+    "record_html": "https://zenodo.org/record/22848927",
+    "latest": "https://zenodo.org/api/records/22848927/versions/latest",
+    "latest_html": "https://zenodo.org/records/22848927/latest"
+  },
+  "record_id": 22848927,
+  "owner": 1503754,
+  "files": [],
+  "state": "inprogress",
+  "submitted": true
+}
