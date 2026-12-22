@@ -1,0 +1,212 @@
+{
+  "created": "2026-09-12T13:14:02.811017+00:00",
+  "modified": "2026-09-14T09:11:04.452190+00:00",
+  "id": 22725590,
+  "conceptrecid": "22725589",
+  "doi": "10.5281/zenodo.22725590",
+  "conceptdoi": "10.5281/zenodo.22725589",
+  "doi_url": "https://doi.org/10.5281/zenodo.22725590",
+  "metadata": {
+    "title": "Systemic Geometry Under Stress: From Measurable Social Geometry and Bottleneck Cascades to Controlled Diffusions, Antifragile Policy Loops, and Consequence-Aware Governance — Integrated & Extended Edition",
+    "doi": "10.5281/zenodo.22725590",
+    "publication_date": "2026-09-12",
+    "description": "<blockquote>\n<p>[wAI ~ wErrors]</p>\n</blockquote>\n<p>This source-complete synthesis integrates a sequence of methodological and experimental works on measurable social geometry, controlled stochastic dynamics, graph bottleneck detection, intervention, multilayer resilience, antifragility, and consequence-aware governance. Version 1.1 incorporates an adversarial editorial review as proposal-generation input only: useful extensions are retained as explicitly marked research proposals, while unsupported extrapolations are rejected.</p>\n<p>The programme begins by replacing an inadmissible asymmetric &ldquo;social metric&rdquo; with a symmetric metric plus drift, deriving Fisher&ndash;Rao geometry rather than positing a metric, and using empirical Ollivier&ndash;Ricci curvature as a computable graph observable. A matched-pair counterexample forces an early correction: mean curvature can point in the wrong direction; fragility is carried by the lower tail. A controlled Langevin extension adds internal potential, environmental drift, agency, and shocks, and links curvature, spectral gap, recovery, escape time, and critical slowing while making identifiability explicit.</p>\n<p>The graph-bottleneck series then turns measurement into an engineering pipeline. Several attractive shortcuts are tested and corrected: plain Forman curvature is rejected for the task; augmented Forman is later superseded at screening by neighbourhood overlap; a hard common-neighbour rejection rule is falsified; and a backwards LP early-stop proposal is replaced by an exact two-sided Kantorovich bracket. The mature cascade separates optional heuristic screens from exact promotion, exact bounds, and exact LP confirmation. Spectral screening, Sinkhorn, incremental updates, GNN rewiring, sparse-graph threshold failure, and core&ndash;periphery counterexamples are retained with their negative results.</p>\n<p>The later works move from detection to action. K-step unpeeling creates a failure hierarchy; inverse fortification shows that curvature, algebraic connectivity, signal preservation, recovery, and contagion are different objectives; geometric Braess effects expose intervention externalities; weak-channel capacity can worsen local geometry; static robustness fails the Taleb antifragility test; adaptive self-healing earns the term only in a closed policy loop and only after placebo/no-repair controls. Directed and multilayer extensions show that direction and transfer points can change the ranking itself, that the second layer may donate survivability without local geometric repair, that cross-layer budgets are generally non-fungible, and that spectral screens have identifiable validity regimes.</p>\n<p>The synthesis introduces two explicitly proposed integration objects. A <strong>Systemic Stress Contract</strong> declares the observed object, process, shock family, admissible actions and budget, validation/side-effect panel, and governance allocation. A vector-valued <strong>Stress Passport</strong> records tail curvature, spectral quantities, recovery, Braess externality, signal cost, directional asymmetry, cross-layer substitution, and consequence exposure without pretending these coordinates are one scalar notion of &ldquo;resilience.&rdquo; The Consequence Gap methodology is incorporated as a governance layer: authority and intervention power must be separated from who bears the downside.</p>\n<p>The reviewer-integration pass adds five clearly proposed extensions: a process-polarity test for recovery versus contagion, a matched placebo-adjusted antifragility effect, an online repair-work/structural-change ledger for dynamic graphs, information-asymmetric attacker&ndash;defender games, and a latent-multiplex challenge in which hidden layers must improve held-out predictions over the best one-layer null. These proposals culminate in a <strong>Systemic Stress Compiler</strong>: a typed pipeline that compiles a declared stress contract into candidate diagnostics/interventions, exact/heuristic evidence status, side-effect tests, governance gates, no-action/placebo controls, and commit/abstain/rollback output with provenance.</p>\n<p>A separate interface section relates this research to the broader S.V.E. Verified Executable Knowledge and Phase/Clifford programmes without transferring evidential status. An explicit review-integration ledger records what was adopted, downgraded, or rejected: no fixed Consequence-Gap threshold authorises automatic quarantine; synthetic buffer-node experiments are not direct regulatory prescriptions; Braess measurements do not alone prove global non-submodularity; and Phase/Clifford speedups require matched benchmarks. The paper ends with application maps, strong falsifiers, a practical intervention protocol, and a staged roadmap from external replication and real weighted directed graphs through dynamic and latent multilayer systems, adversarial information games, action-shortlist theory, consequence-aware autonomous resilience, independent audit standards, and a killable systemic stress compiler.</p>\n<p><strong>S.V.E. Meta-License v5.0</strong></p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Systemic Verification Engineering",
+      "S.V.E.",
+      "graph curvature",
+      "Ollivier–Ricci curvature",
+      "network bottlenecks",
+      "spectral graph theory",
+      "graph resilience",
+      "antifragility",
+      "robustness",
+      "controlled diffusion",
+      "Langevin dynamics",
+      "Fisher–Rao geometry",
+      "Kramers escape rate",
+      "multilayer networks",
+      "directed networks",
+      "Braess paradox",
+      "graph rewiring",
+      "GNN",
+      "systemic risk",
+      "interbank networks",
+      "infrastructure resilience",
+      "consequence gap",
+      "skin in the game",
+      "AI safety",
+      "verification",
+      "causal intervention",
+      "negative results",
+      "falsifiability",
+      "systemic stress compiler",
+      "latent multiplex",
+      "adversarial information",
+      "dynamic graphs",
+      "placebo control",
+      "process polarity"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21620290",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21604956",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21597761",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21559735",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v1.1",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://codeberg.org/skovnats/graph_bottlenecks",
+      "code:programmingLanguage": [
+        {
+          "id": "python",
+          "title": {
+            "en": "Python"
+          }
+        }
+      ],
+      "code:developmentStatus": {
+        "id": "inactive",
+        "title": {
+          "en": "Inactive"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.5</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.5, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>\n<h3><strong>Brief Description:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md</a></p>\n<h3><strong>For Serious People:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md</a></p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.22725590",
+      "recid": 22725590
+    }
+  },
+  "title": "Systemic Geometry Under Stress: From Measurable Social Geometry and Bottleneck Cascades to Controlled Diffusions, Antifragile Policy Loops, and Consequence-Aware Governance — Integrated & Extended Edition",
+  "links": {
+    "self": "https://zenodo.org/api/records/22725590",
+    "html": "https://zenodo.org/records/22725590",
+    "doi": "https://doi.org/10.5281/zenodo.22725590",
+    "parent_doi": "https://doi.org/10.5281/zenodo.22725589",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22725590.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22725589.svg",
+    "files": "https://zenodo.org/api/records/22725590/files",
+    "thumb250": "https://zenodo.org/record/22725590/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/22725590/thumb10",
+      "50": "https://zenodo.org/record/22725590/thumb50",
+      "100": "https://zenodo.org/record/22725590/thumb100",
+      "250": "https://zenodo.org/record/22725590/thumb250",
+      "750": "https://zenodo.org/record/22725590/thumb750",
+      "1200": "https://zenodo.org/record/22725590/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/22725590",
+    "latest_draft_html": "https://zenodo.org/deposit/22725590",
+    "publish": "https://zenodo.org/api/deposit/depositions/22725590/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/22725590/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/22725590/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/22725590/actions/newversion",
+    "record": "https://zenodo.org/api/records/22725590",
+    "record_html": "https://zenodo.org/record/22725590",
+    "latest": "https://zenodo.org/api/records/22725590/versions/latest",
+    "latest_html": "https://zenodo.org/records/22725590/latest"
+  },
+  "record_id": 22725590,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "3b764297-64d4-477d-812a-62a62c40591a",
+      "filename": "License",
+      "filesize": 2753,
+      "checksum": "19fcd1998e0570cf5ae27de9b5cb7408",
+      "links": {
+        "self": "https://zenodo.org/api/records/22725590/files/3b764297-64d4-477d-812a-62a62c40591a",
+        "download": "https://zenodo.org/api/records/22725590/draft/files/License/content"
+      }
+    },
+    {
+      "id": "1e5c5f92-641a-47d8-a91d-773ab7fe04f1",
+      "filename": "systemic_geometry_under_stress_v1_1_FINAL.tex",
+      "filesize": 166502,
+      "checksum": "e64d81aae4a75d611576bf7307c9b37d",
+      "links": {
+        "self": "https://zenodo.org/api/records/22725590/files/1e5c5f92-641a-47d8-a91d-773ab7fe04f1",
+        "download": "https://zenodo.org/api/records/22725590/draft/files/systemic_geometry_under_stress_v1_1_FINAL.tex/content"
+      }
+    },
+    {
+      "id": "ea6fa03f-c584-4eeb-ae08-3bd264c8416b",
+      "filename": "systemic_geometry_under_stress_v1_1_FINAL.pdf",
+      "filesize": 758358,
+      "checksum": "1645d17155c3228aff87f47dae84f222",
+      "links": {
+        "self": "https://zenodo.org/api/records/22725590/files/ea6fa03f-c584-4eeb-ae08-3bd264c8416b",
+        "download": "https://zenodo.org/api/records/22725590/draft/files/systemic_geometry_under_stress_v1_1_FINAL.pdf/content"
+      }
+    },
+    {
+      "id": "ae1a1637-ad97-42d7-988c-5040b498932d",
+      "filename": "PROMPTS.md",
+      "filesize": 13634,
+      "checksum": "20c0891e215fd912a8c3553044e6997e",
+      "links": {
+        "self": "https://zenodo.org/api/records/22725590/files/ae1a1637-ad97-42d7-988c-5040b498932d",
+        "download": "https://zenodo.org/api/records/22725590/draft/files/PROMPTS.md/content"
+      }
+    },
+    {
+      "id": "8d6c045e-f8c1-487b-894d-70aa368a0375",
+      "filename": "PROMPTS.pdf",
+      "filesize": 261768,
+      "checksum": "0387a153799803efad47efb80486346f",
+      "links": {
+        "self": "https://zenodo.org/api/records/22725590/files/8d6c045e-f8c1-487b-894d-70aa368a0375",
+        "download": "https://zenodo.org/api/records/22725590/draft/files/PROMPTS.pdf/content"
+      }
+    },
+    {
+      "id": "ab4728cf-d8a1-412e-8dd2-d88015d32791",
+      "filename": "src.zip",
+      "filesize": 5508827,
+      "checksum": "23c29e20b4b79250b77805869f466399",
+      "links": {
+        "self": "https://zenodo.org/api/records/22725590/files/ab4728cf-d8a1-412e-8dd2-d88015d32791",
+        "download": "https://zenodo.org/api/records/22725590/draft/files/src.zip/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
