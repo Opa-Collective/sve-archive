@@ -1,0 +1,139 @@
+{
+  "created": "2026-09-12T20:43:25.322362+00:00",
+  "modified": "2026-09-12T20:43:26.045482+00:00",
+  "id": 22729683,
+  "conceptrecid": "22729682",
+  "doi": "10.5281/zenodo.22729683",
+  "conceptdoi": "10.5281/zenodo.22729682",
+  "doi_url": "https://doi.org/10.5281/zenodo.22729683",
+  "metadata": {
+    "title": "Harmonic Intelligence: Recursive Analytic Meta-Geometry, Residual-Bearing Learning, and the Geometry of Solution Types — Integrated Edition",
+    "doi": "10.5281/zenodo.22729683",
+    "publication_date": "2026-09-12",
+    "description": "<blockquote>\n<p>[wAI ~ wErrors]</p>\n<p><em>&laquo;All models are wrong, but some are useful.&raquo;</em> &mdash; <strong>George E. P. Box (1976)</strong></p>\n</blockquote>\n<p>This preprint synthesizes a large exploratory notebook on metric atlases, spectral and harmonic representations, residual-bearing learning, recursive joint/meta-diagonalization, Galois and monodromy fingerprints, sheaf/cohomological local-to-global reasoning, exact-solution meta-learning, multimodal arbitration, rare-event handling, and S.V.E.-style verification.</p>\n<p>Its central proposal is <strong>Harmonic Intelligence</strong>: intelligence is not only optimization inside a representation, nor only the discovery of a better representation. It is also the capacity to discover or construct local operator languages in which a phenomenon admits compact analytic or structured laws; preserve the unresolved residual explicitly; learn across the geometry of solution types; and recursively refine this meta-geometry under held-out, interventional, and provenance constraints.</p>\n<p>The paper deliberately separates exact mathematics, implementable design, falsifiable hypotheses, speculative frontiers, theological motivation, and explicit non-claims. In particular, it rejects as unestablished the notebook's strongest claims that Perelman/Ricci flow necessarily collapses arbitrary semantic spaces to a unique 10-dimensional ball, that such a flow implies O(1) training/inference, that operator normality certifies truth, or that a universal semantic dimension/golden-ratio geometry has already been proved.</p>\n<p>The synthesis also defines interfaces to Geometry of Intelligence, ANT, CANTGBoost, <code>.antcolony</code>, CANTGit, FSIM, Phase/Clifford algebra, Systemic Geometry, Executable Intelligence, Academy, and S.V.E. Omega.</p>\n<p><strong>S.V.E. Meta-License v5.0</strong></p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "harmonic intelligence",
+      "analytic meta-learning",
+      "exact solutions",
+      "representation discovery",
+      "metric atlas",
+      "residual learning",
+      "joint diagonalization",
+      "commutator",
+      "Galois theory",
+      "differential Galois theory",
+      "monodromy",
+      "sheaves",
+      "cohomology",
+      "moduli space",
+      "information geometry",
+      "Laplace-Beltrami",
+      "Hodge decomposition",
+      "rare events",
+      "multimodal learning",
+      "uncertainty",
+      "S.V.E.",
+      "ANT",
+      "CANTGBoost",
+      "CANTGit",
+      "FSIM",
+      "verified executable knowledge"
+    ],
+    "version": "v1.0",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.22729683",
+      "recid": 22729683
+    }
+  },
+  "title": "Harmonic Intelligence: Recursive Analytic Meta-Geometry, Residual-Bearing Learning, and the Geometry of Solution Types — Integrated Edition",
+  "links": {
+    "self": "https://zenodo.org/api/records/22729683",
+    "html": "https://zenodo.org/records/22729683",
+    "doi": "https://doi.org/10.5281/zenodo.22729683",
+    "parent_doi": "https://doi.org/10.5281/zenodo.22729682",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22729683.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22729682.svg",
+    "files": "https://zenodo.org/api/records/22729683/files",
+    "thumb250": "https://zenodo.org/record/22729683/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/22729683/thumb10",
+      "50": "https://zenodo.org/record/22729683/thumb50",
+      "100": "https://zenodo.org/record/22729683/thumb100",
+      "250": "https://zenodo.org/record/22729683/thumb250",
+      "750": "https://zenodo.org/record/22729683/thumb750",
+      "1200": "https://zenodo.org/record/22729683/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/22729683",
+    "latest_draft_html": "https://zenodo.org/deposit/22729683",
+    "publish": "https://zenodo.org/api/deposit/depositions/22729683/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/22729683/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/22729683/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/22729683/actions/newversion",
+    "record": "https://zenodo.org/api/records/22729683",
+    "record_html": "https://zenodo.org/record/22729683",
+    "latest": "https://zenodo.org/api/records/22729683/versions/latest",
+    "latest_html": "https://zenodo.org/records/22729683/latest"
+  },
+  "record_id": 22729683,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "b480feaf-8c05-4e85-a57a-9d20a31037a1",
+      "filename": "PROMPTS.pdf",
+      "filesize": 96732,
+      "checksum": "f03b274ecbf8245582a9b05f70130153",
+      "links": {
+        "self": "https://zenodo.org/api/records/22729683/files/b480feaf-8c05-4e85-a57a-9d20a31037a1",
+        "download": "https://zenodo.org/api/records/22729683/draft/files/PROMPTS.pdf/content"
+      }
+    },
+    {
+      "id": "2221fe27-3635-4b71-a365-63373fea71d9",
+      "filename": "PROMPTS.md",
+      "filesize": 6180,
+      "checksum": "50cdc790121fb15abca4051ebed82263",
+      "links": {
+        "self": "https://zenodo.org/api/records/22729683/files/2221fe27-3635-4b71-a365-63373fea71d9",
+        "download": "https://zenodo.org/api/records/22729683/draft/files/PROMPTS.md/content"
+      }
+    },
+    {
+      "id": "0b911f6b-d27e-420b-94ec-ab9ec4686c5f",
+      "filename": "HYPOTHESIS_REGISTRY_harmonic_intelligence.md",
+      "filesize": 16304,
+      "checksum": "8da5230d23b8cba4c8e20362d37eff69",
+      "links": {
+        "self": "https://zenodo.org/api/records/22729683/files/0b911f6b-d27e-420b-94ec-ab9ec4686c5f",
+        "download": "https://zenodo.org/api/records/22729683/draft/files/HYPOTHESIS_REGISTRY_harmonic_intelligence.md/content"
+      }
+    },
+    {
+      "id": "a848b1fd-72b8-4a0e-b7c7-ef74c0f897e6",
+      "filename": "harmonic_intelligence_FINAL.pdf",
+      "filesize": 643907,
+      "checksum": "10ba1964721eaec385dcae6ed785f582",
+      "links": {
+        "self": "https://zenodo.org/api/records/22729683/files/a848b1fd-72b8-4a0e-b7c7-ef74c0f897e6",
+        "download": "https://zenodo.org/api/records/22729683/draft/files/harmonic_intelligence_FINAL.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
