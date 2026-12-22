@@ -1,0 +1,162 @@
+{
+  "created": "2026-09-15T13:50:19.246785+00:00",
+  "modified": "2026-09-15T17:19:07.763159+00:00",
+  "id": 22770234,
+  "conceptrecid": "22767630",
+  "doi": "10.5281/zenodo.22770234",
+  "conceptdoi": "10.5281/zenodo.22767630",
+  "doi_url": "https://doi.org/10.5281/zenodo.22770234",
+  "metadata": {
+    "title": "Single-Live-Environment (SLE): A Stigmergic, Zero-Rollback Architectural Paradigm for Production-Only Continuous Systems",
+    "doi": "10.5281/zenodo.22770234",
+    "publication_date": "2026-09-15",
+    "description": "<blockquote>\n<p>[wAI ~ wErrors]</p>\n<p><em>&laquo;All models are wrong, but some are useful.&raquo;</em> &mdash; <strong>George E. P. Box (1976)</strong></p>\n</blockquote>\n<p>Single-Live-Environment (SLE) is a systems architecture proposal for collecting correctness evidence from live production inputs without granting unverified code direct authority over canonical state or irreversible external effects. The design removes the persistent staging environment as the primary semantic validation target and replaces environment promotion with capability promotion.</p>\n<p>Candidate code executes in capability-bounded ephemeral branches against immutable snapshots of live state. Proposed state changes remain non-canonical until a Commit Certificate succeeds. Irreversible effects such as payments, messages, remote API calls, or physical actuation are routed through a durable Side-Effect Escrow and cannot escape solely because candidate code requested them. Under explicit assumptions, rejection before state promotion/effect escape requires no destructive state rollback: the canonical pointer never moved and the external world was not mutated.</p>\n<p>Version 1.3 extends the architecture in five directions. First, it adds a graded Criticality Envelope with SHADOW, SUPERVISORY, and DIRECT authority modes and makes clear that high-consequence operational technology must retain independent domain-qualified safety kernels. Second, it provides a hypothetical application atlas ranging from one-person SaaS and AI agents to food/water logistics, municipal water, emergency resource allocation, space operations, and nuclear safety analytics. Third, it formalizes the organizational hypothesis of Human Stigmergy: status/release coordination becomes a queryable engineering ledger and reduced meeting time counts as a benefit only when rework, incidents, handoff quality, and unresolved architectural decisions do not worsen. Fourth, it develops Sovereign SLE Cells, frugal fault tolerance, cloud optionality, measured provider-exit time, and sovereignty-adjusted total cost. Fifth, it introduces a permissioned P2P/hybrid extension that separates observation, verification, coordination, and authoritative mutation. Cells may exchange signed evidence, health, artifact, and resource-intent packets while retaining local canonical truth and local effect authority; cloud/central compute may assist without becoming required for safe local survival.</p>\n<p>The preprint includes formal invariants, comparison tables, deployment profiles, live-shadow and effect-escrow models, concurrency/CAS rules, criticality/failure taxonomies, TLA+ blueprints, Wasm host-ABI constraints, PostgreSQL append-only/outbox references, P2P/hybrid guidance, decisive falsifiers, and a staged research program.</p>\n<h2>Short description</h2>\n<p>A production-only continuous-systems architecture in which live candidate code can observe real production entropy but must earn mutation authority through isolated branches, explicit evidence, commit certificates, and side-effect escrow; v1.3 adds criticality-gated use cases and permissioned P2P/hybrid federation.</p>\n<p>&nbsp;</p>\n<h2>Selected related works / references</h2>\n<ul>\n<li>\n<p>Garcia-Molina, H.; Salem, K. (1987), <em>Sagas</em>, DOI <code>10.1145/38713.38742</code>.</p>\n</li>\n<li>\n<p>Haas, A. et al. (2017), <em>Bringing the Web up to Speed with WebAssembly</em>, DOI <code>10.1145/3062341.3062363</code>.</p>\n</li>\n<li>\n<p>Dorigo, M.; Bonabeau, E.; Theraulaz, G. (2000), <em>Ant algorithms and stigmergy</em>, DOI <code>10.1016/S0167-739X(00)00042-X</code>.</p>\n</li>\n<li>\n<p>Heylighen, F. (2016), <em>Stigmergy as a universal coordination mechanism I</em>, DOI <code>10.1016/j.cogsys.2015.12.002</code>.</p>\n</li>\n<li>\n<p>Nakajima, Y. (2026), <em>The Log is the Agent</em>, arXiv:<code>2605.21997</code>.</p>\n</li>\n</ul>\n<p>&nbsp;</p>\n<p>&nbsp;</p>\n<p><strong>S.V.E. Meta-License v5.0</strong></p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "distributed systems",
+      "fault tolerance",
+      "testing in production",
+      "event sourcing",
+      "WebAssembly",
+      "Wasmtime",
+      "shadow traffic",
+      "canary deployment",
+      "feature flags",
+      "immutable systems",
+      "deterministic replay",
+      "durable execution",
+      "side-effect isolation",
+      "transactional outbox",
+      "Sagas",
+      "production engineering",
+      "continuous delivery",
+      "stigmergy",
+      "fault containment",
+      "NATS JetStream",
+      "PostgreSQL",
+      "software architecture",
+      "prior art",
+      "TLA+",
+      "continuous verification",
+      "WIT",
+      "optimistic concurrency control",
+      "compare-and-swap",
+      "row-level security",
+      "engineering coordination",
+      "asynchronous teams",
+      "cross-provider failover",
+      "sovereign computing",
+      "cloud optionality",
+      "self-hosting",
+      "split-brain prevention",
+      "fencing",
+      "disaster recovery",
+      "infrastructure as code",
+      "provider portability",
+      "exit portability",
+      "total cost of ownership",
+      "edge computing",
+      "human stigmergy",
+      "SRE",
+      "Systemic Verification Engineering",
+      "AI agents",
+      "operational technology",
+      "ormal methods"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.22762011",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v1.3",
+    "language": "eng",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.5</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.5, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>\n<h3><strong>Brief Description:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md</a></p>\n<h3><strong>For Serious People:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md</a></p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.22770234",
+      "recid": 22770234
+    }
+  },
+  "title": "Single-Live-Environment (SLE): A Stigmergic, Zero-Rollback Architectural Paradigm for Production-Only Continuous Systems",
+  "links": {
+    "self": "https://zenodo.org/api/records/22770234",
+    "html": "https://zenodo.org/records/22770234",
+    "doi": "https://doi.org/10.5281/zenodo.22770234",
+    "parent_doi": "https://doi.org/10.5281/zenodo.22767630",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22770234.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22767630.svg",
+    "files": "https://zenodo.org/api/records/22770234/files",
+    "thumb250": "https://zenodo.org/record/22770234/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/22770234/thumb10",
+      "50": "https://zenodo.org/record/22770234/thumb50",
+      "100": "https://zenodo.org/record/22770234/thumb100",
+      "250": "https://zenodo.org/record/22770234/thumb250",
+      "750": "https://zenodo.org/record/22770234/thumb750",
+      "1200": "https://zenodo.org/record/22770234/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/22770234",
+    "latest_draft_html": "https://zenodo.org/deposit/22770234",
+    "publish": "https://zenodo.org/api/deposit/depositions/22770234/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/22770234/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/22770234/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/22770234/actions/newversion",
+    "record": "https://zenodo.org/api/records/22770234",
+    "record_html": "https://zenodo.org/record/22770234",
+    "latest": "https://zenodo.org/api/records/22770234/versions/latest",
+    "latest_html": "https://zenodo.org/records/22770234/latest"
+  },
+  "record_id": 22770234,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "18d0f062-db24-4103-9bef-29e232916ab5",
+      "filename": "SLE_Single_Live_Environment_PREPRINT_v1_3.pdf",
+      "filesize": 609776,
+      "checksum": "4ba6a5c72fd4c98c1fefd976c214af25",
+      "links": {
+        "self": "https://zenodo.org/api/records/22770234/files/18d0f062-db24-4103-9bef-29e232916ab5",
+        "download": "https://zenodo.org/api/records/22770234/draft/files/SLE_Single_Live_Environment_PREPRINT_v1_3.pdf/content"
+      }
+    },
+    {
+      "id": "79519737-a9e6-422b-9611-367ce44aa49c",
+      "filename": "SLE_Zenodo_Package_v1_3.zip",
+      "filesize": 693432,
+      "checksum": "55eb914bbfb54be09ab00ad0d9c8df89",
+      "links": {
+        "self": "https://zenodo.org/api/records/22770234/files/79519737-a9e6-422b-9611-367ce44aa49c",
+        "download": "https://zenodo.org/api/records/22770234/draft/files/SLE_Zenodo_Package_v1_3.zip/content"
+      }
+    },
+    {
+      "id": "623b7316-bc46-472b-8950-2ee5e23f51de",
+      "filename": "PROMPTS.md",
+      "filesize": 12892,
+      "checksum": "b217977232585c2c46bae184d18f19bf",
+      "links": {
+        "self": "https://zenodo.org/api/records/22770234/files/623b7316-bc46-472b-8950-2ee5e23f51de",
+        "download": "https://zenodo.org/api/records/22770234/draft/files/PROMPTS.md/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
