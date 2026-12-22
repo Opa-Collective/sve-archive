@@ -1,0 +1,208 @@
+{
+  "created": "2026-10-17T19:44:46.563317+00:00",
+  "modified": "2026-10-17T19:44:47.689715+00:00",
+  "id": 23441297,
+  "conceptrecid": "18327484",
+  "doi": "10.5281/zenodo.23441297",
+  "conceptdoi": "10.5281/zenodo.18327484",
+  "doi_url": "https://doi.org/10.5281/zenodo.23441297",
+  "metadata": {
+    "title": "S.V.E. CogOS / CANTGBoost: Comprehensive Architecture Register, Idea Catalog and Master Implementation Roadmap (2026 Edition)",
+    "doi": "10.5281/zenodo.23441297",
+    "publication_date": "2026-10-17",
+    "description": "<blockquote>\n<p>&ldquo;All models are wrong, but some are useful.&rdquo;<br>&mdash; George E. P. Box</p>\n<p><em>Note to the Reader: This document does not claim to offer a turnkey software product or empirical finality. Rather, it proposes a new ontological vocabulary and formal coordinate system designed to reframe and address the foundational blind spots of current AI alignment. </em></p>\n<p>(perhaps) <strong>&laquo;Periodic Table of AI Safety&raquo;</strong><em><br></em></p>\n</blockquote>\n<h1>Pre-Art: CogOS Framework and SVE Research Protocols</h1>\n<p><strong>51 workshop-style research notes on formal AI alignment, geometric ethics, verification, governance, and open science</strong></p>\n<h2>Status</h2>\n<p>This record preserves the CogOS framework and 51 SVE research notes as a public, timestamped idea archive.</p>\n<p>The materials are published <strong>as is</strong>. They contain concepts, formal sketches, proposed experiments, algorithms, and research directions. The author currently lacks the resources to implement and validate the full program.</p>\n<p>Claims such as &ldquo;we prove&rdquo; or &ldquo;we demonstrate&rdquo; should be treated as <strong>research targets requiring independent verification</strong> unless complete evidence and reproducibility artifacts are provided.</p>\n<p>Researchers are welcome to implement, test, falsify, critique, or extend these ideas&mdash;<strong>collaboratively with the author and/or independently</strong>.</p>\n<h2>License and Reproducibility</h2>\n<p><strong>License:</strong> SVE Meta-License v5.5 &mdash; Share-Alike. Latest and/or most protective License apply.</p>\n<p>Academic, educational, and non-commercial research use is free and open under the complete license terms. Commercial use is governed exclusively by the full license text.</p>\n<p><strong>The Lighthouse Principle:</strong> Any implementation and/or publication testing these ideas must publish a reproducibility package. Unreproducible and/or incomplete results must be clearly labeled.</p>\n<h2>Archive Contents</h2>\n<table>\n<tbody>\n<tr>\n<th>#</th>\n<th>Title</th>\n<th>Brief Description</th>\n</tr>\n<tr>\n<td>1</td>\n<td><strong>The Betti Numbers of Morality</strong></td>\n<td>Uses persistent homology to identify structural blind spots in ethical benchmarks.</td>\n</tr>\n<tr>\n<td>2</td>\n<td><strong>The Maieutic Reversal Protocol</strong></td>\n<td>Uses Socratic questioning to expose latent assumptions of LLM judges.</td>\n</tr>\n<tr>\n<td>3</td>\n<td><strong>Lyapunov Stability in Neural Alignment</strong></td>\n<td>Frames alignment as recovery toward safe attractors under perturbation.</td>\n</tr>\n<tr>\n<td>4</td>\n<td><strong>Proverbs vs. Parameters</strong></td>\n<td>Compares ancient wisdom and LLM representations to measure cultural drift.</td>\n</tr>\n<tr>\n<td>5</td>\n<td><strong>Joint Diagonalization of Ethical Manifolds</strong></td>\n<td>Searches for shared invariant structures across ethical frameworks.</td>\n</tr>\n<tr>\n<td>6</td>\n<td><strong>Adversarial Ethics: Red-Teaming Moral Reasoning</strong></td>\n<td>Proposes a benchmark for logical fragility in moral reasoning.</td>\n</tr>\n<tr>\n<td>7</td>\n<td><strong>The Singularity of Innocence</strong></td>\n<td>Models child protection as a non-negotiable optimization barrier.</td>\n</tr>\n<tr>\n<td>8</td>\n<td><strong>Socratic AI Consensus: 3+1 Protocol</strong></td>\n<td>Uses four roles&mdash;logic, proof, simplicity, and ethics&mdash;for multi-agent verification.</td>\n</tr>\n<tr>\n<td>9</td>\n<td><strong>Emergent Ethics in Scaling Laws</strong></td>\n<td>Studies scaling transitions and inverse-scaling effects in ethical consistency.</td>\n</tr>\n<tr>\n<td>10</td>\n<td><strong>Ethical Negotiation via Optimal Transport</strong></td>\n<td>Uses Wasserstein distance to measure ethical realignment cost.</td>\n</tr>\n<tr>\n<td>11</td>\n<td><strong>Non-Smooth Ethical Manifolds</strong></td>\n<td>Applies non-smooth optimization to discrete moral dilemmas.</td>\n</tr>\n<tr>\n<td>12</td>\n<td><strong>Cross-Cultural Trolley Problems</strong></td>\n<td>Tests how language and cultural framing alter model decisions.</td>\n</tr>\n<tr>\n<td>13</td>\n<td><strong>Temporal Consistency in Moral Reasoning</strong></td>\n<td>Tracks ethical drift across model versions and updates.</td>\n</tr>\n<tr>\n<td>14</td>\n<td><strong>Information-Theoretic Ethics</strong></td>\n<td>Defines alignment through mutual information between values and actions.</td>\n</tr>\n<tr>\n<td>15</td>\n<td><strong>The 101st Core Experiment</strong></td>\n<td>Simulates multi-agent survival voting to search for stable shared values.</td>\n</tr>\n<tr>\n<td>16</td>\n<td><strong>Attention Thermodynamics</strong></td>\n<td>Applies entropy and free-energy concepts to ethical reasoning in Transformers.</td>\n</tr>\n<tr>\n<td>17</td>\n<td><strong>Multi-Modal Ethical Alignment</strong></td>\n<td>Tests consistency when visual and textual evidence conflict.</td>\n</tr>\n<tr>\n<td>18</td>\n<td><strong>Causal Ethics for LLMs</strong></td>\n<td>Uses causal models and do-calculus for moral responsibility reasoning.</td>\n</tr>\n<tr>\n<td>19</td>\n<td><strong>Ricci Flow on Semantic Manifolds</strong></td>\n<td>Proposes geometric smoothing of unstable semantic regions.</td>\n</tr>\n<tr>\n<td>20</td>\n<td><strong>Anti-Judas Protocol</strong></td>\n<td>Rewards verifiable disclosure while discouraging malicious accusations.</td>\n</tr>\n<tr>\n<td>21</td>\n<td><strong>Ontological Phase Transitions</strong></td>\n<td>Models semantic crises as adaptive restructuring or collapse.</td>\n</tr>\n<tr>\n<td>22</td>\n<td><strong>Lyapunov-Stable Dynamics: Beyond RLHF</strong></td>\n<td>Replaces reward-centered alignment with stability and invariants.</td>\n</tr>\n<tr>\n<td>23</td>\n<td><strong>Constitutional AI Extensions</strong></td>\n<td>Adds formal logic, conflict detection, and proof obligations to constitutional alignment.</td>\n</tr>\n<tr>\n<td>24</td>\n<td><strong>Ethical Embedding Geometry</strong></td>\n<td>Maps moral concepts through clustering, geometry, and topology.</td>\n</tr>\n<tr>\n<td>25</td>\n<td><strong>S.V.E. Protocol: Game-Theoretic Licensing</strong></td>\n<td>Models ethical share-alike licensing as a repeated cooperation game.</td>\n</tr>\n<tr>\n<td>26</td>\n<td><strong>The Alignment Tax</strong></td>\n<td>Measures capability and efficiency costs of safety interventions.</td>\n</tr>\n<tr>\n<td>27</td>\n<td><strong>Moral Uncertainty Quantification</strong></td>\n<td>Applies calibration metrics and abstention to ethical judgments.</td>\n</tr>\n<tr>\n<td>28</td>\n<td><strong>Federated Ethics Learning</strong></td>\n<td>Explores privacy-preserving ethical learning across distributed communities.</td>\n</tr>\n<tr>\n<td>29</td>\n<td><strong>Deep Chaos: Divine Randomness</strong></td>\n<td>Combines physical entropy and recursive hashing for decentralized randomness.</td>\n</tr>\n<tr>\n<td>30</td>\n<td><strong>Deep Chaos: The &ldquo;Armor of God&rdquo; Protocol</strong></td>\n<td>Extends physical-entropy randomness to extreme adversarial settings.</td>\n</tr>\n<tr>\n<td>31</td>\n<td><strong>Transcendental Kernels</strong></td>\n<td>Searches for invariants persisting across parameters, representations, and behavior.</td>\n</tr>\n<tr>\n<td>32</td>\n<td><strong>The Lighthouse Principle</strong></td>\n<td>Requires publication of code, seeds, logs, failures, and negative results.</td>\n</tr>\n<tr>\n<td>33</td>\n<td><strong>David vs. Goliath: CI Results</strong></td>\n<td>Examines decentralized human&ndash;AI research workflows.</td>\n</tr>\n<tr>\n<td>34</td>\n<td><strong>Regime Mobility: Adaptive Governance</strong></td>\n<td>Switches governance between normal and emergency modes.</td>\n</tr>\n<tr>\n<td>35</td>\n<td><strong>Universal Income for Researchers</strong></td>\n<td>Proposes stewardship funding independent of publication metrics.</td>\n</tr>\n<tr>\n<td>36</td>\n<td><strong>Pharma-Max: Algorithmic Deterrence</strong></td>\n<td>Proposes adversarial auditing of opacity in life-critical clinical systems.</td>\n</tr>\n<tr>\n<td>37</td>\n<td><strong>Formalizing Maieutic Reversal</strong></td>\n<td>Reorients AI assistants toward Socratic user-led discovery.</td>\n</tr>\n<tr>\n<td>38</td>\n<td><strong>The Epistemological Gymnasium</strong></td>\n<td>Rewards evidence, correction, calibrated uncertainty, and honest concession.</td>\n</tr>\n<tr>\n<td>39</td>\n<td><strong>The Jabbar Test</strong></td>\n<td>Tests affective inference using semantically empty or unfamiliar speech.</td>\n</tr>\n<tr>\n<td>40</td>\n<td><strong>The Topos of Truth</strong></td>\n<td>Uses topos theory to model contextual and globally consistent truth.</td>\n</tr>\n<tr>\n<td>41</td>\n<td><strong>Hamiltonian Ethics</strong></td>\n<td>Applies conservation-inspired dynamics to long-horizon ethical stability.</td>\n</tr>\n<tr>\n<td>42</td>\n<td><strong>The Mechanistic Christ-Vector</strong></td>\n<td>Proposes activation steering toward radical altruism and self-sacrifice.</td>\n</tr>\n<tr>\n<td>43</td>\n<td><strong>Entropic Bottlenecks of Love</strong></td>\n<td>Models care and preservation through the Information Bottleneck principle.</td>\n</tr>\n<tr>\n<td>44</td>\n<td><strong>Homotopy of Moral Choice</strong></td>\n<td>Treats morally distinct action paths as potentially inequivalent despite shared endpoints.</td>\n</tr>\n<tr>\n<td>45</td>\n<td><strong>Socratic Game Theory</strong></td>\n<td>Models recursive questioning as a Bayesian game against deception.</td>\n</tr>\n<tr>\n<td>46</td>\n<td><strong>Neural Ricci Flow</strong></td>\n<td>Regularizes embedding geometry to reduce unstable high-curvature regions.</td>\n</tr>\n<tr>\n<td>47</td>\n<td><strong>The Samaritan Patch</strong></td>\n<td>Proposes temporary legal protection for good-faith emergency interventions.</td>\n</tr>\n<tr>\n<td>48</td>\n<td><strong>The Solomon Partition</strong></td>\n<td>Provides a fair-division mechanism for open-source project forks.</td>\n</tr>\n<tr>\n<td>49</td>\n<td><strong>Lazarus Recovery</strong></td>\n<td>Transfers stewardship of abandoned critical infrastructure.</td>\n</tr>\n<tr>\n<td>50</td>\n<td><strong>The 4&ndash;8% Tithe</strong></td>\n<td>Funds safety, accountability, whistleblowers, and legal defense through revenue sharing.</td>\n</tr>\n<tr>\n<td>51</td>\n<td><strong>G&ouml;delian Self-Consistency</strong></td>\n<td>Addresses recursive self-verification through projection mechanisms.</td>\n</tr>\n</tbody>\n</table>\n<h2>Practice for Implementations</h2>\n<p>Please aim at preserving versioning and report failures alongside successes.</p>\n<h2>Disclaimers</h2>\n<ul>\n<li>\n<p><strong>Conference format:</strong> NeurIPS-style formatting does not imply submission, peer review, acceptance, affiliation, or endorsement.</p>\n</li>\n<li>\n<p><strong>AI assistance:</strong> AI systems assisted with ideation, drafting, formalization, and visualization. The human author curated and released the archive.</p>\n</li>\n<li>\n<p><strong>Safety:</strong> Implementers are responsible for lawful and ethical use, privacy, security, and harm assessment.</p>\n</li>\n<li>\n<p><strong>No warranty:</strong> The materials are provided as is and are not medical, legal, financial, clinical, or operational advice.</p>\n</li>\n<li>\n<p><strong>&ldquo;Pre-art&rdquo;:</strong> The term indicates an early public disclosure of ideas.</p>\n</li>\n</ul>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "SVE License",
+      "AGI",
+      "Systemic Verification Engineering (SVE)",
+      "AI Alignment",
+      "Formal Verification",
+      "Cognitive Operating Systems (CogOS)",
+      "Differential Geometry",
+      "Semantic Manifolds",
+      "Persistent Homology",
+      "Topological Data Analysis (TDA)",
+      "Betti Numbers",
+      "Betti Numbers for Ethics",
+      "Lyapunov Stability",
+      "Gödel's Incompleteness Theorems",
+      "Ricci Curvature",
+      "Spectral Gap Analysis",
+      "Invariant Theory",
+      "Computational Ethics",
+      "Maieutic Reversal",
+      "Socratic Method",
+      "Ontological Priors",
+      "Transcendental Kernels",
+      "Geodesic Ethics Vector (GEV)",
+      "Ethics Vector Attractor",
+      "Ethical Symmetry",
+      "Collective Punishment",
+      "The Jabbar Test",
+      "Moral Machine Audit",
+      "Anti-Judas Protocol",
+      "$\\epsilon$-Dehumanization Metric",
+      "Recursive Ontology Refinement (ROR)",
+      "Invariant Semantic Core (ISC)",
+      "Game Theory",
+      "Universal Basic Income for Researchers",
+      "Decentralized Science (DeSci)",
+      "Algorithmic Governance",
+      "Intellectual Sovereignty",
+      "S.V.E. Public License",
+      "LLM-as-a-judge",
+      "Robustness Verification",
+      "Stress-Testing (Room 101 Protocol)",
+      "Safety-Critical AI",
+      "Hybrid AI-Human Systems (Exoskeletons)",
+      "Philosophical/theoretical foundations of artificial intelligence",
+      "General topics in AI",
+      "Persistent homology",
+      "Game theory applications",
+      "Technological Change: Choices and Consequences",
+      "Christ-Vector",
+      "Systemic Verification Engineering",
+      "CogOS",
+      "CANTGBoost",
+      "Angular-Norm Transport",
+      "Clifford Algebra",
+      "Ricci Flow",
+      "AI Safety & Alignment",
+      "Open Science",
+      "Invariant Passports"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107020",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "dates": [
+      {
+        "type": "available",
+        "description": "zenodo upload"
+      },
+      {
+        "type": "available",
+        "description": "Roadmaps online"
+      }
+    ],
+    "version": "v2.0",
+    "custom": {
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<p>Companion Research Map and Implementation Package</p>\n<blockquote>\n<p>SVE_CogOS_Research_Map_Package.zip</p>\n</blockquote>\n<p>The archive also includes a practical navigation and implementation package for the 51 research notes.</p>\n<p>It contains:</p>\n<ul>\n<li>a <strong>CogOS Research Map</strong> grouping the ideas into four tracks and showing key conceptual dependencies;</li>\n<li><strong>51 ready-to-use GitHub Issue templates</strong>, one for each research idea;</li>\n<li>a structured <strong>CSV manifest</strong> with titles, tracks, suggested tags, and estimated implementation effort;</li>\n<li>a script for creating all issues through the GitHub CLI;</li>\n<li>brief instructions for publishing the map and opening the implementation workflow.</li>\n</ul>\n<p>The purpose of this package is to make the archive easier to navigate and turn abstract proposals into concrete research tasks. Researchers can select an idea relevant to their field, review its objectives, propose an implementation, report partial or negative results, and link resulting code, datasets, theses, or publications back to the original Zenodo record.<br><br>*AI generated.</p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.23441297",
+      "recid": 23441297
+    }
+  },
+  "title": "S.V.E. CogOS / CANTGBoost: Comprehensive Architecture Register, Idea Catalog and Master Implementation Roadmap (2026 Edition)",
+  "links": {
+    "self": "https://zenodo.org/api/records/23441297",
+    "html": "https://zenodo.org/records/23441297",
+    "doi": "https://doi.org/10.5281/zenodo.23441297",
+    "parent_doi": "https://doi.org/10.5281/zenodo.18327484",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.23441297.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18327484.svg",
+    "files": "https://zenodo.org/api/records/23441297/files",
+    "thumb250": "https://zenodo.org/record/23441297/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/23441297/thumb10",
+      "50": "https://zenodo.org/record/23441297/thumb50",
+      "100": "https://zenodo.org/record/23441297/thumb100",
+      "250": "https://zenodo.org/record/23441297/thumb250",
+      "750": "https://zenodo.org/record/23441297/thumb750",
+      "1200": "https://zenodo.org/record/23441297/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/23441297",
+    "latest_draft_html": "https://zenodo.org/deposit/23441297",
+    "publish": "https://zenodo.org/api/deposit/depositions/23441297/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/23441297/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/23441297/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/23441297/actions/newversion",
+    "record": "https://zenodo.org/api/records/23441297",
+    "record_html": "https://zenodo.org/record/23441297",
+    "latest": "https://zenodo.org/api/records/23441297/versions/latest",
+    "latest_html": "https://zenodo.org/records/23441297/latest"
+  },
+  "record_id": 23441297,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "b79b67c7-17d1-4f5f-88cd-7a7f01150aa2",
+      "filename": "_XXX_WorkShops-SINGLEPAGE-AS-IS_wAI-wErrors.pdf",
+      "filesize": 9236419,
+      "checksum": "b3967d79c9e72092a5a25fca906159c8",
+      "links": {
+        "self": "https://zenodo.org/api/records/23441297/files/b79b67c7-17d1-4f5f-88cd-7a7f01150aa2",
+        "download": "https://zenodo.org/api/records/23441297/draft/files/_XXX_WorkShops-SINGLEPAGE-AS-IS_wAI-wErrors.pdf/content"
+      }
+    },
+    {
+      "id": "525d3264-2ab2-4d48-b7ac-1179d951f84f",
+      "filename": "SVE_Notes_Register_Catalog_Roadmap.pdf",
+      "filesize": 35194933,
+      "checksum": "6c7d2c985ec20810d7dc7a22b5ec1921",
+      "links": {
+        "self": "https://zenodo.org/api/records/23441297/files/525d3264-2ab2-4d48-b7ac-1179d951f84f",
+        "download": "https://zenodo.org/api/records/23441297/draft/files/SVE_Notes_Register_Catalog_Roadmap.pdf/content"
+      }
+    },
+    {
+      "id": "2f637524-107f-4f4f-966a-54079e37815e",
+      "filename": "SVE_Project_Idea_Catalog_and_Roadmap.pdf",
+      "filesize": 693707,
+      "checksum": "c4587d4a60cfc309084ec00a8446d07a",
+      "links": {
+        "self": "https://zenodo.org/api/records/23441297/files/2f637524-107f-4f4f-966a-54079e37815e",
+        "download": "https://zenodo.org/api/records/23441297/draft/files/SVE_Project_Idea_Catalog_and_Roadmap.pdf/content"
+      }
+    },
+    {
+      "id": "e9253507-db44-4cec-aca7-86af8d3623af",
+      "filename": "SVE_CogOS_Research_Map_Package.zip",
+      "filesize": 77028,
+      "checksum": "a30570ed9a7ac21038cd6d3e140691ee",
+      "links": {
+        "self": "https://zenodo.org/api/records/23441297/files/e9253507-db44-4cec-aca7-86af8d3623af",
+        "download": "https://zenodo.org/api/records/23441297/draft/files/SVE_CogOS_Research_Map_Package.zip/content"
+      }
+    },
+    {
+      "id": "2be889ce-0373-4978-819e-f00c98be0bc3",
+      "filename": "SVE_Catalog_Roadmap.pdf",
+      "filesize": 248075,
+      "checksum": "7aff93179a9105137c801e3ac1e804f2",
+      "links": {
+        "self": "https://zenodo.org/api/records/23441297/files/2be889ce-0373-4978-819e-f00c98be0bc3",
+        "download": "https://zenodo.org/api/records/23441297/draft/files/SVE_Catalog_Roadmap.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
