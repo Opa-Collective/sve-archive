@@ -1,0 +1,85 @@
+{
+  "created": "2026-02-04T16:08:04.283559+00:00",
+  "modified": "2026-11-11T00:02:03.908291+00:00",
+  "id": 18485201,
+  "conceptrecid": "18274635",
+  "doi": "10.5281/zenodo.18485201",
+  "conceptdoi": "10.5281/zenodo.18274635",
+  "doi_url": "https://doi.org/10.5281/zenodo.18485201",
+  "metadata": {
+    "title": "Attention is ALL you need 2: From NN Weight to HS Fate",
+    "doi": "10.5281/zenodo.18485201",
+    "publication_date": "2026-11-11",
+    "description": "<div><br><strong>Paradigm Shift:</strong> From Neural Network Attention &rarr; to <strong>Ontological Attention</strong>.\n<div>\n<div>&nbsp;</div>\n<div><strong>Hypothesis:</strong> We hypothesize that the success of <em>\"Attention Is All You Need\"</em> stems from capturing a fundamental structure of Human Nature, not merely statistical correlation. This is the primary focus&mdash;and there is more (\"spicy\").</div>\n<div>&nbsp;</div>\n<div><strong>Disclaimer-Clarification:</strong> This is <strong>NOT</strong> a technical patch for Transformer weights.</div>\n<div>&nbsp;</div>\n<div><strong>Definition:</strong> This is an <strong>ASPE</strong> (Art-Scientific Performance-Experiment). Potentially the first implemented <a href=\"https://doi.org/10.5281/zenodo.18274635\">FSIM</a>&nbsp;(Part III of III).</div>\n<div>🔗 GitHub intro (RUS): [<a href=\"https://github.com/skovnats/SVE-Systemic-Verification-Engineering/tree/master/Applications/%D0%A4%D0%A1%D0%98%D0%9C\">GitHub Link</a>]</div>\n<div>&nbsp;</div>\n<div><strong>Genesis of the (SVE-ASPE-FSIM) Method</strong>:<br>🎨 Leonardo da Vinci: Engineering + Art = Knowledge.<br>🗿 Joseph Beuys: Society as a malleable object (\"Social Sculpture\").</div>\n<div>&nbsp;</div>\n<div><strong>License:</strong> SVE v1.3+ (share-alike)</div>\n<div>&nbsp;</div>\n<div>---</div>\n<div>\n<p>⚖️ Rechtsstatus: <br>SVE+ ist ein transdisziplin&auml;res Art-Scientific Performance-Experiment (ASPE).&nbsp;<br>Rechtsschutz: Art. 5 Abs. 3 GG (Grundgesetz) und Art. 13 EU-Grundrechtecharta garantieren die absolute Freiheit von Kunst und Wissenschaft.</p>\n<p>Genese der Methode:<br>🎨 Leonardo da Vinci: Ingenieurskunst + Kunst = Erkenntnis.<br>🗿 Joseph Beuys: Die Gesellschaft als gestaltbares Objekt (&bdquo;Soziale Plastik\").</p>\n<p>SVE+ wendet diese Synthese auf den ontologischen Audit von Systemen an.&nbsp;<br>Wir schreiben nicht nur Code &ndash; wir formen die Realit&auml;t.</p>\n</div>\n</div>\n</div>",
+    "access_right": "open",
+    "embargo_date": "2026-11-11",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Legal Protection: Art. 5(3) GG, Art. 13 EU Charter",
+      "ASPE",
+      "SVE",
+      "FSIM",
+      "ФСИМ"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107020",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "8.8",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/tree/master",
+      "code:developmentStatus": {
+        "id": "concept",
+        "title": {
+          "en": "Concept"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.18485201",
+      "recid": 18485201
+    }
+  },
+  "title": "Attention is ALL you need 2: From NN Weight to HS Fate",
+  "links": {
+    "self": "https://zenodo.org/api/deposit/depositions/18485201",
+    "html": "https://zenodo.org/deposit/18485201",
+    "doi": "https://doi.org/10.5281/zenodo.18485201",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18485201.svg",
+    "files": "https://zenodo.org/api/deposit/depositions/18485201/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/18485201",
+    "latest_draft_html": "https://zenodo.org/deposit/18485201",
+    "publish": "https://zenodo.org/api/deposit/depositions/18485201/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/18485201/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/18485201/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/18485201/actions/newversion",
+    "record": "https://zenodo.org/api/records/18485201",
+    "record_html": "https://zenodo.org/record/18485201",
+    "latest": "https://zenodo.org/api/records/18485201/versions/latest",
+    "latest_html": "https://zenodo.org/records/18485201/latest"
+  },
+  "record_id": 18485201,
+  "owner": 1503754,
+  "files": [],
+  "state": "inprogress",
+  "submitted": true
+}
