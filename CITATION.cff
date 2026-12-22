@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite the original Zenodo DOI of the specific work (see CATALOG.csv). Cite this archive as the access copy."
+type: dataset
+title: "S.V.E. — Systemic Verification Engineering: Complete Research Archive 2025–2026"
+version: "1.0"
+date-released: 2026-12-21
+authors:
+  - family-names: Kovnatsky
+    given-names: Artiom
+    orcid: "https://orcid.org/0009-0002-1230-1639"
+    affiliation: "Independent Researcher, Systemic Verification Engineering (SVE)"
+license-url: "https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License"
+repository: "https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering"
+keywords:
+  - Systemic Verification Engineering
+  - AI alignment
+  - LLM auditing
+  - verification
+  - Clifford algebra
+  - prior art
