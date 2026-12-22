@@ -1,0 +1,19 @@
+Single-Live-Environment (SLE) v1.1 — Prior-Art / Integrity Manifest
+Author: Dr. Artiom A. Kovnatsky
+Publication date: 2026-09-15
+
+Purpose: timestamped open technical disclosure of the SLE architectural composition.
+This manifest is evidentiary metadata, not a legal opinion on patentability, inventorship, priority, or anticipation.
+
+SHA-256:
+a64e6d9226a88afc7271eabacfffc7b06dcb5767a260be4382753b8be0ace855  SLE_Single_Live_Environment_PREPRINT_v1_1.pdf
+4af4a3f8c1b392019e7c934253abf54b98d704c6a25bc5a94c481c08715a8fb1  SLE_Single_Live_Environment_PREPRINT_v1_1.tex
+ecf5484333131edfa1794becd3de6e6a0e065d5e5cc3b6d44798e803a77285bd  SLE_comparative_analysis_v1_1.md
+876907ba98a7736fff3e892adc3e444d200fe4a7ee2b59cb58ec386c3d826363  SLE_engineering_protocol.md
+e174ee1e6fefdb09f5ee39ee494ea18d745ab3a56e0eb3f7af39a51b6e700512  SLE_CHANGELOG_v1_1.md
+ac3b4add9cc065f4bb6cfdf1a59a2e29091ea7204df2f102f32b9e20eaf1a74b  README_SLE_v1_1.md
+3a8a3c7f8dca14812e857bde561b65addd4a167de81fadd3d8fa0ba262d4c206  zenodo_metadata_SLE_v1_1.md
+499cfdeaea294c6439d099e8a105cc1b71dfc84abe5787ecb1015704c5372621  SLE.tla
+922441a9d941a2e6efab0346b5cbd70f161198e9fd46168b13d890769dce91b9  SLE.cfg
+5a0c75233fa4c3a7e92eb65cc5a92a866a0f25e786d3c4c64dba27e4c3adc10a  sle_runtime.wit
+36efa017bf91eb3158c8e93c03af0d14505d569d7fe627f73703d3ff7187bc2c  sle_schema.sql
