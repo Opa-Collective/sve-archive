@@ -1,0 +1,823 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\geometry{margin=22mm}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,longtable,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{url}
+\usepackage{ragged2e}
+
+\definecolor{antblue}{HTML}{1E4E79}
+\definecolor{antgreen}{HTML}{2E7D32}
+\definecolor{antgold}{HTML}{A66A00}
+\definecolor{antred}{HTML}{A23B3B}
+\definecolor{lightblue}{HTML}{EEF5FB}
+\definecolor{lightgray}{HTML}{F5F5F5}
+\definecolor{lightgold}{HTML}{FFF7E5}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=antblue,
+  citecolor=antgreen,
+  urlcolor=antblue,
+  pdftitle={ANT-ADAM: Verified Angular-Norm Transport on a Rotation-Native Analog Substrate},
+  pdfauthor={Dr. Artiom A. Kovnatsky},
+  pdfsubject={Synthesis of ANT, .antcolony, and ADAM-TPU},
+  pdfkeywords={Angular-Norm Transport, ADAM-TPU, photonic computing, analog in-memory computing, model compression, provenance, verified inference}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{ANT-ADAM Synthesis}
+\fancyhead[R]{July 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+\titleformat{\section}{\Large\bfseries\color{antblue}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{antblue}}{\thesubsection}{0.65em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.65em}{}
+
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\newcommand{\ANT}{\textsc{ant}}
+\newcommand{\ADAM}{\textsc{adam}}
+\newcommand{\SVE}{\textsc{sve}}
+\newcommand{\CogOS}{\textsc{CogOS}}
+\newcommand{\antcolony}{\texttt{.antcolony}}
+\newcommand{\status}[1]{\textsf{\small\bfseries #1}}
+
+\newenvironment{claimbox}[1]{%
+\begin{center}\begin{minipage}{0.95\linewidth}
+\colorbox{lightblue}{\parbox{0.96\linewidth}{\textbf{#1}}}\vspace{3pt}\par
+}{\end{minipage}\end{center}}
+
+\newenvironment{warningbox}[1]{%
+\begin{center}\begin{minipage}{0.95\linewidth}
+\colorbox{lightgold}{\parbox{0.96\linewidth}{\textbf{#1}}}\vspace{3pt}\par
+}{\end{minipage}\end{center}}
+
+\title{\vspace{-1.4cm}\textbf{ANT-ADAM: Verified Angular-Norm Transport\\on a Rotation-Native Analog Substrate}\\[0.5em]
+\large From finite-lifetime information carriers and executable colony memory\\to complex-polar photonic-memristive inference}
+\author{Dr. Artiom A. Kovnatsky\\
+Independent Researcher, Berlin\\
+\href{mailto:artiomkovnatsky@pm.me}{artiomkovnatsky@pm.me}\\
+ORCID: \href{https://orcid.org/0009-0002-1230-1639}{0009-0002-1230-1639}}
+\date{Pre-art synthesis v1.0 -- July 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\linewidth}\small
+\textbf{Status and evidence boundary.}
+This paper is a synthesis and architecture proposal. It combines the exact and experimentally tested parts of \ANT, the executable-memory contract of \antcolony, and the core ADAM-TPU architecture. No ANT-ADAM chip has been fabricated or benchmarked. Numerical hardware advantages are research targets unless explicitly identified as results inherited from the software prototypes. Speculative ADAM-PentaD extensions are not load-bearing claims of this paper.
+\end{minipage}}
+\end{center}
+
+\begin{center}
+\emph{``Measure one reality; let many agents divide, route, propose, and verify it.\\
+Keep the shortest executable law only when it remains faithful under declared tests.''}
+\end{center}
+
+\begin{abstract}
+We synthesize Angular-Norm Transport (\ANT), the \antcolony\ executable-memory format, and the ADAM-TPU complex-polar accelerator into a single cross-layer research architecture. \ANT\ represents a nonzero information carrier as direction plus logarithmic scale, $g=e^{\lambda}u$, and extends this coordinate split into a finite-lifetime, provenance-carrying agent with typed cargo, reliability, route, metric chart, and validation state. Persistent memory stores a validated transport generator whenever it is shorter and faithful, rather than materializing every visited state. The \antcolony\ contract serializes shared charts, Queen codebooks, sparse ordered genomes, residual corrections, Sentinel state, and mutation provenance as executable model structure. ADAM-TPU supplies a candidate physical substrate: photonic Mach-Zehnder meshes apply programmable unitary rotations, memristive or resistive crossbars apply diagonal/radial scaling and matrix-vector products, while an auditable digital control-plane schedules typed operators, performs nonlinear and exact logic, and enforces bounded attestation.
+
+The central synthesis is a rotation-scale-residual contract. Directional transport and ordered generator programs map to unitary meshes; radial magnitude and singular values map to crossbar scaling; residuals remain explicit; provenance and verification remain digital and inspectable. One shared measurement may be partitioned among many agents without an objective call per carrier, while one shared hardware rotation primitive may be reused across positional encoding, similarity, route execution, and rotation-based quantization. We formulate the end-to-end compilation pipeline, the multi-objective quality-bytes-latency-energy criterion, execution modes, falsification conditions, and a staged chip roadmap. Existing software evidence includes 9.46x storage reduction for a native program model, a 256x smaller illustrative delta update, geometry-aware rate-distortion gains on Digits MLPs, and negative evidence that the current generic interpreter is 5--8x slower than dense BLAS. The paper therefore does not claim a universal replacement for backpropagation, GPUs, low-bit quantization, or dense matrix algebra. It proposes a falsifiable route toward specialized systems that are smaller and potentially faster because a verified shared law has been discovered, not because function was silently discarded.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Angular-Norm Transport; agentized credit assignment; programmable unitary rotation; photonic computing; analog in-memory computing; executable model memory; model digestion; sparse generator codebooks; provenance; hardware-aware distillation; verified inference; rotation-based quantization; open hardware.
+
+\tableofcontents
+\newpage
+
+\section{Why a synthesis is needed}
+
+\ANT\ and \ADAM\ begin from the same observation at different levels. A vector does not merely contain unrelated Cartesian coordinates. It has an orientation and a scale. A neural operator does not merely contain unrelated tensor entries. It may contain repeated rotations, shared charts, low-rank laws, ordered routes, and a residual that remains after the reusable structure is removed. A hardware accelerator should therefore not be judged only by how rapidly it replays a dense tensor table; it may instead be designed to execute the shorter verified law directly.
+
+The synthesis is not ``ants running on a photonic chip'' as a metaphor. It is a typed correspondence between four layers:
+
+\begin{enumerate}
+  \item \textbf{Information geometry:} direction, log-scale, manifold chart, route, and residual.
+  \item \textbf{Executable representation:} Queen codebooks, ordered genomes, shared charts, low-rank or sparse corrections, and validation state.
+  \item \textbf{Physical execution:} programmable unitary rotation, diagonal scaling, analog matrix-vector multiplication, and digital exact logic.
+  \item \textbf{Verification and lifecycle:} provenance, Sentinel panels, quality constraints, attestation, delta updates, replay, and rollback.
+\end{enumerate}
+
+The resulting hypothesis is:
+
+\begin{claimbox}{ANT-ADAM hypothesis}
+When a learned function contains reusable geometric or algebraic structure, a system that stores and executes a verified generator plus explicit residuals can improve the quality--bytes--latency--energy frontier relative to repeatedly materializing and transporting dense weights. The gain is conditional on the law being real, the chart and metadata being counted, the residual being preserved, and the runtime being native to the representation.
+\end{claimbox}
+
+This is stronger than a compression claim and weaker than a claim of universal superiority. It says that the correct unit of computation may sometimes be a \emph{validated executable law}, not a matrix entry.
+
+\section{Evidence taxonomy and scope}
+
+The synthesis uses four evidence levels. They must not be conflated.
+
+\begin{table}[H]
+\centering\small
+\caption{Evidence taxonomy used throughout the paper.}
+\begin{tabularx}{\linewidth}{p{2.4cm}Y Y}
+\toprule
+\textbf{Level} & \textbf{Meaning} & \textbf{Examples in this synthesis} \\
+\midrule
+\status{Exact / algebraic} & Identities or conservation statements under declared assumptions. & $g=e^\lambda u$; polar reverse-mode identities; exact partition conservation; SVD factorization; ordered composition of generators. \\
+\status{Prototype evidence} & Reproducible software result on a specified synthetic or small real task. & \antcolony\ storage experiment; Digits digestion; shared-field CPU experiments; route-codec positive and negative controls. \\
+\status{Architecture hypothesis} & A coherent composition of demonstrated or plausible components that has not been integrated in hardware. & Photonic rotation plus crossbar scaling; colony-native fused runtime; hardware-aware distillation into an imperfect mesh. \\
+\status{Quarantined speculation} & Ideas not required by the core architecture and not treated as established. & Quantum-photonic tri-core, p-adic semantic memory, HoTT hardware, universal Clifford-stack claims, or zero-variance semantic rare-event hardware. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The load-bearing core of this paper includes the first three levels. Quarantined speculation may inspire future work but cannot support performance, correctness, or novelty claims here.
+
+\section{ANT: information as a finite-lifetime transport object}
+
+\subsection{Natural coordinates}
+
+For any nonzero carrier $g\in\mathbb{R}^{d}$,
+\begin{equation}
+  g = e^{\lambda}u, \qquad u\in S^{d-1}, \qquad \lambda=\log\lVert g\rVert.
+  \label{eq:polar}
+\end{equation}
+This is an exact reparameterization. It does not remove an analytically zero gradient and does not by itself improve an optimizer. Its value is that direction and scale can be transported, filtered, quantized, remembered, or validated by different mechanisms.
+
+An operational ant is more than $(u,\lambda)$. A minimal typed carrier is
+\begin{equation}
+  a = (x,u,\lambda,c,\chi,r,E,\tau),
+  \label{eq:antpacket}
+\end{equation}
+where $x$ is the current infrastructure location, $c$ is cargo, $\chi$ identifies the estimator or source, $r$ is reliability, $E$ is a resource budget, and $\tau$ is remaining lifetime. A practical implementation may additionally include a metric chart, tangent anchor, route program, security label, or responsibility map.
+
+This ontology separates objects that conventional tensor arithmetic often collapses:
+
+\begin{itemize}
+  \item \textbf{food} is measured residual information relative to a declared objective and Sentinel;
+  \item \textbf{uncertainty} is a search or acquisition signal, not food already obtained;
+  \item \textbf{pheromone} is validated persistent memory, not raw frequency;
+  \item \textbf{route} includes estimator and transport semantics, not only an endpoint;
+  \item \textbf{death} is resource reclamation after lifetime or energy is exhausted.
+\end{itemize}
+
+\subsection{One reality, two timescales}
+
+The central computational correction to naive swarm optimization is that each ant does not independently evaluate the full objective. A scout or ordinary forward/backward pass measures a shared field once. Many harvesters partition, route, compress, or propose updates using that already measured field.
+
+Let $g$ be a measured field and let $b_1,\ldots,b_M$ be non-overlapping assigned bites. Exact conservation requires
+\begin{equation}
+  \sum_{m=1}^{M} b_m = g.
+  \label{eq:conservation}
+\end{equation}
+If the bites are standardized random carriers with $\mathbb{E}[b_m]=g$ after aggregation and finite independent variance, the mean-square carrier error decreases as $O(M^{-1})$. The key distinction is that increasing $M$ need not increase objective calls after the shared field has been measured.
+
+The two timescales are:
+
+\begin{itemize}
+  \item \textbf{fast:} scouts, waves, bites, local probes, transient routes, and proposals;
+  \item \textbf{slow:} validated pheromone, codebooks, charts, mutation journals, and protected rare routes.
+\end{itemize}
+
+This separation also maps naturally to hardware: a fast physical transform may be reused for many carriers while slower digital state records provenance, confidence, and lifecycle.
+
+\subsection{Optimizer family rather than one optimizer}
+
+\ANT\ is not a single replacement for gradient descent.
+
+\begin{table}[H]
+\centering\small
+\caption{ANT execution modes.}
+\begin{tabularx}{\linewidth}{p{2.2cm}Y Y}
+\toprule
+\textbf{Mode} & \textbf{Role} & \textbf{Appropriate condition} \\
+\midrule
+\status{ANT-BP} & Exact polar form of a trustworthy reverse-mode signal; direction and scale may be filtered separately. & Standard differentiable training where the gradient is valid. \\
+\status{ANT-Hybrid} & Use the gradient by default; activate scouts or alternate routes when reliability tests fail. & Dead, sign-reversed, quantized, stale, or partially observed feedback. \\
+\status{ANT-SF} & Shared-field harvesting: few scouts measure; many carriers divide and route the result. & Expensive objective calls or heterogeneous parallel workers. \\
+\status{ANT-ZO} & Zeroth-order colony using finite probes and acceptance checks. & Non-differentiable systems, black-box teachers, or broken backward operators. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A hardware synthesis should preserve this hierarchy. ADAM is mainly a compiled inference and constrained-adaptation substrate, not a claim that full pretraining should immediately abandon backpropagation.
+
+\section{Executable memory: from trajectories to generators}
+
+\subsection{Queen codebooks and ordered genomes}
+
+A reusable route may be represented by a shared codebook
+\begin{equation}
+  Q = \{G_1,\ldots,G_M\}, \qquad G_i\in\mathfrak{so}(d),
+\end{equation}
+and a sparse ordered genome
+\begin{equation}
+  P_a = \big((i_1,\alpha_1,t_1),\ldots,(i_s,\alpha_s,t_s)\big), \qquad s\ll M.
+  \label{eq:genome}
+\end{equation}
+The order and timing are not optional. In general,
+\begin{equation}
+  \exp\left(\sum_i \alpha_iG_i\right)
+  \neq
+  \prod_k \exp(A_k),
+\end{equation}
+so a binary mask of active generators loses chronological path semantics. A faithful codec must account for endpoint, path length, intermediate states, task output, provenance, and Baker-Campbell-Hausdorff approximation error where applicable.
+
+The shortest description is accepted only under explicit tolerances. A useful minimum-description objective is therefore not merely bit count:
+\begin{equation}
+  J_{\mathrm{MDL}} = B_{\mathrm{payload}} + \alpha C_{\mathrm{decode}} + \beta C_{\mathrm{transport}} + \gamma D_{\mathrm{task}} + \delta D_{\mathrm{sentinel}}.
+  \label{eq:mdl}
+\end{equation}
+A shorter but wrong law must lose to a longer faithful one.
+
+\subsection{The \antcolony\ contract}
+
+A complete logical colony may be summarized as
+\begin{equation}
+  \mathcal{C}=(\mathcal{A},Q,P,S,\Phi,R,J),
+  \label{eq:colony}
+\end{equation}
+where $\mathcal{A}$ is the atlas or chart set, $Q$ the shared codebook, $P$ the ordered genomes, $S$ Sentinel state, $\Phi$ pheromone and reliability state, $R$ residual corrections, and $J$ the mutation/provenance journal.
+
+The format is not proposed as an enemy of Safetensors, GGUF, NPY, or framework checkpoints. Existing tensor encodings may remain internal payloads. The new role is a typed declarative contract that answers questions a flat tensor table does not:
+
+\begin{itemize}
+  \item What shared law is being executed?
+  \item In which chart or geometry does it live?
+  \item In what order are generators composed?
+  \item Which residual remains uncompressed?
+  \item What has been validated and against which Sentinel?
+  \item Which mutations were accepted, rejected, quarantined, or rolled back?
+\end{itemize}
+
+The reference prototype demonstrated deterministic serialization, checksum rejection of a corrupted payload, manifest-only inspection, compact deltas, and restricted operator loading. It also demonstrated the principal warning:
+\begin{equation}
+  \text{shorter description} \not\Rightarrow \text{faster generic runtime}.
+\end{equation}
+A colony-native kernel ABI is therefore a necessary part of the synthesis, not an optional optimization.
+
+\section{ADAM: a rotation-native physical substrate}
+
+\subsection{One rotation, several roles}
+
+The strongest ADAM observation is that a programmable unitary rotation recurs across otherwise separate LLM operations:
+
+\begin{enumerate}
+  \item rotary positional encoding is complex multiplication by a phase;
+  \item inner-product-preserving projections are unitary or approximately orthogonal transforms;
+  \item modern low-bit KV methods rotate activations before scalar quantization;
+  \item ANT route programs and Queen generators are explicitly rotation-like objects.
+\end{enumerate}
+
+In polar form,
+\begin{equation}
+  z_1z_2=(r_1r_2)e^{i(\phi_1+\phi_2)},
+\end{equation}
+so phase addition performs the angular operation while radial scaling remains separate. Coherent photonic meshes are natural candidates for the unitary part; crossbars or diagonal circuits implement scale and matrix-vector multiplication.
+
+\subsection{Apply, do not pretend to solve}
+
+For a general operator,
+\begin{equation}
+  W = U\Sigma V^{\ast} = \sum_{k=1}^{r}\sigma_k u_kv_k^{\ast}.
+  \label{eq:svd}
+\end{equation}
+The proposed datapath applies a precomputed or learned factorization. It does not assume that a feedforward crossbar computes an SVD at LLM scale. The two unitary factors may be mapped to photonic meshes and the nonnegative diagonal to crossbar scaling. Arbitrary weight matrices are not forced into a Hermitian eigendecomposition; the Hermitian real-spectrum guarantee applies only to the appropriate symmetric or normal operators.
+
+Rank becomes an execution knob:
+\begin{equation}
+  W_K = \sum_{k=1}^{K}\sigma_k u_kv_k^{\ast},
+\end{equation}
+with low $K$ used only when quality and Sentinel constraints allow it. High-precision audit may restore a larger rank or use a digital fallback.
+
+\subsection{Two-plane design}
+
+A practical ADAM system separates exact digital control from approximate high-throughput physical transforms.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  scale=0.93,transform shape,
+  box/.style={draw,rounded corners,align=center,minimum height=9mm,minimum width=25mm,fill=lightgray,font=\small},
+  bluebox/.style={box,fill=lightblue},
+  greenbox/.style={box,fill=green!10},
+  goldbox/.style={box,fill=yellow!15},
+  arr/.style={-Latex,thick}
+]
+\node[bluebox] (artifact) at (0,1.35) {\antcolony\\artifact};
+\node[bluebox] (compiler) at (3.2,1.35) {Typed compiler\\and scheduler};
+\node[greenbox] (host) at (6.4,1.35) {Digital host\\RISC-V / VLIW};
+\node[greenbox] (sentinel) at (9.6,1.35) {Sentinel, provenance,\\attestation, rollback};
+\node[goldbox] (mesh) at (3.2,0) {Photonic unitary\\mesh};
+\node[goldbox] (scale) at (6.4,0) {Crossbar scale\\and residual};
+\node[bluebox] (out) at (9.6,0) {Activations /\\logits / deltas};
+
+\draw[arr] (artifact) -- (compiler);
+\draw[arr] (compiler) -- (host);
+\draw[arr] (compiler) -- (mesh);
+\draw[arr] (host) -- (sentinel);
+\draw[arr] (mesh) -- (scale);
+\draw[arr] (scale) -- (out);
+\draw[arr] (out) -- (sentinel);
+\draw[arr,dashed,bend left=20] (sentinel) to (compiler);
+\end{tikzpicture}
+\caption{Core ANT-ADAM execution loop. The physical data-plane performs structured transforms; the digital plane preserves type information, exact control, validation, lifecycle, and bounded attestation.}
+\label{fig:stack}
+\end{figure}
+
+The wide control word may include host operation, mesh phases, selected codebook or genome, active rank, residual path, precision, and verification mode. The compiler is therefore not merely scheduling arithmetic; it configures physical transforms.
+
+\subsection{Hardware-aware distillation}
+
+The central sim-to-real strategy is to train or digest a student directly into the substrate constraints rather than compressing an unconstrained model after the fact. A representative objective is
+\begin{equation}
+\mathcal{L}=
+\alpha\,\mathrm{KL}(T\Vert S)
++\beta\lVert A_T-A_S\rVert_F^2
++\gamma E_{\mathrm{quant}}
++\delta R_{\mathrm{noise}}
++\eta D_{\mathrm{sentinel}}.
+\label{eq:distill}
+\end{equation}
+The virtual device models mesh phase error, finite ADC precision, crossbar drift, rank truncation, and residual execution. The learned objects are not only dense weights; they may be factors $(U,\Sigma,V)$, a learned rotation, Queen generators, genomes, chart parameters, and an explicit residual.
+
+This resolves the ``apply is not solve'' risk operationally: decomposition and codebook discovery occur off-chip or in a digital training loop; the chip applies the result.
+
+\section{The rotation-scale-residual contract}
+
+The synthesis can be stated as a shared contract between mathematical carrier, executable artifact, and physical primitive.
+
+\begin{table}[H]
+\centering\small
+\caption{Cross-layer mapping.}
+\begin{tabularx}{\linewidth}{p{2.7cm}Y Y Y}
+\toprule
+\textbf{ANT object} & \textbf{Executable representation} & \textbf{ADAM mapping} & \textbf{Verification burden} \\
+\midrule
+Direction $u$ & chart coordinate, phasor, Lie generator & MZI phases / unitary mesh & angular error, chart drift, path semantics \\
+Log-scale $\lambda$ & diagonal log-scale, singular value, gain & crossbar conductance / radial path & dynamic range, quantization, drift \\
+Queen codebook $Q$ & shared operator bank & cached or programmed rotation bank & codebook cost and coherence \\
+Ordered genome $P_a$ & generator IDs, amplitudes, timing & wide instruction sequence / microprogram & noncommutativity, timing, rollback \\
+Shared field & one measured activation, residual, or VJP & one physical or digital measurement reused by carriers & staleness and source provenance \\
+Residual crumbs $R$ & sparse / low-rank / dense fallback & residual crossbar or digital exact path & cumulative fidelity loss \\
+Sentinel $S$ & thresholds, test panels, rare/OOD contract & host-side audit and mode switch & holdout leakage and subgroup coverage \\
+Pheromone $\Phi$ & validated statistics and reliability & persistent digital or nonvolatile state & decay, nonstationarity, monopolization \\
+Mutation journal $J$ & append-only deltas and provenance & secure host storage / signed update & atomicity, replay, signatures \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A general compiled colony operator can be written schematically as
+\begin{equation}
+  f_{\mathcal{C}}(x)
+  = R(x)
+  + D_{\lambda}\,
+    \Bigg(\prod_{k=1}^{s}\exp(\alpha_kG_{i_k})\Bigg)x,
+  \label{eq:compiled}
+\end{equation}
+where the product is ordered, $D_{\lambda}$ denotes radial or diagonal scaling, and $R$ is the explicit correction. A more general artifact may combine multiple branches, nonlinearities, conditional routing, low-rank factors, and dense compatibility fallbacks.
+
+The hardware promise is not that every operation becomes optical. It is that the most reusable structured transforms may remain in a native representation until execution, rather than being expanded into dense tensors and repeatedly moved through memory.
+
+\section{End-to-end pipeline}
+
+\subsection{Discovery and digestion}
+
+A credible compiler must separate detection from selection.
+
+\begin{enumerate}
+  \item \textbf{Measure:} collect weights, activations, outputs, gradients where valid, rare/OOD panels, and provenance.
+  \item \textbf{Detect:} propose repeated rotations, low-rank organs, graph motifs, shared charts, route programs, or bottlenecks.
+  \item \textbf{Fit:} learn codebooks, ordered genomes, radial scales, and residuals.
+  \item \textbf{Audit:} evaluate task quality, teacher agreement, rare/OOD behavior, interference, path distortion, and true bytes.
+  \item \textbf{Select:} retain only candidates that improve a declared Pareto frontier.
+  \item \textbf{Serialize:} write a deterministic \antcolony\ artifact with hashes, schema version, chart conventions, and journal.
+\end{enumerate}
+
+A structural detector may narrow the search but cannot certify functional necessity. Attention, curvature, singular value, traffic, or graph centrality are clues. Causal intervention and held-out behavior decide what survives.
+
+\subsection{Load and execution transaction}
+
+A minimal runtime transaction is:
+
+\begin{enumerate}
+  \item verify format, schema, checksums, signatures, and resource limits;
+  \item attest host and data-plane configuration where hardware supports it;
+  \item load shared charts and codebooks once;
+  \item select a typed genome, rank, residual path, and precision mode;
+  \item program the unitary mesh and scale path;
+  \item execute structured transform and residual correction;
+  \item run cheap structural checks and scheduled Sentinel checks;
+  \item accept, retry at higher rank, quarantine, or fall back to dense execution;
+  \item journal the decision and any validated delta.
+\end{enumerate}
+
+This is deliberately transactional. A partial update to a shared mutable buffer cannot be treated as a valid rollback merely because a module reference was restored.
+
+\subsection{Three runtime modes}
+
+\begin{table}[H]
+\centering\small
+\caption{Suggested runtime modes.}
+\begin{tabularx}{\linewidth}{p{2.4cm}Y Y}
+\toprule
+\textbf{Mode} & \textbf{Purpose} & \textbf{Behavior} \\
+\midrule
+\status{Economy} & Routine low-risk inference. & Small rank, compressed KV/state, sparse genome, periodic Sentinel checks. \\
+\status{Verified} & Rare, OOD, high-entropy, or policy-sensitive request. & Larger rank, stronger residual, expanded Sentinel panel, deterministic mode, provenance capture. \\
+\status{Fallback} & Unsupported operator, failed audit, or unstable hardware state. & Dense digital or conventional accelerator path; no silent degradation. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The architecture is valuable only if fallback is explicit and measurable. ``No result'' or ``cannot compress safely'' is a legitimate outcome.
+
+\section{Performance model and KPI contract}
+
+\subsection{Memory}
+
+Let
+\begin{equation}
+  B_{\mathrm{colony}}=B_Q+B_P+B_{\mathcal{A}}+B_R+B_S+B_J+B_{\mathrm{runtime}},
+\end{equation}
+where all shared codebooks, charts, indices, amplitudes, metadata, caches, and runtime requirements are counted. Compression is
+\begin{equation}
+  C_B = \frac{B_{\mathrm{dense}}}{B_{\mathrm{colony}}}.
+\end{equation}
+Ignoring chart or codebook cost is invalid. The \antcolony\ prototype obtained 9.46x on a model explicitly generated from short native programs, while ordinary INT8 remained the strongest simple baseline on small Digits teachers. Both results are important: structure can compress strongly when it exists, and simple quantization must be beaten rather than redescribed.
+
+\subsection{Latency and throughput}
+
+A transparent end-to-end latency model is
+\begin{equation}
+  T_{\mathrm{token}}=
+  T_{\mathrm{load}}+T_{\mathrm{program}}+T_{\mathrm{mesh}}+T_{\mathrm{scale}}
+  +T_{\mathrm{residual}}+T_{\mathrm{ADC/DAC}}+T_{\mathrm{nonlinear}}
+  +T_{\mathrm{host}}+T_{\mathrm{verify}}.
+  \label{eq:latency}
+\end{equation}
+A fast physical transform is not an end-to-end speedup if conversion, programming, candidate scoring, or verification dominates. The software prototype's 5--8x slowdown versus BLAS is therefore not an embarrassment; it identifies the missing fused runtime.
+
+\subsection{Energy}
+
+Similarly,
+\begin{equation}
+  E_{\mathrm{token}} = E_{\mathrm{IO}}+E_{\mathrm{DAC}}+E_{\mathrm{mesh}}
+  +E_{\mathrm{crossbar}}+E_{\mathrm{ADC}}+E_{\mathrm{host}}+E_{\mathrm{verify}}.
+  \label{eq:energy}
+\end{equation}
+The expected advantage is primarily reduced data movement and native structured execution, not free energy. ADC/DAC cost, laser efficiency, calibration, and leakage must be measured.
+
+\subsection{Quality-constrained objective}
+
+The correct optimization target is not smallest bytes or largest tokens per second in isolation. Let $D_{\mathrm{cal}}$ be calibration distortion and $D_{\mathrm{sent}}$ rare/OOD distortion. A compilation policy $\pi$ and artifact $\mathcal{C}$ should solve a constrained multi-objective problem such as
+\begin{equation}
+\min_{\mathcal{C},\pi}
+\alpha B+\beta T+\gamma E+\delta C_{\mathrm{decode}}
+\quad\text{s.t.}\quad
+D_{\mathrm{cal}}\le \varepsilon,\;
+D_{\mathrm{sent}}\le\varepsilon_s,\;
+\mathrm{Replay}=\mathrm{pass},\;
+\mathrm{Prov}=\mathrm{complete}.
+\label{eq:frontier}
+\end{equation}
+The most meaningful headline KPI is therefore:
+
+\begin{claimbox}{Verified efficiency KPI}
+\textbf{Verified useful tokens per joule under a declared quality, rare-case, provenance, and replay contract.}
+\end{claimbox}
+
+\subsection{Target envelope, not measured performance}
+
+The following ranges are research targets for a mature, well-matched implementation. They are not results and must not be quoted as specifications.
+
+\begin{table}[H]
+\centering\scriptsize
+\caption{Illustrative target envelope for suitable structured workloads. ``Dense'' means FP16/BF16-style execution; ``low-bit'' means a strong modern quantized baseline.}
+\begin{tabularx}{\linewidth}{p{3.0cm}C C Y}
+\toprule
+\textbf{KPI} & \textbf{vs. dense} & \textbf{vs. strong low-bit} & \textbf{Necessary mechanism} \\
+\midrule
+Weight storage & 4--15x lower & 1.3--4x lower & Real shared generators, low-rank organs, explicit residuals \\
+Context / KV memory & 4--8x lower & 1.5--3x lower & Rotation-based quantization plus recurrent or selective state \\
+External memory traffic & 5--20x lower & 2--8x lower & Native execution and in-memory reuse \\
+Decode throughput & 2--10x higher & 1.3--5x higher & Fused kernels, amortized programming, larger effective batch \\
+Single-token latency & 1.5--8x lower & 1.2--4x lower & Fast mesh, reduced transport, bounded verification \\
+Energy per token & 5--30x lower & 2--10x lower & Reduced HBM traffic and efficient conversion \\
+Full pretraining & not a primary target & likely worse initially & Precision, endurance, and backward-path limits \\
+Auditability & substantially better in principle & better in principle & Typed provenance, hashes, replay, attestation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These ranges are intentionally wide. A generic random operator may obtain almost no programmatic compression. A highly structured operator may obtain orders-of-magnitude description reduction. End-to-end speedup is bounded by the least optimized stage.
+
+\section{What the existing prototypes support}
+
+\begin{longtable}{p{3.2cm}p{5.7cm}p{5.7cm}}
+\caption{Retained evidence and honest limitation.}\label{tab:evidence}\\
+\toprule
+\textbf{Experiment} & \textbf{Supported mechanism} & \textbf{Does not establish} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Experiment} & \textbf{Supported mechanism} & \textbf{Does not establish} \\
+\midrule
+\endhead
+Shared-field CPU benchmark & One measured field can be divided among many carriers; extra objective calls can be reduced relative to per-direction probing. & Universal speedup; Python kernel overhead may dominate. \\
+Manifold rescue tests & Tangent ANT can recover under supplied dead or reversed gradients while preserving sphere or Stiefel constraints. & Superiority over correct Riemannian descent, which remains cheaper when trustworthy. \\
+Spectral selective reconstruction & Complete harvesting matches the complete residual; selective routing can help in a constructed known-noise environment. & Automatic discovery of unknown useful spectra. \\
+Route and Queen codecs & Structured geodesic, phasor, harmonic, or repeated-generator routes can be compressed strongly; random routes fail the same codecs. & Every training trajectory or weight matrix is compressible. \\
+\antcolony\ native program & 9.46x serialized storage reduction, deterministic hashes, checksum rejection, compact deltas. & Faster inference; the generic interpreter was 5--8x slower than BLAS. \\
+Digits geometry-aware digestion & Activation-SPD low-rank trails improved functional rate-distortion versus Euclidean trails at the same rank. & Superiority over simple INT8, which was strongest on the small teachers. \\
+Whole-object Digits digestion & A verified multi-site plan preserved a rare function and achieved storage and measured speed benefits on a small task. & Open-model LLM compression or universal Sentinel quality. \\
+ADAM component literature & Crossbar MVM, photonic unitary meshes, rotary embeddings, low-rank methods, rotation-based quantization, measured boot, and PUFs each have independent precedent. & Successful integration, tapeout, yield, or end-to-end ANT-ADAM performance. \\
+\bottomrule
+\end{longtable}
+
+The evidence is asymmetric by design: exact identities, positive structured controls, small real-data tests, and negative controls coexist. That is the correct foundation for a pre-art architecture proposal.
+
+\section{CPU, GPU, and chip roles}
+
+\subsection{CPU-first viability}
+
+The research program does not require a GPU at every stage. Small-model digestion, schema validation, route-codec tests, deterministic serialization, codebook discovery on modest dimensions, Sentinel logic, and chip emulation can all begin on CPU. CPU-first work is especially useful for exposing true algorithmic complexity instead of hiding it behind massive parallel throughput.
+
+\subsection{Where GPUs remain useful}
+
+GPUs remain valuable for:
+
+\begin{itemize}
+  \item training a capable teacher;
+  \item large-scale activation capture and calibration;
+  \item differentiable codebook or chart discovery;
+  \item hardware-aware distillation against a virtual ADAM device;
+  \item strong dense and low-bit baselines.
+\end{itemize}
+
+The synthesis is therefore not ``GPU-free by definition.'' It seeks to reduce deployment dependence on brute-force dense execution after the structure has been discovered and validated.
+
+\subsection{Why a chip matters}
+
+Software can prove storage, correctness, and rate-distortion properties. It cannot prove the main latency and energy claim because a dense framework runtime expands or dispatches the program through abstractions designed for tensor tables. A chip or at least a colony-native fused accelerator is required to test whether the representation and the substrate align.
+
+\section{Staged implementation roadmap}
+
+\begin{table}[H]
+\centering\small
+\caption{A falsifiable implementation sequence.}
+\begin{tabularx}{\linewidth}{p{1.2cm}p{3.2cm}Y Y}
+\toprule
+\textbf{Stage} & \textbf{Artifact} & \textbf{Required result} & \textbf{Failure signal} \\
+\midrule
+0 & Open-model software benchmark & Digest one public small model into \antcolony; publish exact bytes, quality, rare/OOD panels, and teacher-unloaded replay. & Cannot beat strong INT8/INT4 rate-distortion after all metadata. \\
+1 & Fused CPU/GPU kernel ABI & Givens, low-rank, sparse residual, and ordered-route kernels reach at least parity with materialized dense execution on a matching structured model. & Dispatch and routing overhead remain dominant. \\
+2 & Differentiable ADAM emulator & Distill through realistic mesh phase error, ADC noise, rank policy, and drift; demonstrate sim-to-sim robustness. & Student fails when nonidealities are introduced. \\
+3 & FPGA / mixed-signal testbed & Typed compiler, wide control word, programmable rotation emulator or small photonic block, and measured conversion cost. & Programming, calibration, or conversion erases the expected gain. \\
+4 & Rotation chiplet prototype & MZI rotation plus scaling/residual path at matched quality; measure latency, throughput, watts, and joules/token. & No end-to-end advantage over a strong low-bit baseline. \\
+5 & Integrated verified accelerator & Attested host, streaming \antcolony, partial loading, deltas, Sentinel modes, and open conformance suite. & Security/lifecycle overhead or physical side channels are unacceptable. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The first decisive experiment is deliberately modest: one open model, one reproducible digestion, one native execution path, and complete quality--bytes--latency--energy accounting.
+
+\section{Failure modes and falsification criteria}
+
+The synthesis should be weakened or rejected if any of the following persists after reasonable engineering effort:
+
+\begin{enumerate}
+  \item \textbf{No reusable law:} public models do not contain compact shared generators beyond what ordinary quantization and low rank already capture.
+  \item \textbf{Accounting collapse:} charts, codebooks, indices, residuals, caches, and metadata erase the apparent compression.
+  \item \textbf{Runtime collapse:} fused native execution remains slower than dense low-bit kernels at matched quality.
+  \item \textbf{Conversion wall:} ADC/DAC, laser, programming, or inter-die costs dominate end-to-end energy and latency.
+  \item \textbf{Sim-to-real failure:} hardware-aware distillation does not survive fabricated phase error, drift, temperature, or device variability.
+  \item \textbf{Sentinel failure:} rare/OOD panels are narrow, leaked, adaptively overfit, or unable to detect destructive compression.
+  \item \textbf{Path erasure:} endpoint or output similarity hides changed chronology, intermediate state, responsibility, or task semantics.
+  \item \textbf{Nonstationarity:} pheromone, charts, or negative memory become harmful after representation or distribution drift.
+  \item \textbf{Codebook ill-conditioning:} generator recovery is unstable and genomes are not identifiable from finite trajectories.
+  \item \textbf{Security mismatch:} attestation certifies configuration but users mistake it for correctness; physical side channels remain unaddressed.
+  \item \textbf{Training mismatch:} the system is useful only for inference but is advertised as a universal training replacement.
+  \item \textbf{Special-case overreach:} a result on planted rotational structure is generalized to arbitrary learned weights.
+\end{enumerate}
+
+A negative result at any stage is part of the contribution when code, seeds, environment, and failure context are preserved.
+
+\section{Speculative quarantine}
+
+The broader ADAM archive contains imaginative extensions involving quantum-photonic tri-cores, Clifford compilation of an entire heterogeneous machine, p-adic semantic memory, HoTT filters, rare-event photonic sampling, and claims of universal geometric unity. These ideas are not required for the ANT-ADAM core and are not used to justify any KPI in this paper.
+
+Several attractive correspondences may be worth separate research notes, but resemblance between hierarchical structures is not automatically an isomorphism; equivariance does not guarantee truth; a Lyapunov function is not automatically a committor; positive-definite conductance does not automatically create a positively curved global state manifold; and a physical substrate does not become a zero-variance semantic sampler by notation alone.
+
+This separation strengthens rather than weakens the architecture. The core already has a coherent research target:
+
+\begin{claimbox}{Core research target}
+Discover executable shared laws and explicit residuals that improve a quality--bytes--latency--energy frontier after rare/OOD, interference, serialization, hardware, and teacher-unloaded checks.
+\end{claimbox}
+
+\section{Relationship to existing approaches}
+
+\subsection{Backpropagation and conventional optimizers}
+
+ANT-BP is an exact coordinate view of reverse-mode differentiation. ANT-Hybrid and ANT-ZO add alternate information routes when the supplied gradient is unreliable or unavailable. The strongest claim is not that agents are intrinsically wiser than gradients; it is that the source, route, lifetime, and validation of an update can be made first-class.
+
+\subsection{Quantization and low-rank compression}
+
+ANT-ADAM includes rather than rejects strong quantization and low-rank methods. Direct INT8 or INT4 may remain the best choice for a layer. Geometry-aware low rank is valuable only when it improves functional distortion after the chart cost is counted. Rotation-based quantization is especially compatible with a programmable unitary substrate.
+
+\subsection{Mixture of experts and conditional computation}
+
+Queen codebooks and sparse genomes resemble a lower-level conditional computation system: a context activates a small set of shared generators and residuals. The difference is the explicit route semantics, provenance, chart declaration, and validation lifecycle.
+
+\subsection{Neuromorphic and analog computing}
+
+ADAM shares the physical motivation of in-memory and photonic computing but targets a typed geometric program rather than only a dense analog matrix. The decisive novelty candidate is the cross-layer contract among agent coordinates, executable memory, programmable rotation, and verification.
+
+\subsection{Classical ant colony optimization}
+
+Classical ACO constructs discrete paths and reinforces edges. ANT uses ``ant'' for a finite-lifetime information carrier that may execute exact gradient transport, manifold transport, program routes, or model digestion. Pheromone is validated directional or program memory, not merely visit frequency.
+
+\section{Open theoretical problems}
+
+A mature theory should include more than architectural vocabulary. Priority questions include:
+
+\begin{enumerate}
+  \item \textbf{Rate-distortion bounds:} Under what structural assumptions does a shared generator dictionary plus residual beat low-bit dense storage?
+  \item \textbf{Discovery guarantees:} When can ordered noncommuting generators be identified from finite trajectories or operator queries?
+  \item \textbf{Regret and reliability:} What regret bounds hold for switching among gradient, shared-field, and zeroth-order routes under a reliability gate?
+  \item \textbf{Chart entropy:} How should chart description length, drift, and gauge ambiguity be included in a complete code-length objective?
+  \item \textbf{Sentinel generalization:} How can validation panels resist adaptive overfitting while protecting rare functions?
+  \item \textbf{Hardware error propagation:} How do phase error, conductance drift, quantization, and residual approximation compose through ordered route programs?
+  \item \textbf{Transactional semantics:} What is the minimal formal model for atomic multi-site bites, streaming deltas, rollback, and reproducible replay?
+  \item \textbf{Sparse retrieval cost:} When does sparse activation translate into genuinely sublinear candidate search rather than dense scoring followed by Top-$K$?
+\end{enumerate}
+
+\section{Reproducibility and licensing}
+
+This work is released under the \textbf{SVE Meta-License v4.0 [Share-Alike]}. Academic, educational, and non-commercial research use is open under the full license terms. Commercial use and derivative licensing are governed by the complete license text.
+
+The Lighthouse Principle requires implementations and evaluations to publish, where applicable:
+
+\begin{itemize}
+  \item source code and evaluation scripts;
+  \item prompts and system instructions;
+  \item datasets and preprocessing procedures;
+  \item random seeds, configurations, model and API versions;
+  \item hardware, environment, compiler, and kernel versions;
+  \item raw outputs, logs, traces, and exact byte accounting;
+  \item positive, negative, null, failed, and abandoned runs;
+  \item changes to the original protocol and all known limitations.
+\end{itemize}
+
+Unreproducible results must be labeled. A hardware prototype should additionally publish calibration procedures, measurement boundaries, excluded peripheral energy, thermal state, yield assumptions, and a dense/low-bit baseline at matched quality.
+
+\section{Conclusion}
+
+ANT-ADAM proposes a vertical architecture rather than a single optimization trick. ANT gives information a direction, log-scale, source, route, lifetime, and responsibility. The \antcolony\ contract turns shared laws, ordered genomes, charts, residuals, Sentinel state, and mutation history into executable memory. ADAM supplies a candidate substrate in which rotation is native, scaling is separate, and digital exact logic remains responsible for types, verification, security, and fallback.
+
+The synthesis is beautiful because the same distinction repeats at every layer:
+
+\begin{center}
+\begin{tabular}{ll}
+\textbf{direction} & versus scale,\\
+\textbf{shared law} & versus residual,\\
+\textbf{measurement} & versus distribution,\\
+\textbf{detection} & versus validation,\\
+\textbf{compression} & versus faithful execution,\\
+\textbf{attestation} & versus correctness,\\
+\textbf{speculation} & versus evidence.
+\end{tabular}
+\end{center}
+
+The decisive claim is intentionally narrow:
+
+\begin{quote}
+A model should be smaller and faster only when a verified executable law has been discovered, not because information was silently discarded.
+\end{quote}
+
+The next step is not another layer of metaphor. It is one open model, one reproducible \antcolony\ artifact, one native rotation-scale-residual execution path, and a complete quality--bytes--latency--energy audit. Success would establish a new specialized accelerator class. Failure would still establish where the proposed computational ecology breaks. Both outcomes are scientifically useful.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{ant44}
+A. A. Kovnatsky,
+\emph{ANT 4.4: Angular-Norm Transport, Constitutional Verified Digestion, and Immune Colony Computation},
+pre-art final candidate, July 2026.
+
+\bibitem{antcolony}
+A. A. Kovnatsky,
+\emph{The .antcolony Format: Typed Executable Memory for Angular-Norm Transport},
+specification draft and reproducible runtime experiment v0.1, July 2026.
+
+\bibitem{adam}
+A. Kovnatsky,
+\emph{ADAM-TPU: A Sovereign Complex-Spectral Lattice for Cognitively-Immune LLM Inference and Training via Radial Coalescence},
+position and architecture paper, May 2026.
+
+\bibitem{jouppi}
+N. P. Jouppi et al.,
+``In-Datacenter Performance Analysis of a Tensor Processing Unit,''
+ISCA, 2017.
+
+\bibitem{sebastian}
+A. Sebastian, M. Le Gallo, R. Khaddam-Aljameh, and E. Eleftheriou,
+``Memory devices and applications for in-memory computing,''
+\emph{Nature Nanotechnology}, 15, 529--544, 2020.
+
+\bibitem{shen}
+Y. Shen et al.,
+``Deep learning with coherent nanophotonic circuits,''
+\emph{Nature Photonics}, 11, 441--446, 2017.
+
+\bibitem{reck}
+M. Reck, A. Zeilinger, H. J. Bernstein, and P. Bertani,
+``Experimental realization of any discrete unitary operator,''
+\emph{Physical Review Letters}, 73, 58--61, 1994.
+
+\bibitem{clements}
+W. R. Clements et al.,
+``Optimal design for universal multiport interferometers,''
+\emph{Optica}, 3(12), 1460--1465, 2016.
+
+\bibitem{roformer}
+J. Su et al.,
+``RoFormer: Enhanced Transformer with Rotary Position Embedding,''
+arXiv:2104.09864, 2021.
+
+\bibitem{linearattention}
+A. Katharopoulos et al.,
+``Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention,''
+ICML, 2020.
+
+\bibitem{mamba}
+A. Gu and T. Dao,
+``Mamba: Linear-Time Sequence Modeling with Selective State Spaces,''
+arXiv:2312.00752, 2023.
+
+\bibitem{turboquant}
+A. Zandieh, M. Daliri, M. Hadian, and V. Mirrokni,
+``TurboQuant: Online Vector Quantization with Near-optimal Distortion Rate,''
+arXiv:2504.19874, 2025.
+
+\bibitem{polarquant}
+I. Han, P. Kacham, A. Karbasi, V. Mirrokni, and A. Zandieh,
+``PolarQuant: Quantizing KV Caches with Polar Transformation,''
+arXiv:2502.02617, 2025.
+
+\bibitem{quarot}
+S. Ashkboos et al.,
+``QuaRot: Outlier-Free 4-bit Inference in Rotated LLMs,''
+arXiv:2404.00456, 2024.
+
+\bibitem{rotatekv}
+Z. Su et al.,
+``RotateKV: Accurate and Robust 2-bit KV Cache Quantization via Outlier-Aware Adaptive Rotations,''
+arXiv:2501.16383, 2025.
+
+\bibitem{qjl}
+A. Zandieh, M. Daliri, and I. Han,
+``QJL: 1-bit Quantized JL Transform for KV Cache Quantization with Zero Overhead,''
+arXiv:2406.03482, 2024.
+
+\bibitem{lora}
+E. Hu et al.,
+``LoRA: Low-Rank Adaptation of Large Language Models,''
+ICLR, 2022.
+
+\bibitem{oja}
+E. Oja,
+``Simplified neuron model as a principal component analyzer,''
+\emph{Journal of Mathematical Biology}, 15, 267--273, 1982.
+
+\bibitem{cheri}
+R. N. M. Watson et al.,
+``CHERI: A Hybrid Capability-System Architecture for Scalable Software Compartmentalization,''
+IEEE Symposium on Security and Privacy, 2015.
+
+\bibitem{shannon}
+C. E. Shannon,
+``A Mathematical Theory of Communication,''
+\emph{Bell System Technical Journal}, 27, 379--423 and 623--656, 1948.
+
+\end{thebibliography}
+
+\end{document}
