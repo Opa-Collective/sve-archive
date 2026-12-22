@@ -1,0 +1,216 @@
+{
+  "created": "2026-07-28T09:52:22.070878+00:00",
+  "modified": "2026-09-06T19:18:56.128539+00:00",
+  "id": 21641568,
+  "conceptrecid": "21641567",
+  "doi": "10.5281/zenodo.21641568",
+  "conceptdoi": "10.5281/zenodo.21641567",
+  "doi_url": "https://doi.org/10.5281/zenodo.21641568",
+  "metadata": {
+    "title": "ANT Model and Graph Digestion: Bottleneck-Guided Whole-Object Compression, Reconstruction, and Fortification",
+    "doi": "10.5281/zenodo.21641568",
+    "publication_date": "2026-07-28",
+    "description": "<p>This record separates model and graph digestion into a standalone ANT research track. It treats a neural model or graph as a typed causal multigraph rather than an unordered collection of tensors or edges. Fast structural bottleneck detection proposes candidate regions; Ariadne threads combine message flow, calibration ablation, rare-case Sentinel interventions, structural geometry, uncertainty, reuse, and execution cost; atomic multi-site bites preserve connected or hypergraph functional motifs; motif and Queen codebooks support reconstruction; and graph fortification is formulated as a named-shock inverse problem.</p>\n<p>The package includes a standalone preprint, source code, the supplied measured graph-bottleneck library, five-seed raw and aggregate results, result matrices, figures, publication prompts, and the four prior graph notes that motivate the design constraints.</p>\n<p>The new controlled experiment uses six repeated graph modules, three common useful routes, two rare Sentinel routes, and one deliberately misleading high-message structural dead end. The structural cascade flags all 11 cross-module edges, demonstrating that detection alone does not solve selection. Ariadne whole-route digestion matches the planted functional oracle in all five seeds: zero median test and Sentinel MSE, all five useful route groups complete, the rare route preserved, and no decoy selected. Attention-only, calibration-only, curvature-only, and local edgewise selectors select the decoy and lose a rare route.</p>\n<p>Lossless motif-codebook reconstruction recovers the exact 155-edge graph and degree sequence at an explicitly accounted 6.04&times; structural description reduction. After attacking the rare route, named-shock Ariadne repair achieves median test MSE 4.57e-7, compared with 1.93e-5 for a curvature proxy and 1.47e-4 for Ghosh&ndash;Boyd. Ghosh&ndash;Boyd nevertheless produces the largest algebraic connectivity, showing that topology-only robustness and named functional recovery are different objectives.</p>\n<p>The evidence is synthetic and deliberately scoped. The record does not claim superiority on arbitrary real graphs, a directed-curvature guarantee, successful compression of a medium or large language model, hardware acceleration, or automatic Taleb-style antifragility. The included staged programme proceeds from planted graph truth to small graph/model co-digestion, a medium open model with teacher-unloaded `.antcolony` execution, and only then a renewed 3B-model experiment.</p>\n<blockquote>\n<p><br>&laquo;Не сжимать отдельные числа. Обнаруживать, поедать, восстанавливать и укреплять целостные функциональные организмы&raquo;&nbsp;<br><em class=\"qwen-markdown-em\"><span class=\"qwen-markdown-text\">&laquo;Не награждай модель за ускорение, достигнутое ценой ошибки.&raquo;</span></em> <br><em class=\"qwen-markdown-em\"><span class=\"qwen-markdown-text\">&laquo;Не награждай представление за малый размер, если оно перестало быть teacher.&raquo;</span></em></p>\n</blockquote>\n<div class=\"header\"><strong>S.V.E. Meta-License v4.0</strong></div>\n<div class=\"description\">[CC BY-NC-SA 4.0 + Symmetric Addendum]</div>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Angular-Norm Transport",
+      "ANT",
+      "graph bottlenecks",
+      "model compression",
+      "graph compression",
+      "causal graphs",
+      "Ollivier curvature",
+      "graph rewiring",
+      "structural pruning",
+      "motif codebook",
+      "Ariadne thread",
+      "Sentinel validation",
+      "fortification",
+      "algebraic connectivity",
+      "knowledge distillation",
+      "graph neural networks",
+      "whole-object digestion",
+      "antcolony"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21628614",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21620290",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21604956",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21597761",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21559735",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v0.1",
+    "language": "eng",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.0</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.0, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>",
+    "method": "<p>This record presents Stage II of the ANT model-and-graph digestion programme. It<br>connects whole-organism model compression with quality-matched fast inference<br>through a verification-first protocol inspired by the maxim &ldquo;Test everything;<br>hold fast what is good&rdquo; (1 Thessalonians 5:21).</p>\n<p>The package introduces a Detection/Selection Firewall, atomic candidate plans,<br>rare-route and noisy-OOD Sentinels, bootstrap uncertainty checks, measured<br>latency gates, safe checksum-verified `.antcolony` serialization and<br>teacher-unloaded replay.</p>\n<p>Two experiments are included. First, a planted shared Queen-generator bank<br>compares eight materialized 1024x1024 operators with a shared rank-32 runtime.<br>At batch 256, the FP32 factorized representation achieves a median 13.62x<br>measured speedup and 127.50x storage reduction with relative error below<br>4e-7. An int8-stored variant reaches 509.91x storage reduction with cosine<br>0.999865; it is reported separately from the function-exact FP32 factorization.</p>\n<p>Second, a real sklearn Digits task uses a PyTorch whole-organism teacher with a<br>rare corrective organ and a high-activation cancelling decoy pair. Across five<br>seeds, the verified planner consistently retains the rare organ, removes the<br>decoy, and accepts an aggressive factorized base. Median results are 0.9407<br>overall accuracy versus 0.9444 for the teacher, equal median rare 8/9 accuracy<br>of 0.9434, KL 0.00168, 7.83x payload compression, 2.04x theoretical MAC<br>reduction and 1.86x measured batch-256 speedup. Attention-only selection loses<br>approximately 17 percentage points of rare accuracy and is rejected.</p>\n<p>The winning models are written as safe no-pickle `.antcolony` files, verified by<br>SHA-256, loaded after the teacher is removed, and</p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21641568",
+      "recid": 21641568
+    }
+  },
+  "title": "ANT Model and Graph Digestion: Bottleneck-Guided Whole-Object Compression, Reconstruction, and Fortification",
+  "links": {
+    "self": "https://zenodo.org/api/records/21641568",
+    "html": "https://zenodo.org/records/21641568",
+    "doi": "https://doi.org/10.5281/zenodo.21641568",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21641567",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21641568.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21641567.svg",
+    "files": "https://zenodo.org/api/records/21641568/files",
+    "thumb250": "https://zenodo.org/record/21641568/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/21641568/thumb10",
+      "50": "https://zenodo.org/record/21641568/thumb50",
+      "100": "https://zenodo.org/record/21641568/thumb100",
+      "250": "https://zenodo.org/record/21641568/thumb250",
+      "750": "https://zenodo.org/record/21641568/thumb750",
+      "1200": "https://zenodo.org/record/21641568/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21641568",
+    "latest_draft_html": "https://zenodo.org/deposit/21641568",
+    "publish": "https://zenodo.org/api/deposit/depositions/21641568/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21641568/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21641568/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21641568/actions/newversion",
+    "record": "https://zenodo.org/api/records/21641568",
+    "record_html": "https://zenodo.org/record/21641568",
+    "latest": "https://zenodo.org/api/records/21641568/versions/latest",
+    "latest_html": "https://zenodo.org/records/21641568/latest"
+  },
+  "record_id": 21641568,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "3254e9b4-6a57-4c5a-8846-c04b436ef6e6",
+      "filename": "ANT_Verified_Smart_Digestion_v0_1.pdf",
+      "filesize": 806438,
+      "checksum": "17bb3a76183be72320006c569194056a",
+      "links": {
+        "self": "https://zenodo.org/api/records/21641568/files/3254e9b4-6a57-4c5a-8846-c04b436ef6e6",
+        "download": "https://zenodo.org/api/records/21641568/draft/files/ANT_Verified_Smart_Digestion_v0_1.pdf/content"
+      }
+    },
+    {
+      "id": "edadfe09-0533-4725-8fd3-dfdcb531ed62",
+      "filename": "ANT_verified_smart_digestion_v0_1.zip",
+      "filesize": 1674150,
+      "checksum": "6514dcbcd8b2b2ab28520cd100994177",
+      "links": {
+        "self": "https://zenodo.org/api/records/21641568/files/edadfe09-0533-4725-8fd3-dfdcb531ed62",
+        "download": "https://zenodo.org/api/records/21641568/draft/files/ANT_verified_smart_digestion_v0_1.zip/content"
+      }
+    },
+    {
+      "id": "28d08f66-82f5-4c2f-a68e-571b20fcf30e",
+      "filename": "ANT_Model_and_Graph_Digestion_v0_1.pdf",
+      "filesize": 460264,
+      "checksum": "345c724a5b1a23318fcdbe62c5eab4a8",
+      "links": {
+        "self": "https://zenodo.org/api/records/21641568/files/28d08f66-82f5-4c2f-a68e-571b20fcf30e",
+        "download": "https://zenodo.org/api/records/21641568/draft/files/ANT_Model_and_Graph_Digestion_v0_1.pdf/content"
+      }
+    },
+    {
+      "id": "0ea11b28-04f1-4da9-b0e9-3c1b6945ccc2",
+      "filename": "CLAIMS_AND_LIMITS.md",
+      "filesize": 2385,
+      "checksum": "7378f63297868327c2f028994287d22c",
+      "links": {
+        "self": "https://zenodo.org/api/records/21641568/files/0ea11b28-04f1-4da9-b0e9-3c1b6945ccc2",
+        "download": "https://zenodo.org/api/records/21641568/draft/files/CLAIMS_AND_LIMITS.md/content"
+      }
+    },
+    {
+      "id": "5b055f54-3051-48fe-a179-3985222ac39c",
+      "filename": "PROMPTS.md",
+      "filesize": 2984,
+      "checksum": "ae140e0d12c77ccf55163615e1e461c0",
+      "links": {
+        "self": "https://zenodo.org/api/records/21641568/files/5b055f54-3051-48fe-a179-3985222ac39c",
+        "download": "https://zenodo.org/api/records/21641568/draft/files/PROMPTS.md/content"
+      }
+    },
+    {
+      "id": "89c827a6-13ac-4d07-b762-109ffdea60e7",
+      "filename": "ANT_model_graph_digestion_v0_1.zip",
+      "filesize": 2180351,
+      "checksum": "fc166053551c982eb7f97b6a0417061c",
+      "links": {
+        "self": "https://zenodo.org/api/records/21641568/files/89c827a6-13ac-4d07-b762-109ffdea60e7",
+        "download": "https://zenodo.org/api/records/21641568/draft/files/ANT_model_graph_digestion_v0_1.zip/content"
+      }
+    },
+    {
+      "id": "0e117e3a-d033-47d7-8055-7aac97016448",
+      "filename": "NOTE_RU.md",
+      "filesize": 3615,
+      "checksum": "1d955ba6a0d7565888df322ab6e377d5",
+      "links": {
+        "self": "https://zenodo.org/api/records/21641568/files/0e117e3a-d033-47d7-8055-7aac97016448",
+        "download": "https://zenodo.org/api/records/21641568/draft/files/NOTE_RU.md/content"
+      }
+    },
+    {
+      "id": "f2e9e6dc-338c-4b1e-b769-afba2196a341",
+      "filename": "CONCEPT_NOTE.md",
+      "filesize": 3625,
+      "checksum": "742b5fcb2b47abdb927a65e5961fc619",
+      "links": {
+        "self": "https://zenodo.org/api/records/21641568/files/f2e9e6dc-338c-4b1e-b769-afba2196a341",
+        "download": "https://zenodo.org/api/records/21641568/draft/files/CONCEPT_NOTE.md/content"
+      }
+    },
+    {
+      "id": "3ac76cbc-8943-49e8-a6ce-7f0ebe6a3ace",
+      "filename": "ANT_stage3_verified_qwen_digestion_v0_1.zip",
+      "filesize": 69729,
+      "checksum": "aa6f9bcbc66fa009aeb7a7bbc738ed01",
+      "links": {
+        "self": "https://zenodo.org/api/records/21641568/files/3ac76cbc-8943-49e8-a6ce-7f0ebe6a3ace",
+        "download": "https://zenodo.org/api/records/21641568/draft/files/ANT_stage3_verified_qwen_digestion_v0_1.zip/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
