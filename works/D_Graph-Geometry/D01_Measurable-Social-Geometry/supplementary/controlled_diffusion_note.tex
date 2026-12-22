@@ -1,0 +1,460 @@
+% =====================================================================
+%  From Kinematics to Dynamics
+%  Extension note to "Measurable Social Geometry"
+%  Dr. Artiom Kovnatsky -- Independent Researcher
+%  Licence: SVE Meta-License v4.0 (Share-Alike, Attribution Required)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,decorations.pathmorphing}
+\usepackage{multicol}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{prediction}{Prediction}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem{correction}{Correction}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\gradg}{\nabla_{\!g}}
+\newcommand{\Lap}{\Delta_{\!g}}
+
+\title{\LARGE From Kinematics to Dynamics\\[2mm]
+\large The Controlled-Diffusion Extension of $(M,g,b)$:\\
+Stimuli, Agency, Shocks --- and Three Corrections\\[2mm]
+\normalsize Extension Note to \emph{Measurable Social Geometry}\thanks{Short extension note to
+\emph{Measurable Social Geometry: Three Constructions, One Worked Counterexample, and Five
+Falsifiable Predictions}~\cite{msg}, whose numbering of predictions it continues. Self-contained
+for a reader who knows only the triple $(M,g,b)$ of that paper: a manifold of states, a
+symmetric metric for distance, and a drift field for the ambient pull. Licensed under SVE
+Meta-License v4.0 (Share-Alike, Attribution Required).}}
+
+\author{Dr.\ Artiom Kovnatsky\\
+Independent Researcher\\
+\texttt{artiomkovnatsky@pm.me}}
+
+\date{Note v0.1 --- July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.93\textwidth}{\footnotesize\textbf{Summary.}
+The triple $(M,g,b)$ specifies \emph{kinematics}: where states sit, how far apart they are, and
+which way the environment pulls. It is silent on noise, on agency, and on intervention. The
+natural completion is a controlled diffusion --- a Langevin equation on the manifold with four
+terms: an internal potential, an external drift carrying stimuli and incentives, a control field
+carrying deliberate effort, and a noise term carrying shocks. This note writes that equation
+correctly (three standard errors are corrected, one of them in the intuitive ``willpower must
+exceed the pull'' condition, which is false as usually stated), replaces force-balance
+reasoning with escape-rate reasoning via Kramers' law, states the identification problem the
+decomposition creates, and derives the note's main result: measured curvature \emph{bounds} the
+measured relaxation rate, so graph curvature, escape times, and critical slowing down are three
+faces of one object linked by theorems rather than by analogy. One figure, one table, one new
+prediction.}}
+\end{center}
+
+\section{The extension}\label{sec:ext}
+
+Let $X_t\in M$ be the state of a unit --- a person, a household, an institution, a cohort. The
+completion of $(M,g,b)$ to full dynamics is the controlled Langevin diffusion
+\begin{equation}\label{eq:sde}
+dX_t \;=\; \Big[\underbrace{-\gradg V(X_t)}_{\text{internal}}
+\;+\; \underbrace{b(X_t,t)}_{\text{environment}}
+\;+\; \underbrace{u(X_t,t)}_{\text{agency}}\Big]dt
+\;+\; \underbrace{\sigma(X_t)\,dW^g_t}_{\text{shocks}},
+\end{equation}
+whose generator is
+\begin{equation}\label{eq:gen}
+\mathcal{L}f \;=\; \big\langle -\gradg V + b + u,\; \gradg f\big\rangle_g
+\;+\; \tfrac{1}{2}\sigma^2\,\Lap f .
+\end{equation}
+
+Three things in \eqref{eq:sde}--\eqref{eq:gen} are easy to get wrong, and getting them wrong
+makes the object undefined rather than merely imprecise.
+
+\begin{correction}[The gradient must be Riemannian]\label{cor:grad}
+$\gradg V = g^{-1}dV$: the differential's index is raised by the \emph{inverse metric}. Writing
+$\nabla V$ without reference to $g$ reintroduces exactly the error that motivated the triple in
+the first place --- a direction of steepest descent is meaningless until a metric says what
+``steep'' costs.
+\end{correction}
+
+\begin{correction}[Brownian motion on a manifold is not coordinate Brownian motion]\label{cor:bm}
+$W^g$ denotes Brownian motion on $(M,g)$, whose generator is $\tfrac12\Lap$ with $\Lap$ the
+Laplace--Beltrami operator~\cite{hsu2002}. In local coordinates this contributes an additional
+drift term absorbing the metric's derivatives, and the It\^o and Stratonovich readings of
+\eqref{eq:sde} differ. A coordinate SDE written without that term is a different process from
+the one intended.
+\end{correction}
+
+\begin{correction}[The Fokker--Planck operator uses the Riemannian volume]\label{cor:fp}
+The population density evolves by
+\begin{equation}\label{eq:fokker}
+\partial_t p \;=\; -\operatorname{div}_g\!\big[(-\gradg V + b + u)\,p\big]
+\;+\;\tfrac12\Lap\!\left(\sigma^2 p\right),
+\end{equation}
+with divergence and Laplacian taken with respect to the Riemannian volume form, not the
+coordinate one. Equation~\eqref{eq:fokker} is the rigorous bridge from micro-level freedom to
+macro-level structure that ensemble arguments require: individual trajectories in
+\eqref{eq:sde} may be as free as one likes, while the density obeys a deterministic
+partial differential equation.
+\end{correction}
+
+Table~\ref{tab:terms} fixes the substantive reading of each term together with the far more
+important question of how each is measured.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{The four terms.} The right-hand columns matter more than the middle one: a term
+that cannot be separately identified is a story, not a variable.}\label{tab:terms}
+\small
+\begin{tabular}{@{}p{0.13\textwidth}p{0.27\textwidth}p{0.26\textwidth}p{0.26\textwidth}@{}}
+\toprule
+\textbf{Term} & \textbf{Substantive reading} & \textbf{How measured} &
+\textbf{Identifiability}\\
+\midrule
+$-\gradg V$ & internal structure: habit, formation, biology, settled values &
+gradient (curl-free) part of the estimated total drift &
+identified only up to the Hodge split; $V$ exists \emph{only} for this part\\
+$b(x,t)$ & environment: incentives, algorithmic exposure, prices, social pressure &
+divergence-free part of the drift; exposure panels &
+confounded with $u$ without intervention data\\
+$u(x,t)$ & agency: deliberate effort, policy, refusal &
+response to exogenous variation &
+\textbf{not identified} from observation alone --- requires intervention or repeated units\\
+$\sigma(x)$ & shocks: crises, illness, chance encounters, volatility &
+realised quadratic variation at high sampling frequency &
+identified, and the easiest of the four\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Correction: ``willpower must exceed the pull'' is false as stated}\label{sec:force}
+
+The intuitive condition for moving against the environment --- $\|u\| > \|b\|$ --- is neither
+necessary nor sufficient, and the reason is not pedantic.
+
+\begin{proposition}\label{prop:direction}
+Let $f$ be any smooth functional of state (a measure of the good being sought). Along
+\eqref{eq:sde}, It\^o's formula gives
+\begin{equation}\label{eq:ito}
+\frac{d}{dt}\,\E\!\left[f(X_t)\right]
+\;=\;\E\Big[\big\langle -\gradg V + b + u,\;\gradg f\big\rangle_g
+\;+\;\tfrac12\sigma^2\Lap f\Big].
+\end{equation}
+Hence progress in $f$ depends on \emph{inner products}, not norms: a control $u$ orthogonal to
+$\gradg f$ contributes nothing however large its magnitude, while an arbitrarily small $u$
+aligned with $\gradg f$ contributes. Moreover the noise term $\tfrac12\sigma^2\Lap f$ enters
+with a sign set by the convexity of $f$, so volatility is not neutral --- it systematically
+helps or hurts depending on the local geometry, independently of anyone's effort.
+\end{proposition}
+
+Two consequences worth stating plainly. First, the correct condition is directional:
+$\langle u,\gradg f\rangle_g$ must dominate the opposing component of the ambient drift, and all
+inner products and norms must be taken in $g$, not in whatever coordinates the data happen to
+arrive in. Second, effort misaligned with the geometry is not partially effective; it is
+\emph{ineffective}, which is a sharper and more useful claim than any statement about
+insufficient willpower.
+
+\section{The real upgrade: escape rates, not force balance}\label{sec:escape}
+
+With noise present, deterministic force-balance is the wrong frame entirely. A trajectory need
+not overpower the drift to leave a basin; it needs only to wait, and the waiting time is
+governed by large-deviations theory. For \eqref{eq:sde} with dominant gradient part and small
+noise, the expected exit time from a basin over a barrier of height $\Delta V$ obeys Kramers'
+law~\cite{kramers1940,freidlin2012}
+\begin{equation}\label{eq:kramers}
+\E[\tau_{\text{exit}}] \;\asymp\; C\,\exp\!\left(\frac{2\Delta V}{\sigma^{2}}\right).
+\end{equation}
+
+Three consequences follow, and all three are testable.
+
+\textbf{(a) Small persistent effort beats heroic bursts --- exponentially.} A control that
+lowers the effective barrier by a modest $\varepsilon$ multiplies expected escape time by
+$\exp(-2\varepsilon/\sigma^2)$; sustained small modifications of the barrier therefore dominate
+large transient forces, which change $\Delta V$ not at all. This reframes ``resisting the
+drift'' as barrier engineering rather than force matching, and it is a genuine prediction: in
+panel data, persistent low-intensity interventions should outperform equal-cost concentrated
+ones, in exit rates rather than in instantaneous response.
+
+\textbf{(b) Volatility dissolves \emph{every} basin, not only bad ones.} $\sigma$ appears in
+\eqref{eq:kramers} as an inverse temperature. Raising it --- precarity, informational churn,
+institutional instability --- shortens residence in all attractors simultaneously, including
+benign ones. Instability is thus not neutral between good and bad states: it corrodes
+commitment as such. This is a mechanism, not a lament, and it predicts that measured volatility
+should degrade the persistence of stable arrangements independently of their content.
+
+\textbf{(c) Attractors are defined by exit times, not by depth.} Two basins with equal depth but
+different curvature at the saddle have different escape rates. Empirical classification of
+states as ``sticky'' must therefore be done by measured residence times, not by any static index.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small]
+% ================= Panel (a): landscape, four terms, escape =================
+\begin{scope}
+  \draw[-{Stealth[length=2mm]}] (-0.2,-0.35) -- (-0.2,2.55)
+    node[above, font=\footnotesize] {$V$};
+  \draw[-{Stealth[length=2mm]}] (-0.2,-0.35) -- (6.1,-0.35)
+    node[right, font=\footnotesize] {$M$};
+  % potential: barrier top at x=4.488, height 1.502 (verified)
+  \draw[very thick, black!70]
+    plot[domain=0.2:5.7, samples=160, smooth]
+    (\x, {0.673*(0.5*(\x-1.5)*(\x-1.5) - 0.028*(\x-1.5)*(\x-1.5)*(\x-1.5)*(\x-1.5))});
+  % well bottom + state
+  \fill[blue!60!black] (1.5,0) circle (2.3pt);
+  \node[font=\footnotesize, below=1.2mm, blue!55!black] at (1.5,0) {$X_t$};
+  % barrier height, drawn exactly to the verified apex
+  \draw[densely dotted, black!45] (1.5,0) -- (4.488,0);
+  \draw[<->, black!60] (4.488,0.02) -- (4.488,1.49)
+    node[midway, right=0.6mm, font=\scriptsize] {$\Delta V$};
+  % escape over the barrier
+  \draw[-{Stealth[length=2.2mm]}, thick, blue!60!black]
+    (3.55,1.95) to[bend left=16] (5.55,1.35);
+  \node[font=\scriptsize, blue!55!black, above] at (4.35,2.05)
+    {$\E[\tau]\asymp e^{2\Delta V/\sigma^{2}}$};
+  % legend of the four terms (kept off the curve on purpose)
+  \begin{scope}[shift={(0.15,2.35)}]
+    \draw[-{Stealth[length=1.6mm]}, thick, black!65] (0,0) -- (0.42,0);
+      \node[right=0.6mm, font=\scriptsize, black!65] at (0.42,0) {$-\gradg V$ internal};
+    \draw[-{Stealth[length=1.6mm]}, thick, orange!85!black] (0,-0.34) -- (0.42,-0.34);
+      \node[right=0.6mm, font=\scriptsize, orange!75!black] at (0.42,-0.34)
+      {$b$ environment};
+    \draw[-{Stealth[length=1.6mm]}, thick, green!45!black] (0,-0.68) -- (0.42,-0.68);
+      \node[right=0.6mm, font=\scriptsize, green!40!black] at (0.42,-0.68) {$u$ agency};
+    \draw[thick, red!60!black, decorate,
+      decoration={snake, amplitude=0.55mm, segment length=2.1mm}] (0,-1.02) -- (0.42,-1.02);
+      \node[right=0.6mm, font=\scriptsize, red!55!black] at (0.42,-1.02)
+      {$\sigma\,dW$ shocks};
+  \end{scope}
+  \node[font=\footnotesize\bfseries] at (2.95,-1.0) {(a) four terms, one barrier};
+\end{scope}
+% ================= Panel (b): relaxation after a shock =================
+\begin{scope}[xshift=9.0cm]
+  \draw[-{Stealth[length=2mm]}] (-0.2,-0.35) -- (-0.2,2.55)
+    node[above, font=\footnotesize] {deviation};
+  \draw[-{Stealth[length=2mm]}] (-0.2,-0.35) -- (6.1,-0.35)
+    node[right, font=\footnotesize] {$t$};
+  \draw[densely dashed, black!40] (-0.2,0) -- (5.9,0);
+  \draw[densely dotted, black!50] (0.7,-0.35) -- (0.7,2.15);
+  \node[font=\scriptsize, above] at (0.7,2.15) {shock};
+  % slow recovery (low curvature)
+  \draw[very thick, red!62!black]
+    plot[domain=0.7:5.8, samples=110, smooth] (\x, {1.9*exp(-0.36*(\x-0.7))});
+  % fast recovery (high curvature)
+  \draw[very thick, green!45!black]
+    plot[domain=0.7:5.8, samples=110, smooth] (\x, {1.9*exp(-1.45*(\x-0.7))});
+  \node[font=\scriptsize, red!58!black, align=left] at (3.75,1.42)
+    {low $\kappa$:\\ critical slowing};
+  \node[font=\scriptsize, green!40!black, align=left] at (3.15,0.42)
+    {high $\kappa$: rate $\ge\kappa$};
+  \node[font=\footnotesize\bfseries] at (2.85,-1.0) {(b) curvature bounds the rate};
+\end{scope}
+\end{tikzpicture}
+\caption{\textbf{The extension in one picture.} (a) The four terms of \eqref{eq:sde} acting at a
+state inside a basin: internal potential, environmental drift, agency, and shocks. Departure is
+governed not by which arrow is longest but by the barrier $\Delta V$ relative to the noise
+scale, through Kramers' law \eqref{eq:kramers} --- so a small persistent change in the barrier
+has exponential leverage, and rising $\sigma$ empties every basin alike. (b) The result of
+\S\ref{sec:unify}: a curvature lower bound $\kappa$ forces a spectral gap, hence exponential
+return to equilibrium at a rate bounded below by $\kappa$. Low curvature therefore shows up
+directly as slowed recovery --- which is the standard early-warning signature of an approaching
+transition. Curvature, escape time and critical slowing are one phenomenon measured three
+ways.}\label{fig:ext}
+\end{figure}
+
+\section{The identification problem the decomposition creates}\label{sec:ident}
+
+Splitting one observable into four unobservables is not free. From trajectory data alone, only
+the \emph{total} drift is identified; the four-way decomposition requires additional structure,
+and saying so is the difference between a model and a vocabulary.
+
+\textbf{Hodge splits $V$ from $b$.} The estimated total drift decomposes into a
+gradient (curl-free) component and a divergence-free component. Only the former admits a
+potential; the latter does not, by construction. So $V$ is identified exactly as far as the
+gradient part extends, and no further.
+
+\textbf{Circulation is a measurable non-existence proof.} If the drift were purely gradient, the
+stationary density of \eqref{eq:sde} would be the Gibbs form $p_\infty \propto
+\exp(-2V/\sigma^2)$ and the process would satisfy detailed balance --- no persistent currents.
+Non-gradient drift breaks reversibility and produces steady-state probability
+\emph{cycles}~\cite{qian2001}. This is directly measurable, and it is the sharpest empirical
+test in this note: \textbf{nonzero circulation in state space demonstrates that no potential
+--- no scalar landscape, no utility function --- can represent the dynamics}. A claim of that
+form is usually argued philosophically; here it is an estimate with a standard error.
+
+\textbf{Agency is not identified by observation.} $u$ and $b$ enter \eqref{eq:sde} additively and
+are therefore confounded without exogenous variation. Separating deliberate effort from
+environmental pull requires intervention data, natural experiments, or repeated observation of
+the same unit under differing exposure. This is an identification failure, not a metaphysical
+puzzle, and it has the usual remedy.
+
+\textbf{$\sigma$ is the easy one}, recoverable from realised quadratic variation as sampling
+frequency rises.
+
+\section{The unification: curvature bounds the relaxation rate}\label{sec:unify}
+
+The parent paper offered three constructions --- a derived metric, a computable curvature, and
+ensemble measurement --- which read as three separate tools. They are not separate, and the link
+is a theorem in each setting.
+
+\textbf{Continuous.} For the diffusion \eqref{eq:sde} in the gradient case, the
+Bakry--\'Emery curvature-dimension condition $\mathrm{Ric} + \nabla^2_g V \ge K > 0$ implies a
+spectral gap bounded below by $K$, hence exponential convergence to equilibrium at a rate
+controlled by $K$, together with logarithmic Sobolev and concentration
+inequalities~\cite{bakry1985,bakryGL2014}.
+
+\textbf{Discrete.} On graphs the corresponding statement is proved in the same paper that
+defines the curvature used in the parent work: a positive lower bound $\kappa$ on
+Ollivier--Ricci curvature yields $W_1$-contraction of the random walk at rate $\kappa$, a
+spectral gap bounded below by $\kappa$, exponential mixing, and Gaussian-type
+concentration~\cite{ollivier2009}.
+
+\textbf{Population.} And the population equation \eqref{eq:fokker} is itself a geometric object:
+in the gradient case it is the gradient flow of the free energy
+$\mathcal{F}(p)=\int V p + \tfrac{\sigma^2}{2}\int p\log p$ with respect to the $2$-Wasserstein
+metric, which is the Jordan--Kinderlehrer--Otto theorem~\cite{jko1998,otto2001}. The
+gradient-flow option the parent paper listed as a third alternative therefore reappears, not as
+an alternative but as what the diffusion \emph{is} at the level of densities --- and in the same
+family of Wasserstein metrics already used to compute curvature.
+
+The payoff is a single chain: \emph{curvature bounds the spectral gap; the spectral gap sets the
+relaxation rate; slowed relaxation is the established early-warning signal of an approaching
+transition}~\cite{scheffer2009}. Three items that appeared in separate sections of the parent
+work --- graph curvature, escape and residence times, critical slowing down --- are one
+phenomenon observed through three instruments (Figure~\ref{fig:ext}b). This yields a prediction
+sharper than any in the parent paper, because it relates two \emph{independently measured}
+quantities with an inequality rather than a correlation.
+
+\begin{prediction}[Curvature predicts recovery]\label{pred:6}
+In a panel of networks or communities subjected to identifiable exogenous shocks, the measured
+rate of return to pre-shock configuration is bounded below by the pre-shock curvature statistic,
+and systems in the low-curvature tail exhibit the standard slowing signature before observed
+transitions. \emph{Falsifiers}: recovery rates uncorrelated with curvature; recovery
+systematically \emph{faster} in low-curvature systems; or observed rates violating the
+$\kappa$ bound after accounting for estimation error, which would indict the graph construction
+rather than the theorem.
+\end{prediction}
+
+\section{Two cautions, and one that carries over}\label{sec:caution}
+
+\textbf{(1) Control without cost is vacuous.} If $u$ is unconstrained, \eqref{eq:sde} reaches
+anything and predicts nothing. The model becomes substantive only with a budget --- a cost
+$\int\!\|u\|_g^2\,dt$, yielding a stochastic optimal control problem and a
+Hamilton--Jacobi--Bellman equation~\cite{fleming2006} --- or a bounded admissible set. Note the
+structural fit with the architecture this work comes from: a hard ``do not do wrong'' floor is
+precisely a \emph{state constraint}, a region the trajectory may not enter, which makes the
+object a constrained stochastic control problem whose discrete analogue is the constrained
+Markov decision process~\cite{altman1999}. The floor is not an add-on to the dynamics; it is a
+standard and well-studied feature of them.
+
+\textbf{(2) The free-energy bridge is formal, not normative --- and must be labelled so.}
+Equation \eqref{eq:fokker} and its variational reading do resemble the machinery of active
+inference and the free-energy principle~\cite{friston2010}, and the resemblance is worth
+citing as a point of contact with a substantial literature. Two cautions must accompany it.
+The framework is contested on grounds of falsifiability and formulation, so an argument that
+leans on it inherits those disputes. More importantly, its expected-free-energy objective is a
+\emph{scalar quantity being minimised} --- which is exactly the architecture the parent series
+exists to refuse. Borrow the dynamics; do not adopt the objective. Claiming alignment with
+active inference as a normative framework would hand a critic an internal contradiction free of
+charge.
+
+\textbf{(3) The diagnostic-only clause carries over unchanged.} None of $V$, $b$, $u$, $\sigma$,
+$\kappa$, or any functional of them may be used as an optimisation target, by a platform, a
+ministry, or a model. The reason is unchanged: the cheapest way to improve such a measure is to
+engineer the quantity it counts rather than the condition it was built to detect. These are
+diagnostics. Reporting stays aggregate-only, and code stays public.
+
+\section{One paragraph for referees}\label{sec:rebuttal}
+
+\begin{quote}\small
+The triple $(M,g,b)$ specifies kinematics only. Full dynamics is the controlled diffusion
+\eqref{eq:sde} on $(M,g)$, with an internal potential, an environmental drift carrying stimuli
+and incentives, a control field carrying agency and policy, and a noise term carrying shocks;
+its generator is \eqref{eq:gen} and the corresponding population equation is the manifold
+Fokker--Planck equation \eqref{eq:fokker}, which supplies the bridge from individual freedom to
+aggregate regularity. We note three technical points explicitly. Progress against the drift is
+governed by inner products with $\gradg f$, not by norm comparison, so misaligned effort is
+ineffective rather than partially effective (Proposition~\ref{prop:direction}). With noise
+present the governing quantity is not force balance but exit time, which is exponential in the
+barrier-to-noise ratio by Kramers' law, so small persistent barrier modifications dominate large
+transient forces and rising volatility destabilises every attractor alike. And the four-way
+decomposition is only partially identified: the Hodge split separates potential from
+non-gradient drift, measured circulation in state space constitutes direct evidence that no
+scalar potential represents the dynamics, $\sigma$ is recoverable from quadratic variation, but
+agency is not identified from observational data without exogenous variation. Finally,
+curvature is not an independent descriptive layer: lower bounds on Ricci curvature force
+spectral gaps in both the continuous and the graph setting, hence bound relaxation rates, so
+curvature, residence times, and critical slowing down are one phenomenon measured three ways
+(Prediction~\ref{pred:6}).
+\end{quote}
+
+\begin{multicols}{2}\raggedright
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1.5pt}
+
+\bibitem{msg} Kovnatsky, A. (2026). Measurable Social Geometry: Three Constructions, One Worked
+Counterexample, and Five Falsifiable Predictions. Zenodo preprint, v0.1.
+
+\bibitem{hsu2002} Hsu, E. P. (2002). \emph{Stochastic Analysis on Manifolds}. Providence:
+American Mathematical Society.
+
+\bibitem{kramers1940} Kramers, H. A. (1940). Brownian motion in a field of force and the
+diffusion model of chemical reactions. \emph{Physica}, 7(4):284--304.
+
+\bibitem{freidlin2012} Freidlin, M. I. and Wentzell, A. D. (2012). \emph{Random Perturbations of
+Dynamical Systems}, 3rd ed. Berlin: Springer.
+
+\bibitem{qian2001} Qian, H. (2001). Mesoscopic nonequilibrium thermodynamics of single
+macromolecules and dynamic entropy-energy compensation. \emph{Physical Review E},
+65(1):016102.
+
+\bibitem{bakry1985} Bakry, D. and \'Emery, M. (1985). Diffusions hypercontractives. In
+\emph{S\'eminaire de Probabilit\'es XIX}, pp. 177--206. Berlin: Springer.
+
+\bibitem{bakryGL2014} Bakry, D., Gentil, I., and Ledoux, M. (2014). \emph{Analysis and Geometry
+of Markov Diffusion Operators}. Cham: Springer.
+
+\bibitem{ollivier2009} Ollivier, Y. (2009). Ricci curvature of Markov chains on metric spaces.
+\emph{Journal of Functional Analysis}, 256(3):810--864.
+
+\bibitem{jko1998} Jordan, R., Kinderlehrer, D., and Otto, F. (1998). The variational
+formulation of the Fokker--Planck equation. \emph{SIAM Journal on Mathematical Analysis},
+29(1):1--17.
+
+\bibitem{otto2001} Otto, F. (2001). The geometry of dissipative evolution equations: the porous
+medium equation. \emph{Communications in Partial Differential Equations}, 26(1--2):101--174.
+
+\bibitem{scheffer2009} Scheffer, M. et al. (2009). Early-warning signals for critical
+transitions. \emph{Nature}, 461:53--59.
+
+\bibitem{fleming2006} Fleming, W. H. and Soner, H. M. (2006). \emph{Controlled Markov Processes
+and Viscosity Solutions}, 2nd ed. New York: Springer.
+
+\bibitem{altman1999} Altman, E. (1999). \emph{Constrained Markov Decision Processes}. Boca
+Raton: Chapman \& Hall/CRC.
+
+\bibitem{friston2010} Friston, K. (2010). The free-energy principle: a unified brain theory?
+\emph{Nature Reviews Neuroscience}, 11(2):127--138.
+
+\end{thebibliography}
+\end{multicols}
+
+\vspace{2mm}
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\centering\small
+\emph{Licensed under SVE Meta-License v4.0 (Share-Alike, Attribution Required). Soli Deo
+Gloria.}}}
+\end{center}
+
+\end{document}
