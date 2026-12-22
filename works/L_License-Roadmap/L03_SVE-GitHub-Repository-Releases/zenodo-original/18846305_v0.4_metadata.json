@@ -1,0 +1,82 @@
+{
+  "created": "2026-03-03T08:49:39.751068+00:00",
+  "modified": "2026-03-03T08:49:41.076509+00:00",
+  "id": 18846305,
+  "conceptrecid": "18107019",
+  "doi": "10.5281/zenodo.18846305",
+  "conceptdoi": "10.5281/zenodo.18107019",
+  "doi_url": "https://doi.org/10.5281/zenodo.18846305",
+  "metadata": {
+    "title": "skovnats/SVE-Systemic-Verification-Engineering: v0.4",
+    "doi": "10.5281/zenodo.18846305",
+    "publication_date": "2026-03-03",
+    "description": "<p>Release Phase 1: Anomaly Detection and 444-Day Audit &amp; SKIG analysis &amp; IBOX init &amp; +</p>\n<p><strong>Full Changelog</strong>: https://github.com/skovnats/SVE-Systemic-Verification-Engineering/compare/staging...v0.4</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Artiom Kovnatsky",
+        "affiliation": null
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/tree/v0.4",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "version": "v0.4",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering"
+    },
+    "license": "cc-by-4.0",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "software",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.18846305",
+      "recid": 18846305
+    }
+  },
+  "title": "skovnats/SVE-Systemic-Verification-Engineering: v0.4",
+  "links": {
+    "self": "https://zenodo.org/api/records/18846305",
+    "html": "https://zenodo.org/records/18846305",
+    "doi": "https://doi.org/10.5281/zenodo.18846305",
+    "parent_doi": "https://doi.org/10.5281/zenodo.18107019",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18846305.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18107019.svg",
+    "files": "https://zenodo.org/api/records/18846305/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/18846305",
+    "latest_draft_html": "https://zenodo.org/deposit/18846305",
+    "publish": "https://zenodo.org/api/deposit/depositions/18846305/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/18846305/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/18846305/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/18846305/actions/newversion",
+    "record": "https://zenodo.org/api/records/18846305",
+    "record_html": "https://zenodo.org/record/18846305",
+    "latest": "https://zenodo.org/api/records/18846305/versions/latest",
+    "latest_html": "https://zenodo.org/records/18846305/latest"
+  },
+  "record_id": 18846305,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "e84163f0-8b4a-4216-9376-a7fa5153fcaa",
+      "filename": "skovnats/SVE-Systemic-Verification-Engineering-v0.4.zip",
+      "filesize": 637107315,
+      "checksum": "6fd82c7abdba6f50046a5f8c847d30de",
+      "links": {
+        "self": "https://zenodo.org/api/records/18846305/files/e84163f0-8b4a-4216-9376-a7fa5153fcaa",
+        "download": "https://zenodo.org/api/records/18846305/draft/files/skovnats/SVE-Systemic-Verification-Engineering-v0.4.zip/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
