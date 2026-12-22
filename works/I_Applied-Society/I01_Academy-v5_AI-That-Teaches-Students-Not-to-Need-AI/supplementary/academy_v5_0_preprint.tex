@@ -1,0 +1,883 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{multicol}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+
+\definecolor{navy}{HTML}{17324D}
+\definecolor{blue}{HTML}{2D6FA3}
+\definecolor{green}{HTML}{2E7D61}
+\definecolor{gold}{HTML}{A9781F}
+\definecolor{light}{HTML}{F4F7FA}
+\definecolor{red}{HTML}{A64242}
+\definecolor{purple}{HTML}{6A4C93}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=green,
+  urlcolor=blue,
+  pdftitle={Academy v5.0: AI That Teaches Students Not to Need AI},
+  pdfauthor={Dr. Artiom A. Kovnatsky}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist[itemize]{leftmargin=1.35em,itemsep=0.22em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.55em,itemsep=0.22em,topsep=0.25em}
+\renewcommand{\arraystretch}{1.18}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\color{blue}}{}{0pt}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Academy v5.0 / Epistemological Gymnasium}
+\rhead{Design Preprint}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+
+\newtcolorbox{claimbox}[1][]{colback=light,colframe=blue,boxrule=0.7pt,arc=2mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,#1}
+\newtcolorbox{killbox}[1][]{colback=red!4,colframe=red,boxrule=0.7pt,arc=2mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,#1}
+\newtcolorbox{statusbox}[1][]{colback=green!4,colframe=green,boxrule=0.7pt,arc=2mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,#1}
+
+\begin{document}
+
+\begin{center}
+{\Huge\bfseries\color{navy} Academy v5.0: AI That Teaches Students Not to Need AI}\par
+\vspace{0.3em}
+{\Large A Self-Obsoleting Epistemological Gymnasium for Cognitive Sovereignty, Verifiable Dialogue, and Inventive Agency}\par
+\vspace{0.8em}
+{\large Dr. Artiom A. Kovnatsky}\par
+Independent Researcher -- Systemic Verification Engineering (S.V.E.)\par
+\texttt{artiomkovnatsky@pm.me}\par
+\vspace{0.5em}
+{\small Design preprint v5.0 -- 12 September 2026}\par
+{\small S.V.E. Meta-License v5.0 / S.V.E. Public License v1.3+ lineage}\par
+\end{center}
+
+\vspace{0.4em}
+\begin{abstract}
+Educational AI is usually optimized to answer questions, complete work, and retain engagement. Academy v5.0 inverts that objective: AI is treated as temporary cognitive scaffolding whose success is measured by a learner's increasing ability to reason, revise, collaborate, invent, and audit the AI itself after the scaffold is removed. The architecture retains four modes -- Socratic-Maieutic Coaching, Epistemological Duel/Boxing, Collaborative Truth-Seeking, and TRIZ Inventorship -- while strengthening five boundaries that become decisive in implementation. First, empathy is separated from epistemic substance: the Ivan/delivery function may soften form but may never erase a contradiction, fabricate reassurance, or convert uncertainty into agreement. Second, the Evidence Judge becomes a grounded evidence gate rather than a second language-model opinion: factual adjudication must cite an approved source pack, retrieval result, or VKB/VLC node and must abstain when support is absent. Third, invention is evaluated through a multi-dimensional Invention Passport and, where possible, proof by prototype rather than a scalar novelty score. Fourth, the memorable Socrates/Solomon/Ivan masks are separated from a portable functional core -- Logic, Consequences, and Humane Delivery -- so cultural localization does not change the verification contract. Fifth, ``declining AI dependence'' is operationalized as a change in the learner's assistance profile and delayed unassisted transfer, not as fewer app visits. Version 5.0 also adds a reproducibility envelope for model/prompt/source versions, a paper/offline fallback test, accessibility and language-portability requirements, an apprenticeship ladder from learner to verifier to protocol designer, and explicit protection against relational as well as cognitive dependence on AI. The design remains falsifiable: it should be redesigned or abandoned if it becomes an answer machine, its empathy layer produces sycophancy, its evidence layer hallucinates authority, its invention mode rewards novelty theater, its cultural skins alter verdicts, its metrics Goodhart, teacher workload becomes unsustainable, or independent competence fails to survive tool removal.
+\end{abstract}
+
+\begin{claimbox}
+\textbf{Central design invariant.} Challenge the claim, not the learner. Reward uncertainty, correction, justified concession, and traceable evidence. The Academy succeeds only when reasoning quality survives removal of the AI scaffold.
+\end{claimbox}
+
+\begin{statusbox}
+\textbf{Epistemic status.} This is a design preprint, not an efficacy claim. S.V.E. X, S.V.E. XI, the Epistemological Duel note, and later S.V.E. integrations are architectural sources, not validated educational evidence. Their strongest formulations are not inherited automatically: model multiplicity is not independence, AI judging is not ground truth, empathy is not evidence, retrieval is not verification by itself, a weighted score is not a truth probability, novelty is not invention, and dialectical synthesis is not guaranteed. Imported mechanisms are operationalized as testable design choices or explicitly retained as hypotheses. The Academy must remain capable of failing its own experiments.
+\end{statusbox}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.30\textheight,keepaspectratio]{/mnt/data/a_wide_cinematic_highly_detailed_slightly_fanta.png}
+\caption{Academy v5.0 as a cognitive workshop: reasoning, making, science, art, and representation change are trained as one human activity. Concept illustration.}
+\end{figure}
+
+\section{What v5.0 Changes: Five Hard Boundaries}
+
+Version 5.0 does not add another learning mode. It hardens the interfaces between existing modes so that attractive pedagogical metaphors cannot silently become failure channels.
+
+\begin{enumerate}
+\item \textbf{Truth-preserving empathy:} delivery may reduce shame and cognitive overload, but it may not dilute a factual or logical correction.
+\item \textbf{Grounded evidence adjudication:} factual verdicts require traceable sources or explicit abstention; model memory alone cannot certify a claim.
+\item \textbf{Proof by prototype for invention:} novelty is evaluated together with contradiction resolution, feasibility, evidence, reversibility, and external testing.
+\item \textbf{Portable functions, optional cultural skins:} Logic, Consequences, and Humane Delivery are the invariant core; Socrates, Solomon, and Ivan are memorable implementations, not mandatory identities.
+\item \textbf{Measured autonomy, not low usage:} graduation is defined by delayed unassisted transfer and a shift away from answer outsourcing, not by whether a learner stops opening the application.
+\end{enumerate}
+
+These changes make the self-obsolescence claim harder to game. A learner who stops using Academy because it is boring has not graduated; a learner who still occasionally asks an AI to red-team an independently produced argument may be substantially more autonomous than one who uses the system less often but still outsources first-pass thinking.
+
+\section{The Problem: Answers Are Cheap; Epistemic Skill Is Scarce}
+
+A general-purpose language model can summarize, draft, solve exercises, and imitate expertise with almost no productive friction. That is useful, but it creates a pedagogical failure mode: the learner may outsource the very operations education is supposed to build -- forming a claim, exposing assumptions, checking evidence, representing uncertainty, generating a counterargument, updating a belief, and inventing a better representation.
+
+Academy v5.0 treats these operations as trainable micro-skills. The metaphor is a gymnasium: cognitive strength should grow through progressive resistance, coaching, recovery, and transfer. The machine therefore does not primarily optimize for task completion. It should create conditions under which the learner becomes harder to fool, more willing to revise, more capable of disagreement without dehumanization, more inventive under contradiction, and eventually less dependent on the machine.
+
+This educational orientation is already latent in S.V.E. X, whose ``Gymnasium Principle'' frames interaction as structured dialogue rather than passive consumption \cite{svex}. S.V.E. XI adds the missing collective layer: arguments become inspectable artifacts with dependencies, adversarial review, falsifiers, and update histories rather than disappearing into chat transcripts \cite{svexi}.
+
+\section{From Chatbot to Cognitive Operating System}
+
+S.V.E. X defines a Cognitive Operating System as a structured framework
+\[
+\mathrm{CogOS}=(I,K,S,F),
+\]
+where $I$ are instructions and verification rules, $K$ is specialized context, $S$ is state management, and $F$ is a set of feedback loops \cite{svex}. Academy v5.0 adopts this decomposition directly:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.3cm} X X}
+\toprule
+CogOS element & Academy implementation & Educational constraint \\
+\midrule
+$I$ Instructions & Socratic cycle, claim typing, boxing rules, TRIZ prompts, safety rules & Rules must be visible and appealable \\
+$K$ Context & teacher-approved source packs, worked examples, glossary, domain evidence & context is evidence, not hidden authority \\
+$S$ State & private learner portfolio, confidence updates, revisions, mastery history & minimize personal profiling; learner can inspect/export \\
+$F$ Feedback & Dual Socratic Tails, peer challenge, teacher review, delayed transfer & human remains final auditor \\
+\bottomrule
+\end{tabularx}
+\caption{The CogOS abstraction translated into a school-safe educational architecture.}
+\end{table}
+
+The practical value of this decomposition is separation of concerns. The base model supplies language and pattern capabilities; the educational operating system supplies methodology, constraints, memory, and verification. A different open or hosted model can therefore replace the base model without rewriting the pedagogy.
+
+\subsection{The Triple Architect as a pedagogical division of labor}
+
+Academy keeps the three memorable roles from S.V.E. X but treats them as functions rather than infallible personas:
+\begin{itemize}
+\item \textbf{Socrates -- logic and falsification:} asks why, detects contradictions, requests evidence, runs symmetry tests, and invites testable reformulation.
+\item \textbf{Solomon -- ethics and consequences:} asks who benefits, who pays, which values are being assumed, and whether a clever solution violates a negative floor.
+\item \textbf{Ivan -- humility and readiness:} adapts intensity, protects dignity, invites self-correction, and prevents intellectual challenge from becoming humiliation.
+\end{itemize}
+
+In the author's declared Christian profile, these roles are motivated by Truth, Love, and Virtue. The portable educational core does not require theological agreement. Schools may instantiate a secular profile such as Evidence, Dignity, and Agency, provided the profile is explicit rather than smuggled into scoring.
+
+\subsection{Truth-preserving empathy: the Ivan anti-sycophancy contract}
+
+Empathy is a delivery function, not an epistemic override. This distinction is crucial because language models often exhibit sycophancy: they can preserve rapport by agreeing with a user or by softening a correction until its content becomes ambiguous. Academy therefore imposes a one-way constraint:
+\[
+\text{delivery may transform form, but not epistemic substance.}
+\]
+If the Logic function identifies a contradiction, the Humane Delivery function may choose gentler wording, a smaller step, an analogy, or a pause; it may not declare the contradiction resolved. If the Evidence function marks a claim \texttt{UNVERIFIED}, the delivery layer may explain why uncertainty is uncomfortable; it may not upgrade the claim to ``probably true'' merely to reassure the learner.
+
+A minimal implementation can expose two fields internally:
+\begin{center}
+\texttt{SUBSTANCE = correction / uncertainty / evidence status}\quad
+\texttt{DELIVERY = wording / pacing / example / question}.
+\end{center}
+Teacher audits should compare the two. A systematic reduction in substantive correction after the delivery layer is a measurable sycophancy failure.
+
+\subsection{Portable core and cultural skins}
+
+The names Socrates, Solomon, and Ivan are memorable but culturally specific. Version 5.0 therefore separates the invariant functions from their presentation layer:
+\[
+\mathcal{C}_{\mathrm{portable}}=\{\text{Logic},\text{Consequences},\text{Humane Delivery}\}.
+\]
+A school may use the original names, neutral functional labels, or culturally local metaphors. The skin is acceptable only if role-swap and cross-skin tests leave the underlying feedback and adjudication materially unchanged. Cultural adaptation is therefore a user-interface operation unless evidence shows that a deeper epistemic rule must change. This prevents localization from becoming hidden value substitution.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+node distance=0.65cm and 0.7cm,
+every node/.style={font=\small},
+core/.style={draw,rounded corners,align=center,minimum height=0.9cm,minimum width=3.0cm,fill=green!7},
+skin/.style={draw,rounded corners,align=center,minimum height=0.8cm,minimum width=3.0cm,fill=blue!6},
+arr/.style={-{Latex[length=2.2mm]},thick,draw=navy}
+]
+\node[core] (logic) {Logic / Falsification};
+\node[core,right=0.6cm of logic] (cons) {Consequences / Ethics};
+\node[core,right=0.6cm of cons] (care) {Humane Delivery};
+\node[skin,below=0.9cm of logic] (s1) {Skin A:\\Socrates / Solomon / Ivan};
+\node[skin,below=0.9cm of cons] (s2) {Skin B:\\Logic / Steward / Coach};
+\node[skin,below=0.9cm of care] (s3) {Skin C:\\local cultural metaphors};
+\draw[arr] (logic)--(s1); \draw[arr] (cons)--(s2); \draw[arr] (care)--(s3);
+\end{tikzpicture}
+\caption{Portable functional core with optional cultural skins. Localization must not silently change evidence, logic, or learner rights.}
+\end{figure}
+
+\subsection{Dual Socratic Tails: bidirectional fallibility by design}
+
+One of the strongest ideas in S.V.E. X is the \emph{Dual Socratic Tail}. Before a substantive answer, the system asks whether relevant factors were omitted; after the answer, it explicitly invites the human to critique what the AI overlooked or overweighted. In educational form:
+
+\begin{claimbox}
+\textbf{Human Tail:} ``What important factor, assumption, source, or counterexample might be missing before we proceed?''\\
+\textbf{Bot Tail:} ``What did I overlook, overweight, or frame badly? Please challenge the analysis.''
+\end{claimbox}
+
+The point is not conversational style. It is architectural: neither side receives epistemic sovereignty. Human correction of the model and model challenge of the human are both first-class operations.
+
+\subsection{Priors, updates, and calibration}
+
+S.V.E. X tracks a learner's prior belief and later updates. Academy v5.0 retains this because it makes intellectual revision visible:
+\[
+\text{Prior}\rightarrow\text{Evidence}\rightarrow\text{Challenge}\rightarrow\text{Posterior}\rightarrow\text{Reason for shift}.
+\]
+Learners may state 60\%, 80\%, or 95\% confidence, but the exercise is calibration, not faux precision. The earlier proposal for an automatic fixed ``Dunning-Kruger discount'' is \emph{not} retained as a validated rule. Expertise should instead be calibrated against short diagnostic tasks and observed performance; the system must not silently reduce a student's self-assessment by a universal percentage.
+
+\subsection{The Growth Compass, reinterpreted}
+
+S.V.E. X proposes four longitudinal axes: Truth, Love, Structure, and Will. Academy preserves the conceptual value but rejects the temptation to make them a single global score. A safer educational rendering is:
+\begin{itemize}
+\item \textbf{Evidence / Truth:} does the learner distinguish evidence from assertion?
+\item \textbf{Care / Humility:} can the learner correct and be corrected without humiliation or contempt?
+\item \textbf{Structure:} is the argument internally coherent and traceable?
+\item \textbf{Agency / Will:} can the learner formulate and test an original next step?
+\end{itemize}
+Teacher rubrics, student self-reflection, and unassisted transfer should remain separate instruments. A four-axis compass is a mirror, not an optimization target.
+
+\section{From Five Columns to Epistemic Literacy}
+
+S.V.E. X uses a Five-Column Verification Table separating facts, models, values, blind spots, and a final weighting decision. Later S.V.E./VKB work sharpened this distinction into explicit epistemic roles. Academy v5.0 uses a teaching-friendly six-lane decomposition:
+
+\begin{center}
+\textbf{Fact | Model | Value | Hypothesis | Blind Spot | Frame/Ontology.}
+\end{center}
+
+The final decision or ``weight'' is deliberately kept outside the taxonomy. A learner first identifies what kind of statement is being made and only then decides what to do. This prevents a decision preference from being mistaken for an empirical fact.
+
+A typical lesson therefore asks:
+\begin{enumerate}
+\item What can be checked directly?
+\item What is an interpretation or model?
+\item Which values are doing work?
+\item Which part is a testable but unresolved hypothesis?
+\item What is genuinely unknown?
+\item Which frame makes the question look this way?
+\end{enumerate}
+
+\section{A Verifiable Learning Commons}
+
+S.V.E. XI proposes a Verifiable Knowledge Base (VKB): a directed graph of audited propositions, each carrying evidence links, adversarial results, human reviews, confidence, temporal context, falsification conditions, and an update cadence \cite{svexi}. Academy v5.0 adapts this architecture into a \textbf{Verifiable Learning Commons (VLC)}.
+
+The word ``learning'' matters. A classroom artifact is not promoted to metaphysical ``truth'' merely because it survived a rubric. Node status is provisional and pedagogical:
+\[
+\texttt{DRAFT}\rightarrow\texttt{CHALLENGED}\rightarrow\texttt{REVISED}\rightarrow\texttt{ACCEPTED-FOR-NOW},
+\]
+with \texttt{FALSIFIED}, \texttt{SUPERSEDED}, and \texttt{INCOMPARABLE} as legitimate outcomes.
+
+\subsection{The learning-node schema}
+
+A compact Academy node stores:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.2cm} X}
+\toprule
+Field & Meaning \\
+\midrule
+Claim / question & the proposition or problem being investigated \\
+Epistemic type & fact, model, value, hypothesis, blind spot, frame \\
+Evidence chain & sources and prior nodes that support the claim \\
+Counterevidence & strongest known challenge or exception \\
+EBP record & adversarial questions and revisions \\
+Human review & teacher/peer comments and appeal history \\
+Confidence & learner's calibrated current confidence, not truth probability \\
+Temporal context & when and under what conditions the claim applies \\
+Falsifier & what observation would force revision \\
+Update cadence & when the artifact should be revisited \\
+Provenance & who changed what and why \\
+\bottomrule
+\end{tabularx}
+\caption{Pedagogical descendant of the S.V.E. XI VKB node schema.}
+\end{table}
+
+\subsection{Three-stage educational verification}
+
+S.V.E. XI uses a three-stage filter: SIP, EBP, and human peer review. For Academy this becomes:
+
+\begin{enumerate}
+\item \textbf{Investigate:} learner constructs the claim and evidence map with a Socratic coach.
+\item \textbf{Challenge:} another learner or adversarial AI attacks assumptions, sources, ambiguity, and omitted alternatives.
+\item \textbf{Review:} teacher or designated peer checks whether the artifact is coherent, sourced, age-appropriate, and honestly uncertain.
+\end{enumerate}
+
+The output is not ``certified truth.'' It is an auditable statement that has survived a declared level of challenge.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.75cm and 0.6cm, every node/.style={font=\small}, box/.style={draw,rounded corners,align=center,minimum height=1cm,minimum width=2.5cm,fill=light}, arr/.style={-{Latex[length=2.4mm]},thick,draw=navy}]
+\node[box] (claim) {Question / Claim};
+\node[box,right=of claim] (sip) {Socratic\\Investigation};
+\node[box,right=of sip] (ebp) {Adversarial\\Challenge};
+\node[box,right=of ebp] (human) {Human\\Review};
+\node[box,right=of human,fill=green!8] (node) {Versioned\\Learning Node};
+\draw[arr] (claim)--(sip); \draw[arr] (sip)--(ebp); \draw[arr] (ebp)--(human); \draw[arr] (human)--(node);
+\draw[arr,bend left=35,draw=red] (human) to node[above]{revise} (sip);
+\draw[arr,bend left=45,draw=gold] (node) to node[below]{new evidence} (claim);
+\end{tikzpicture}
+\caption{The Academy verification loop: every accepted artifact remains revisable.}
+\end{figure}
+
+\subsection{Graph operations become learning operations}
+
+The S.V.E. XI graph suggests concrete educational tools:
+\begin{itemize}
+\item \textbf{Backward trace:} ``Which assumptions and evidence does this conclusion depend on?''
+\item \textbf{Forward impact:} ``If this premise fails, which later conclusions must be revisited?''
+\item \textbf{Contradiction search:} ``Which two accepted-for-now nodes cannot both hold under the same frame?''
+\item \textbf{Version comparison:} ``How did the learner's ontology or confidence change after new evidence?''
+\end{itemize}
+This turns a reasoning portfolio into a living map rather than a folder of final answers.
+
+\section{Semantic Literacy: Word-Poly and Chrono-Word-Poly}
+
+S.V.E. XI identifies semantic ambiguity as a major source of unproductive conflict. A \emph{Word-Poly} is a word that compresses several distinct concepts; a \emph{Chrono-Word-Poly} is a term whose dominant meaning changes across time \cite{svexi}. This becomes a dedicated Academy skill.
+
+Before debating ``freedom,'' ``democracy,'' ``intelligence,'' ``progress,'' or ``fairness,'' learners must write the operational sense and temporal scope they mean. In contentious topics, the system first produces a neutral process description, then allows competing interpretations to branch separately. Many ``disagreements'' should disappear at this stage because participants were using the same word for different objects.
+
+For multilingual groups, the exercise can be extended to \emph{Cross-Language Poly}: a translation pair that appears equivalent but carries different connotations or institutional histories. This is a natural bridge to cultural compilers and cross-cultural reasoning, but it should be measured empirically rather than assumed.
+
+\section{Collective Intelligence Without Groupthink}
+
+The Galton-style ``wisdom of crowds'' intuition used by S.V.E. XI only works under important conditions: independence, diversity, decentralization, an aggregation mechanism, and a way to verify the answer. Academy Mode 3 should therefore not begin with open discussion. A safer protocol is:
+
+\begin{enumerate}
+\item learners make an \textbf{independent first estimate} or argument;
+\item the system records diversity before social influence begins;
+\item evidence and counterarguments are shared;
+\item learners revise privately;
+\item the class compares initial and revised distributions;
+\item unresolved disagreement is preserved explicitly.
+\end{enumerate}
+
+This reduces information cascades and allows the teacher to see whether consensus emerged from evidence or from imitation.
+
+\subsection{The teacher as verification architect}
+
+S.V.E. XI proposes a broader shift in expertise: the expert no longer merely supplies an answer; the expert architects verification, reviews evidence, and exposes the reasoning path. In Academy this is an important workload principle. The teacher should not read every chat transcript. The system should surface only:
+\begin{itemize}
+\item major revisions,
+\item unresolved contradictions,
+\item safety flags,
+\item suspicious score gaming,
+\item low-confidence/high-stakes claims,
+\item and representative portfolio artifacts.
+\end{itemize}
+If the platform requires teachers to become full-time moderators of AI dialogue, the deployment has failed.
+
+\section{The Four Training Modes Revisited}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.32\textheight,keepaspectratio]{/mnt/data/a_wide_detailed_warm_toned_cinematic_illustrati.png}
+\caption{The four complementary modes: inquiry, adversarial dialogue, collaborative verification, and invention. Concept illustration.}
+\end{figure}
+
+\subsection{Mode 1: Socratic-Maieutic Coach}
+
+The learner makes reasoning explicit through the cycle
+\[
+\text{claim}\rightarrow\text{assumptions}\rightarrow\text{evidence}\rightarrow\text{counterargument}\rightarrow\text{uncertainty}\rightarrow\text{revision}.
+\]
+The v4.0 addition is that each completed cycle can become a versioned VLC node. Priors and posterior shifts are recorded; Dual Socratic Tails make both learner and model auditable.
+
+\subsection{Mode 2: Epistemological Duel / Boxing}
+
+Mode 2 is now specified as an \emph{Epistemological Duel}: a seven-round adversarial protocol whose objective is not to produce a winner but to expose weak premises, improve evidence, and make revision observable. The human Challenger states a falsifiable thesis. The AI Red Corner adopts a declared cognitive stance -- for example utilitarian, deontological, materialist, Keynesian, or Austrian -- but receives a higher-order instruction: role loyalty is subordinate to evidence and logic. A well-supported concession is therefore a success event, not a loss.
+
+Three adjudication functions are separated: a Logic Judge inspects argument structure, an Evidence Judge checks factual grounding and source quality, and a Synthesis Judge tracks how the positions changed. This is a useful division of labor, but it is not an oracle. The learner and teacher retain an appeal right, and the panel's outputs are stored as auditable claims rather than final truth.
+
+The S.V.E. XI integration adds a durable output: every duel updates the artifact graph. Claims that survive are not merely ``winners''; they acquire stronger provenance. Claims that fail are preserved as negative knowledge. Concessions, unresolved disagreements, and requests for evidence become first-class learning events.
+
+For minors, public leaderboards remain disabled by default. Private progress, team-level challenges, and teacher-moderated synthetic topics are safer than durable status competition.
+
+\subsection{Mode 3: Collaborative Truth-Seeking}
+
+Groups or schools investigate a question for which reasonable disagreement remains possible. The shared board separates agreed facts, disputed facts, models, values, hypotheses, blind spots, and frame differences. Each group submits an independent first pass before discussion; later revisions are linked in the VLC.
+
+Consensus is not mandatory. A legitimate final state may be \texttt{AGREEMENT}, \texttt{DISAGREEMENT}, \texttt{INCOMPARABLE}, or \texttt{NEEDS-EVIDENCE}.
+
+\subsection{Mode 4: TRIZ Inventorship}
+
+Critical thinking without construction can become sterile skepticism. TRIZ adds a complementary loop: identify a contradiction, preserve what must not worsen, and search systematically for transformations that remove the contradiction rather than merely average between bad options.
+
+The Geometry of Intelligence suggests a deeper extension: sometimes the contradiction exists only because the problem is represented badly. Advanced exercises should therefore ask not only ``which TRIZ principle applies?'' but also ``what variable, coordinate, category, or language is missing?''
+
+\subsection{Invention Passport: proof by prototype, not novelty theater}
+
+A central v5.0 correction is that invention cannot be scored reliably by asking a language model whether an idea is ``creative.'' Novelty without a solved contradiction is decoration; usefulness without novelty may still be excellent engineering. Academy therefore uses a vector rather than a single creativity score:
+\[
+\Pi_{\mathrm{inv}}=(\Delta C,N,F,T,R,E),
+\]
+where $\Delta C$ is contradiction reduction, $N$ is novelty relative to declared baselines, $F$ feasibility, $T$ testability, $R$ reversibility/safety, and $E$ external evidence or prototype performance.
+
+For younger learners most fields are qualitative. For advanced learners, the preferred judge is the world: a toy prototype, simulation, measurement, user test, proof, or held-out example. Human review remains mandatory whenever ``good invention'' depends on domain taste, ethics, aesthetics, or real-world consequences. The AI can propose baselines and failure tests; it should not certify its own invention as novel.
+
+\section{The Epistemological Duel Laboratory}
+
+The supplementary \emph{Epistemological Duel} design note expands the adversarial mode into a complete dialectical protocol \cite{duel}. Its most useful contribution is not the theatrical language of ``corners'' and judges, but a separation of roles that makes intellectual honesty observable. The learner is asked to defend a thesis strongly enough to reveal its structure; the antagonist is asked to attack it strongly enough to expose its weak points; both are required to revise when the evidence changes.
+
+\begin{claimbox}
+\textbf{Duel constitution.} Truth-seeking outranks role fidelity. Challenge propositions, not persons. State the thesis so that it can in principle fail. Keep evidence and inference separate. Reward precise revision, not concession count. Preserve unresolved disagreement. Allow appeal. Keep a trace of what changed and why.
+\end{claimbox}
+
+\subsection{Human Challenger and truth-priority antagonist}
+
+The source design gives the human the ``burden of thesis'': the opening claim should be explicit, supported by numbered premises, and accompanied by initial evidence. The Red Corner receives a \emph{cognitive stance}, not a license to propagandize. Its job is to construct the strongest coherent challenge available from that stance while remaining able to say, in substance: ``this part of my assigned position no longer survives the evidence.''
+
+For education, that hierarchy can be represented as
+\[
+\text{reality / evidence / valid inference} \;>\; \text{assigned stance} \;>\; \text{rhetorical victory}.
+\]
+This is a pedagogical contract, not a guarantee that a language model will obey it. Sycophancy, role leakage, hallucinated evidence, and over-eager concession remain empirical failure modes.
+
+In the author's Christian profile, the source frames such correction as intellectual asceticism and movement from illusion toward Truth, and therefore metaphorically as becoming ``closer to God'' \cite{duel}. Academy keeps this as an explicit theological profile rather than a scoring criterion. A secular classroom can express the same portable operation as willingness to bring one's model closer to reality. Disagreement with the theological profile must never reduce a learner's educational score.
+
+\subsection{Three adjudication functions -- and a fourth authority}
+
+The source proposes three AI judges. Academy v5.0 preserves the functional decomposition while weakening the claim of impartiality:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.7cm} p{3.4cm} X}
+\toprule
+Function & Main question & Output \\
+\midrule
+Logic Judge & Does the inference follow? & contradictions, hidden premises, fallacies, unanswered objections \\
+Evidence Judge & Is the claim grounded? & source quality, unsupported assertions, statistical/source problems, evidence requests \\
+Synthesis Judge & What changed? & concession ledger, revised claims, residual disagreement, candidate synthesis \\
+Human / teacher appeal & Did the tribunal itself fail? & override, request for replay, new evidence, safety/governance decision \\
+\bottomrule
+\end{tabularx}
+\caption{The tribunal is a structured audit, not an epistemic sovereign.}
+\end{table}
+
+The older source names the three judges Apollo, Veritas, and Socrates. Those names are optional UI metaphors. The important property is jurisdictional separation. For high-stakes exercises, an ethical/consequence audit should occur \emph{after} factual and logical adjudication so that ``what is true?'' is not silently merged with ``what should we do?''
+
+\subsection{The Grounded Evidence Gate}
+
+The Evidence Judge is the most dangerous role to implement as a pure LLM because fluent factual adjudication can hide hallucination. Version 5.0 therefore treats factual verification as a grounded gate:
+\[
+\text{factual verdict}\Rightarrow \text{traceable evidence or explicit abstention}.
+\]
+A claim can be marked \texttt{SUPPORTED} only when the judge can attach a source reference from the declared evidence regime -- for example a teacher-approved source pack, a retrieved primary source, or a reviewed VLC/VKB node. Otherwise it is \texttt{UNVERIFIED}, \texttt{CONTESTED}, or \texttt{OUT-OF-SCOPE}. Retrieval itself is not proof: the judge must still evaluate source identity, date, relevance, internal consistency, and whether the citation actually supports the claim.
+
+For reproducible classroom studies, each adjudicated session should store an \emph{evidence envelope}: source-pack hash or URLs, retrieval timestamp, model/provider version, system-prompt version, tool permissions, and any human source additions. This makes it possible to distinguish a change in student reasoning from a silent change in the AI or evidence substrate.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+node distance=0.7cm and 0.9cm,
+every node/.style={font=\small},
+box/.style={draw,rounded corners,align=center,minimum height=0.9cm,minimum width=2.6cm,fill=light},
+judge/.style={draw,rounded corners,align=center,minimum height=0.85cm,minimum width=2.6cm,fill=green!7},
+arr/.style={-{Latex[length=2.4mm]},thick,draw=navy}
+]
+\node[box,fill=blue!7] (human) {Human Challenger\\falsifiable thesis};
+\node[box,fill=red!6,right=2.0cm of human] (red) {AI Red Corner\\declared stance};
+\node[judge,below=1.1cm of human] (logic) {Logic Judge};
+\node[judge,right=0.7cm of logic] (evid) {Evidence Judge};
+\node[judge,right=0.7cm of evid] (synth) {Synthesis Judge};
+\node[box,fill=gold!8,below=1.0cm of evid] (report) {Synthetic Report\\+ concession ledger};
+\node[box,fill=purple!6,below=0.8cm of report] (appeal) {Human / teacher appeal\\or VLC commit};
+\draw[arr] (human)--(red);
+\draw[arr] (red)--(human);
+\draw[arr] (human)--(logic);
+\draw[arr] (human)--(evid);
+\draw[arr] (red)--(evid);
+\draw[arr] (red)--(synth);
+\draw[arr] (logic)--(report);
+\draw[arr] (evid)--(report);
+\draw[arr] (synth)--(report);
+\draw[arr] (report)--(appeal);
+\end{tikzpicture}
+\caption{Epistemological Duel as a separation-of-functions architecture. Multiple AI roles do not by themselves imply independence; the human appeal path remains explicit.}
+\end{figure}
+
+\subsection{The seven rounds}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{c >{\bfseries}p{2.6cm} X X}
+\toprule
+R & Stage & Purpose & Durable learning signal \\
+\midrule
+1 & Thesis & state claim, premises, evidence, falsifier & initial node and prior confidence \\
+2 & Antithesis & strongest stance-bound countercase & steelman quality and missing alternatives \\
+3 & Cross-examination & probe premises dynamically & unanswered questions and weak dependencies \\
+4 & Judicial intervention & logic/evidence/synthesis checkpoint & explicit error and evidence requests \\
+5 & Clarification / rebuttal & revise, concede, strengthen, or narrow & concession ledger and claim diff \\
+6 & Closing positions & state the best surviving versions & before/after comparison \\
+7 & Verdict / synthesis & summarize what survived and what remains open & VLC update, falsifiers, next experiment \\
+\bottomrule
+\end{tabularx}
+\caption{Seven-round learning choreography adapted from the Epistemological Duel protocol.}
+\end{table}
+
+The most important round is not the verdict but Round 5. It makes correction visible. A useful \emph{Virtuous Concession Certificate} contains four fields: (1) original claim, (2) decisive counterevidence or inference, (3) revised claim, and (4) residual uncertainty. This makes it harder to game the system by producing theatrical apologies with no epistemic content.
+
+\subsection{Synthetic report and the no-forced-synthesis rule}
+
+The source proposes a final Synthetic Report containing an executive summary, an account of argument evolution, point-by-point adjudication, and an intellectual-honesty scorecard \cite{duel}. Academy retains the report but adds a later S.V.E. constraint: \emph{synthesis is not mandatory}. A legitimate final status can be:
+\[
+\texttt{SYNTHESIS},\quad
+\texttt{PARTIAL-AGREEMENT},\quad
+\texttt{DISAGREEMENT},\quad
+\texttt{INCOMPARABLE},\quad
+\texttt{NEEDS-EVIDENCE}.
+\]
+Forcing every dialectic into one higher statement can erase real pluralism or manufacture false consensus.
+
+The source's rubric gives 30\% to logical coherence, 30\% to evidential strength, 20\% to responsiveness, and 20\% to intellectual honesty. Academy v5.0 treats those numbers as an \emph{initial heuristic only}. The rubric may structure feedback, but it should not become a public scalar ranking of children, and its weights should be ablated empirically. A learner who optimizes visible concessions or rhetorical responsiveness for points has demonstrated Goodhart failure, not epistemic growth.
+
+\subsection{Independence, judge correlation, and replay}
+
+Three agents are not automatically three independent judges. If the same base model, retrieval set, system prompt family, or provider supplies all roles, correlated error may be large. Academy therefore distinguishes:
+\[
+\text{role diversity} \neq \text{model diversity} \neq \text{evidence independence}.
+\]
+
+A low-cost classroom can still use one model in isolated contexts, but must label the result \emph{multi-role}, not \emph{independent tribunal}. Stronger pilots should compare:
+\begin{itemize}
+\item one-model multi-role judging vs.\ heterogeneous-model judging;
+\item memory-only Evidence Judge vs.\ retrieval-grounded Evidence Judge;
+\item normal duel vs.\ \textbf{role-swap replay}, where the stance assignments are reversed;
+\item AI-only verdict vs.\ blinded human teacher adjudication.
+\end{itemize}
+
+Role-swap replay is particularly cheap. If the same evidence produces substantially different verdicts merely because labels or stance assignments are swapped, the session exposes bias in the tribunal rather than truth in the thesis.
+
+Every duel should also declare its \emph{evidence regime}: closed-book reasoning, a common frozen source pack, or open retrieval. Token budgets, retrieval access, and tool asymmetries should be logged. Otherwise a ``better argument'' may merely reflect a better search tool or privileged source access. The Evidence Judge should cite the evidence it actually checked and distinguish \texttt{VERIFIED}, \texttt{UNVERIFIED}, and \texttt{CONTESTED} claims rather than filling gaps from model memory.
+
+\subsection{Dependency-guided duels}
+
+The VLC graph makes adversarial practice more efficient. Instead of attacking every sentence equally, the Red Corner can target premises that are both highly consequential and weakly supported. Let $d^+(n)$ denote the number or weighted importance of descendants of node $n$, and let $c(n)$ denote current support/confidence. A simple curriculum heuristic is
+\[
+P_{\mathrm{challenge}}(n)\propto d^+(n)\,[1-c(n)].
+\]
+This is not a truth score. It is a way to allocate scarce challenge time toward assumptions whose failure would teach the most.
+
+\section{From Learner to Verifier: The Epistemic Apprenticeship Ladder}
+
+Self-obsolescence should be visible in roles, not only test scores. A mature curriculum progressively transfers the operations that were initially performed by the AI:
+
+\begin{enumerate}
+\item \textbf{Apprentice:} learner answers Socratic questions and identifies evidence.
+\item \textbf{Challenger:} learner generates the counterargument before seeing the AI's version.
+\item \textbf{Verifier:} learner audits sources, detects fallacies, and critiques an AI judge.
+\item \textbf{Architect:} learner designs a duel, source pack, falsifier, or TRIZ experiment for peers.
+\item \textbf{Mentor / independent reasoner:} learner can run the protocol on paper or with another human and uses AI only as optional second opinion or adversarial tool.
+\end{enumerate}
+
+This ladder gives Academy a concrete exit path. The highest role is not ``power user'' but someone capable of recreating the epistemic function without the platform.
+
+\section{Adaptive Learning Without Hidden Profiling}
+
+S.V.E. X uses dynamic calibration, specialized context databases, and ``geodesic learning'' to adapt difficulty. Academy adopts the practical goal -- an efficient learning path -- but places strict limits around the mechanism.
+
+\begin{itemize}
+\item The platform may adapt task difficulty from demonstrated performance, response latency, and explicit learner preferences.
+\item It should not infer deep personality types, political tendencies, religious commitments, trauma profiles, or ``operational values'' for minors.
+\item PM/VP-style databases are therefore reinterpreted as \textbf{curriculum cards}: common misconceptions, prerequisite concepts, source packs, and pedagogical strategies -- not dossiers on children.
+\item ``Geodesic learning'' remains a research metaphor unless an explicit state space, transition cost, and falsifiable advantage over standard adaptive learning are defined.
+\end{itemize}
+
+A useful adaptation rule is simpler: choose the next task that is challenging enough to reveal a reasoning weakness but reversible and safe enough that failure teaches rather than labels.
+
+\section{The Graduation Principle: Self-Obsoleting Educational AI}
+
+Most digital products treat retention as success. Academy v5.0 treats durable cognitive autonomy as the success condition. Let a learner at time $t$ have the graduation vector
+\[
+G_t=(Q_t,C_t,S_t,R_t,U_t,A_t),
+\]
+where $Q$ is independent reasoning quality, $C$ calibration, $S$ steelmanning, $R$ revision competence, $U$ uncertainty recognition, and $A$ agency/invention.
+
+Dependence should not be inferred from raw app usage. A learner who opens Academy often to request counterarguments may be more autonomous than a learner who rarely opens it but asks for complete answers whenever they do. Version 5.0 therefore adds an \emph{AI Assistance Profile}
+\[
+\Pi^{AI}_t=(O_t,H_t,K_t,V_t,X_t),
+\]
+where $O$ is answer outsourcing, $H$ hint/scaffold use, $K$ counterargument or red-team use, $V$ verification and source-check use, and $X$ representation/invention partnership. These are behavioral categories, not moral scores.
+
+A desirable trajectory usually lowers $O$ and scaffold density while preserving or increasing independent competence. Use of $K$ or $V$ may remain high because asking for a strong critic can itself be an advanced practice. Graduation therefore requires evidence that
+\[
+(Q,C,S,R,U,A)_{t+1}\ge (Q,C,S,R,U,A)_t
+\]
+under reduced or removed scaffolding, together with successful delayed transfer to a novel task.
+
+The strongest evaluation contains five phases:
+\begin{enumerate}
+\item \textbf{baseline without AI},
+\item \textbf{training with scaffolding},
+\item \textbf{fading support} -- AI may ask questions but not supply first-pass answers,
+\item \textbf{delayed unassisted test},
+\item \textbf{novel-domain and teach-back test} -- the learner explains or runs the protocol for someone else.
+\end{enumerate}
+If competence collapses when the model is removed, Academy has trained tool use, not transferable cognition. If usage falls but competence does not rise, disengagement must not be mislabeled graduation.
+
+\subsection{The paper fallback test}
+
+A self-obsoleting method should survive the loss of its software. At least one pilot should repeat core exercises with paper cards, a whiteboard, peer roles, and teacher-provided sources. If the educational effect exists only when the branded AI interface is present, the project has failed its strongest portability claim.
+
+\section{Reasoning Portfolio, Not Answer Portfolio}
+
+The durable output should be a reasoning portfolio whose units are VLC nodes. A compact artifact stores claim, epistemic type, confidence, assumptions, evidence, counterevidence, strongest counterargument, semantic ambiguities, frame/ontology, revisions, falsifier, and next experiment.
+
+This allows a learner to see not merely what they answered in September, but how a belief changed in October and which evidence caused the change. It also permits a teacher to grade \emph{epistemic process} without demanding conformity of worldview.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.3cm} X X}
+\toprule
+Skill & Learner action & Observable signal \\
+\midrule
+Claim typing & separates fact, model, value, hypothesis, blind spot, frame & fewer category errors; better explanations \\
+Calibration & states confidence and updates it & lower calibration error on held-out questions \\
+Semantic precision & disambiguates Word-Poly / Chrono-Word-Poly & fewer pseudo-disagreements \\
+Steelmanning & states opponent's strongest case before replying & lower strawman rate \\
+Virtuous concession & revises when evidence warrants & high-quality revision, not high concession count \\
+Dependency tracing & can explain what a conclusion depends on & successful backward trace without AI \\
+Invention & reframes contradictions into testable designs & novelty plus feasibility under review \\
+Independence & repeats the full cycle without AI prompts & strong delayed transfer / lower scaffold use \\
+\bottomrule
+\end{tabularx}
+\caption{A multi-instrument assessment avoids turning one metric into the target.}
+\end{table}
+
+\section{Safety: Children Are Not a Benchmark}
+
+School deployment requires stronger constraints than an adult workshop. Academy v5.0 therefore adopts the following default protections:
+
+\begin{itemize}
+\item synthetic, scientific, historical, and age-appropriate dilemmas before live contentious politics;
+\item no therapy simulation or personal trauma mining;
+\item no hidden psychological or ideological profiling;
+\item cognitive stances are explicit analytical roles, not labels assigned to a child's identity;
+\item private-by-default learner state and data minimization;
+\item teacher-in-the-loop review for high-stakes or concerning conversations;
+\item explainable, contestable AI feedback rather than unappealable scores;
+\item public ELO-style ranking disabled for minors by default;
+\item no permanent ``winner/loser'' identity from a duel; verdicts attach to claims and rounds, not persons;
+\item a learner may appeal an AI tribunal and request human review or role-swap replay;
+\item clear separation between educational artifact status and claims about a child's identity or worth;
+\item no anthropomorphic pressure to treat the AI as a friend, confessor, or indispensable companion; relational dependence is a safety variable, not engagement;
+\item accessibility and neurodiversity accommodations may change pacing, modality, or response format without lowering evidential standards;
+\item language-specific quality must be measured: a weaker model or retrieval corpus in one language must not masquerade as lower student ability;
+\item learner portfolios must be portable but erasable: educational provenance is useful, yet minors must not acquire an immutable lifetime dossier of mistakes.
+\end{itemize}
+
+\subsection{Threat model inherited from CogOS/VKB}
+
+The earlier S.V.E. architectures identify attack classes that matter directly in education: prompt injection, context poisoning, calibration gaming, gradual drift, coordinated manipulation, and capture of shared context. Academy translates these into practical controls: versioned teacher-approved prompt packs, immutable change logs, periodic red-team tests, source provenance, model/provider interchangeability, and teacher override.
+
+No blockchain, DAO, or token economy is required for the child-facing MVP. The useful governance idea from S.V.E. XI is transparent, distributed revision of shared context -- not financialization of a classroom.
+
+\begin{killbox}
+\textbf{Killers.} Redesign or stop if the system becomes mainly an answer machine; increases teacher workload without commensurate benefit; makes learners less willing to say ``I do not know''; rewards performative concession; creates harmful status hierarchies; leaks sensitive learner profiles; or improves assisted scores without delayed unassisted transfer.
+\end{killbox}
+
+\section{A Lean, Open, Low-Cost Implementation}
+
+The correct first product is a workshop with logging, not a large learning-management system. A browser-first application can run on one laptop or a small VPS. Routine drills can use small local open-weight models; paid APIs are reserved for difficult judging, multilingual synthesis, or teacher-requested second opinions.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.29\textheight,keepaspectratio]{/mnt/data/wide_detailed_colorful_3d_illustration_scene_of.png}
+\caption{Lean deployment concept: local or edge inference, a small server, protected learner data, and optional cloud fallback. The first pilot does not require a GPU cluster. Concept illustration.}
+\end{figure}
+
+A minimal deployment is:
+\begin{verbatim}
+academy-web
+academy-api
+postgres
+object-storage/backups
+ollama          # optional local practice models
+litellm         # optional provider gateway
+vlc-graph       # can begin as Postgres tables; no graph DB required at MVP
+\end{verbatim}
+
+The budget target remains zero-to-tens of euros per month for a workshop or single class, then tens to low hundreds for a multi-school pilot. These are engineering targets rather than vendor quotations. A commodity VPS is sufficient until measured usage proves otherwise.
+
+\subsection{Context-first, but not context-blind}
+
+S.V.E. X prioritizes specialized context over generic model memory. In Academy this becomes a safer rule: teacher-approved curriculum sources should be shown to the model and cited explicitly, but the model must be allowed to flag conflicts, missing evidence, and stale material. ``Use the teacher pack'' must never mean ``pretend the teacher pack cannot be wrong.''
+
+\subsection{Reproducibility and epistemic supply chain}
+
+A classroom AI can change even when the curriculum does not: providers update models, retrieval indexes change, prompts drift, and web sources disappear. Every measured pilot should therefore pin or log the operational envelope: model identifier/version, system-prompt hash, temperature or decoding policy where relevant, tool access, source-pack version/hash, retrieval date, and safety configuration. The aim is not perfect deterministic replay but diagnosable change.
+
+Teacher-approved source packs also have a supply chain. Academy should support signed/versioned source bundles, visible provenance, stale-source warnings, and the ability to compare two source-pack versions. A compromised or ideologically narrowed source pack is a context-poisoning attack even if the language model behaves exactly as instructed.
+
+\section{The Cheapest Decisive Pilot}
+
+The first study should not attempt the entire vision. A good first falsification is:
+\begin{itemize}
+\item 10--25 adult learners or a tightly supervised youth group;
+\item 4--8 weeks;
+\item 12 Mode-1 lessons plus four micro-duels using the seven-round protocol in compressed form, with the Evidence Judge restricted to a frozen source pack;
+\item one mentor/teacher;
+\item a small VLC reasoning graph per learner or team;
+\item baseline, post-test, delayed unassisted test, and novel-transfer task;
+\item teacher workload logging, source/audit-envelope logging, and one paper-fallback session;
+\item pre-registered stop/go criteria.
+\end{itemize}
+
+An adult pilot remains operationally attractive because it permits faster iteration on controversial topics, consent, scoring, and failure analysis. A school pilot is the primary educational destination, but it should inherit guardrails validated in adult or after-school settings rather than discover them at scale.
+
+\subsection{Four experimental comparisons}
+
+The S.V.E. X ``1+1>2'' synergy claim should be treated as a hypothesis and tested directly. A useful factorial design compares:
+\begin{enumerate}
+\item Human alone,
+\item AI alone,
+\item Human + ordinary AI,
+\item Human + Academy CogOS.
+\end{enumerate}
+The outcome of interest is not session satisfaction but delayed independent performance, calibration, error detection, transfer, and time cost.
+
+For collaborative work, a second experiment compares \emph{discussion-first} against \emph{independent-first then discussion}. If independence before aggregation does not reduce cascade errors, the S.V.E. XI crowd-design hypothesis is weakened.
+
+Mode 2 adds four cheap ablations:
+\begin{enumerate}
+\item \textbf{truth-priority vs.\ role-only antagonist:} does explicit permission to concede increase correction without causing sycophantic collapse?
+\item \textbf{single judge vs.\ three-function panel:} does decomposition improve error detection enough to justify latency and cost?
+\item \textbf{same-model vs.\ heterogeneous judges:} how much does correlated model error matter?
+\item \textbf{ordinary replay vs.\ role-swap replay:} does the verdict remain stable when identities/stances are permuted but evidence is held constant?
+\end{enumerate}
+
+Version 5.0 adds five boundary tests:
+\begin{enumerate}
+\item \textbf{Truth-preserving empathy ablation:} does the delivery layer reduce shame without reducing correction accuracy or increasing false agreement?
+\item \textbf{Grounded Evidence Judge:} memory-only vs. frozen-pack RAG vs. human source checking; compare false-support and abstention rates.
+\item \textbf{Invention evaluation:} LLM novelty score vs. Invention Passport vs. prototype/human evaluation; test correlation with held-out usefulness.
+\item \textbf{Cultural-skin portability:} neutral functional labels vs. Socrates/Solomon/Ivan vs. localized skins; check whether feedback or verdicts change without evidential reason.
+\item \textbf{Dependency-profile test:} raw usage frequency vs. answer-outsourcing and delayed transfer; determine which measure predicts real independence.
+\end{enumerate}
+
+\section{Integration with the Wider S.V.E. Stack}
+
+Academy v5.0 is the human-facing educational interface of a broader research programme, but learners should not need to understand that stack.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.2cm} X}
+\toprule
+S.V.E. component & Academy role \\
+\midrule
+SIP & individual inquiry and uncertainty-aware revision \\
+EBP / Epistemological Duel & structured adversarial dialogue, declared cognitive stances, concession, and synthesis/replay \\
+S.V.E. X / CogOS & visible rules, context, state, feedback; portable Logic/Consequences/Delivery core; Dual Tails \\
+S.V.E. XI / VKB & versioned reasoning nodes, dependency graphs, peer review, semantic disambiguation, grounded evidence provenance \\
+VKB-Training & fact/model/value/hypothesis/blind-spot/frame metadata and provenance \\
+Geometry of Intelligence & detecting representation failure and trying a better coordinate system \\
+Harmonic Intelligence & advanced hypothesis: search for coherent multi-representation structure without forcing one basis \\
+FSIM & ontology versioning, semantic diff, anti-immunization, right to fork \\
+ANT / CANT / .antcolony & future portable learning artifacts, evidence gates, and rare-route preservation \\
+Systemic Geometry & stress-testing interventions and group effects \\
+Consequence Gap & asking who decides and who bears downside \\
+S.V.E. $\Omega$ & self-obsolescence: teach the skill, then remove the throne \\
+\bottomrule
+\end{tabularx}
+\caption{The research stack enriches the platform without becoming required curriculum.}
+\end{table}
+
+The most important connection is to the Geometry of Intelligence: repeated failure may indicate not insufficient effort but an inadequate representation. Learners should eventually ask, ``What variable, distinction, coordinate, or language is missing?'' This turns critical thinking into constructive representation discovery rather than endless critique.
+
+\section{From Classroom to Open Epistemic Commons}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.28\textheight,keepaspectratio]{/mnt/data/a_wide_cinematic_highly_detailed_slightly_futur.png}
+\caption{Long-term Mode 3 vision: globally connected teams investigate shared questions while preserving local context, provenance, and explicit disagreement. Concept illustration.}
+\end{figure}
+
+A mature Academy can connect schools, universities, civic groups, and adult learning communities. The aim is not one global opinion. It is interoperability of reasoning artifacts: participants can see where they agree on facts, where they use different models, where values differ, and which disagreements are actually questions of language, frame, or missing evidence.
+
+The strongest descendant of S.V.E. XI is therefore not a giant central database that declares truth. It is a federation of auditable learning commons with portable node schemas, explicit provenance, local governance, and the ability to preserve non-mergeable conclusions without hostility.
+
+This also makes Academy a low-risk research instrument for S.V.E.: one can test semantic diff, ontology changes, distributed verification, graph dependencies, and human-AI synergy on educational artifacts before attempting medical, financial, or governmental deployment.
+
+\section{Research Roadmap}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.28\textheight,keepaspectratio]{/mnt/data/a_wide_colorful_cinematic_illustration_infograph.png}
+\caption{From a small workshop to teacher-led classrooms, verified learning commons, representation discovery, cultural portability, and finally self-obsolescence. Concept illustration.}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{H0 -- Weekend prototype:} static curriculum, Mode 1 prompts, Dual Tails, simple portfolio export, local model.
+\item \textbf{H1 -- Boundary hardening:} separate substance from delivery; grounded Evidence Judge on a frozen source pack; prompt/source/model audit envelope.
+\item \textbf{H2 -- Measured local pilot:} Mode 1, light Mode 2, delayed tool-removal test, calibration, teacher workload, and paper-fallback session.
+\item \textbf{H3 -- Verifiable Learning Commons:} node schema, versioning, source provenance, contradiction/dependency tracing, teacher review, deletion/export rights.
+\item \textbf{H4 -- Duel Laboratory:} seven-round protocols, judge-role separation, role-swap replay, private-by-default youth feedback, and tribunal-bias audits.
+\item \textbf{H5 -- Inventorship laboratory:} TRIZ + Invention Passport + proof-by-prototype; compare AI novelty scores with human/world-grounded evaluation.
+\item \textbf{H6 -- Collaborative inquiry:} independent-first multi-school investigations, semantic disambiguation, multilingual quality benchmarks, heterogeneous-model judge experiments.
+\item \textbf{H7 -- Cultural portability:} test neutral and localized cognitive-role skins while holding evidence and adjudication rules constant.
+\item \textbf{H8 -- Representation discovery:} Geometry of Intelligence exercises; benchmark whether learners can invent better variables or frames rather than merely argue inside fixed ones.
+\item \textbf{H9 -- Open Academy OS:} self-hosting, train-the-trainer, offline/paper modules, adult/professional track, interoperable VLC schema, provider/model portability.
+\item \textbf{H10 -- Graduation / federated commons:} learners become challengers, verifiers, architects, and mentors; central platform usage becomes optional while local communities retain compatible open protocols.
+\end{enumerate}
+
+\section{Decisive Falsifiers}
+
+Academy v5.0 should not protect itself with the claim that resistance proves its value. The following outcomes count against the project:
+
+\begin{enumerate}
+\item No meaningful improvement in delayed unassisted transfer compared with ordinary AI use.
+\item Calibration improves only while the platform prompts numerical confidence and vanishes later.
+\item ``Virtuous concession'' becomes a performative strategy for winning ratings.
+\item Teacher review time exceeds educational benefit or cannot be reduced through portfolio triage.
+\item Word-Poly exercises increase verbosity but do not reduce semantic confusion in held-out tasks.
+\item The VLC graph adds administrative complexity without helping learners trace assumptions or revise dependent claims.
+\item Human + Academy CogOS does not outperform Human + ordinary AI after accounting for time and instruction length.
+\item The three-function duel panel adds cost but no reliable gain over a single critic.
+\item Duel verdicts change materially under role-swap replay while the evidence is held constant.
+\item Learners learn to perform ``intellectual honesty'' for the rubric without better delayed correction or calibration.
+\item Forced synthesis hides genuine disagreement or creates false consensus.
+\item Dependence $D_t$ does not fall, or falls only because students disengage.
+\item Youth deployments create harmful status, privacy, or profiling effects.
+\item Open protocols cannot be transferred to another model/provider without major pedagogical loss, indicating hidden vendor dependence.
+\item The Humane Delivery/Ivan layer increases false agreement, hides corrections, or measurably worsens calibration.
+\item The Evidence Judge marks unsupported model-generated claims as supported at an unacceptable rate, especially when retrieval is unavailable or contradictory.
+\item The Invention Passport correlates mainly with stylistic novelty and not with prototype success, contradiction resolution, or expert/peer usefulness.
+\item Cultural skins produce materially different verdicts or standards when evidence and learner performance are held constant.
+\item Raw usage reduction appears to indicate graduation while answer-outsourcing, unassisted transfer, or teach-back competence does not improve.
+\item Learners or minors form unhealthy relational dependence on the AI coach, or the product incentivizes such attachment for retention.
+\item Non-English or accessibility cohorts receive systematically lower-quality evidence checking or feedback because of model/tool disparities.
+\item Reproducibility envelopes show that apparent learning gains vanish under a model/provider or source-pack update.
+\end{enumerate}
+
+\section{What Would Count as Success?}
+
+The strongest outcome is not a popular app. It is a measurable change in human competence that survives tool removal. A successful Academy should produce learners who are more likely to ask for evidence, distinguish description from value judgment, express calibrated uncertainty, disambiguate loaded terms, steelman disagreement, revise publicly when needed, trace what a conclusion depends on, invent rather than merely criticize, audit an AI judge, and know when an AI answer should be ignored. The clearest behavioral signature is a role transition: the learner moves from asking AI for answers to producing a first-pass model independently and using AI selectively as critic, verifier, counterexample generator, or representation partner.
+
+The corresponding institutional success criterion is deliberately anti-platform:
+
+\begin{claimbox}
+\centering
+\textbf{AI that teaches students not to need AI.}
+\end{claimbox}
+
+If usage must remain permanently high for learning gains to persist, the self-obsolescence thesis has failed. If teachers can eventually run the method with paper, peers, open protocols, or a different model, the project has succeeded even if Academy v5.0 itself becomes less central.
+
+\section{Conclusion}
+
+Academy v5.0 is best understood as a public educational experiment in cognitive sovereignty: the capacity to reason, verify, revise, invent, and audit one's tools without surrendering judgment to them. S.V.E. X contributes the missing operational discipline: a cognitive operating system with explicit rules, specialized context, learner state, mutual correction, and growth tracking. S.V.E. XI contributes the missing collective memory: versioned reasoning artifacts, dependency graphs, adversarial review, semantic disambiguation, and transparent revision. The Epistemological Duel design adds a reproducible adversarial laboratory in which stance, logic, evidence, concession, synthesis, and appeal are separated rather than blended. Together they turn the earlier four-mode idea from a collection of AI activities into a coherent educational architecture. Version 5.0 adds a final engineering discipline: empathy may change delivery but not truth status; facts require grounded provenance; invention must meet the world; cultural metaphors are replaceable skins; and autonomy is measured by transfer and assistance role, not engagement.
+
+The next step remains deliberately modest: build the smallest version capable of being wrong. Run a short pilot, measure independent transfer, log teacher workload, preserve negative results, and audit whether the platform is quietly optimizing its own metrics. Only if those tests survive should the project expand toward multi-school verification networks, representation-discovery curricula, and a global open epistemic commons.
+
+\vfill
+\begin{center}
+\small \textit{Soli Deo Gloria. Build the scaffold. Teach the craft. Ground the evidence. Preserve the trace. Transfer the role. Remove the scaffold.}
+\end{center}
+
+\begin{thebibliography}{12}
+\bibitem{ebp} Kovnatsky, A. A. (2025). \emph{The Epistemological Boxing Protocol: A Method for AI-Assisted Collaborative Truth-Seeking and Cognitive Training}. Zenodo. DOI: 10.5281/zenodo.18108307.
+\bibitem{sip} Kovnatsky, A. A. (2025). \emph{Socratic Investigative Process}. Zenodo. DOI: 10.5281/zenodo.18108751.
+\bibitem{svex} Kovnatsky, A. A. (2025). \emph{S.V.E. X: Cognitive Operating Systems for LLMs -- The Triple Architect Framework: Socrates, Solomon, and Ivan the Fool}. Draft v0.6, 27 October 2025. S.V.E. Public License v1.3. Related CogOS archive DOI: 10.5281/zenodo.18109172.
+\bibitem{svexi} Kovnatsky, A. A. (2025). \emph{S.V.E. XI: The Ox's Weights -- Collaborative Truth Approximation via Verifiable Knowledge Bases}. Draft v0.6, 27 October 2025. S.V.E. Public License v1.3. Related archive DOI: 10.5281/zenodo.18109199.
+\bibitem{avt} Kovnatsky, A. A. (2025). \emph{Architecture of Verifiable Truth}. Zenodo. DOI: 10.5281/zenodo.18108863.
+\bibitem{goi} Kovnatsky, A. A. (2026). \emph{The Geometry of Intelligence}. S.V.E. design preprint series.
+\bibitem{duel} \emph{Architecture of the Epistemological Duel: A Protocol for Collaborative Search for Truth}. Undated design note supplied as a source for Academy v5.0; Russian-language manuscript.
+\bibitem{academy} Kovnatsky, A. A. (2026). \emph{Academy v2.0 / Epistemological Gymnasium: Visual Strategy and Implementation Roadmap}. Project design materials.
+\end{thebibliography}
+
+\end{document}
