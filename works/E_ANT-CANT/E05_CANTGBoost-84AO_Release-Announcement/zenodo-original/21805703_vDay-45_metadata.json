@@ -1,0 +1,116 @@
+{
+  "created": "2026-08-05T10:23:43.032570+00:00",
+  "modified": "2026-09-14T09:16:28.896186+00:00",
+  "id": 21805703,
+  "conceptrecid": "21805702",
+  "doi": "10.5281/zenodo.21805703",
+  "conceptdoi": "10.5281/zenodo.21805702",
+  "doi_url": "https://doi.org/10.5281/zenodo.21805703",
+  "metadata": {
+    "title": "CANTGBoost :: 84ΑΩ | [WIP] | RELEASE: 21.03.2027",
+    "doi": "10.5281/zenodo.21805703",
+    "publication_date": "2026-08-05",
+    "description": "<blockquote>\n<p><strong>Транспортная Физика Смыслового Поля | Transport Physics of the Semantic Field</strong></p>\n<p><em>Поток Перельмана-Риччи, геодезические на сферах...</em></p>\n<p><em>... и дух Истины-Абсолюта.</em></p>\n</blockquote>\n<p>[WIP] Work in progress. Formal release scheduled.</p>\n<blockquote>\n<p><strong>Not a neural network / NOT AI</strong><br><strong>NHI / Natural Harmonic Intelligence</strong></p>\n</blockquote>",
+    "access_right": "embargoed",
+    "embargo_date": "2027-03-21",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "CANTGBoost",
+      "Angular-Norm Transport",
+      "Ricci Flow",
+      "CogOS",
+      "SVE",
+      "SVE[T]",
+      "NHI",
+      "Natural Harmonic Intelligence"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21699806",
+        "relation": "continues",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "vDay-45",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://huggingface.co/skovnats",
+      "code:programmingLanguage": [
+        {
+          "id": "python",
+          "title": {
+            "en": "Python"
+          }
+        },
+        {
+          "id": "c",
+          "title": {
+            "en": "C"
+          }
+        },
+        {
+          "id": "c++",
+          "title": {
+            "en": "C++"
+          }
+        },
+        {
+          "id": "rust",
+          "title": {
+            "en": "Rust"
+          }
+        }
+      ],
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.5</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.5, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>\n<h3><strong>Brief Description:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md</a></p>\n<h3><strong>For Serious People:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md</a></p>",
+    "upload_type": "model",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21805703",
+      "recid": 21805703
+    }
+  },
+  "title": "CANTGBoost :: 84ΑΩ | [WIP] | RELEASE: 21.03.2027",
+  "links": {
+    "self": "https://zenodo.org/api/records/21805703",
+    "html": "https://zenodo.org/records/21805703",
+    "doi": "https://doi.org/10.5281/zenodo.21805703",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21805702",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21805703.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21805702.svg",
+    "files": "https://zenodo.org/api/records/21805703/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21805703",
+    "latest_draft_html": "https://zenodo.org/deposit/21805703",
+    "publish": "https://zenodo.org/api/deposit/depositions/21805703/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21805703/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21805703/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21805703/actions/newversion",
+    "record": "https://zenodo.org/api/records/21805703",
+    "record_html": "https://zenodo.org/record/21805703",
+    "latest": "https://zenodo.org/api/records/21805703/versions/latest",
+    "latest_html": "https://zenodo.org/records/21805703/latest"
+  },
+  "record_id": 21805703,
+  "owner": 1503754,
+  "files": [],
+  "state": "done",
+  "submitted": true
+}
