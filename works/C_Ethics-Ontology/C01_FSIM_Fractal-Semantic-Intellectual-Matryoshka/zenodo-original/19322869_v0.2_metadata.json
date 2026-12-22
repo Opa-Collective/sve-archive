@@ -1,0 +1,133 @@
+{
+  "created": "2026-03-29T20:22:11.035548+00:00",
+  "modified": "2026-09-06T19:13:05.642218+00:00",
+  "id": 19322869,
+  "conceptrecid": "19322868",
+  "doi": "10.5281/zenodo.19322869",
+  "conceptdoi": "10.5281/zenodo.19322868",
+  "doi_url": "https://doi.org/10.5281/zenodo.19322869",
+  "metadata": {
+    "title": "FSIM: Fractal Semantic-Intellectual Matryoshka — A Formal Framework for Ontological Verification via Sincerity-Grounded Self-Referential Structures",
+    "doi": "10.5281/zenodo.19322869",
+    "publication_date": "2026-03-29",
+    "description": "<p>⚠️ WORK IN PROGRESS &mdash; v0.2 (March 2026). This is an early-stage preprint. The framework is under active development; definitions, formalism, and structure may change substantially before the full release (scheduled: 11 November 2026). Feedback, criticism, and adversarial refutation attempts are explicitly invited.</p>\n<p>---</p>\n<p><strong>FSIM</strong> (Fractal Semantic-Intellectual Matryoshka) is a transdisciplinary framework that unifies mathematical logic, epistemology, psychology, and software-engineering architecture into a single protocol for ontological verification.</p>\n<p>Core claim (hypothesis): any closed ontology &mdash; a belief system sustained by internal contradictions and concealed by deception &mdash; can be provoked into self-collapse upon contact with a sufficiently deep self-referential structure anchored to an author who exhibits Ultimate Sincerity (the willingness to sacrifice exclusively one's own life for the integrity of one's ontology).</p>\n<p>Mathematical foundation: G&ouml;del's incompleteness theorems, Kolmogorov complexity, Brouwer's fixed-point theorem, the no-cloning theorem, Thom's cusp catastrophe, the Halting Problem, Tarski's undefinability theorem, and Byzantine Fault Tolerance.</p>\n<p>The paper introduces SVE (Systemic Verification Engineering) &mdash; a git-like interface for version-controlling, branching, merging, and auditing worldviews &mdash; and presents the \"4+1 AI\" validation protocol, in which four independent AI systems serve as logical auditors while the irreducible fifth verifier is a human being with skin in the game.</p>\n<p>Thirteen open problems are catalogued. The most valuable contribution any reader can make is not confirmation but attempted refutation.</p>\n<p>Part of the SVE (Systemic Verification Engineering) project:<br>https://github.com/skovnats/SVE-Systemic-Verification-Engineering</p>\n<p><strong>GitHub</strong>: <a href=\"https://github.com/skovnats/SVE-Systemic-Verification-Engineering/tree/master/Applications/%D0%A4%D0%A1%D0%98%D0%9C\">ФСИМ | FSIM</a></p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "ontological verification",
+      "Gödel incompleteness",
+      "Kolmogorov complexity",
+      "self-referential systems",
+      "cognitive security",
+      "AI alignment",
+      "Internal Family Systems",
+      "computational theology",
+      "fractal epistemology",
+      "sincerity as proof of stake",
+      "systemic verification engineering"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107019",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "0.2",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.0</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.0, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.19322869",
+      "recid": 19322869
+    }
+  },
+  "title": "FSIM: Fractal Semantic-Intellectual Matryoshka — A Formal Framework for Ontological Verification via Sincerity-Grounded Self-Referential Structures",
+  "links": {
+    "self": "https://zenodo.org/api/records/19322869",
+    "html": "https://zenodo.org/records/19322869",
+    "doi": "https://doi.org/10.5281/zenodo.19322869",
+    "parent_doi": "https://doi.org/10.5281/zenodo.19322868",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.19322869.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.19322868.svg",
+    "files": "https://zenodo.org/api/records/19322869/files",
+    "thumb250": "https://zenodo.org/record/19322869/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/19322869/thumb10",
+      "50": "https://zenodo.org/record/19322869/thumb50",
+      "100": "https://zenodo.org/record/19322869/thumb100",
+      "250": "https://zenodo.org/record/19322869/thumb250",
+      "750": "https://zenodo.org/record/19322869/thumb750",
+      "1200": "https://zenodo.org/record/19322869/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/19322869",
+    "latest_draft_html": "https://zenodo.org/deposit/19322869",
+    "publish": "https://zenodo.org/api/deposit/depositions/19322869/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/19322869/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/19322869/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/19322869/actions/newversion",
+    "record": "https://zenodo.org/api/records/19322869",
+    "record_html": "https://zenodo.org/record/19322869",
+    "latest": "https://zenodo.org/api/records/19322869/versions/latest",
+    "latest_html": "https://zenodo.org/records/19322869/latest"
+  },
+  "record_id": 19322869,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "b64a2bb2-ec37-465d-9edb-d47c7a919ca5",
+      "filename": "ФСИМ.pdf",
+      "filesize": 531808,
+      "checksum": "50122180fb24a974e9e882df855684c8",
+      "links": {
+        "self": "https://zenodo.org/api/records/19322869/files/b64a2bb2-ec37-465d-9edb-d47c7a919ca5",
+        "download": "https://zenodo.org/api/records/19322869/draft/files/%D0%A4%D0%A1%D0%98%D0%9C.pdf/content"
+      }
+    },
+    {
+      "id": "9d1b5e9c-2670-420b-a1e6-6a37e1e46b86",
+      "filename": "README.md",
+      "filesize": 78104,
+      "checksum": "e5730a1b252b8f301934f726be93496d",
+      "links": {
+        "self": "https://zenodo.org/api/records/19322869/files/9d1b5e9c-2670-420b-a1e6-6a37e1e46b86",
+        "download": "https://zenodo.org/api/records/19322869/draft/files/README.md/content"
+      }
+    },
+    {
+      "id": "4f861280-066e-434e-ae54-608ea968b4af",
+      "filename": "KOVnatsky_3.png",
+      "filesize": 2790402,
+      "checksum": "4b4035aa3aa005e45a7db863878d52d3",
+      "links": {
+        "self": "https://zenodo.org/api/records/19322869/files/4f861280-066e-434e-ae54-608ea968b4af",
+        "download": "https://zenodo.org/api/records/19322869/draft/files/KOVnatsky_3.png/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
