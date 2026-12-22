@@ -1,0 +1,172 @@
+{
+  "created": "2026-10-28T21:08:04.046181+00:00",
+  "modified": "2026-10-28T21:13:56.253165+00:00",
+  "id": 23745732,
+  "conceptrecid": "22762011",
+  "doi": "10.5281/zenodo.23745732",
+  "conceptdoi": "10.5281/zenodo.22762011",
+  "doi_url": "https://doi.org/10.5281/zenodo.23745732",
+  "metadata": {
+    "title": "RESULTS | v0.1.4 | Attention Is All You Need 3",
+    "doi": "10.5281/zenodo.23745732",
+    "publication_date": "2026-10-28",
+    "description": "<h1><strong>IMPORTANT CORRECTION &mdash; Computational core</strong></h1>\n<p>The current core v0.1.0 does <strong>NOT</strong>&nbsp;implement the intended <strong>1+3+1 construction and accumulation mechanism</strong>. Instead, it implements pairwise Jacobi-type rotations expressed in phase-algebra notation.</p>\n<p><strong>This is a foundational architectural ERROR</strong>. <strong>The core must be rebuilt, and dependent claims reassessed.</strong> Existing benchmarks describe the current implementation only; they do not validate the intended Phase Algebra architecture.</p>\n<p>UPD: 25.10.2026 01:13 CET</p>\n<blockquote>\n<p>Phase_Algebra_Cave_Pneuma_Gravity.pdf</p>\n</blockquote>\n<p>Conceptual advances &amp; clarifications of the Phase Algebra ontology/mental model.&nbsp;</p>\n<p>UPD: 25.10.2026 12:17 CET</p>\n<blockquote>\n<p>Phase_Algebra_Cave_Pneuma_Gravity.pdf | v0.1.2 | v0.1.3</p>\n</blockquote>\n<p>Conceptual advances &amp; clarifications of the Phase Algebra ontology/mental model.&nbsp;</p>\n<p>UPD: 25.10.2026 12:22 CET | UPD: 25.10.2026 12:32 CET -&gt; License clarification.&nbsp;</p>\n<p>UPD: 28.10.2026 22:03 CET</p>\n<blockquote>\n<p>PhaseAttention_preprint.pdf | v0.1.4 -&gt;</p>\n<p>Resolved the missing component of linear PhaseAttention via the Jordan&ndash;Lie-like matrix decomposition: the symmetric part (Absolute Anchor) is now added through its relation to the Absolute in Phase Algebra, complementing the skew-symmetric Phase Circulation.</p>\n<p>NOTE: NOT x27 but ~x15 for 4k N -&gt; need further checks.&nbsp;</p>\n</blockquote>\n<p>A snapshot of the S.V.E. monorepo, released as is on <strong>2026-10-24</strong>: source code, computational core, notebooks and validation ledger.</p>\n<p>This is a research release; no SOTA claim is made. Results are documented through tests, notebooks and reports. Refuted ideas remain documented.</p>\n<p>This release is a first step toward integrating the S.V.E. corpus. Browse the topic guide below&mdash;or run the notebooks yourself to explore the methods and results.</p>\n<p><strong>Start here &rarr; </strong><code><strong>00_sve_universe_entrypoint.ipynb</strong></code></p>\n<p><em>S.V.E. Meta-License 5.5 (v6.0 signed, effective 2026-12-22 21:22 CET): share-alike &amp; earnBIG-openly &amp; free4Human4Ever. </em><a href=\"https://doi.org/10.5281/zenodo.19373736\"><em>License details</em></a><em>.</em></p>\n<p>&nbsp;</p>\n<p><strong>Where to start&nbsp;</strong></p>\n<table>\n<tbody>\n<tr>\n<th>Your interest</th>\n<th>Notebooks</th>\n</tr>\n<tr>\n<td>SVD and numerical accuracy</td>\n<td><strong>01, 02, 34</strong></td>\n</tr>\n<tr>\n<td>Complexity, small modes and certificates</td>\n<td><strong>09, 11, 12, 17</strong></td>\n</tr>\n<tr>\n<td>Missing data and real tables</td>\n<td><strong>04, 06, 07</strong></td>\n</tr>\n<tr>\n<td>Blind source separation</td>\n<td><strong>08, 28, 30</strong></td>\n</tr>\n<tr>\n<td>Graphs and network diagnostics</td>\n<td><strong>19, 24, 26</strong></td>\n</tr>\n<tr>\n<td>PyTorch and attention</td>\n<td><strong>20, 25, 27</strong></td>\n</tr>\n<tr>\n<td>Optimization</td>\n<td><strong>21, 22, 29</strong></td>\n</tr>\n<tr>\n<td>Rust and performance</td>\n<td><strong>23</strong></td>\n</tr>\n<tr>\n<td>Discrete structures and counting</td>\n<td><strong>30&ndash;32</strong></td>\n</tr>\n<tr>\n<td>Streaming and regime changes</td>\n<td><strong>33</strong></td>\n</tr>\n<tr>\n<td>Images and reconstruction</td>\n<td><strong>35</strong></td>\n</tr>\n</tbody>\n</table>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "S.V.E.",
+      "Phase Algebra",
+      "singular value decomposition",
+      "Jacobi method",
+      "Clifford phasors",
+      "missing data",
+      "blind source separation",
+      "graph signal processing",
+      "linear attention",
+      "streaming subspace tracking",
+      "Rust",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://zenodo.org/communities/sve/records",
+        "relation": "compiles",
+        "resource_type": "publication-milestone",
+        "scheme": "url"
+      },
+      {
+        "identifier": "https://huggingface.co/skovnats",
+        "relation": "compiles",
+        "resource_type": "publication-milestone",
+        "scheme": "url"
+      },
+      {
+        "identifier": "https://codeberg.org/skovnats",
+        "relation": "compiles",
+        "resource_type": "publication-milestone",
+        "scheme": "url"
+      },
+      {
+        "identifier": "https://x.com/ArtiomKovnatsky",
+        "relation": "compiles",
+        "resource_type": "publication-milestone",
+        "scheme": "url"
+      }
+    ],
+    "version": "v0.1.4",
+    "language": "eng",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "publication",
+    "publication_type": "report",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.23745732",
+      "recid": 23745732
+    }
+  },
+  "title": "RESULTS | v0.1.4 | Attention Is All You Need 3",
+  "links": {
+    "self": "https://zenodo.org/api/records/23745732",
+    "html": "https://zenodo.org/records/23745732",
+    "doi": "https://doi.org/10.5281/zenodo.23745732",
+    "parent_doi": "https://doi.org/10.5281/zenodo.22762011",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.23745732.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22762011.svg",
+    "files": "https://zenodo.org/api/records/23745732/files",
+    "thumb250": "https://zenodo.org/record/23745732/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/23745732/thumb10",
+      "50": "https://zenodo.org/record/23745732/thumb50",
+      "100": "https://zenodo.org/record/23745732/thumb100",
+      "250": "https://zenodo.org/record/23745732/thumb250",
+      "750": "https://zenodo.org/record/23745732/thumb750",
+      "1200": "https://zenodo.org/record/23745732/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/23745732",
+    "latest_draft_html": "https://zenodo.org/deposit/23745732",
+    "publish": "https://zenodo.org/api/deposit/depositions/23745732/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/23745732/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/23745732/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/23745732/actions/newversion",
+    "record": "https://zenodo.org/api/records/23745732",
+    "record_html": "https://zenodo.org/record/23745732",
+    "latest": "https://zenodo.org/api/records/23745732/versions/latest",
+    "latest_html": "https://zenodo.org/records/23745732/latest"
+  },
+  "record_id": 23745732,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "447ad1f8-8a2f-4c3c-89b7-b6549b12cec2",
+      "filename": "PhaseAttention_preprint.pdf",
+      "filesize": 167926,
+      "checksum": "6c18603b66b8a1533e099f95ee9e451e",
+      "links": {
+        "self": "https://zenodo.org/api/records/23745732/files/447ad1f8-8a2f-4c3c-89b7-b6549b12cec2",
+        "download": "https://zenodo.org/api/records/23745732/draft/files/PhaseAttention_preprint.pdf/content"
+      }
+    },
+    {
+      "id": "083329db-e092-4aa4-8329-96f225a51ee6",
+      "filename": "RELEASE_NOTES.md",
+      "filesize": 22259,
+      "checksum": "4c3eb0456203756d0007e9b50eb92f67",
+      "links": {
+        "self": "https://zenodo.org/api/records/23745732/files/083329db-e092-4aa4-8329-96f225a51ee6",
+        "download": "https://zenodo.org/api/records/23745732/draft/files/RELEASE_NOTES.md/content"
+      }
+    },
+    {
+      "id": "39d0064f-5d96-40c3-92c0-265fdd1d50ff",
+      "filename": "sve-0.1.0-f6f5b23.zip",
+      "filesize": 1683174,
+      "checksum": "abdf5e8aeeb6301249ab0609a7106c48",
+      "links": {
+        "self": "https://zenodo.org/api/records/23745732/files/39d0064f-5d96-40c3-92c0-265fdd1d50ff",
+        "download": "https://zenodo.org/api/records/23745732/draft/files/sve-0.1.0-f6f5b23.zip/content"
+      }
+    },
+    {
+      "id": "7187bb66-ab43-4349-85ab-a9b2c3bacf69",
+      "filename": "ZENODO_SECTION_NOTES.md",
+      "filesize": 19168,
+      "checksum": "33b3c5f39f89b16661b58255236d597f",
+      "links": {
+        "self": "https://zenodo.org/api/records/23745732/files/7187bb66-ab43-4349-85ab-a9b2c3bacf69",
+        "download": "https://zenodo.org/api/records/23745732/draft/files/ZENODO_SECTION_NOTES.md/content"
+      }
+    },
+    {
+      "id": "700851a0-2180-4b96-a16f-f46719de92d1",
+      "filename": "Phase_Algebra_Cave_Pneuma_Gravity.pdf",
+      "filesize": 142734,
+      "checksum": "ceb2fa2425b62df7d6b75a6a76eae764",
+      "links": {
+        "self": "https://zenodo.org/api/records/23745732/files/700851a0-2180-4b96-a16f-f46719de92d1",
+        "download": "https://zenodo.org/api/records/23745732/draft/files/Phase_Algebra_Cave_Pneuma_Gravity.pdf/content"
+      }
+    },
+    {
+      "id": "eab48b82-a778-4233-90c3-042348fb5334",
+      "filename": "COMPASS-PLUS-SINGLE.png",
+      "filesize": 37127213,
+      "checksum": "fb5a55e8ffaa3dadaa6603b34bd9399a",
+      "links": {
+        "self": "https://zenodo.org/api/records/23745732/files/eab48b82-a778-4233-90c3-042348fb5334",
+        "download": "https://zenodo.org/api/records/23745732/draft/files/COMPASS-PLUS-SINGLE.png/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
