@@ -1,0 +1,1241 @@
+% =====================================================================
+%  Antifragility on Graphs -- Multilayer
+%  Practitioner's note #4 (experimental addendum): supra-Laplacians,
+%  coupled bases, cross-layer budgets, and the Lyapunov question
+%  Dr. Artiom Kovnatsky -- Independent Researcher
+%  Licence: SVE Meta-License v4.0 (Share-Alike, Attribution Required)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[expansion=false]{microtype}
+\usepackage{multicol}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{finding}{Finding}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem{caution}{Caution}
+\newtheorem{prediction}{Pre-registered prediction}
+
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\Lsup}{L_{\mathrm{supra}}}
+\newcommand{\pkg}{\texttt{graph-bottlenecks}}
+\emergencystretch=2.5em
+
+\title{\LARGE Antifragility on Graphs --- Multilayer\\[2mm]
+\large Supra-Laplacians, Coupled Bases, Cross-Layer Budgets and the Lyapunov
+Question --- Measured\\[2mm]
+\normalsize Practitioner's Note~\#4, \emph{experimental addendum}
+(\pkg{} v0.5.0-dev)\thanks{Addendum to \emph{Antifragility on Graphs: The Bottleneck
+Hierarchy, the Inverse Problem, and an Honest KPI} (v0.4.0) and to \emph{The Pipeline at
+Work}. That note closed by naming multilayer structure \emph{the honest gap}; this one
+walks into the gap with a synthetic two-layer multiplex and reports what the instruments
+actually read. Everything here is produced by \texttt{experiments/exp21\_multilayer.py}
+and \texttt{mlx.py} published with this record; nothing is extrapolated. Single-machine
+CPU (1~vCPU) wall-clock, $\pm20\%$ across runs. Licensed under SVE Meta-License v4.0
+(Share-Alike, Attribution Required).}}
+
+\author{Dr.\ Artiom Kovnatsky\\
+Independent Researcher\\
+\texttt{artiomkovnatsky@pm.me}}
+
+\date{v0.1 --- July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.94\textwidth}{\footnotesize\textbf{Summary.}
+One planted two-layer multiplex ($2\times200$ nodes, $\sim\!600$ arcs, three seeds), one
+question per instrument, and a run of results that mostly contradicts the hopeful version
+of the multilayer story. Measured: (1)~the multiplex introduces a \emph{new species of
+bottleneck} that no single-layer analysis can see --- the \emph{interchange} itself:
+transfer arcs hold $15$--$17$ of the $20$ worst-curvature slots (mean $\kappa$ $-1.15$
+against $-0.29$ for ordinary arcs) and consume $4$--$5$ of the first $6$ unpeeling
+removals; (2)~the second layer donates \emph{survivability, not geometry} --- when the
+corridor fails the single layer splits (LCC $0.50$) while the multiplex stays whole with a
+detour of $7$--$9$ length units, yet the corridor's curvature is \emph{bit-identical} to
+its single-layer value, and \emph{worse} ($-1.50\to-1.56$) once a transfer sits at its
+endpoints; (3)~\emph{cross-layer substitution --- the headline idea --- buys exactly zero}:
+at budget $K{=}4$, spending in the neighbouring layer or on new transfers moved the watched
+curvature by $0.000$ in $3$ of $3$ seeds while the same budget at home bought $+0.267$ to
+$+0.329$ per edge, and the free selector spent $4/4$ of its budget at home every time;
+Proposition~\ref{prop:support} says why, and the boundary is measured: substitution turns on
+only when a transfer sits inside the bottleneck's own neighbourhood, and even then returns
+$0$--$45\%$ (median $\approx21\%$) of the home rate; (4)~\emph{cross-layer Braess is
+one-directional}: intra-layer additions damaged $0$ arcs in the other layer, transfer
+additions damaged $18$--$24$ arcs in layer~A and $12$--$25$ in layer~B while buying nothing;
+(5)~the \emph{interdependent geometric cascade is not observed} --- killing layer~A's only
+bridge changed the curvature of $0$ of $272$--$321$ layer-B arcs, exactly; what is
+interdependent is \emph{connectivity}: the system tolerates one bridge failure and splits on
+the second; (6)~the supra-Fiedler screen has a \emph{validity regime} --- it recalls both
+planted bridges $6/6$ while the coupling cut outweighs the intra-layer cut, and collapses to
+$0/6$ once it does not, the Fiedler mode flipping to the interlayer mode ($|\mathrm{corr}|
+= 1.00$); a one-line diagnostic detects the flip; neither screen ranks the interchange
+bottlenecks ($27\%$ / $20\%$ recall of the exact worst ten); (7)~\emph{coupled
+quasi-harmonic bases} transfer correspondence from $20$ anchors to $0.87$ correlation on
+$80$ held-out nodes --- but the naive per-layer eigenvector scores $1.00$ on this family, so
+the machinery is unpaid-for here and belongs where node sets genuinely differ;
+(8)~the pre-screen that works for \emph{detection} fails for \emph{selection}: the exact
+pool optimum sat at spectral rank $85$--$120$ of $266$ in $3$ of $3$ seeds, outside any
+$30$-candidate shortlist, which bought $0.00$ where the optimum bought $0.32$ --- at these
+sizes, score the whole pool ($2.5$\,s); (9)~on the Lyapunov question, five testable claims from the control thread were
+implemented in their cheap form and measured: the linear margin \emph{is} $\lambda_2$ in
+disguise (Ghosh--Boyd wins it by construction); a \emph{direction-aware} ISS-style selector
+is the one genuine addition --- it wins its own gain ($5.9$--$6.1$ against $7.3$--$7.8$)
+and the nonlinear Kuramoto recovery for the shock it was built for in $3$ of $3$ seeds
+($2.58$--$2.83$ against $3.66$--$3.94$), while buying no geometry and losing to
+Ghosh--Boyd against shocks elsewhere; (10)~the promised \emph{guarantee} is honest only as
+a linear-model statement --- the worst-case bound overstates the exact directional decay by
+$1.13$--$1.21\times$ but the linear decay time overstates the measured nonlinear recovery by
+$6.4$--$9.3\times$ and \emph{orders two designs backwards} in $3$ of $3$ seeds;
+(11)~the \emph{equilibrium is a modelling choice and it flips the ranking}: under a
+grounded (leaky, absorbing) Laplacian the margin is $0.39$--$0.50$ of $\lambda_2$ and
+curvature-greedy overtakes Ghosh--Boyd in $2$ of $3$ seeds it had lost on $\lambda_2$ in
+all three; (12)~\emph{stability and contagion are the same operator}: the fortification
+that halved the recovery time cut the cross-community \emph{spreading} time by
+$5.6\times$ --- faster is not safer if the process is a default cascade; (13)~the
+``dynamic hierarchy'' is a \emph{different} hierarchy, not a refinement (Spearman $0.16$--$0.32$
+against the geometric one, $2$--$3$ of $10$ top arcs shared); (14)~the localised-Lyapunov-ball
+shortcut did not survive its test (Spearman $0.12$--$0.38$ with the global score; the global
+optimum ranked $20$--$152$ of $198$ locally). The honest verdict on the Lyapunov programme:
+the cheap linear parts are already in $\lambda_2$, the expensive LMI parts are not what is
+missing, and the one thing worth building --- a certificate that names its shock set and its
+equilibrium --- costs a handful of matrix--vector products.}}
+\end{center}
+
+\section{What this addendum adds, and what it is not}\label{sec:adds}
+
+Note~\#3 ended its open-problem list with a sentence it meant: \emph{multilayer remains the
+honest gap}. The source discussions that followed proposed a full programme --- supra-Laplacian
+cascade filtering, joint diagonalisation, cross-layer budgets $B_1,\dots,B_N$, cross-layer
+substitution, interdependent-cascade warnings, MILP/MCF ground truth, discrete Lyapunov
+synthesis --- and asked, reasonably, how much of it is new and how much of it works. The
+programme is coherent. Almost none of it survives contact with the first family I could
+build to test it, and the way it fails is more useful than the way it was supposed to work.
+
+This is an \emph{experimental addendum}, and it is weaker evidence than the parent note in
+exactly three ways, stated here so no reader has to discover them:
+
+\begin{itemize}\itemsep2pt
+\item \textbf{One synthetic family, three seeds.} A two-layer planted multiplex, $100$
+  nodes per layer, two Erd\H{o}s--R\'enyi communities per layer ($p_{\mathrm{in}}{=}0.12$),
+  one planted bridge per layer at \emph{different} node pairs, $20$ interchange arcs at
+  random correspondence nodes. No real data of any kind. Every finding below is a statement
+  about this family until someone runs it elsewhere.
+\item \textbf{Two layers, not $N$.} Everything is written for $N$ and measured at $N{=}2$.
+  The supra-Laplacian and the budget algebra generalise trivially; the \emph{measurements}
+  do not, and interdependence effects that need three layers cannot appear here.
+\item \textbf{No MILP or LMI solver was run.} \S\ref{sec:milp} formalises the inverse
+  problem exactly as asked and measures only the piece that can be measured without a
+  solver: whether a spectral shortlist is a safe pre-processor. It is not.
+  \S\ref{sec:lyapunov} implements every control-theoretic claim in its \emph{cheap} form
+  --- eigen-decompositions and matrix--vector products, no matrix inversion, no LMI --- which
+  the control thread itself argued is the right route, and which turns out to be enough to
+  settle the claims one way or the other at this scale.
+\end{itemize}
+
+\noindent What is genuinely new here is not the supra-Laplacian --- that is standard
+\cite{gomez2013,dedomenico2013,kivela2014} --- but the pairing of multilayer spectra with
+\emph{transport geometry} and a \emph{budget} that can move between layers, plus the honest
+arithmetic of what that combination buys. The short answer is: less than one hopes, in a
+direction that is predictable in advance, and the prediction is worth having.
+
+\subsection*{Conventions}
+
+Identical to the parent notes, extended by one parameter. Each arc carries a
+\emph{length} $\ell_e$; distances are shortest paths in $\ell$; the measure at $x$ is
+$\mu_x(z) \propto 1/\ell_{xz}$ over the neighbours of $x$; curvature is
+$\kappa(x,y) = 1 - \W_1(\mu_x,\mu_y)/d(x,y)$ with $\W_1$ solved as an exact LP, never
+approximated. Intra-layer arcs have $\ell = 1$. \emph{Interchange} (inter-layer) arcs
+join the two copies $(A,i)$ and $(B,i)$ of a correspondence node and carry the
+\emph{transfer cost} $\tau$ --- the one new parameter, and, as it turns out, the parameter
+that decides almost everything. The supra-Laplacian is
+$\Lsup = \bigoplus_{i} L_i + L_{\text{inter}}$ with capacities $1/\ell$ as weights: for two
+layers this is the standard block form
+\[
+\Lsup \;=\;
+\begin{pmatrix} L_A + \tfrac1\tau \Pi & -\tfrac1\tau \Pi\\[1mm]
+                -\tfrac1\tau \Pi & L_B + \tfrac1\tau \Pi\end{pmatrix},
+\qquad \Pi = \operatorname{diag}(\mathbf{1}[\,i \text{ is a correspondence node}\,]).
+\]
+
+\section{The new species: the interchange is the bottleneck}\label{sec:species}
+
+Before any optimisation, one full exact scan of the supra-graph (\texttt{exp21/E2}).
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+seed & $E$ & intra mean $\kappa$ & transfer mean $\kappa$ & transfers in worst $20$
+& rank $B^A_1$ & rank $B^B_1$ & global min \\
+\midrule
+$1$ & $603$ & $-0.288$ & $-1.150$ & $17$ & $0$  & $2$ & $-1.500$ (layer A) \\
+$2$ & $612$ & $-0.291$ & $-1.163$ & $15$ & $5$  & $1$ & $-1.596$ (transfer) \\
+$3$ & $597$ & $-0.297$ & $-1.133$ & $16$ & $3$  & $0$ & $-1.607$ (layer B) \\
+\bottomrule
+\end{tabular}
+\caption{Curvature census of the supra-graph, $\tau{=}1$ (\texttt{E2}). $B^A_1$, $B^B_1$
+are the planted bridges of the two layers; ranks are into the sorted $\kappa$ list
+($0$ = worst). $20$ transfer arcs out of $\sim\!600$ total.}
+\label{tab:census}
+\end{table}
+
+\begin{finding}\label{f:interchange}
+\emph{Coupling two layers creates bottlenecks that neither layer contains.} With $20$
+transfer arcs among $\sim\!600$, transfers take $15$--$17$ of the $20$ worst-curvature
+slots and their mean curvature ($-1.13$ to $-1.16$) sits four times below the intra-layer
+mean ($-0.29$); in one seed of three the global minimum \emph{is} a transfer, not a planted
+bridge. The mechanism is structural, not an artefact: a single interchange is the only
+short path between the two copies of a node, so the transport between its endpoints'
+neighbourhoods has no bypass at all --- the textbook definition of what $\kappa$ measures.
+A practitioner reading only per-layer analyses will never see these arcs, because in every
+per-layer view they do not exist.
+\end{finding}
+
+\begin{remark}
+The design consequence is the one every transport authority already knows and every
+network model forgets: \emph{pair your transfers}. A station with one platform link between
+modes prices like a single bridge; two independent transfer routes between the same pair of
+layers price like a bypassed corridor. This note does not measure the paired variant ---
+it is the cheapest next experiment on the list (\S\ref{sec:notmeasured}).
+\end{remark}
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+seed & unpeeling sequence (layer of the removed arc) & transfers & split at \\
+\midrule
+$1$ & A, X, B, X, X, X & $4/6$ & step $3$ (LCC $0.500$) \\
+$2$ & X, B, X, X, X, X & $5/6$ & --- (LCC $1.000$ through step $6$) \\
+$3$ & B, X, X, A, X, X & $4/6$ & step $4$ (LCC $0.500$) \\
+\bottomrule
+\end{tabular}
+\caption{$K$-unpeeling on the supra-graph, $K{=}6$, $\tau{=}1$ (\texttt{E5}).
+X~$=$~interchange arc. The split occurs exactly at the step that removes the
+\emph{second} planted bridge.}
+\label{tab:unpeel}
+\end{table}
+
+\begin{finding}\label{f:redundancy}
+The hierarchy on a multiplex is dominated by transfers ($4$--$5$ of $6$ removals), and the
+disconnection event is precise: the system splits at the step that removes the
+\emph{second} bridge, never the first. The measured redundancy of this multiplex is
+therefore \emph{exactly one spare} --- and that spare lives in the other layer, which is
+the whole point of building the other layer. Note what this implies for the unpeeling
+narrative: on a multiplex, the top of the hierarchy stops being a list of the systemically
+important corridors and becomes a list of transfer points. Both are worth knowing; only one
+of them was the question.
+\end{finding}
+
+\section{What the second layer donates: survivability, not curvature}\label{sec:donate}
+
+The natural hope is that coupling improves the geometry of the corridors. It does not.
+
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{$\kappa$ of the layer-A corridor} & \multicolumn{3}{c}{when the corridor fails} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+seed & layer A alone & transfers elsewhere & transfer at the choke
+& LCC (alone) & LCC (supra) & detour \\
+\midrule
+$1$ & $-1.500$ & $-1.500$ & $-1.556$ & $0.500$ & $1.000$ & $7.0$ \\
+$2$ & $-1.333$ & $-1.333$ & $-1.429$ & $0.500$ & $1.000$ & $8.0$ \\
+$3$ & $-1.381$ & $-1.381$ & $-1.464$ & $0.500$ & $1.000$ & $7.0$ \\
+\bottomrule
+\end{tabular}
+\caption{The two books disagree (\texttt{E1}, \texttt{E1b}), $\tau{=}1$. Detour $=$
+weighted length of the best replacement path through the other layer after the corridor is
+removed; $\infty$ in the single-layer column, where the graph splits in half.}
+\label{tab:donate}
+\end{table}
+
+\begin{finding}\label{f:twobooks}
+\emph{Curvature and survivability disagree about what the second layer is for, and they
+disagree in the direction opposite to intuition.} Connectivity says the coupling works
+perfectly: the single layer splits into two halves when its only bridge fails, the
+multiplex stays whole and offers a detour of $7$--$9$. Curvature says the coupling did
+nothing at all --- the corridor's $\kappa$ in the supra-graph is \emph{identical to the
+last bit} to its value in the isolated layer --- or, where a transfer sits at the
+corridor's endpoints, that the coupling made things slightly \emph{worse}
+($-1.500 \to -1.556$, $-1.333 \to -1.429$, $-1.381 \to -1.464$). Both instruments are
+right, and Finding~\ref{f:periphery-echo} says which one to read for which decision.
+\end{finding}
+
+The bit-identity is not luck; it is a theorem, and stating it explains most of the
+negative results in this note.
+
+\begin{proposition}[Support locality of curvature]\label{prop:support}
+Let $e=(x,y)$ be an arc of the supra-graph and let $H = G + f$ for some new arc $f$ with
+neither endpoint in $N[x]\cup N[y]$. Then $\mu_x$ and $\mu_y$ are unchanged, and
+$\kappa_H(x,y) \neq \kappa_G(x,y)$ only if $f$ strictly shortens $d(x,y)$ or some distance
+$d(z,w)$ with $z\in N(x)$, $w\in N(y)$. In a multiplex with unit intra-layer lengths and
+transfer cost $\tau$, every path between two layer-A nodes that leaves layer~A uses at
+least two transfers, so it can shorten $d(z,w)$ only if there is a layer-B route of length
+$< d_A(z,w) - 2\tau$. Hence an addition confined to layer~B moves $\kappa$ of a layer-A arc
+only when $2\tau < d_A(z,w) - d_B(z,w)$ for at least one relevant pair, and never when the
+corridor's neighbourhood contains no correspondence node.
+\end{proposition}
+
+\noindent Two lines, no cleverness --- and it predicts, in advance, every zero in
+\S\ref{sec:budgets}. The transfer cost $\tau$ is not a modelling detail; it is the
+\emph{admission price of the whole cross-layer idea}.
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$\tau$ (transfer cost) & $0.05$ & $0.25$ & $0.5$ & $1.0$ & $2.0$ \\
+\midrule
+$\kappa$ of the corridor, transfer at the choke (seed 1) & $-0.500$ & $-1.167$ & $-1.400$ & $-1.556$ & $-1.647$ \\
+$\kappa$ of the corridor, transfer at the choke (seed 2) & $-0.385$ & $-1.000$ & $-1.250$ & $-1.429$ & $-1.538$ \\
+$\kappa$ of the corridor, transfer at the choke (seed 3) & $-0.415$ & $-1.045$ & $-1.292$ & $-1.464$ & $-1.569$ \\
+\midrule
+\emph{single-layer reference} (no second layer) & \multicolumn{5}{c}{$-1.500$ / $-1.333$ / $-1.381$} \\
+\bottomrule
+\end{tabular}
+\caption{The transfer cost decides the sign (\texttt{E1}, \texttt{E4b}). At $\tau{=}4$ the
+values recover slightly ($-1.576$, $-1.480$, $-1.524$): an expensive transfer carries little
+measure, so it does little harm.}
+\label{tab:tau}
+\end{table}
+
+\begin{finding}\label{f:tau}
+\emph{The second layer pays for the corridor's geometry only when transferring is cheap ---
+and the harm peaks in the middle.} Crossing from $\tau{=}0.5$ to $\tau{=}1$ flips the sign
+of the coupling's contribution in all three seeds; below the flip the gain is large
+($-1.5\to-0.5$ at $\tau{=}0.05$), above it the damage grows to a maximum near $\tau{=}2$
+and then \emph{recedes} at $\tau{=}4$. The non-monotonicity has a clean mechanism in the
+measure convention: a moderately expensive transfer still carries enough mass
+($\mu \propto 1/\tau$) to matter, and carries it to a place the transport cannot cheaply
+reach; a very expensive transfer carries almost no mass and is therefore almost invisible.
+The practical reading: \emph{a half-built interchange is worse than none}, and the
+threshold is a measurable property of the system, not a modelling preference.
+\end{finding}
+
+\begin{caution}\label{c:units}
+$\tau$ is expressed in intra-layer hops --- $\tau{=}1$ means ``one transfer costs one stop''.
+Real systems must calibrate it (minutes, fees, settlement latency, FX spread), and every
+number in Table~\ref{tab:tau} moves when they do. Before importing any conclusion from this
+note, measure $\tau$ in your own units and locate yourself relative to the flip.
+\end{caution}
+
+\section{Cross-layer budgets: the substitution that is not there}\label{sec:budgets}
+
+The programme's central promise: with budgets $B_1,\dots,B_N$ and a shared oracle, if
+fixing layer~$i$ is expensive, the optimiser should spend in layer~$j$ instead. Measured
+at $K{=}4$, watched objective $=\kappa$ of the layer-A corridor, one candidate universe
+per class (correspondence-guided $2$-hop balls, quota-balanced pool of $\sim\!270$).
+
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+seed & budget class & $\kappa$ watched, $K{=}4$ & per edge & $\lambda_2$ & $\rho$ & cross-layer Braess (arcs, worst) \\
+\midrule
+$1$ & base                       & $-1.500$ & ---      & $0.0295$ & $0.99790$ & --- \\
+    & A only (home)              & $\mathbf{-0.433}$ & $+0.267$ & $0.0620$ & $0.99563$ & B: $0$; X: $2$ ($-0.048$) \\
+    & B only (other layer)       & $-1.500$ & $0.000$  & $0.0680$ & $0.99517$ & A: $0$; X: $2$ ($-0.095$) \\
+    & X only (new transfers)     & $-1.500$ & $0.000$  & $0.0296$ & $0.99790$ & A: $18$ ($-0.333$); B: $25$ ($-0.190$) \\
+    & free (A$+$B$+$X)           & $-0.444$ & $+0.264$ & $0.0602$ & $0.99576$ & picks: A,A,A,A \\
+    & Ghosh--Boyd (free)         & $-1.500$ & $0.000$  & $\mathbf{0.0802}$ & $\mathbf{0.99429}$ & picks: B,A,B,B \\
+\midrule
+$2$ & base                       & $-1.333$ & ---      & $0.0294$ & $0.99834$ & --- \\
+    & A only                     & $\mathbf{-0.018}$ & $+0.329$ & $0.0622$ & $0.99649$ & B: $0$; X: $1$ ($-0.027$) \\
+    & B only                     & $-1.333$ & $0.000$  & $0.0440$ & $0.99752$ & A: $0$; X: $0$ \\
+    & X only                     & $-1.333$ & $0.000$  & $0.0295$ & $0.99834$ & A: $18$ ($-0.333$); B: $25$ ($-0.250$) \\
+    & free                       & $-0.143$ & $+0.298$ & $0.0687$ & $0.99615$ & picks: A,A,A,A \\
+    & Ghosh--Boyd (free)         & $-1.333$ & $0.000$  & $\mathbf{0.0857}$ & $\mathbf{0.99517}$ & picks: A,B,A,B \\
+\midrule
+$3$ & base                       & $-1.381$ & ---      & $0.0301$ & $0.99805$ & --- \\
+    & A only                     & $\mathbf{-0.100}$ & $+0.320$ & $0.0607$ & $0.99607$ & B: $0$; X: $1$ ($-0.033$) \\
+    & B only                     & $-1.381$ & $0.000$  & $0.0449$ & $0.99710$ & A: $0$; X: $2$ ($-0.054$) \\
+    & X only                     & $-1.381$ & $0.000$  & $0.0301$ & $0.99805$ & A: $24$ ($-0.200$); B: $12$ ($-0.333$) \\
+    & free                       & $-0.286$ & $+0.274$ & $0.0726$ & $0.99530$ & picks: A,A,A,A \\
+    & Ghosh--Boyd (free)         & $-1.381$ & $0.000$  & $\mathbf{0.0774}$ & $\mathbf{0.99498}$ & picks: B,A,B,A \\
+\bottomrule
+\end{tabular}
+\caption{Cross-layer fortification at $K{=}4$ (\texttt{E4}), $\tau{=}1$. $\rho$ is the
+discrete-consensus contraction factor of \S\ref{sec:lyapunov}. ``Cross-layer Braess''
+counts arcs \emph{outside} the class that was spent in, whose curvature decreased.
+Random $\times3$ (free) reached $-1.500/-1.500/-1.375$ (seed~1), $-1.333/-1.333/-1.167$
+(seed~2), $-1.381/-1.095/-1.381$ (seed~3). Selector cost: exact greedy $9.6$--$11.4$\,s,
+Ghosh--Boyd $<0.5$\,s.}
+\label{tab:budgets}
+\end{table}
+
+\begin{finding}\label{f:substitution}
+\emph{Cross-layer substitution buys exactly nothing here --- not approximately, exactly.}
+Four edges spent in the neighbouring layer and four spent on new transfers moved the watched
+curvature by $0.000$ in $3$ of $3$ seeds, while the same four edges at home bought
+$+0.267$ to $+0.329$ each. Given the free choice of all three classes, the greedy spent
+$4/4$ at home in every seed. Proposition~\ref{prop:support} predicted this before the run:
+with $\tau{=}1$ and no correspondence node inside the corridor's neighbourhood, no layer-B
+arc can shorten any distance the corridor's transport uses, so the objective is
+\emph{constant} in the entire layer-B candidate space. The optimiser is not being
+conservative; the gradient is zero.
+\end{finding}
+
+\begin{finding}\label{f:elasticity}
+\emph{Where substitution does exist, it is weak, and it is priced.} Force a transfer onto
+both corridor endpoints and the layer-B budget starts to matter --- but the
+\emph{substitution elasticity} $\eta = (\text{gain per edge in the other layer})/
+(\text{gain per edge at home})$ measures $0.00$--$0.45$ across $\tau\in[0.05,1]$ and three
+seeds, median $\approx 0.21$; in seed~2 it stays at $0.00$ for every $\tau$ below $1$.
+Cross-layer budget transfer is therefore not a free-lunch mechanism but a
+\emph{lossy exchange rate}, and the loss is $55$--$100\%$. A budget-allocation model that
+assumes fungibility across layers is assuming, on this family, something between an
+overstatement by a factor of five and an outright falsehood.
+\end{finding}
+
+\begin{finding}\label{f:crossbraess}
+\emph{Cross-layer Braess is real and one-directional.} Intra-layer additions damaged
+\emph{zero} arcs in the other layer in $3$ of $3$ seeds (and $0$--$2$ transfer arcs, worst
+$-0.095$). Transfer additions --- which bought nothing on any watched objective --- damaged
+$18$--$24$ arcs in layer~A \emph{and} $12$--$25$ in layer~B, worst single drops $-0.333$.
+The transfers are the transmission channel of the externality: geometry does not leak
+between layers except through the couplings, and adding couplings is the one move that
+leaks in both directions at once. The Braess audit of Note~\#3 therefore needs to be run
+\emph{globally across all layers} only when the action is a coupling; for intra-layer
+actions, a per-layer rescan is measurably sufficient here.
+\end{finding}
+
+\begin{finding}\label{f:objectives-again}
+\emph{The two objectives split along the layer seam.} Ghosh--Boyd \cite{ghoshboyd2006}
+happily buys cross-layer arcs (it picked B or X in $6$ of $12$ steps) and wins
+$\lambda_2$ everywhere ($0.077$--$0.086$ against the curvature-greedy's $0.060$--$0.073$),
+while moving the watched curvature by $0.000$ in every seed. The curvature selector refuses
+every cross-layer candidate and wins the local geometry. This is Finding~2 of Note~\#3
+(``every selector wins its own objective'') reproduced at the multiplex level, with one
+addition worth keeping: the \emph{spectral} objective is the one that treats budget as
+fungible across layers, because $\lambda_2$ is a global functional and $\kappa$ is not.
+Choose accordingly: for \emph{system-wide} mixing use the spectral selector and let the
+budget roam; for a \emph{named} corridor use the geometric selector and keep the budget at
+home.
+\end{finding}
+
+\begin{finding}\label{f:periphery-echo}
+The optimiser-versus-failure-model mismatch of Note~\#3 recurs, sharpened. Removing the
+layer-A corridor changed the curvature of $0$ of $272$--$321$ layer-B arcs --- the
+interdependent \emph{geometric} cascade of Buldyrev et al.\ \cite{buldyrev2010} does not
+appear in this instrument at all --- while the same failure changed the system's
+survivability profile completely (one spare consumed, next failure splits). Geometry is
+layer-local; \emph{risk is not}. Any multilayer resilience programme therefore needs both
+books open, and the curvature book is the one that will stay silent when the other one
+screams.
+\end{finding}
+
+\begin{caution}\label{c:quota}
+The ``free'' selector scores marginally below ``A only'' ($+0.264$ vs $+0.267$ per edge,
+and similarly in the other seeds). That is not geometry, it is arithmetic: the pool is
+quota-balanced across the three classes, so the free universe offers roughly a third as
+many home-layer candidates. The lesson survives the artefact and is worth stating in its
+own right --- \emph{diluting a fixed shortlist budget across layers that cannot help costs
+you the gains in the layer that can}. Size candidate pools per layer by measured
+elasticity, not by symmetry.
+\end{caution}
+
+\section{Screening across layers, and where it stops working}\label{sec:screen}
+
+The cascade's cheap first stage is a spectral pre-screen. On a multiplex there are three
+candidate screens: the supra-Fiedler vector; the per-layer Fiedler vectors; and
+\emph{coupled quasi-harmonic bases} --- approximate joint diagonalisation of the layer
+Laplacians under a partial correspondence \cite{kovnatsky2013,eynard2015,cardoso1996},
+implemented here in its cheapest closed form (truncated eigenbases, $k{=}10$, aligned by
+orthogonal Procrustes \cite{schonemann1966} on the $20$ correspondence nodes --- no
+coupling weight anywhere).
+
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+& coupling & & $|\mathrm{corr}(f,$ & \multicolumn{2}{c}{supra, planted} & coupled & supra & coupled \\
+$\tau$ & cut & $\lambda_2$ & layer$)|$ & @$1\%$ & @$5\%$ & planted @$5\%$
+& worst-$10$ @$5\%$ & worst-$10$ @$5\%$ \\
+\midrule
+$0.5$ & $40.0$ & $0.0299$ & $0.01$ & $6/6$ & $6/6$ & $6/6$ & $3/30$  & $0/30$ \\
+$1$   & $20.0$ & $0.0297$ & $0.01$ & $6/6$ & $6/6$ & $6/6$ & $8/30$  & $6/30$ \\
+$2$   & $10.0$ & $0.0295$ & $0.01$ & $6/6$ & $6/6$ & $6/6$ & $8/30$  & $10/30$ \\
+$8$   & $2.50$ & $0.0293$ & $0.01$ & $6/6$ & $6/6$ & $6/6$ & $8/30$  & $10/30$ \\
+$16$  & $1.25$ & $0.0243$ & $\mathbf{1.00}$ & $0/6$ & $2/6$ & $6/6$ & $12/30$ & $9/30$ \\
+$32$  & $0.62$ & $0.0123$ & $\mathbf{1.00}$ & $0/6$ & $\mathbf{0/6}$ & $6/6$ & $10/30$ & $10/30$ \\
+$128$ & $0.16$ & $0.0031$ & $\mathbf{1.00}$ & $0/6$ & $\mathbf{0/6}$ & $6/6$ & $10/30$ & $10/30$ \\
+\bottomrule
+\end{tabular}
+\caption{Screening recall, three seeds pooled (\texttt{E3}). ``Coupling cut'' $=$
+$n_{\text{inter}}/\tau$, the total capacity of the interlayer cut, against an intra-layer
+cut of $1$ (the single planted bridge). ``planted'' counts the two planted bridges per seed
+($6$ possible); ``worst-$10$'' counts, of the ten worst arcs by exact $\kappa$, how many
+the screen retains ($30$ possible).}
+\label{tab:screen}
+\end{table}
+
+\begin{finding}\label{f:regime}
+\emph{The supra-spectral screen has a validity regime, and it fails silently outside it.}
+While the interlayer cut outweighs the intra-layer cut ($\tau \le 8$ here), the supra-Fiedler
+vector is an \emph{intra-layer} mode and the screen recalls both planted bridges in all
+seeds at a $1\%$ budget. Once the coupling cut falls below the intra-layer cut
+($\tau \ge 16$, cut $\le1.25$), the Fiedler mode flips to the \emph{interlayer} mode ---
+correlation with the layer indicator jumps from $0.01$ to exactly $1.00$, and $\lambda_2$
+starts tracking the coupling rather than the community structure --- and planted-bridge
+recall collapses to $0/6$ even at a $10\%$ budget. This is the structural transition of
+Radicchi and Arenas \cite{radicchi2013} arriving as a \emph{screening failure}: the
+cheapest stage of the cascade quietly starts answering a different question.
+\end{finding}
+
+\begin{remark}[the one-line diagnostic]
+The flip is free to detect. Compute $f$ once, then $|\mathrm{corr}(f,\mathbf{1}_{\text{layer}})|$;
+it is $0.01$ in the safe regime and $1.00$ in the failed one, with no ambiguity anywhere in
+the sweep. Above a threshold of, say, $0.5$: discard the supra screen and fall back to
+per-layer screens, or lift to $f_3, f_4, \dots$ until an intra-layer mode appears. Any
+production multilayer pipeline should print this number next to $\lambda_2$.
+\end{remark}
+
+\begin{finding}\label{f:coupled}
+\emph{Coupled quasi-harmonic bases work, are $\tau$-free, and are not paid for on this
+family.} The Procrustes-aligned bases carry the correspondence from the $20$ anchor nodes to
+the $80$ held-out nodes with correlation $0.87$ (seeds: $0.81$, $0.90$, $0.90$) and give
+$6/6$ planted recall at \emph{every} coupling strength --- exactly the promised immunity to
+the parameter that breaks the supra screen. But the naive baseline --- each layer's own
+Fiedler vector, no alignment at all --- scores $1.00$ on the same held-out test, because
+this family's two layers share a node set and a planted community split, so their harmonics
+already correspond. Fitting a $10\times10$ rotation on $20$ anchors (residual $0.93$) is
+therefore a measured \emph{loss} here. The honest scope of the method is the case this
+family does not exhibit: layers with \emph{different} node sets, non-trivial partial
+correspondence, and modes that do not align by index --- multimodal transport over
+different stop sets, interbank versus payment graphs over overlapping but unequal
+institution lists. That is where I would use it, and this note does not test it there.
+\end{finding}
+
+\begin{finding}\label{f:screenblind}
+\emph{Neither screen sees the new species.} Of the ten worst arcs by exact curvature, the
+supra screen retains $8$--$12$ of $30$ at a $5\%$ budget and the coupled screen $6$--$10$ ---
+recall between $20\%$ and $40\%$, against the $67\%$ that the single-layer note measured at
+the same budget. The reason is Finding~\ref{f:interchange}: the worst-curvature list is
+dominated by interchange arcs, which carry small spectral differences (both endpoints are
+the same node) and which the per-layer screens do not even contain in their universe. The
+cheap stage of the cascade transfers to the multiplex \emph{only for the class of bottleneck
+it was designed for}. Transfers must be scored, not screened --- and since there are $O(V)$
+of them rather than $O(V^2)$, scoring all of them exactly is affordable.
+\end{finding}
+
+\section{The exact inverse problem: MILP, MCF, and one measurement}\label{sec:milp}
+
+Written as asked, and scoped honestly: the formulation below is a specification, not a
+result. With layers $i=1,\dots,N$, per-layer budgets $B_i$, a coupling budget $B_0$,
+candidate sets $E^{\mathrm{cand}}_i$ and per-arc costs $c_e$, the mini-max curvature
+problem is
+\[
+\max_{x \in \{0,1\}^{|E^{\mathrm{cand}}|},\; \kappa_{\min}} \kappa_{\min}
+\quad\text{s.t.}\quad
+\sum_{e \in E^{\mathrm{cand}}_i} c_e x_e \le B_i \;\; \forall i,\qquad
+\sum_{e \in E^{\mathrm{cand}}_0} c_e x_e \le B_0,
+\]
+\[
+\kappa(e; x) \ge \kappa_{\min} \;\;\forall e \in E \cup E^{\mathrm{cand}},
+\qquad
+\tfrac12\sum_{ij} \Delta w_{ij}(x)\,\lVert x_i - x_j\rVert^2 \le S ,
+\]
+The flow variant replaces the geometric floor with a congestion ceiling: with commodities
+$k$, demands $D_k$ between $(s_k,t_k)$, per-arc capacities $c(e)$ and uplift $\Delta c(e)$,
+minimise the maximum utilisation $z$ subject to conservation at every node of the
+\emph{supra}-graph (so transfers are ordinary arcs with capacity and cost) and
+$\sum_k f^k_e \le z\,(c(e) + \sum \Delta c(e) x_e)$.
+
+Three structural remarks, of which the third is the useful one:
+
+\begin{itemize}\itemsep2pt
+\item $\kappa(e;x)$ is itself the value of an inner LP whose cost matrix depends on
+  shortest paths in $G+x$. The problem is therefore \emph{bilevel}, not merely
+  mixed-integer; a solver needs the curvature floor as a lazy constraint generated by the
+  exact oracle at incumbent solutions, with the Braess audit as a second family of lazy cuts.
+  None of this is measured here.
+\item The flow variant is an honest MILP and is the right ground truth for a
+  \emph{capacity} question. It is the wrong ground truth for a \emph{geometry} question:
+  Note~\#3's liquidity finding (capacity into a weak channel makes its curvature worse) is
+  precisely a case where the two objectives point in opposite directions.
+\item \textbf{Measured elasticity decides the problem's shape.} If $\eta_{ij} = 0$ ---
+  as measured in Finding~\ref{f:substitution} for $\tau \ge 1$ without choke-adjacent
+  transfers --- the coupling constraints are the only thing joining the layers, and the
+  MILP \emph{block-decomposes} into $N$ independent single-layer problems plus a small
+  transfer-placement problem with $O(V)$ binaries. The combinatorial explosion that makes
+  the coupled formulation intractable is then not a fact about the problem; it is a fact
+  about having failed to measure $\eta$ first. \emph{Measure the elasticity before buying
+  the solver.}
+\end{itemize}
+
+\noindent What can be measured without a solver is whether the cascade is a safe
+pre-processor for the inverse problem. It is not.
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+seed & pool & exact best & exact cost & shortlist ($30$) best & shortlist cost & spectral rank of the optimum \\
+\midrule
+$1$ & $269$ & $\mathbf{-1.181}$ (A) & $2.55$\,s & $-1.500$ (B) & $0.28$\,s & $89$ \\
+$2$ & $266$ & $\mathbf{-1.000}$ (A) & $2.51$\,s & $-1.333$ (A) & $0.28$\,s & $85$ \\
+$3$ & $263$ & $\mathbf{-1.071}$ (A) & $2.50$\,s & $-1.381$ (B) & $0.29$\,s & $120$ \\
+\bottomrule
+\end{tabular}
+\caption{Exhaustive pool scoring versus a spectral shortlist at $K{=}1$ (\texttt{E7}),
+$\tau{=}1$. Baselines $-1.500$, $-1.333$, $-1.381$: in two of three seeds the shortlist's
+best candidate bought \emph{nothing}.}
+\label{tab:shortlist}
+\end{table}
+
+\begin{finding}\label{f:shortlist}
+\emph{The screen that works for detection fails for selection.} In $3$ of $3$ seeds the
+exact pool optimum lay at spectral rank $85$--$120$ of $\sim\!266$ candidates --- deep
+outside any plausible shortlist --- and a $30$-candidate spectral shortlist bought $0.00$
+(seeds~1 and~3) or $0.33$ less than the optimum (seed~2). The mechanism is
+Proposition~\ref{prop:support} again: $(f_u-f_v)^2$ rewards candidates that span the global
+spectral cut, most of which live in the other layer, while $\kappa$ of a named corridor
+responds only to arcs inside its own neighbourhood. \emph{Recall on the detection task does
+not transfer to the selection task}, and a cascade that assumes it does will hand a MILP
+solver a shortlist with the answer removed. On these sizes the exhaustive alternative costs
+$2.5$ seconds; use it.
+\end{finding}
+
+\begin{caution}
+$2.5$\,s is a $270$-candidate, $600$-arc, $K{=}1$ statement. At $V \sim 10^5$ with
+$O(V^2)$ candidates the exhaustive path is gone and some shortlist is unavoidable ---
+but Finding~\ref{f:shortlist} says the shortlist must be built from a
+\emph{locality-respecting} score (neighbourhood of the watched arc; the ant-colony
+shortlist generator of Note~\#3 qualifies), not from the global spectral gap.
+\end{caution}
+
+\section{The Lyapunov question: four margins, and which one you have}\label{sec:lyapunov}
+
+The control thread proposed five concrete things: (a)~a third term in the fortification
+objective, a \emph{Lyapunov margin} beside the curvature gain and the signal brake;
+(b)~an LMI oracle called only on a cascade-produced shortlist; (c)~\emph{localised Lyapunov
+balls} so that nothing global is ever inverted; (d)~a \emph{dynamic} unpeeling hierarchy
+ordered by effect on shock decay rather than by static curvature; and (e)~production
+guarantees of the form \emph{``any shock up to $\epsilon$ decays within $T$''}. All five are
+implemented here in their cheapest correct form and measured. On the computational point
+the thread is right and I want to say so plainly: nothing below inverts a matrix or calls
+an LMI solver; everything is an eigen-decomposition or a handful of matrix--vector products.
+That is precisely why the claims can be settled instead of argued.
+
+The measurements need four different margins to be kept apart, because the paper's four
+candidate answers are four different questions:
+\[
+\underbrace{\lambda_2,\;\; \rho = 1-\tfrac{\lambda_2}{\lambda_{\max}},\;\; \tfrac{1}{\lambda_2}}_{\text{(i) worst case over all shocks}}
+\qquad
+\underbrace{g(w) = \tfrac{\lVert L^{+}w\rVert}{\lVert w\rVert},\;\; T_\epsilon(w)}_{\text{(ii) a \emph{named} shock direction}}
+\qquad
+\underbrace{\mu = \lambda_{\min}(L_{\text{grounded}})}_{\text{(iii) a \emph{leaky} equilibrium}}
+\qquad
+\underbrace{t_{\text{resync}}}_{\text{(iv) the nonlinear truth}}
+\]
+Here $g(w)$ is the exact ISS gain of linear consensus for a constant injection at $w$
+(steady-state deviation per unit forcing); $T_\epsilon(w)$ is the exact continuous-time
+decay $x(t)=e^{-Lt}x_0$ read off the spectrum, no step size and no discretisation choice;
+$\mu$ is the smallest eigenvalue of the Laplacian with a set of absorbing nodes deleted
+\cite{pirani2016} --- the right object when the equilibrium is \emph{zero} (liquidity
+draining to a solvent core, heat to a sink) rather than the \emph{mean};
+$t_{\text{resync}}$ is measured on Kuramoto \cite{dorfler2014}.
+
+\subsection*{The linear margin is $\lambda_2$ in disguise}
+
+\begin{finding}\label{f:lyaplinear}
+With $P=I$ and $\gamma = 1/\lambda_{\max}$ the discrete contraction factor is
+$\rho = 1-\lambda_2/\lambda_{\max}$ on every graph in Table~\ref{tab:budgets}, so the
+ranking of selectors under $\rho$ is the ranking under $\lambda_2$, exactly: Ghosh--Boyd
+wins in $3$ of $3$ seeds ($0.9943$--$0.9952$ against curvature-greedy's
+$0.9953$--$0.9962$), by construction rather than by insight. Adding an LMI to a pipeline
+that already reports $\lambda_2$ buys nothing for this dynamics, and the $O(V^6)$ price
+would buy it slowly. The worst-case ISS gain is $1/\lambda_2$ --- the same number again.
+\emph{The Lyapunov layer is not new information until it stops being worst-case.}
+\end{finding}
+
+\subsection*{A certificate that names its shock: the one addition that pays}
+
+The direction-aware selector (\texttt{iss\_greedy\_fortify}) is a plain greedy on $g(w)$
+for a \emph{stated} shock --- here, a unit injection into one community of layer~A. It
+costs $1.6$--$2.1$\,s at $K{=}4$, against the exact curvature greedy's $9.6$--$11.4$\,s.
+
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+seed & selector & $\lambda_2$ & $g(w_A)$ & $g(w_B)$ & Kuramoto, kick in A & Kuramoto, kick in B & $\kappa$ watched \\
+\midrule
+$1$ & base                & $0.0295$ & $19.28$ & $20.24$ & $9.35$ & $10.17$ & $-1.500$ \\
+    & curvature-greedy    & $0.0602$ & $8.18$  & $11.42$ & $3.42$ & $6.07$  & $\mathbf{-0.444}$ \\
+    & Ghosh--Boyd         & $0.0802$ & $7.80$  & $\mathbf{7.48}$  & $3.94$ & $\mathbf{3.68}$  & $-1.500$ \\
+    & ISS-greedy (shock A)& $\mathbf{0.0899}$ & $\mathbf{5.91}$  & $7.84$  & $\mathbf{2.83}$ & $4.17$  & $-1.500$ \\
+    & random              & $0.0664$ & $10.07$ & $7.96$  & $5.28$ & $3.58$  & $-1.500$ \\
+\midrule
+$2$ & base                & $0.0294$ & $20.02$ & $19.52$ & $10.03$ & $9.63$ & $-1.333$ \\
+    & curvature-greedy    & $0.0687$ & $7.75$  & $9.64$  & $3.49$ & $5.05$  & $\mathbf{-0.143}$ \\
+    & Ghosh--Boyd         & $\mathbf{0.0857}$ & $7.26$  & $\mathbf{7.10}$  & $3.66$ & $\mathbf{3.55}$  & $-1.333$ \\
+    & ISS-greedy (shock A)& $0.0810$ & $\mathbf{6.05}$  & $8.81$  & $\mathbf{2.69}$ & $4.76$  & $-1.333$ \\
+    & random              & $0.0725$ & $8.76$  & $7.77$  & $4.48$ & $3.67$  & $-1.167$ \\
+\midrule
+$3$ & base                & $0.0301$ & $19.10$ & $19.67$ & $9.36$ & $9.86$ & $-1.381$ \\
+    & curvature-greedy    & $0.0726$ & $6.71$  & $9.72$  & $2.89$ & $5.22$  & $\mathbf{-0.286}$ \\
+    & Ghosh--Boyd         & $0.0774$ & $7.56$  & $\mathbf{8.11}$  & $3.67$ & $\mathbf{4.10}$  & $-1.381$ \\
+    & ISS-greedy (shock A)& $\mathbf{0.0789}$ & $\mathbf{5.94}$  & $9.20$  & $\mathbf{2.58}$ & $4.98$  & $-1.238$ \\
+    & random              & $0.0446$ & $12.36$ & $14.03$ & $5.73$ & $7.21$  & $-1.238$ \\
+\bottomrule
+\end{tabular}
+\caption{Four selectors on four margins (\texttt{E9}), $K{=}4$, $\tau{=}1$. $g(w)$ is the
+ISS gain for the named shock (lower is better); Kuramoto columns are resynchronisation
+times (lower is better); worst-case gain $1/\lambda_2$ is $11$--$34$ everywhere and is
+omitted. ISS-greedy cost $1.6$--$2.1$\,s.}
+\label{tab:iss}
+\end{table}
+
+\begin{finding}\label{f:issworks}
+\emph{Naming the shock is the whole value of the control layer, and it does pay.} The
+direction-aware selector wins its own gain in $3$ of $3$ seeds ($5.91$, $6.05$, $5.94$
+against Ghosh--Boyd's $7.80$, $7.26$, $7.56$) \emph{and} wins the nonlinear recovery for
+that shock in $3$ of $3$ ($2.83$, $2.69$, $2.58$ against $3.94$, $3.66$, $3.67$), at
+one-fifth of the curvature greedy's cost. It also loses to Ghosh--Boyd against a shock in
+the other layer in $3$ of $3$ ($4.17$, $4.76$, $4.98$ against $3.68$, $3.55$, $4.10$), and
+buys essentially no curvature ($-1.500$, $-1.333$, $-1.238$ against the curvature greedy's
+$-0.444$, $-0.143$, $-0.286$). This is the four-way version of Note~\#3's rule: \emph{every
+selector wins its own objective and loses the others'}. The novelty is not the machinery
+--- it is a greedy on $\lVert L^{+}w\rVert$ --- it is that the objective now has a
+\emph{named} shock in it, which is the thing a regulator or an operator actually specifies.
+\end{finding}
+
+\begin{caution}\label{c:mismatch}
+The direction-aware \emph{linear} score is a good but imperfect predictor of the nonlinear
+outcome. It ranks ISS-greedy first correctly everywhere, but it ranks Ghosh--Boyd above
+curvature-greedy on $g(w_A)$ in seeds~1 and~2 while Kuramoto ranks them the other way. A
+linear certificate --- worst-case or directional --- is a screening device for nonlinear
+dynamics, not a substitute for simulating them.
+\end{caution}
+
+\begin{finding}\label{f:lyapnonlinear}
+\emph{Where the shock lands decides which selector wins.} Reading
+Table~\ref{tab:iss} across its two Kuramoto columns: against a kick straddling the
+corridor the curvature selector repaired, curvature-greedy beats Ghosh--Boyd in $3$ of $3$
+seeds ($3.42$, $3.49$, $2.89$ against $3.94$, $3.66$, $3.67$) \emph{despite} losing
+$\lambda_2$ in all three; against a kick in the other layer it loses in $3$ of $3$
+($6.07$, $5.05$, $5.22$ against $3.68$, $3.55$, $4.10$), and the direction-aware selector
+shows the same pattern one notch better. Local repair buys local shock rejection; spectral
+repair buys the average. A single scalar margin cannot express a preference that reverses
+with the disturbance direction --- which is the entire case for naming the shock set, and
+the reason Finding~\ref{f:issworks} is the only part of the control programme that
+survived.
+\end{finding}
+
+\begin{caution}\label{c:kick}
+The honest control disciplines all of the above: a kick applied to a \emph{random half} of
+the nodes resynchronises in $0.15$--$0.17$\,s on \emph{every} variant, base included,
+because an incoherent perturbation excites no slow mode. Shock-response results on graphs
+are statements about the overlap between the shock and the slow modes, never about the
+graph alone. Report the shock model, or report nothing.
+\end{caution}
+
+\subsection*{The guarantee, priced}
+
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+variant & worst-case & exact directional & bound & Kuramoto & exact \\
+        & bound & $T_{1\%}(w_A)$ & / exact & measured & / measured \\
+\midrule
+base              & $153.2$--$156.4$ & $134.4$--$138.1$ & $1.13$--$1.14$ & $9.35$--$10.03$ & $6.9$--$7.3$ \\
+curvature-greedy  & $63.5$--$76.5$   & $52.3$--$63.7$   & $1.18$--$1.21$ & $2.89$--$3.49$  & $8.2$--$9.3$ \\
+Ghosh--Boyd       & $53.8$--$59.5$   & $47.5$--$51.7$   & $1.13$--$1.15$ & $3.66$--$3.94$  & $6.4$--$7.1$ \\
+\bottomrule
+\end{tabular}
+\caption{What a ``guaranteed decay time'' would actually certify (\texttt{E11}), ranges over
+three seeds; the worst-case bound is $\ln(100)/\lambda_2$. The last column compares the
+linear certificate against the measured nonlinear recovery on the same graph and the same
+shock (Kuramoto time doubled to a common scale).}
+\label{tab:guarantee}
+\end{table}
+
+\begin{finding}\label{f:guarantee}
+\emph{The guarantee is honest only as a statement about the linear model, and it can order
+designs backwards.} Within the linear world the certificate is tight enough to be useful:
+the worst-case bound overstates the exact directional decay by only $1.13$--$1.21\times$,
+because this shock has strong overlap with the slow mode. Across the model boundary it is
+not: the linear decay time overstates the measured nonlinear recovery by $6.4$--$9.3\times$,
+and --- the part that matters --- it prefers Ghosh--Boyd to curvature-greedy in $3$ of $3$
+seeds while the nonlinear system prefers the opposite in $3$ of $3$. An SLA of the form
+\emph{``any shock of size $\epsilon$ decays within $T$''} can therefore be issued, but only
+with the dynamics named in the same sentence; issued on a linear surrogate and applied to a
+nonlinear plant, it is both loose by an order of magnitude and capable of endorsing the
+worse of two designs.
+\end{finding}
+
+\subsection*{The equilibrium is a modelling choice, and it flips the ranking}
+
+Consensus preserves the mean: nothing leaves the system. Liquidity drains to a solvent
+core, heat to a sink, frequency error to a slack bus. That is a \emph{grounded} Laplacian,
+and its margin is a different number.
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{$\lambda_2$ (mean-preserving)} & \multicolumn{3}{c}{$\mu$ (leaky, grounded)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+variant & seed 1 & seed 2 & seed 3 & seed 1 & seed 2 & seed 3 \\
+\midrule
+base             & $0.0295$ & $0.0294$ & $0.0301$ & $0.0140$ & $0.0135$ & $0.0135$ \\
+curvature-greedy & $0.0602$ & $0.0687$ & $0.0726$ & $0.0298$ & $\mathbf{0.0343}$ & $\mathbf{0.0326}$ \\
+Ghosh--Boyd      & $\mathbf{0.0802}$ & $\mathbf{0.0857}$ & $\mathbf{0.0774}$ & $0.0314$ & $0.0331$ & $0.0301$ \\
+ISS-greedy       & $\mathbf{0.0899}$ & $0.0810$ & $0.0789$ & $\mathbf{0.0402}$ & $\mathbf{0.0381}$ & $\mathbf{0.0369}$ \\
+\bottomrule
+\end{tabular}
+\caption{Two equilibria, two rankings (\texttt{E12}); $\mu = \lambda_{\min}(L_{\text{grounded}})$. Absorbing set: $8$ nodes of the
+second layer-A community, fixed at zero. $\mu/\lambda_2 = 0.39$--$0.50$; Ghosh--Boyd has
+the \emph{lowest} ratio ($0.39$) in all three seeds.}
+\label{tab:grounded}
+\end{table}
+
+\begin{finding}\label{f:grounded}
+\emph{Choosing the equilibrium matters more than choosing the certificate.} Under the
+leaky dynamics the margin is $0.39$--$0.50$ of $\lambda_2$, and the ordering changes:
+curvature-greedy, which loses on $\lambda_2$ in all three seeds, \emph{overtakes}
+Ghosh--Boyd on $\mu$ in two of them, because Ghosh--Boyd's additions buy mixing between
+communities while $\mu$ rewards conductance \emph{towards the absorbing set}. Every
+contagion, liquidity and thermal application in the application map has a sink; every one
+of them is therefore mis-served by $\lambda_2$, which is the number all of this literature
+--- including my own earlier notes --- reports by default.
+\end{finding}
+
+\subsection*{The same edges that speed recovery speed contagion}
+
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+variant & decay $T_{1\%}(w_A)$ (want small) & spread to far community (want \emph{large})
+& spread to other layer \\
+\midrule
+base             & $134.4$--$138.1$ & $15.5$--$17.7$ & $1.68$--$1.75$ \\
+curvature-greedy & $52.3$--$63.7$ ($2.2\times$ faster) & $2.3$--$2.8$ ($\mathbf{5.6\times}$ faster) & $1.63$--$1.74$ \\
+Ghosh--Boyd      & $47.5$--$51.7$ ($2.7\times$ faster) & $4.4$--$5.9$ ($3.3\times$ faster) & $1.68$--$1.72$ \\
+\bottomrule
+\end{tabular}
+\caption{Recovery and contagion are the same operator (\texttt{E13}). ``Spread'' is the
+time for the mean state over the target set to reach $10\%$ of the shock's initial level.}
+\label{tab:contagion}
+\end{table}
+
+\begin{finding}\label{f:contagion}
+\emph{Faster is not safer.} The fortification that made the system recover $2.2\times$
+faster also made the disturbance reach the other community $5.6\times$ faster --- the
+same edges, the same operator, opposite signs of usefulness. If the process on the graph
+is a control loop (consensus, synchronisation, frequency regulation) the trade is good; if
+it is a default cascade, an infection or a rumour, the ``stability improvement'' is the
+harm. Note the asymmetry: curvature-greedy buys less recovery than Ghosh--Boyd and costs
+\emph{more} contagion speed, because it concentrates its budget across the very cut the
+disturbance must traverse. Any resilience objective on a graph carrying a spreading process
+must state which of the two it is optimising --- and the third column shows where the
+multiplex is different: crossing into the \emph{other layer} takes $1.7$ regardless of
+fortification, because that time is set by the transfer arcs, which no selector touched.
+\end{finding}
+
+\subsection*{The dynamic hierarchy is a different hierarchy}
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+seed & Spearman$(\kappa, \Delta\lambda_2)$ & Spearman$(\kappa, -\Delta g)$ &
+Spearman$(\Delta\lambda_2, -\Delta g)$ & top-$10$ overlap with $\kappa$ & sweep cost \\
+\midrule
+$1$ & $0.320$ & $0.216$ & $0.642$ & $3/10$, $2/10$ & $5.4$\,s ($603$ arcs) \\
+$2$ & $0.159$ & $0.151$ & $0.784$ & $2/10$, $2/10$ & $4.9$\,s ($612$ arcs) \\
+$3$ & $0.265$ & $0.161$ & $0.645$ & $2/10$, $3/10$ & $5.2$\,s ($597$ arcs) \\
+\bottomrule
+\end{tabular}
+\caption{Static geometry versus dynamic damage, every arc removed once (\texttt{E8}).
+$\Delta\lambda_2$ and $\Delta g$ are the changes caused by removing that arc.}
+\label{tab:dynhier}
+\end{table}
+
+\begin{finding}\label{f:dynhier}
+The dynamic hierarchy the control thread proposed is worth computing --- it costs five
+seconds for six hundred arcs --- but it is a \emph{second answer, not a better one}:
+its rank correlation with the curvature hierarchy is $0.15$--$0.32$, the two top-tens
+share $2$--$3$ arcs, and the single worst arc lives in a different layer in two of three
+seeds. The two dynamic scores agree with \emph{each other} far better ($0.64$--$0.78$)
+than either agrees with geometry, which is the expected result and the useful one:
+\emph{spectral damage and geometric damage are close to independent rankings on a
+multiplex}. Report both, and never silently replace one with the other --- an operator
+told ``this is the worst link'' deserves to know worst \emph{for which process}.
+\end{finding}
+
+\subsection*{The localisation shortcut did not survive its test}
+
+\begin{finding}\label{f:localball}
+\emph{Localised Lyapunov balls, in their cheapest form, do not preserve the global
+ranking.} Scoring each candidate by the grounded margin of its own $2$-hop ball ranks
+$198$ candidates at Spearman $0.12$--$0.38$ against the exact global change in $g(w)$, and
+the globally best candidate sits at local rank $20$, $67$ and $152$ of $198$ in the three
+seeds. The speed-up is $2.6$--$2.9\times$, which is not a trade worth making at any
+accuracy. The reason is not subtle: the quantity being localised is a \emph{global}
+response to a \emph{global} shock direction, and truncating the graph at two hops throws
+away exactly the return paths that decide it. This does not refute localisation in general
+--- a boundary-condition-aware local solve, or a Krylov approximation of the global
+response, are both untested here --- but it does mean the shortcut cannot be assumed. It is
+the same lesson as Finding~\ref{f:shortlist}, arriving from a different direction: on this
+family, every cheap surrogate for the selection problem failed its audit.
+\end{finding}
+
+\begin{caution}\label{c:delay}
+One cost of $\lambda_2$ that nobody in either thread priced: consensus with communication
+delay is stable only for delays below $\pi/(2\lambda_{\max})$ \cite{olfatisaber2004}, and
+fortification raises $\lambda_{\max}$. Measured here the effect is small but real --- the
+delay margin fell by $0$--$7.7\%$ at $K{=}4$ (worst: ISS-greedy, seed~1,
+$\lambda_{\max}$ $14.06\to15.23$) --- and it scales with how much the budget concentrates
+on already-high-degree nodes. For drone swarms, SCADA loops and any system where the
+control channel has latency, ``add edges to raise $\lambda_2$'' has a stability ceiling
+that the $\lambda_2$ report does not show.
+\end{caution}
+
+\subsection*{What the control layer would honestly give in production}
+
+The control thread's four promises, against the measurements:
+
+\begin{itemize}\itemsep2pt
+\item \textbf{``Guaranteed decay in $T$ under any shock up to $\epsilon$.''} Available, cheap
+  ($O(E)$ matrix--vector products), and worth issuing --- \emph{as a linear-model statement,
+  with the shock set and the equilibrium named}. Unqualified, it is loose by
+  $6.4$--$9.3\times$ against the nonlinear plant and can endorse the worse design
+  (F.\ref{f:guarantee}).
+\item \textbf{``Prevents cascades.''} Not as stated. The measured effect of fortification
+  on this family is to accelerate cross-community propagation by up to $5.6\times$
+  (F.\ref{f:contagion}). For a contagion process the honest objective is the opposite sign,
+  and the honest instrument is the grounded margin, not $\lambda_2$ (F.\ref{f:grounded}).
+\item \textbf{``Consensus guarantees for self-healing swarms.''} Partly, and with a caveat
+  the thread did not raise: the self-healing loop of Note~\#3 is a \emph{switched} system,
+  and switching between individually stable topologies can diverge \cite{liberzon2003}. A
+  per-round certificate is not a certificate for the loop; what is needed is a common
+  Lyapunov function across the reachable topologies, or a dwell-time condition. Untested
+  here, and the cheapest genuinely new thing on the list.
+\item \textbf{``$10$--$100\times$ compute savings from cascade pre-screening.''} Not
+  observed at this scale, in either direction: the exact curvature scan of $600$ arcs costs
+  $1.2$\,s, the full dynamic sweep of every arc $5$\,s, the direction-aware selector
+  $2$\,s, and the one pre-screen I audited was invalid for selection
+  (F.\ref{f:shortlist}, F.\ref{f:localball}). The savings claim is a large-graph claim and
+  belongs in a large-graph measurement.
+\end{itemize}
+
+\noindent What I would build next, in order: (1)~\texttt{iss\_gain(G, shock\_set)} and
+\texttt{grounded\_margin(G, absorbing)} as first-class reported numbers beside $\lambda_2$
+--- they are three lines each and they change decisions; (2)~a switched-system certificate
+for the self-healing loop; (3)~the nonlinear oracle used sparingly, since the linear one
+misorders; (4)~LMIs last, or never --- nothing measured here needs them.
+
+\section{What the discussions had not considered}\label{sec:notthought}
+
+Items the source threads did not reach, and which the measurements above force:
+
+\begin{itemize}\itemsep2pt
+\item \textbf{The elasticity is the design parameter.} $\eta_{ij}$ --- what a unit of
+  budget in layer~$j$ buys on layer~$i$'s objective, relative to spending at home --- is
+  measurable in minutes with the existing greedy, and it decides everything downstream:
+  whether the MILP couples or decomposes, whether candidate pools should be balanced or
+  skewed, whether a cross-layer optimiser is worth writing at all. It should be the
+  \emph{first} number computed on any multilayer instance, not a modelling assumption.
+\item \textbf{Coupling capacity has a geometric optimum, and it is not ``more''.}
+  Finding~\ref{f:tau}: transfers help below a cost threshold and hurt above it, with the
+  worst harm in the middle. ``Add more interchanges'' is not a resilience policy; it is a
+  policy whose sign depends on a number nobody currently measures.
+\item \textbf{The instrument's blind spot is structural, not statistical.} Curvature is
+  supported on the two-hop neighbourhood (Proposition~\ref{prop:support}), so on a
+  multiplex it is a \emph{per-layer} instrument wearing a multilayer coat. Any claim that
+  it captures interdependence must first exhibit a shortened distance; none of the
+  configurations here does.
+\item \textbf{Screens have regimes and should announce them.} The layer-correlation
+  diagnostic costs one dot product and separates a working screen from a silently broken
+  one with no overlap in the sweep. Ship it next to $\lambda_2$.
+\item \textbf{Temporal layers are the same algebra.} Time slices with transfer arcs between
+  consecutive copies of a node form a supra-graph identical in form to this one, with
+  $\tau$ playing the role of waiting cost --- the machinery prices \emph{when} as well as
+  \emph{where}. Untested, cheap to test, and the version most operators actually need.
+\item \textbf{Directed $\times$ multilayer is still empty.} Note~\#3 produced the first
+  directed datapoint; this note is entirely undirected. Real transfers are asymmetric
+  (arrival platforms, settlement windows, FX legs), and the directed measure was already
+  $2\times$ more severe than its undirected shadow on one family.
+\item \textbf{Pick the equilibrium before picking the certificate.} Mean-preserving
+  consensus, leaky/absorbing dynamics and phase synchronisation give three different
+  margins and, measurably, two different selector rankings (F.\ref{f:grounded}). The
+  literature's default --- $\lambda_2$ --- is the right answer only for the first, and most
+  applied problems are one of the other two.
+\item \textbf{Stability objectives are contagion objectives with the sign flipped.}
+  F.\ref{f:contagion}. Nobody in either thread noticed that ``the shock decays faster'' and
+  ``the shock arrives sooner'' are the same eigenvalues. Any resilience KPI on a graph that
+  carries a spreading process needs both numbers side by side, and the multiplex adds a
+  third: the cross-layer arrival time, which is governed by the transfers and by nothing
+  any selector chose.
+\item \textbf{The repair loop is a switched system.} Note~\#3's \texttt{self\_heal\_loop}
+  changes topology every round; stability of each round's graph does not imply stability of
+  the sequence \cite{liberzon2003}. A dwell-time or common-Lyapunov condition is the honest
+  certificate for a closed loop, and it is cheap to state and to test.
+\item \textbf{Directed layers break eigenvalue certificates.} Everything measured here is
+  symmetric, hence normal, hence the spectrum tells the whole story. Real transfers are
+  asymmetric; a non-normal Laplacian can amplify a shock transiently by orders of magnitude
+  while every eigenvalue says ``stable'' \cite{trefethen2005}. The directed extension of
+  Note~\#3 therefore needs pseudospectra or numerical abscissa, not just a directed
+  $\lambda_2$ --- the single largest hidden risk in this whole programme.
+\item \textbf{Adding edges has a delay ceiling.} C.\ref{c:delay}: $\lambda_{\max}$ rises
+  with the budget and the tolerable control delay falls with it.
+\item \textbf{The negative results are the transferable part.} Zero substitution, zero
+  cross-layer curvature cascade, zero shortlist validity: three nulls that cost a few
+  minutes each to reproduce on any new instance, and each one, if it holds there, deletes a
+  large piece of intended engineering. Run the nulls first.
+\end{itemize}
+
+\begin{prediction}\label{pred}
+Stated in advance, so that the next round can fail them: (i)~paired interchanges (two
+disjoint transfer routes per correspondence node) will lift transfer curvature above the
+intra-layer mean and remove transfers from the top of the unpeeling hierarchy;
+(ii)~$\eta$ will remain below $0.5$ on any multiplex whose transfer cost exceeds half the
+typical intra-layer detour, and will exceed $1$ only where the home layer is
+saturated (no admissible candidates) --- the genuine case for cross-layer spending;
+(iii)~the layer-correlation diagnostic will flip at coupling cut $\approx$ intra-layer cut
+on any two-layer instance, independently of family; (iv)~with three or more layers, the
+first genuine geometric interdependence will appear when two layers share the
+\emph{same} correspondence nodes, because only then can a distance be shortened without
+paying $2\tau$ twice; (v)~on any family, a selector optimising the grounded margin $\mu$
+will differ from the $\lambda_2$ selector whenever the absorbing set is not spread
+uniformly over the graph, and will agree with it when it is; (vi)~the switched-system
+certificate for the self-healing loop will fail on at least one repair policy that passes
+the per-round certificate --- if it never does, the switched framing is unnecessary and
+should be dropped.
+\end{prediction}
+
+\section{Where this applies --- and what it would honestly give}\label{sec:apps}
+
+\begin{table}[h]\centering\scriptsize
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{tabular}{@{}L{2.3cm}L{2.6cm}L{2.2cm}L{5.2cm}L{1.9cm}@{}}
+\toprule
+domain & the layers are & a transfer is & what the measurements above say & status \\
+\midrule
+urban multimodal transport & rail, metro, bus, bike & interchange station & the interchange, not the line, tops the bottleneck ranking (F.\ref{f:interchange}); a transfer costing more than $\approx$ half a stop makes the corridor's geometry \emph{worse} (F.\ref{f:tau}); extra bus capacity does not fix a rail choke (F.\ref{f:substitution}) & measured (synthetic) \\[1mm]
+interbank / systemic risk & exposures, RTGS payments, funding & institution present in both systems & budget is not fungible across layers: verify $\eta$ before any cross-system substitution claim (F.\ref{f:elasticity}); geometric contagion across layers was \emph{not} observed, connectivity contagion was (F.\ref{f:periphery-echo}) & unmeasured analogy \\[1mm]
+FX / multi-currency clearing & one graph per currency & convertibility / swap line & swap lines are the transmission channel of externality: adding them damaged arcs in \emph{both} layers while buying nothing (F.\ref{f:crossbraess}) & unmeasured analogy \\[1mm]
+power grid $+$ control network & physical grid, SCADA/telemetry & substation with both & the interdependent-cascade narrative needs a shortened \emph{distance}, not merely a shared node (Prop.~\ref{prop:support}); test before assuming & unmeasured analogy \\[1mm]
+multimodal logistics & sea, rail, road & port / terminal & terminals dominate the hierarchy; ``more terminals'' has a sign that depends on handover cost (F.\ref{f:tau}) & unmeasured analogy \\[1mm]
+telecom physical $+$ logical & fibre, IP/peering & co-located router & spectral screening silently breaks when the interlayer cut is weak --- print the layer-correlation diagnostic (F.\ref{f:regime}) & unmeasured analogy \\[1mm]
+multi-relational GNN / knowledge graphs & one relation per layer & shared entity & coupled bases are the right tool where node sets differ --- and only there (F.\ref{f:coupled}) & unmeasured analogy \\[1mm]
+grid frequency control & generators, communications & measurement node & name the shock set: the direction-aware certificate wins the recovery it was built for and loses the others (F.\ref{f:issworks}); local repair beats spectral repair against local shocks (F.\ref{f:lyapnonlinear}); watch the delay ceiling (C.\ref{c:delay}) & measured (Kuramoto, synthetic) \\[1mm]
+liquidity / default contagion & exposures, funding, settlement & institution in both & use the \emph{grounded} margin, not $\lambda_2$ --- the equilibrium is a solvent core, and the ranking changes (F.\ref{f:grounded}); the same edges that speed recovery speed contagion $5.6\times$ (F.\ref{f:contagion}) & measured (synthetic) \\[1mm]
+drone swarms / P2P self-healing & control links, data links & dual-radio node & the repair loop is a switched system: per-round certificates do not compose; and raising $\lambda_2$ lowers the tolerable latency (C.\ref{c:delay}) & unmeasured analogy \\
+\bottomrule
+\end{tabular}
+\caption{Application map. Two rows carry measurements on a synthetic family; six are
+hypotheses with ready tooling. The status column is the point of the table.}
+\label{tab:apps}
+\end{table}
+
+\begin{remark}
+What adoption of the multilayer extension would honestly give, per the measurements above:
+a bottleneck ranking that includes the transfer points (which no per-layer pipeline
+produces), a measured exchange rate between per-layer budgets instead of an assumed one, a
+diagnostic that tells you when your spectral screen has stopped working, and a survivability
+account that is explicitly separate from the geometric one. What it would not give: a
+justification for moving budget between layers, a geometric early-warning of interdependent
+cascades, or a spectral shortlist you can hand to a MILP solver.
+\end{remark}
+
+\section{The proposed API, and what already exists}\label{sec:api}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+module & call & status \\
+\midrule
+\texttt{multilayer} & \texttt{multiplex(layers, corr, tau)} $\to$ supra-graph & \texttt{exp21} \\
+                    & \texttt{supra\_laplacian(G)}, \texttt{layer\_correlation(G)} (the diagnostic) & \texttt{exp21} \\
+                    & \texttt{coupled\_bases(G, corr, k)} (Procrustes-aligned) & \texttt{exp21} \\
+                    & \texttt{joint\_diagonalise(Ls, corr, mu)} (full JADE-style) & \emph{proposed} \\
+\texttt{fortify}    & \texttt{greedy\_fortify(G, K, watched, classes=("A","B","X"))} & \texttt{exp21} \\
+                    & \texttt{substitution\_elasticity(G, watched, layers)} $\to \eta_{ij}$ & \emph{proposed} \\
+                    & \texttt{cross\_layer\_braess(G, action)} & \texttt{exp21} \\
+\texttt{dynamics}   & \texttt{consensus\_margin(G)} $\to (\lambda_2,\lambda_{\max},\rho)$ & \texttt{exp21} \\
+                    & \texttt{iss\_gain(G, w)}, \texttt{decay\_time(G, w)} (named shock) & \texttt{exp21} \\
+                    & \texttt{grounded\_margin(G, absorbing)} (leaky equilibrium) & \texttt{exp21} \\
+                    & \texttt{crossing\_time(G, w, target)} (the contagion side) & \texttt{exp21} \\
+                    & \texttt{iss\_greedy\_fortify(G, K, shock)} & \texttt{exp21} \\
+                    & \texttt{kuramoto\_resync(G, kick)} & \texttt{exp21} \\
+                    & \texttt{switched\_certificate(policy, rounds)} (common Lyapunov) & \emph{proposed} \\
+\texttt{exact}      & \texttt{milp\_fortify(G, budgets, oracle=exact)} (lazy curvature cuts) & \emph{proposed} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\footnotesize
+\begin{verbatim}
+import mlx
+G, meta = mlx.multiplex(seed=1, tau=1.0)        # two layers + 20 interchanges
+print(mlx.kappa_all(G))                         # the transfers are the bottlenecks
+H, picks, traj = mlx.greedy_fortify(G, meta, [meta["bridge_A"]], K=4,
+                                    classes=("A", "B", "X"))
+print([p[2] for p in picks])                    # -> ['A', 'A', 'A', 'A']
+\end{verbatim}}
+
+\section{Not measured}\label{sec:notmeasured}
+
+Three or more layers (everything here is $N{=}2$); paired interchanges
+(Prediction~\ref{pred}(i)); weighted and directed transfers; real multimodal, interbank or
+grid data of any kind; any MILP or MCF solver run; the full coupled-diagonalisation
+objective with a proper off-diagonality penalty (only the closed-form Procrustes instance
+is measured, and its residual is $0.93$); layers with different node sets --- the case in
+which Finding~\ref{f:coupled} says the coupled bases would actually pay; non-identical
+Kuramoto frequencies, other coupling strengths, other kick amplitudes (one setting each,
+so Finding~\ref{f:lyapnonlinear} is a one-setting verdict); LMI or SDP solvers of any kind (every control quantity here is an
+eigen-decomposition or a matvec); non-quadratic and entropic Lyapunov functions; a
+switched-system certificate for the repair loop; pseudospectra for directed layers;
+delayed consensus beyond the analytic margin of C.\ref{c:delay}; SIS/SIR contagion
+(the spreading measurement is the linear diffusion surrogate, not an epidemic model);
+temporal layers; instances beyond $V{=}200$; the interaction between the signal
+brake of Note~\#3 and cross-layer additions; and any comparison against the multilayer
+robustness literature's own optimisers, which this note cites but does not benchmark.
+
+\vspace{2mm}
+\begin{center}
+\fbox{\parbox{0.94\textwidth}{\footnotesize\textbf{Recipe.}
+\textbf{First:} measure $\tau$ in intra-layer hops and locate yourself relative to the
+sign flip ($\approx0.7$ here); nothing downstream is stable across it.
+\textbf{Second:} measure the substitution elasticity $\eta$ before designing any
+cross-layer optimiser --- if it is $0$, the problem decomposes and the optimiser is
+unnecessary; if it is positive, you now know the exchange rate instead of assuming it.
+\textbf{Screen:} print $|\mathrm{corr}(f,\mathbf{1}_{\text{layer}})|$ next to $\lambda_2$;
+above $0.5$ the supra screen is answering a different question --- fall back to per-layer
+or coupled bases. \textbf{Transfers:} score them exhaustively (there are $O(V)$, not
+$O(V^2)$) --- no spectral screen ranks them, and they are where the worst curvature lives.
+\textbf{Fortify:} keep the budget in the layer that owns the objective unless $\eta$ says
+otherwise; rescan the other layers only when the action is a coupling.
+\textbf{Inverse problem:} do not pre-screen it spectrally --- validated exhaustively, the
+optimum sat at rank $85$--$120$ of $266$; if the instance is too large for exhaustive
+scoring, shortlist by locality, never by the global spectral gap.
+\textbf{Dynamics:} name the equilibrium first (mean-preserving or leaky --- it flips the
+ranking) and the shock set second; report $g(w)$ and the grounded margin $\mu$ beside
+$\lambda_2$, since all three are three lines of code and only the last is standard.
+Against localised shocks the direction-aware selector wins and the worst-case margin
+mispredicts; against incoherent shocks nothing matters at all. If the graph carries a
+spreading process, print the crossing time next to the decay time --- the same edges move
+both. Do not buy an LMI solver; nothing measured here needed one. Do not trust a
+localised or spectral surrogate for the selection problem without auditing it exhaustively
+on a small instance: both failed here.
+\textbf{Coupled bases:} reach for them when node sets differ; on aligned layers the naive
+per-layer eigenvector is better and free.}}
+\end{center}
+
+\begin{multicols}{2}
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1.5pt}
+
+\bibitem{ollivier2009} Ollivier, Y. (2009). Ricci curvature of Markov chains on metric
+spaces. \emph{Journal of Functional Analysis}, 256(3):810--864.
+
+\bibitem{linluyau2011} Lin, Y., Lu, L., and Yau, S.-T. (2011). Ricci curvature of graphs.
+\emph{Tohoku Mathematical Journal}, 63(4):605--627.
+
+\bibitem{topping2022} Topping, J., Di Giovanni, F., Chamberlain, B. P., Dong, X., and
+Bronstein, M. M. (2022). Understanding over-squashing and bottlenecks on graphs via
+curvature. \emph{ICLR}.
+
+\bibitem{ghoshboyd2006} Ghosh, A. and Boyd, S. (2006). Growing well-connected graphs.
+\emph{Proc.\ 45th IEEE Conference on Decision and Control}, 6605--6611.
+
+\bibitem{fiedler1973} Fiedler, M. (1973). Algebraic connectivity of graphs.
+\emph{Czechoslovak Mathematical Journal}, 23(2):298--305.
+
+\bibitem{gomez2013} G\'omez, S., D\'iaz-Guilera, A., G\'omez-Garde\~nes, J.,
+P\'erez-Vicente, C. J., Moreno, Y., and Arenas, A. (2013). Diffusion dynamics on multiplex
+networks. \emph{Physical Review Letters}, 110:028701.
+
+\bibitem{dedomenico2013} De Domenico, M., Sol\'e-Ribalta, A., Cozzo, E., Kivel\"a, M.,
+Moreno, Y., Porter, M. A., G\'omez, S., and Arenas, A. (2013). Mathematical formulation of
+multilayer networks. \emph{Physical Review X}, 3:041022.
+
+\bibitem{kivela2014} Kivel\"a, M., Arenas, A., Barthelemy, M., Gleeson, J. P., Moreno, Y.,
+and Porter, M. A. (2014). Multilayer networks. \emph{Journal of Complex Networks},
+2(3):203--271.
+
+\bibitem{radicchi2013} Radicchi, F. and Arenas, A. (2013). Abrupt transition in the
+structural formation of interconnected networks. \emph{Nature Physics}, 9:717--720.
+
+\bibitem{buldyrev2010} Buldyrev, S. V., Parshani, R., Paul, G., Stanley, H. E., and
+Havlin, S. (2010). Catastrophic cascade of failures in interdependent networks.
+\emph{Nature}, 464:1025--1028.
+
+\bibitem{kovnatsky2013} Kovnatsky, A., Bronstein, M. M., Bronstein, A. M., Glashoff, K.,
+and Kimmel, R. (2013). Coupled quasi-harmonic bases. \emph{Computer Graphics Forum}
+(Eurographics), 32(2):439--448.
+
+\bibitem{eynard2015} Eynard, D., Kovnatsky, A., Bronstein, M. M., Glashoff, K., and
+Bronstein, A. M. (2015). Multimodal manifold analysis by simultaneous diagonalization of
+Laplacians. \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence},
+37(12):2505--2517.
+
+\bibitem{cardoso1996} Cardoso, J.-F. and Souloumiac, A. (1996). Jacobi angles for
+simultaneous diagonalization. \emph{SIAM Journal on Matrix Analysis and Applications},
+17(1):161--164.
+
+\bibitem{schonemann1966} Sch\"onemann, P. H. (1966). A generalized solution of the
+orthogonal Procrustes problem. \emph{Psychometrika}, 31(1):1--10.
+
+\bibitem{olfatisaber2004} Olfati-Saber, R. and Murray, R. M. (2004). Consensus problems in
+networks of agents with switching topology and time-delays. \emph{IEEE Transactions on
+Automatic Control}, 49(9):1520--1533.
+
+\bibitem{dorfler2014} D\"orfler, F. and Bullo, F. (2014). Synchronization in complex
+networks of phase oscillators: A survey. \emph{Automatica}, 50(6):1539--1564.
+
+\bibitem{sontag2008} Sontag, E. D. (2008). Input to state stability: Basic concepts and
+results. In \emph{Nonlinear and Optimal Control Theory}, Springer, 163--220.
+
+\bibitem{boyd1994} Boyd, S., El Ghaoui, L., Feron, E., and Balakrishnan, V. (1994).
+\emph{Linear Matrix Inequalities in System and Control Theory}. SIAM.
+
+\bibitem{pirani2016} Pirani, M. and Sundaram, S. (2016). On the smallest eigenvalue of
+grounded Laplacian matrices. \emph{IEEE Transactions on Automatic Control},
+61(2):509--514.
+
+\bibitem{liberzon2003} Liberzon, D. (2003). \emph{Switching in Systems and Control}.
+Birkh\"auser.
+
+\bibitem{trefethen2005} Trefethen, L. N. and Embree, M. (2005). \emph{Spectra and
+Pseudospectra: The Behavior of Nonnormal Matrices and Operators}. Princeton University
+Press.
+
+\bibitem{vanmieghem2009} Van Mieghem, P., Omic, J., and Kooij, R. (2009). Virus spread in
+networks. \emph{IEEE/ACM Transactions on Networking}, 17(1):1--14.
+
+\bibitem{ahuja1993} Ahuja, R. K., Magnanti, T. L., and Orlin, J. B. (1993).
+\emph{Network Flows: Theory, Algorithms, and Applications}. Prentice Hall.
+
+\bibitem{nemhauser1978} Nemhauser, G. L., Wolsey, L. A., and Fisher, M. L. (1978). An
+analysis of approximations for maximizing submodular set functions. \emph{Mathematical
+Programming}, 14:265--294.
+
+\bibitem{braess1968} Braess, D. (1968). \"Uber ein Paradoxon aus der Verkehrsplanung.
+\emph{Unternehmensforschung}, 12:258--268.
+
+\bibitem{taleb2012} Taleb, N. N. (2012). \emph{Antifragile: Things That Gain from
+Disorder}. New York: Random House.
+
+\bibitem{hagberg2008} Hagberg, A. A., Schult, D. A., and Swart, P. J. (2008). Exploring
+network structure, dynamics, and function using NetworkX. \emph{Proc.\ SciPy 2008}.
+
+\end{thebibliography}
+\end{multicols}
+
+\vspace{2mm}
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\centering\small
+\emph{Licensed under SVE Meta-License v4.0 (Share-Alike, Attribution Required). Soli Deo
+Gloria.}}}
+\end{center}
+
+\end{document}
