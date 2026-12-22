@@ -1,0 +1,671 @@
+% =====================================================================
+%  Antifragility on Graphs -- One Graph, Three Terms
+%  Practitioner's note #5 (experimental addendum)
+%  Dr. Artiom Kovnatsky -- Independent Researcher
+%  Licence: SVE Meta-License v4.0 (Share-Alike, Attribution Required)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[expansion=false]{microtype}
+\usepackage{multicol}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{finding}{Finding}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem{caution}{Caution}
+\newtheorem{prediction}{Pre-registered prediction}
+
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\pkg}{\texttt{graph-bottlenecks}}
+\emergencystretch=2.5em
+
+\title{\LARGE Antifragility on Graphs --- One Graph, Three Terms\\[2mm]
+\large The Laplacian Brake and the Lyapunov Margin Are the Same Form\\[2mm]
+\normalsize Practitioner's Note~\#5, \emph{experimental addendum}
+(\pkg{} v0.5.0-dev)\thanks{Addendum to \emph{Antifragility on Graphs} (Note~\#3, v0.4.0)
+and to \emph{Antifragility on Graphs --- Multilayer} (Note~\#4). Note~\#4 measured the
+control-theoretic proposals on a two-layer multiplex; this note takes the same proposals
+back to a \emph{single} graph, where the three ingredients --- transport curvature, the
+Laplacian/Dirichlet brake on the signal, and a Lyapunov stability margin --- were supposed
+to combine into one objective. Everything here is produced by
+\texttt{experiments/exp22\_single.py} and \texttt{lyap1.py} published with this record;
+nothing is extrapolated. Single-machine CPU (1~vCPU) wall-clock, $\pm20\%$ across runs.
+Licensed under SVE Meta-License v4.0 (Share-Alike, Attribution Required).}}
+
+\author{Dr.\ Artiom Kovnatsky\\
+Independent Researcher\\
+\texttt{artiomkovnatsky@pm.me}}
+
+\date{v0.1 --- July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.94\textwidth}{\footnotesize\textbf{Summary.}
+The proposal was a three-term objective: maximise the curvature gain, subtract the
+Laplacian brake that protects the signal, add a Lyapunov margin that guarantees shocks
+decay. Written out, two of those three terms are the same quadratic form with opposite
+signs, evaluated on different vectors --- and a third classical selector, Ghosh--Boyd, is
+that same form again. Proposition~\ref{prop:oneform} states it exactly; the numerical check
+agrees to $10^{-10}$. Measured consequences, on two planted single-graph families with a
+signal on the nodes (three seeds): (1)~\emph{the instruments are not independent} --- over
+the candidate pool the ISS score and the Ghosh--Boyd score correlate at $1.00$, dissipation
+with Ghosh--Boyd at $0.86$, and the two selectors built on them return
+\emph{bit-identical graphs} in $3$ of $3$ seeds, while curvature correlates with all of them
+at $0.08$--$0.16$: there are two and a half instruments here, not four; (2)~in a
+$3\times3$ grid of weights the \emph{Lyapunov term changes the chosen edge in one cell out
+of twenty-seven} --- as a third term on a single graph it is inert; (3)~the brake does bind,
+and it is expensive: at weight $2$ it gives up $23$--$97\%$ of the curvature gain
+($-0.649\to-0.879$, $-0.633\to-1.250$) to buy an energy improvement of $0.1$--$0.3\%$ and a
+downstream accuracy change of $+0.001$; (4)~the brake and the Lyapunov term cancel exactly
+to the extent that what you want to preserve is what you want to dissipate: their rank
+correlation is $-0.86$ when the signal lies along the shock direction and low-noise, and
+collapses to $-0.06$ at realistic feature noise, where \emph{the brake is measuring noise,
+not structure} --- low-passing the features before they enter the brake restores it to
+$-0.65$--$-0.87$; (5)~the ratio selector the algebra implies, $(w_u-w_v)^2/\lVert
+x_u-x_v\rVert^2$, needs no weights, no LP and no eigensolve, runs in $0.0$--$0.1$\,s against
+the exact greedy's $7$\,s, and buys $93$--$99\%$ of Ghosh--Boyd's $\lambda_2$ at a third of
+the signal damage; (6)~the spectral pre-screen fails again --- the exact optimum ranked
+$85$--$101$ of $200$ in $3$ of $3$ seeds, while a similarity or ratio screen ranked it
+$3$--$44$; (7)~and in a closed repair loop the picture inverts: sixteen edges of
+curvature-greedy repair cost $2.1$ and $1.2$ accuracy points \emph{below doing nothing at
+all}, which is where the brake finally earns its keep. \emph{The brake's value scales with
+the volume of rewiring, not with the presence of a signal} --- which reconciles this note's
+null with Note~\#3's positive result.}}
+\end{center}
+
+\section{The question, and the honest scope}\label{sec:q}
+
+The control-theory thread proposed a single objective in which everything lives together:
+\[
+\max_{\Delta W}\;\;
+\underbrace{\Delta\kappa_{\min}}_{\text{geometry}}
+\;-\;\gamma \underbrace{\operatorname{Tr}(X^\top L_{\Delta W} X)}_{\text{signal brake}}
+\;+\;\beta \underbrace{\big(\text{Lyapunov margin}\big)}_{\text{dynamics}},
+\]
+with the cascade in front of it to keep the cost down. On the multiplex (Note~\#4) the
+control layer mostly dissolved into $\lambda_2$; the one thing that survived was a
+certificate that names its shock. This note asks the simpler and more basic question the
+thread actually started from: \emph{on one graph, with one signal, what happens when you
+write these three terms down together?}
+
+The answer turns out to be available on paper before any experiment, and the experiments
+then say how much it matters. Scope, stated first:
+
+\begin{itemize}\itemsep2pt
+\item \textbf{Two synthetic families, three seeds, no real data.} (i)~\emph{blocks}:
+  four Erd\H{o}s--R\'enyi blocks of $50$ nodes ($p_{\text{in}}{=}0.15$), joined in pairs
+  into two ``countries'' at $p_{\text{out}}{=}0.02$, with one planted bridge between the
+  countries; $V{=}200$, $E\approx820$. Node features sit around per-block centroids, so
+  the label structure is \emph{finer} than the split the bottleneck lives on --- the
+  single-graph analogue of Cora's situation in Note~\#3. (ii)~\emph{interbank}: two
+  core--periphery systems ($V{=}400$, $E\approx730$) joined by three cross-border exposures.
+\item \textbf{One downstream proxy, not a GNN.} Feature smoothing plus a nearest-centroid
+  classifier from $20\%$ labels ($0.946$--$0.974$ baseline). It responds to rewiring the way
+  a GNN does, but it is a proxy and nothing here is a claim about GNN accuracy.
+\item \textbf{Small budgets.} $K{=}3$ additions in the one-shot experiments, $16$ in the
+  closed loop. Note~\#3's Cora experiment rewired thousands of edges; \S\ref{sec:loop}
+  argues that difference is the whole story of when the brake matters.
+\end{itemize}
+
+\subsection*{Conventions}
+
+As in the earlier notes: each edge carries a length $\ell_e$, capacity $c_e = 1/\ell_e$;
+$\mu_x(z)\propto c_{xz}$; $\kappa(x,y) = 1 - \W_1(\mu_x,\mu_y)/d(x,y)$ with $\W_1$ solved as
+an exact LP. Laplacian weights are capacities. The dynamics are consensus
+$\dot x = -Lx$ with $V(x)=\tfrac12\lVert x-\bar x\rVert^2$, so that
+\[
+\dot V(x) \;=\; -\,x^\top L x ,
+\]
+which is the identity the rest of this note is about: \emph{the Dirichlet energy of a state
+is its dissipation rate}. $X \in \mathbb{R}^{V\times d}$ is the node signal, $w$ a named
+shock direction.
+
+\section{One form, four names}\label{sec:oneform}
+
+\begin{proposition}[the four selectors are one form on four potentials]\label{prop:oneform}
+Let $e=(u,v)$ be a candidate edge added with capacity $\delta$, so that
+$L \mapsto L + \delta\, b b^\top$ with $b = \mathbf{e}_u - \mathbf{e}_v$. Then, exactly ---
+not to first order:
+\[
+\underbrace{\Delta \operatorname{Tr}(X^\top L X)}_{\text{Laplacian / signal brake}}
+= \delta \lVert x_u - x_v\rVert^2,
+\qquad
+\underbrace{\Delta\big(-\dot V(w)\big) = \Delta\,(w^\top L w)}_{\text{Lyapunov dissipation at the shock } w}
+= \delta\,(w_u - w_v)^2,
+\]
+\[
+\underbrace{\Delta (f^\top L f)}_{\text{Ghosh--Boyd score}} = \delta\,(f_u-f_v)^2 ,
+\qquad
+\underbrace{\Delta (L^{+}w)}_{\text{ISS / steady-state response}}
+= -\,\delta\,(L^{+}b)\big[(L^{+}w)_u - (L^{+}w)_v\big] + O(\delta^2).
+\]
+Every one of these is the squared difference of \emph{some} node potential across the
+candidate edge: the data $X$, the shock $w$, the Fiedler vector $f$, and the response
+$y = L^{+}w$ respectively. In particular the signal brake and the Lyapunov dissipation term
+are \emph{the same functional with opposite signs}, differing only in the vector at which
+they are evaluated; they coincide, up to sign and scale, precisely when the signal one
+wishes to preserve lies along the shock one wishes to dissipate.
+\end{proposition}
+
+\noindent Curvature is the only member of the proposed objective that is \emph{not} of this
+form: it is a transport quantity, not a quadratic form in a potential. That asymmetry
+survives every measurement below.
+
+\begin{finding}\label{f:identity}
+The two exact identities were checked numerically on $30$ candidates per seed against a full
+recomputation of both quantities: maximum absolute error $1.6\times10^{-10}$ for the brake
+and \emph{exactly zero} for the dissipation term (\texttt{S1}, three seeds). There is no
+approximation here to argue about.
+\end{finding}
+
+\section{How many instruments are there really?}\label{sec:howmany}
+
+Spearman correlations over a $200$-candidate pool (2-hop balls of the bottleneck endpoints),
+averaged over three seeds. ``$-$brake'' is negated so that in every column larger is better.
+
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\emph{blocks} & $\Delta\kappa$ & Ghosh--Boyd & $-$brake & dissip.\ (systemic)
+& dissip.\ (local) & ISS (systemic) & ISS (local)\\
+\midrule
+$\Delta\kappa$            & $1.00$ & $0.10$ & $-0.09$ & $0.46$ & $0.16$ & $0.10$ & $0.27$\\
+Ghosh--Boyd               &        & $1.00$ & $-0.10$ & $0.86$ & $0.16$ & $\mathbf{1.00}$ & $0.83$\\
+$-$brake                  &        &        & $1.00$  & $-0.14$& $-0.01$& $-0.10$& $-0.12$\\
+dissip.\ (systemic)       &        &        &         & $1.00$ & $0.19$ & $0.86$ & $0.86$\\
+dissip.\ (local)          &        &        &         &        & $1.00$ & $0.16$ & $0.37$\\
+ISS (systemic)            &        &        &         &        &        & $1.00$ & $0.83$\\
+\midrule
+\emph{interbank}          & $\Delta\kappa$ & GB & $-$brake & dissip.(sys) & dissip.(loc) & ISS(sys) & ISS(loc)\\
+$\Delta\kappa$            & $1.00$ & $0.12$ & $-0.03$ & $0.23$ & $0.13$ & $0.12$ & $0.03$\\
+Ghosh--Boyd               &        & $1.00$ & $-0.09$ & $0.86$ & $0.22$ & $\mathbf{1.00}$ & $0.41$\\
+$-$brake                  &        &        & $1.00$  & $-0.12$& $-0.03$& $-0.09$& $-0.06$\\
+\bottomrule
+\end{tabular}
+\caption{Rank correlations of the instruments over the candidate pool (\texttt{S2}), mean of
+three seeds. ``systemic'' shock $=$ the country indicator; ``local'' shock $=$ a graded
+disturbance on the ball around a bottleneck endpoint.}
+\label{tab:corr}
+\end{table}
+
+\begin{finding}\label{f:collapse}
+\emph{The control-theoretic instruments collapse onto one axis, and it is not the geometric
+one.} The ISS score for the systemic shock and the Ghosh--Boyd score correlate at
+\emph{exactly} $1.00$ in both families --- the response $L^{+}w$ to a shock aligned with the
+slowest mode \emph{is} the Fiedler vector up to scale, so ``add a direction-aware Lyapunov
+term'' and ``run Ghosh--Boyd'' are, on this shock, the same instruction. Dissipation
+correlates with Ghosh--Boyd at $0.86$. Curvature correlates with the whole family at
+$0.08$--$0.16$ (and with dissipation at $0.23$--$0.46$). The brake sits nearly orthogonal to
+everything here ($|\rho|\le0.14$) for a reason \S\ref{sec:conflict} makes precise. Counting
+honestly: \emph{two and a half instruments}, not four.
+\end{finding}
+
+\begin{finding}\label{f:selectoridentity}
+The collapse is not an artefact of scoring: the Ghosh--Boyd greedy and the ISS greedy
+returned \emph{bit-identical graphs} in $3$ of $3$ seeds --- same $\kappa$
+($-1.467$, $-1.618$, $-1.500$), same $\lambda_2$ ($0.0610$, $0.0638$, $0.0630$), same energy,
+same accuracy (\texttt{S5}). Two names, one selector.
+\end{finding}
+
+\begin{remark}
+The one place the family does \emph{not} collapse is the local shock: dissipation (local)
+correlates with Ghosh--Boyd at only $0.16$--$0.22$. This is Note~\#4's finding
+\emph{``naming the shock is the whole value of the control layer''} reappearing on a single
+graph --- the Lyapunov layer is redundant exactly when the named shock is the worst-case one,
+and stops being redundant as soon as it is not.
+\end{remark}
+
+\section{When do the brake and the Lyapunov term cancel?}\label{sec:conflict}
+
+Proposition~\ref{prop:oneform} says the brake is $-1$ times the dissipation term evaluated on
+$X$ instead of $w$. Two knobs control how much that matters: $\theta$, which rotates the
+signal's group structure from the block partition (finer than the bottleneck) onto the
+country partition (the systemic shock direction itself), and the feature noise.
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{$\rho(-\text{brake},\ \text{dissipation})$, raw features}
+& \multicolumn{3}{c}{same, after low-passing the features}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+feature noise & $\theta{=}0$ & $\theta{=}0.5$ & $\theta{=}1$ & $\theta{=}0$ & $\theta{=}0.5$ & $\theta{=}1$\\
+\midrule
+$0.5$ & $-0.47$ & $-0.83$ & $\mathbf{-0.86}$ & $-0.72$ & $-0.86$ & $-0.86$\\
+$2.0$ & $-0.41$ & $-0.39$ & $-0.73$ & $-0.71$ & $-0.86$ & $-0.86$\\
+$5.0$ & $-0.09$ & $\mathbf{-0.06}$ & $-0.18$ & $-0.65$ & $-0.77$ & $\mathbf{-0.86}$\\
+\bottomrule
+\end{tabular}
+\caption{The brake against the Lyapunov term (\texttt{S4}), mean of three seeds, $200$
+candidates. $\theta$ rotates the signal onto the shock direction; low-passing is three steps
+of $\tfrac12(I+D^{-1}A)$ applied to $X$ before the brake is computed. Downstream accuracy at
+noise $5.0$ is $0.974$--$1.000$, i.e.\ the features are still perfectly usable.}
+\label{tab:conflict}
+\end{table}
+
+\begin{finding}\label{f:cancel}
+\emph{The two terms cancel exactly to the extent that what you want to preserve is what you
+want to dissipate.} At $\theta{=}1$ and low noise the rank correlation is $-0.86$: the
+edges the Lyapunov term most wants are, in the same order, the edges the brake most forbids.
+A three-term objective in that regime is a two-term objective with a tug-of-war stapled to
+it, and the sign of the sum is decided by $\gamma$ versus $\beta$ rather than by the graph.
+\end{finding}
+
+\begin{finding}\label{f:noise}
+\emph{At realistic feature noise the brake stops measuring structure and starts measuring
+noise.} With per-dimension noise $5$ (features still good enough for $0.97$--$1.00$
+downstream accuracy) the correlation collapses from $-0.86$ to $-0.06$, because
+$\lVert x_u - x_v\rVert^2$ is then dominated by the noise difference, which is the same for
+every pair. Three steps of graph low-pass filtering before the brake restores it to
+$-0.65$--$-0.86$ at every $\theta$. This is a one-line change with a large effect, and it is
+the kind of thing that is invisible unless the two terms are recognised as the same form:
+\emph{the brake must be evaluated on the part of the signal you actually care about
+preserving, not on the raw feature matrix.}
+\end{finding}
+
+\begin{caution}
+The low-passed brake is stricter, not looser: the feasible fraction (candidates that improve
+$\kappa$, cost below-median brake, and help dissipation) falls from $11$--$13\%$ to
+$2$--$8\%$, and the \emph{price of the brake} --- the share of the best available curvature
+gain that becomes unreachable --- is $0.30$--$0.60$ raw and $0.07$--$0.46$ low-passed,
+depending on $\theta$. A better-aimed brake is a brake that refuses more.
+\end{caution}
+
+\section{The three-term greedy, weight by weight}\label{sec:grid}
+
+A $3\times3$ grid over $(\gamma,\beta)$, both rescaled at each step so that the value $1$
+means ``a median-cost edge weighs exactly as much as the best curvature gain available now''.
+$K{=}3$, pool $150$, exact curvature oracle.
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+seed & weights & $\kappa$ watched & $\lambda_2$ & energy ratio & accuracy & curvature gains taken\\
+\midrule
+$1$ & base                      & $-1.467$ & $0.0147$ & $1.0000$ & $0.972$ & ---\\
+    & $\gamma{=}0$, any $\beta$ & $\mathbf{-0.649}$ & $0.0514$ & $1.0031$ & $0.970$ & $0.338, 0.297, 0.182$\\
+    & $\gamma{=}0.5$, any $\beta$ & $-0.649$ & $0.0514$ & $1.0031$ & $0.970$ & $0.338, 0.297, 0.182$\\
+    & $\gamma{=}2$, any $\beta$ & $-0.879$ & $0.0542$ & $\mathbf{1.0022}$ & $0.971$ & $0.100, 0.321, 0.167$\\
+\midrule
+$2$ & base                      & $-1.618$ & $0.0161$ & $1.0000$ & $0.946$ & ---\\
+    & $\gamma{=}0$              & $\mathbf{-1.045}$ & $0.0604$ & $1.0052$ & $0.945$ & $0.191, 0.191, 0.191$\\
+    & $\gamma{=}0.5$            & $-1.100$ & $0.0573$ & $1.0025$ & $0.945$ & $0.191, 0.191, 0.136$\\
+    & $\gamma{=}2$              & $-1.217$ & $0.0590$ & $\mathbf{1.0017}$ & $0.946$ & $0.091, 0.182, 0.129$\\
+\midrule
+$3$ & base                      & $-1.500$ & $0.0151$ & $1.0000$ & $0.974$ & ---\\
+    & $\gamma{=}0$              & $\mathbf{-0.633}$ & $0.0473$ & $1.0040$ & $0.975$ & $0.319, 0.292, 0.256$\\
+    & $\gamma{=}0.5$            & $-0.700$ & $0.0514$ & $1.0034$ & $0.976$ & $0.250, 0.292, 0.258$\\
+    & $\gamma{=}2, \beta{=}0$   & $-1.250$ & $0.0310$ & $\mathbf{1.0015}$ & $0.975$ & $0.250, 0.000, 0.000$\\
+    & $\gamma{=}2, \beta{>}0$   & $-1.125$ & $0.0615$ & $1.0018$ & $0.975$ & $0.250, 0.125, 0.000$\\
+\bottomrule
+\end{tabular}
+\caption{The $(\gamma,\beta)$ grid (\texttt{S3}). ``Energy ratio'' is the Dirichlet energy of
+the signal after fortification over its value before. $\beta$ is folded into ``any'' wherever
+it made no difference --- which is $26$ of the $27$ cells.}
+\label{tab:grid}
+\end{table}
+
+\begin{finding}\label{f:betainert}
+\emph{As a third term on a single graph, the Lyapunov margin is inert.} Across $27$ cells it
+changed the selected edge in exactly one (seed~3, $\gamma{=}2$), and there it helped ---
+$\lambda_2$ $0.0310\to0.0615$ and $\kappa$ $-1.250\to-1.125$ --- by breaking a tie the other
+two terms had left. Everywhere else the curvature term is far more discriminative (only
+$4.5$--$22.5\%$ of candidates improve $\kappa$ at all, and the best is well separated) and
+the dissipation term is nearly monotone in it, so $\beta$ has nothing left to decide. If you
+already report $\lambda_2$, adding a Lyapunov term to the objective on a single graph is
+adding $\lambda_2$ twice.
+\end{finding}
+
+\begin{finding}\label{f:brakecost}
+\emph{The brake binds, and at $K{=}3$ it is pure cost.} Raising $\gamma$ from $0$ to $2$
+gives up $23\%$, $16\%$ and $97\%$ of the curvature gain in the three seeds, in exchange for
+a Dirichlet-energy improvement of $0.09$--$0.25$ percentage points and a downstream accuracy
+change of $-0.001$ to $+0.001$ --- indistinguishable from the $\pm0.004$ seed-to-seed noise
+of the classifier. Three edges added to an eight-hundred-edge graph simply cannot damage a
+signal enough for a brake to be worth its price. Note~\#3's brake protected Cora against a
+rewiring of \emph{thousands} of edges; the reconciliation is in \S\ref{sec:loop}, and the
+rule that follows is: \emph{price the brake against the volume of rewiring, not against the
+existence of a signal.}
+\end{finding}
+
+\section{The selector the algebra implies}\label{sec:ratio}
+
+If the brake and the Lyapunov term are one form with two test vectors, then the natural
+objective is not their weighted difference but their \emph{ratio} --- dissipation bought per
+unit of signal damage:
+\[
+r(u,v) \;=\; \frac{(w_u-w_v)^2}{\lVert x_u-x_v\rVert^2}\,,
+\qquad\text{maximise } \frac{\sum_e \delta_e (w_u-w_v)^2}{\sum_e \delta_e \lVert x_u-x_v\rVert^2}
+\ \text{ s.t. budget},
+\]
+a linear-fractional program (Dinkelbach for $K>1$; for $K{=}1$ it is the single score
+$r$). It has \emph{no weights to tune} --- it is scale-free in both terms, which is exactly
+what $\gamma$ and $\beta$ were failing to supply --- and it costs two subtractions per
+candidate.
+
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+selector & $\kappa$ watched & $\lambda_2$ & energy ratio & accuracy & cost\\
+\midrule
+base                          & $-1.618 \ldots -1.467$ & $0.0147$--$0.0161$ & $1.0000$ & $0.946$--$0.974$ & ---\\
+curvature-greedy (exact)      & $\mathbf{-1.045 \ldots -0.633}$ & $0.0473$--$0.0604$ & $1.0031$--$1.0052$ & $0.945$--$0.975$ & $6.9$--$7.2$\,s\\
+three-term ($\gamma{=}\beta{=}1$) & $-1.217 \ldots -0.649$ & $0.0514$--$0.0590$ & $1.0017$--$1.0031$ & $0.946$--$0.972$ & $6.9$--$7.1$\,s\\
+three-term (low-passed brake) & $-1.273 \ldots -0.644$ & $0.0463$--$0.0606$ & $1.0029$--$1.0044$ & $0.943$--$0.973$ & $6.9$--$7.1$\,s\\
+Ghosh--Boyd-greedy            & $-1.618 \ldots -1.467$ & $\mathbf{0.0610}$--$\mathbf{0.0638}$ & $1.0028$--$1.0048$ & $0.944$--$0.974$ & $<0.1$\,s\\
+ISS-greedy                    & \emph{identical to Ghosh--Boyd} & & & & $<0.1$\,s\\
+dissipation-greedy            & $-1.300 \ldots -1.181$ & $0.0578$--$0.0599$ & $1.0039$--$1.0051$ & $0.946$--$0.973$ & $<0.1$\,s\\
+ratio $=$ dissip.$/$brake     & $-1.618 \ldots -1.267$ & $0.0591$--$0.0633$ & $\mathbf{1.0010}$--$\mathbf{1.0017}$ & $0.948$--$0.974$ & $<0.1$\,s\\
+\bottomrule
+\end{tabular}
+\caption{Selectors on the \emph{blocks} family (\texttt{S5}), $K{=}3$, ranges over three
+seeds. Energy ratio: lower is better.}
+\label{tab:selectors}
+\end{table}
+
+\begin{finding}\label{f:ratio}
+\emph{The ratio selector is the best trade on this family, and it is free.} It reaches
+$93$--$99\%$ of Ghosh--Boyd's $\lambda_2$ while doing a \emph{third} of the signal damage
+($1.0010$--$1.0017$ against $1.0028$--$1.0048$), gives the best accuracy in two seeds of
+three, needs no weight tuning, and runs in under a tenth of a second against the exact
+greedy's seven. What it does not do is fix the corridor: its $\kappa$ is essentially the
+baseline's. This is Note~\#3's rule once more --- every selector wins its own objective ---
+with the useful addition that \emph{the ratio of two members of the same family is itself a
+well-posed objective, while their weighted difference is not}.
+\end{finding}
+
+\section{The cascade audit, on one graph}\label{sec:cascade}
+
+Note~\#4 found that the spectral pre-screen, valid for \emph{detecting} bottlenecks, was
+invalid for \emph{selecting} additions on a multiplex. The same audit on a single graph, with
+the three-term objective as ground truth over a $200$-candidate pool:
+
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+screen & rank of the exact optimum (3 seeds) & in a $20$-shortlist? & regret of the shortlist's best\\
+\midrule
+spectral (Fiedler / Ghosh--Boyd) & $101$, $85$, $98$ & $0/3$ & $0.163$, $0.121$, $0.200$\\
+similarity (brake, ascending)    & $103$, $3$, $12$  & $2/3$ & $0.016$, $0.000$, $0.000$\\
+ratio (dissipation$/$brake)      & $44$, $3$, $3$    & $2/3$ & $0.011$, $0.000$, $0.000$\\
+random                           & $69$, $2$, $93$   & $1/3$ & $0.131$, $0.000$, $0.073$\\
+\bottomrule
+\end{tabular}
+\caption{Screening the inverse problem (\texttt{S6}). Exhaustive scoring of the whole pool
+costs $2.9$--$3.0$\,s.}
+\label{tab:screen}
+\end{table}
+
+\begin{finding}\label{f:screen}
+\emph{The spectral screen fails the selection task on a single graph too --- and the cheap
+screens that work are the ones built from the other potential.} The exact optimum ranked
+$85$--$101$ of $200$ under the Fiedler score in $3$ of $3$ seeds, never inside a
+$20$-candidate shortlist, with a regret of $0.12$--$0.20$ --- against a total achievable gain
+of $0.20$--$0.40$, i.e.\ the shortlist threw away half to all of it. The similarity and ratio
+screens found it at rank $3$ in most seeds. This replicates Note~\#4's multilayer result on a
+completely different structure, which promotes it from a curiosity to a rule:
+\emph{a screen validated for detection must be re-validated for selection, and the global
+spectral gap is the wrong instrument for the second job.}
+\end{finding}
+
+\section{The closed loop, where the brake earns its keep}\label{sec:loop}
+
+Eight rounds; each round removes three random edges and the policy repairs two, on the
+\emph{blocks} family with the signal on it. Policies: none, random, spectral (Ghosh--Boyd),
+curvature (exact oracle), ratio.
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+seed & policy & $\kappa$ watched & $\lambda_2$ & Dirichlet energy & accuracy & LCC\\
+\midrule
+$1$ & \emph{start} & $-1.467$ & $0.0147$ & $631\,000$ & $0.972$ & $1.000$\\
+    & none      & $-1.467$ & $0.0147$ & $643\,194$ & $\mathbf{0.920}$ & $1.000$\\
+    & random    & $-1.267$ & $0.1520$ & $658\,633$ & $0.918$ & $1.000$\\
+    & spectral  & $-1.400$ & $\mathbf{0.2612}$ & $657\,265$ & $0.912$ & $1.000$\\
+    & curvature & $\mathbf{0.000}$ & $0.1581$ & $659\,781$ & $0.899$ & $1.000$\\
+    & ratio     & $-1.100$ & $0.2222$ & $\mathbf{649\,428}$ & $0.913$ & $1.000$\\
+\midrule
+$2$ & \emph{start} & $-1.618$ & $0.0161$ & $690\,000$ & $0.946$ & $1.000$\\
+    & none      & $-1.618$ & $0.0161$ & $701\,171$ & $\mathbf{0.843}$ & $1.000$\\
+    & random    & $-1.283$ & $0.1231$ & $713\,359$ & $0.837$ & $1.000$\\
+    & spectral  & $-1.618$ & $\mathbf{0.2622}$ & $715\,025$ & $0.835$ & $1.000$\\
+    & curvature & $\mathbf{-0.077}$ & $0.1917$ & $713\,919$ & $0.831$ & $1.000$\\
+    & ratio     & $-1.245$ & $0.2355$ & $\mathbf{708\,961}$ & $0.840$ & $1.000$\\
+\bottomrule
+\end{tabular}
+\caption{Closed repair loop, $8$ rounds $\times$ ($-3$ edges, $+2$ edges) $=$ $16$ repairs
+(\texttt{S7}). Accuracy is the smoothing $+$ nearest-centroid proxy; the drop from the start
+value is caused by the random removals and is common to all policies.}
+\label{tab:loop}
+\end{table}
+
+\begin{finding}\label{f:loop}
+\emph{Cumulative geometric repair is where the signal damage becomes real --- and where the
+brake would finally pay.} After sixteen repairs the curvature policy has by far the best
+geometry ($\kappa$ from $-1.467$ to $0.000$, and $-1.618$ to $-0.077$) and the
+\emph{worst} downstream accuracy of every policy tested, $2.1$ and $1.2$ points below doing
+nothing at all; its accuracy declines monotonically round by round
+($0.921\to0.899$) while the no-repair baseline stays flat ($0.921\to0.920$). The ratio
+policy, which prices signal damage explicitly, keeps the lowest Dirichlet energy of all
+repairing policies and recovers roughly two thirds of the gap ($0.913$, $0.840$), at
+one-thirtieth of the cost. \emph{The brake's value scales with the volume of rewiring} ---
+inert at $K{=}3$ (F.\ref{f:brakecost}), material at $K{=}16$, decisive at Note~\#3's
+thousands.
+\end{finding}
+
+\begin{caution}\label{c:noteatall}
+No repair policy beat \emph{no repair at all} on downstream accuracy. Repair bought geometry
+($\kappa$) and mixing ($\lambda_2$) and paid for both in signal, every time. If the only
+thing you care about is the model on top of the graph, the measured advice on this family is
+to leave the graph alone --- and if you care about the corridor or the shock response, to
+know what the repair is costing you and to use a selector that prices it.
+\end{caution}
+
+\section{What the discussions had not considered}\label{sec:notthought}
+
+\begin{itemize}\itemsep2pt
+\item \textbf{Two of the three terms are one term.} Proposition~\ref{prop:oneform}. The
+  proposal to add a Lyapunov margin beside a Laplacian brake is, algebraically, the proposal
+  to add and subtract the same quadratic form. The honest formulation is not three terms but
+  \emph{geometry plus one form evaluated on a partitioned set of directions}: which
+  directions to preserve (the signal), which to dissipate (the shocks). That is a graph-filter
+  design problem, and its natural instrument is a generalised Rayleigh quotient --- the ratio
+  selector of \S\ref{sec:ratio} --- not a scalarised sum with two weights nobody can set.
+\item \textbf{Ghosh--Boyd already is the Lyapunov selector.} For the worst-case shock the ISS
+  score \emph{equals} the Ghosh--Boyd score (measured $\rho = 1.00$, identical selectors).
+  Any pipeline that reports $\lambda_2$ has had the control layer all along; what it has not
+  had is a \emph{named} shock, which is the only version that adds information.
+\item \textbf{The brake must be low-passed.} On raw features the brake is a noise meter
+  ($\rho = -0.06$ against the structure it is supposed to oppose); on smoothed features it
+  is the instrument it was meant to be ($-0.86$). One line of code, and it changes which
+  edges get refused.
+\item \textbf{Weights are the wrong interface.} $\gamma$ and $\beta$ carry units, need
+  rescaling at every step, and --- measured here --- $\beta$ changes nothing in $26$ of $27$
+  settings while $\gamma$ flips between ``inert'' and ``gives up $97\%$ of the gain'' between
+  two grid points. A ratio objective removes the interface entirely.
+\item \textbf{The brake is priced per edge but earns per campaign.} Its cost is immediate and
+  its benefit is cumulative (F.\ref{f:brakecost} against F.\ref{f:loop}). Any evaluation of a
+  signal-aware rewiring policy on a handful of edges will conclude, wrongly, that the brake
+  is useless.
+\item \textbf{The equilibrium and the shock set still decide everything} (Note~\#4,
+  F.11--F.12) --- and on a single graph there is now a third choice of the same kind: which
+  \emph{signal} enters the brake. Raw features, low-passed features, class centroids and
+  logits are four different brakes with four different feasible sets.
+\item \textbf{Nobody validated the screen for the second job.} Two structures, two notes, the
+  same failure: spectral shortlists are for detection. Selection needs a locality- or
+  similarity-based screen, and the audit costs three seconds at this size.
+\end{itemize}
+
+\begin{prediction}\label{pred}
+(i)~On any family, the ISS score for the worst-case shock will correlate with Ghosh--Boyd
+above $0.95$, and the correlation will fall below $0.5$ for a shock localised outside the
+Fiedler cut; (ii)~the brake's measured value will scale with the number of added edges and
+cross zero somewhere between $K{=}3$ and $K{=}100$ on graphs of this size; (iii)~the ratio
+selector will keep beating both parents on the energy-per-$\lambda_2$ trade whenever
+the brake correlates below $-0.5$ with dissipation, and lose to Ghosh--Boyd when the features
+are pure noise; (iv)~a curvature term will never be reproducible by any potential-difference
+score, i.e.\ its correlation with the whole family will stay below $0.5$ on every family
+tested.
+\end{prediction}
+
+\section{Where this applies}\label{sec:apps}
+
+\begin{table}[h]\centering\scriptsize
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{tabular}{@{}L{2.4cm}L{2.5cm}L{2.4cm}L{5.4cm}L{1.6cm}@{}}
+\toprule
+domain & the signal $X$ is & the shock $w$ is & what the measurements say & status\\
+\midrule
+GNN rewiring (over-squashing) & node features / embeddings & the slowest graph mode & low-pass the features before the brake (F.\ref{f:noise}); the brake is inert for a few edges and decisive for thousands (F.\ref{f:brakecost}, F.\ref{f:loop}) & measured (proxy, synthetic)\\[1mm]
+interbank / liquidity & balance-sheet attributes & a default at named institutions & the ``stability term'' you were about to add is $\lambda_2$ again unless the shock is named (F.\ref{f:collapse}) & unmeasured analogy\\[1mm]
+power / SCADA & generator states & a line trip at a named bus & ratio objective removes the weight tuning that no operator can justify (F.\ref{f:ratio}) & unmeasured analogy\\[1mm]
+recommender / social graphs & user embeddings & a viral cascade seed & repair bought mixing and paid in signal every time; consider leaving the graph alone (C.\ref{c:noteatall}) & measured (proxy, synthetic)\\[1mm]
+any closed self-healing loop & whatever the graph carries & the loss process & cumulative repair degrades the signal monotonically; price it per campaign, not per edge (F.\ref{f:loop}) & measured (synthetic)\\
+\bottomrule
+\end{tabular}
+\caption{Application map. Three rows carry measurements on synthetic families with a proxy
+downstream task; two are hypotheses with ready tooling.}
+\label{tab:apps}
+\end{table}
+
+\section{The proposed API}\label{sec:api}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+module & call & status\\
+\midrule
+\texttt{potentials} & \texttt{edge\_scores(G, cand, X, shock)} $\to$ GB / brake / dissipation / ISS / ratio & \texttt{exp22}\\
+                    & \texttt{smooth\_features(G, X, steps)} (the low-passed brake) & \texttt{exp22}\\
+\texttt{fortify}    & \texttt{three\_term\_greedy(G, K, gamma, beta)} & \texttt{exp22}\\
+                    & \texttt{cheap\_ratio\_greedy(G, K, X, shock)} (no weights, no LP) & \texttt{exp22}\\
+                    & \texttt{fractional\_fortify(G, K, X, shock)} (Dinkelbach for $K>1$) & \emph{proposed}\\
+\texttt{audit}      & \texttt{screen\_recall(G, objective, screens)} (validate before trusting) & \texttt{exp22}\\
+\texttt{loop}       & \texttt{self\_heal(G, policy, rounds)} with signal accounting & \texttt{exp22}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\footnotesize
+\begin{verbatim}
+import lyap1
+G, meta = lyap1.two_country_blocks(seed=1)
+X, lab  = lyap1.block_signal(G, meta, noise=5.0, seed=1)
+Z       = lyap1.smooth_features(G, X)          # the brake must be low-passed
+w       = lyap1.systemic_shock(G, meta)        # name the shock
+H, picks = lyap1.cheap_ratio_greedy(G, meta, meta["bridges"], Z, w, K=3)
+\end{verbatim}}
+
+\section{Not measured}\label{sec:notmeasured}
+
+Real data of any kind (Cora, interbank, grid); a real GNN --- the downstream number is a
+smoothing-plus-centroid proxy; budgets between $K{=}16$ and Note~\#3's thousands, which is
+exactly where F.\ref{f:brakecost} and F.\ref{f:loop} cross; weighted or directed edges;
+the Dinkelbach solution of the fractional program for $K>1$ (only the greedy is measured);
+LMI or SDP formulations of any kind; nonlinear dynamics on this family (Note~\#4 measured
+Kuramoto, this note does not); more than one shock direction at a time --- the natural next
+object is a shock \emph{subspace} and a generalised eigenvalue problem, which is specified
+in \S\ref{sec:notthought} and not implemented; the interaction between the ratio selector and
+the Braess guard; and any comparison against published signal-aware rewiring methods, which
+this note does not benchmark.
+
+\vspace{2mm}
+\begin{center}
+\fbox{\parbox{0.94\textwidth}{\footnotesize\textbf{Recipe.}
+\textbf{First:} write your three terms out. If two of them are $(\varphi_u-\varphi_v)^2$ for
+different $\varphi$, you have fewer instruments than you think --- check the correlation over
+your own candidate pool before tuning any weight.
+\textbf{Brake:} low-pass the signal before it enters the brake; on raw noisy features the
+brake measures noise ($\rho=-0.06$ against structure, versus $-0.86$ after filtering).
+\textbf{Lyapunov:} skip the third term unless the shock is named and is \emph{not} the
+worst-case direction --- otherwise you are adding $\lambda_2$ twice (measured correlation
+$1.00$ with Ghosh--Boyd, identical selectors).
+\textbf{Objective:} prefer the ratio (dissipation per unit signal damage) to a weighted
+difference --- it is scale-free, needs no tuning, costs two subtractions, and here bought
+$93$--$99\%$ of the spectral gain at a third of the signal cost.
+\textbf{Screen:} do not shortlist the selection problem spectrally; the optimum ranked
+$85$--$101$ of $200$. Screen by similarity or by the ratio, and audit exhaustively once ---
+it costs three seconds at $V{=}200$.
+\textbf{Budget:} price the brake against the \emph{campaign}, not the edge. Below ten edges
+it is pure cost; over sixteen rounds of repair, unbraked curvature repair cost more accuracy
+than doing nothing at all.
+\textbf{And check the null:} on this family no repair policy beat leaving the graph alone on
+the downstream task. Measure that baseline before deploying any of this.}}
+\end{center}
+
+\begin{multicols}{2}
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1.5pt}
+
+\bibitem{ollivier2009} Ollivier, Y. (2009). Ricci curvature of Markov chains on metric
+spaces. \emph{Journal of Functional Analysis}, 256(3):810--864.
+
+\bibitem{linluyau2011} Lin, Y., Lu, L., and Yau, S.-T. (2011). Ricci curvature of graphs.
+\emph{Tohoku Mathematical Journal}, 63(4):605--627.
+
+\bibitem{topping2022} Topping, J., Di Giovanni, F., Chamberlain, B. P., Dong, X., and
+Bronstein, M. M. (2022). Understanding over-squashing and bottlenecks on graphs via
+curvature. \emph{ICLR}.
+
+\bibitem{ghoshboyd2006} Ghosh, A. and Boyd, S. (2006). Growing well-connected graphs.
+\emph{Proc.\ 45th IEEE Conference on Decision and Control}, 6605--6611.
+
+\bibitem{fiedler1973} Fiedler, M. (1973). Algebraic connectivity of graphs.
+\emph{Czechoslovak Mathematical Journal}, 23(2):298--305.
+
+\bibitem{olfatisaber2004} Olfati-Saber, R. and Murray, R. M. (2004). Consensus problems in
+networks of agents with switching topology and time-delays. \emph{IEEE Transactions on
+Automatic Control}, 49(9):1520--1533.
+
+\bibitem{sontag2008} Sontag, E. D. (2008). Input to state stability: Basic concepts and
+results. In \emph{Nonlinear and Optimal Control Theory}, Springer, 163--220.
+
+\bibitem{boyd1994} Boyd, S., El Ghaoui, L., Feron, E., and Balakrishnan, V. (1994).
+\emph{Linear Matrix Inequalities in System and Control Theory}. SIAM.
+
+\bibitem{shuman2013} Shuman, D. I., Narang, S. K., Frossard, P., Ortega, A., and
+Vandergheynst, P. (2013). The emerging field of signal processing on graphs.
+\emph{IEEE Signal Processing Magazine}, 30(3):83--98.
+
+\bibitem{zhu2003} Zhu, X., Ghahramani, Z., and Lafferty, J. (2003). Semi-supervised learning
+using Gaussian fields and harmonic functions. \emph{ICML}.
+
+\bibitem{dinkelbach1967} Dinkelbach, W. (1967). On nonlinear fractional programming.
+\emph{Management Science}, 13(7):492--498.
+
+\bibitem{pirani2016} Pirani, M. and Sundaram, S. (2016). On the smallest eigenvalue of
+grounded Laplacian matrices. \emph{IEEE Transactions on Automatic Control}, 61(2):509--514.
+
+\bibitem{nemhauser1978} Nemhauser, G. L., Wolsey, L. A., and Fisher, M. L. (1978). An
+analysis of approximations for maximizing submodular set functions. \emph{Mathematical
+Programming}, 14:265--294.
+
+\bibitem{braess1968} Braess, D. (1968). \"Uber ein Paradoxon aus der Verkehrsplanung.
+\emph{Unternehmensforschung}, 12:258--268.
+
+\bibitem{taleb2012} Taleb, N. N. (2012). \emph{Antifragile: Things That Gain from Disorder}.
+New York: Random House.
+
+\bibitem{hagberg2008} Hagberg, A. A., Schult, D. A., and Swart, P. J. (2008). Exploring
+network structure, dynamics, and function using NetworkX. \emph{Proc.\ SciPy 2008}.
+
+\end{thebibliography}
+\end{multicols}
+
+\vspace{2mm}
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\centering\small
+\emph{Licensed under SVE Meta-License v4.0 (Share-Alike, Attribution Required). Soli Deo
+Gloria.}}}
+\end{center}
+
+\end{document}
