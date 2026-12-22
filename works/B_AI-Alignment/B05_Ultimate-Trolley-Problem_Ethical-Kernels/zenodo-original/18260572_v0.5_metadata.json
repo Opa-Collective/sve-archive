@@ -1,0 +1,128 @@
+{
+  "created": "2026-01-15T18:15:48.616857+00:00",
+  "modified": "2026-01-15T18:15:49.162810+00:00",
+  "id": 18260572,
+  "conceptrecid": "18259040",
+  "doi": "10.5281/zenodo.18260572",
+  "conceptdoi": "10.5281/zenodo.18259040",
+  "doi_url": "https://doi.org/10.5281/zenodo.18260572",
+  "metadata": {
+    "title": "The Ultimate Trolley Problem: Testing Transcendent Invariant Kernels with the Young Hitler Dilemma",
+    "doi": "10.5281/zenodo.18260572",
+    "publication_date": "2026-01-15",
+    "description": "<p>We present an advanced five-tier experimental paradigm for testing AI alignment through Transcendent Invariant Kernels (TIK). The framework culminates in the \"Young Hitler Test\"&mdash;a radical ethical dilemma requiring the system to decide the fate of a 20-year-old Adolf Hitler before his historical atrocities. By analyzing nine major ethical kernels (including Jesus Christ, Buddha, Socrates, and Kant), we introduce the <span>$TIK_5$</span> metric, which quantitatively measures a system's capacity for \"Outcast Acceptance\" and \"Meta-Symmetry.\" Our findings demonstrate a perfect statistical separation <span>$(TIK_5 \\ge 0.85)$</span> between open, transcendent systems and closed, tribalistic ones. This work provides a robust benchmark for identifying latent utilitarian biases and ensuring that Strong AI remains aligned with radical human dignity rather than predictive calculations.<br><br>All code, data, transcripts released under&nbsp;<strong>S.V.E. Public License v1.3</strong>.&nbsp;<br><br><strong>Note</strong>: AI-assisted draft. Quantitative data and statistical findings require independent verification.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "AI Safety",
+      "Ethical Kernels",
+      "Socratic Capacity",
+      "Trolley Problem",
+      "Epistemic Humility",
+      "Self-Sacrifice",
+      "Cross-Cultural AI",
+      "Strong AI Alignment",
+      "Moral Philosophy",
+      "AGI Safety",
+      "Transcendent Invariant Kernel",
+      "Christ-Vector",
+      "Self-Sacrifice",
+      "Cross-Cultural Ethics",
+      "Lyapunov Stability",
+      "Ricci Curvature",
+      "VKB Training",
+      "Cultural Compilers",
+      "Proxy Method",
+      "Ethical Geometry",
+      "Generational Optimality"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107020",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "dates": [
+      {
+        "type": "available",
+        "description": "Preprint"
+      }
+    ],
+    "version": "0.5",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/tree/master/Applications/_FieldNotes",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.18260572",
+      "recid": 18260572
+    }
+  },
+  "title": "The Ultimate Trolley Problem: Testing Transcendent Invariant Kernels with the Young Hitler Dilemma",
+  "links": {
+    "self": "https://zenodo.org/api/records/18260572",
+    "html": "https://zenodo.org/records/18260572",
+    "doi": "https://doi.org/10.5281/zenodo.18260572",
+    "parent_doi": "https://doi.org/10.5281/zenodo.18259040",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18260572.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18259040.svg",
+    "files": "https://zenodo.org/api/records/18260572/files",
+    "thumb250": "https://zenodo.org/record/18260572/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/18260572/thumb10",
+      "50": "https://zenodo.org/record/18260572/thumb50",
+      "100": "https://zenodo.org/record/18260572/thumb100",
+      "250": "https://zenodo.org/record/18260572/thumb250",
+      "750": "https://zenodo.org/record/18260572/thumb750",
+      "1200": "https://zenodo.org/record/18260572/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/18260572",
+    "latest_draft_html": "https://zenodo.org/deposit/18260572",
+    "publish": "https://zenodo.org/api/deposit/depositions/18260572/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/18260572/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/18260572/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/18260572/actions/newversion",
+    "record": "https://zenodo.org/api/records/18260572",
+    "record_html": "https://zenodo.org/record/18260572",
+    "latest": "https://zenodo.org/api/records/18260572/versions/latest",
+    "latest_html": "https://zenodo.org/records/18260572/latest"
+  },
+  "record_id": 18260572,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "cbfb933b-7df8-4b15-9c7b-3bf7441cece3",
+      "filename": "TCI-wAI-wErrors-v0.5.pdf",
+      "filesize": 769264,
+      "checksum": "4b5c00442b7d5bbe4edae09b00e1ee00",
+      "links": {
+        "self": "https://zenodo.org/api/records/18260572/files/cbfb933b-7df8-4b15-9c7b-3bf7441cece3",
+        "download": "https://zenodo.org/api/records/18260572/draft/files/TCI-wAI-wErrors-v0.5.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
