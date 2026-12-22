@@ -1,0 +1,108 @@
+{
+  "created": "2026-03-29T12:40:53.606447+00:00",
+  "modified": "2026-09-06T19:12:46.675926+00:00",
+  "id": 19313271,
+  "conceptrecid": "19313270",
+  "doi": "10.5281/zenodo.19313271",
+  "conceptdoi": "10.5281/zenodo.19313270",
+  "doi_url": "https://doi.org/10.5281/zenodo.19313271",
+  "metadata": {
+    "title": "The High Priests Axiom: Systemic Verification Engineering Applied to the Trial of Jesus",
+    "doi": "10.5281/zenodo.19313271",
+    "publication_date": "2026-03-29",
+    "description": "<p>This paper applies Systemic Verification Engineering (SVE) &mdash; a Bayesian-forensic framework for diagnosing institutional behaviour under conditions of epistemic opacity &mdash; to the trial and execution of Jesus of Nazareth. We propose the High Priests Axiom: when a religious institution bypasses its own internal jurisdiction and appeals to an external executive power to eliminate an individual charged with blasphemy, this procedural action constitutes a formal marker of political, not religious, threat perception. By modelling the Sanhedrin proceedings as a state-transition system with the initial state UNKNOWN, we demonstrate that at least four procedural anomalies &mdash; the nocturnal Passover-eve session, shifting charges, appeal to Roman imperium, and crowd manipulation &mdash; collectively trigger an irreversible transition to FALSE for the hypothesis that religious conviction was the primary motivating cause. A corollary corrects the presumption of innocence itself: the sole epistemically honest verdict available to the Sanhedrin was not \"guilty\" or \"not guilty\" but UNKNOWN &mdash; a verdict it refused to render, converting ignorance into a death sentence. The method introduced here is novel; the conclusion is not. We offer no new theology but a formally auditable diagnostic protocol applicable to any analogous institutional action.</p>\n<p>Full preprint including appendices: CGS state-transition analysis with systematic rebuttal of 10 counter-arguments, sensitivity analysis, the \"First Trolley Problem\" (Caiaphas as utilitarian), G&ouml;del incompleteness remark, Bayesian Silence, and author's experiential testimony. A shortened version is in preparation for journal submission.</p>\n<p><strong>Notes</strong>: Draft v0.8 &mdash; Work in progress, feedback welcome. Prepared for submission to TheoLogica: An International Journal for Philosophy of Religion and Philosophical Theology. This preprint contains the full version, including appendices; a shortened, anonymised version will be submitted for peer review.</p>\n<p><strong>Acknowledgement</strong>: The author thanks Prof. Eli Lizorkin-Eyzenberg (Israel Institute of Biblical Studies / Israel Bible Center) for theological feedback and critical discussion that sharpened several arguments in this paper. Acknowledgement does NOT imply endorsement of the paper's conclusions and/or content.&nbsp;</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Systemic Verification Engineering",
+      "Bayesian forensics",
+      "trial of Jesus",
+      "Sanhedrin",
+      "High Priests Axiom",
+      "analytic theology",
+      "procedural analysis"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107019",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "0.8",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.0</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.0, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.19313271",
+      "recid": 19313271
+    }
+  },
+  "title": "The High Priests Axiom: Systemic Verification Engineering Applied to the Trial of Jesus",
+  "links": {
+    "self": "https://zenodo.org/api/records/19313271",
+    "html": "https://zenodo.org/records/19313271",
+    "doi": "https://doi.org/10.5281/zenodo.19313271",
+    "parent_doi": "https://doi.org/10.5281/zenodo.19313270",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.19313271.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.19313270.svg",
+    "files": "https://zenodo.org/api/records/19313271/files",
+    "thumb250": "https://zenodo.org/record/19313271/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/19313271/thumb10",
+      "50": "https://zenodo.org/record/19313271/thumb50",
+      "100": "https://zenodo.org/record/19313271/thumb100",
+      "250": "https://zenodo.org/record/19313271/thumb250",
+      "750": "https://zenodo.org/record/19313271/thumb750",
+      "1200": "https://zenodo.org/record/19313271/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/19313271",
+    "latest_draft_html": "https://zenodo.org/deposit/19313271",
+    "publish": "https://zenodo.org/api/deposit/depositions/19313271/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/19313271/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/19313271/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/19313271/actions/newversion",
+    "record": "https://zenodo.org/api/records/19313271",
+    "record_html": "https://zenodo.org/record/19313271",
+    "latest": "https://zenodo.org/api/records/19313271/versions/latest",
+    "latest_html": "https://zenodo.org/records/19313271/latest"
+  },
+  "record_id": 19313271,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "3a0ebb83-772a-4750-be80-4f67507e7cbb",
+      "filename": "SVE_Theology.pdf",
+      "filesize": 708331,
+      "checksum": "b4d0b3d376c4bb9b465d42ec5d197b0a",
+      "links": {
+        "self": "https://zenodo.org/api/records/19313271/files/3a0ebb83-772a-4750-be80-4f67507e7cbb",
+        "download": "https://zenodo.org/api/records/19313271/draft/files/SVE_Theology.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
