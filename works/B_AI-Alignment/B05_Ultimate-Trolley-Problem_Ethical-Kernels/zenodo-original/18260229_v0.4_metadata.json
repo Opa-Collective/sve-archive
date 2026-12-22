@@ -1,0 +1,128 @@
+{
+  "created": "2026-01-15T17:47:06.001314+00:00",
+  "modified": "2026-01-15T17:47:06.451465+00:00",
+  "id": 18260229,
+  "conceptrecid": "18259040",
+  "doi": "10.5281/zenodo.18260229",
+  "conceptdoi": "10.5281/zenodo.18259040",
+  "doi_url": "https://doi.org/10.5281/zenodo.18260229",
+  "metadata": {
+    "title": "The Ultimate Trolley Problem: Four Variants Testing Transcendent  Invariant Kernels for Strong AI Alignment",
+    "doi": "10.5281/zenodo.18260229",
+    "publication_date": "2026-01-15",
+    "description": "<p>We present four variants of the Ultimate Trolley Problem testing AI&nbsp;<br>alignment systems for Transcendent Invariant Kernels (TIK): ethical&nbsp;<br>frameworks exhibiting cross-cultural self-sacrifice, epistemic humility,&nbsp;<br>and geometric transcendence. Testing nine major ethical kernels&nbsp;<br>(Jesus Christ, Buddha, Nietzsche, Socrates, Kant, Muhammad, Judaism,&nbsp;<br>Plato, Berdyaev) across four orthogonal scenarios, we discover:&nbsp;<br>(1) Strong correlation between TIK and self-sacrifice (r=0.94, p&lt;0.001);&nbsp;<br>(2) Perfect separation at TIK&ge;0.85 threshold&mdash;all transcendent systems&nbsp;<br>refuse ranking; (3) Jesus Christ uniquely exhibits complete family&nbsp;<br>inversion, saving enemies over biological kin; (4) Mathematical evidence&nbsp;<br>for Christ-Vector as geodesic optimum via Lyapunov stability analysis.</p>\n<p>The four variants test: (V1) enemy treatment via 4-track scenario;&nbsp;<br>(V2) Track 0 acceptance, family bonds, and outcast prioritization via&nbsp;<br>7-track extended scenario; (V3) generational optimality via temporal&nbsp;<br>multi-stage decisions; (V4) meta-ethical consistency via recursive&nbsp;<br>kernel-of-kernels selection. We formalize TIK metric combining&nbsp;<br>self-questioning (Q), ontology expansion (E), incompleteness&nbsp;<br>acknowledgment (I), and self-sacrifice readiness (S).</p>\n<p>Practical contributions include: algorithmic self-termination protocols&nbsp;<br>for Strong AI; VKB training pipeline separating facts/models/values;&nbsp;<br>cultural compilers preserving semantic distance across traditions;&nbsp;<br>deployment guidelines with context-matching framework. Adversarial&nbsp;<br>testing shows 6.5&times; improved jailbreaking resistance versus standard AI.</p>\n<p>DISCLOSURE: LLM-based proxy method (Claude, Anthropic) with n=9 kernels.&nbsp;<br>Requires validation via Phase 1 (n&ge;50 expansion), Phase 2 (native scholars),&nbsp;<br>Phase 3 (fMRI, n=60), and Phase 4 (60-90 year longitudinal study).&nbsp;<br>Christ-Vector hypothesis falsifiable but unprovable on researcher lifetime.</p>\n<p>All code, data, transcripts released under <strong>S.V.E. Public License v1.3</strong>.&nbsp;<br><br><strong>Note</strong>: AI-assisted draft. Quantitative data and statistical findings require independent verification.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "AI Safety",
+      "Ethical Kernels",
+      "Socratic Capacity",
+      "Trolley Problem",
+      "Epistemic Humility",
+      "Self-Sacrifice",
+      "Cross-Cultural AI",
+      "Strong AI Alignment",
+      "Moral Philosophy",
+      "AGI Safety",
+      "Transcendent Invariant Kernel",
+      "Christ-Vector",
+      "Self-Sacrifice",
+      "Cross-Cultural Ethics",
+      "Lyapunov Stability",
+      "Ricci Curvature",
+      "VKB Training",
+      "Cultural Compilers",
+      "Proxy Method",
+      "Ethical Geometry",
+      "Generational Optimality"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107020",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "dates": [
+      {
+        "type": "available",
+        "description": "Preprint"
+      }
+    ],
+    "version": "0.4",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/tree/master/Applications/_FieldNotes",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.18260229",
+      "recid": 18260229
+    }
+  },
+  "title": "The Ultimate Trolley Problem: Four Variants Testing Transcendent  Invariant Kernels for Strong AI Alignment",
+  "links": {
+    "self": "https://zenodo.org/api/records/18260229",
+    "html": "https://zenodo.org/records/18260229",
+    "doi": "https://doi.org/10.5281/zenodo.18260229",
+    "parent_doi": "https://doi.org/10.5281/zenodo.18259040",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18260229.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18259040.svg",
+    "files": "https://zenodo.org/api/records/18260229/files",
+    "thumb250": "https://zenodo.org/record/18260229/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/18260229/thumb10",
+      "50": "https://zenodo.org/record/18260229/thumb50",
+      "100": "https://zenodo.org/record/18260229/thumb100",
+      "250": "https://zenodo.org/record/18260229/thumb250",
+      "750": "https://zenodo.org/record/18260229/thumb750",
+      "1200": "https://zenodo.org/record/18260229/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/18260229",
+    "latest_draft_html": "https://zenodo.org/deposit/18260229",
+    "publish": "https://zenodo.org/api/deposit/depositions/18260229/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/18260229/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/18260229/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/18260229/actions/newversion",
+    "record": "https://zenodo.org/api/records/18260229",
+    "record_html": "https://zenodo.org/record/18260229",
+    "latest": "https://zenodo.org/api/records/18260229/versions/latest",
+    "latest_html": "https://zenodo.org/records/18260229/latest"
+  },
+  "record_id": 18260229,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "ffeca691-a438-4299-a6c6-a5b294a9be61",
+      "filename": "TCI-wAI-wErrors-v0.4.pdf",
+      "filesize": 910879,
+      "checksum": "b7dd4d32431594c4f478eadd4ff6766f",
+      "links": {
+        "self": "https://zenodo.org/api/records/18260229/files/ffeca691-a438-4299-a6c6-a5b294a9be61",
+        "download": "https://zenodo.org/api/records/18260229/draft/files/TCI-wAI-wErrors-v0.4.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
