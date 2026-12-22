@@ -1,0 +1,120 @@
+{
+  "created": "2026-07-25T11:23:22.631434+00:00",
+  "modified": "2026-09-14T09:20:37.980062+00:00",
+  "id": 21554268,
+  "conceptrecid": "21554267",
+  "doi": "10.5281/zenodo.21554268",
+  "conceptdoi": "10.5281/zenodo.21554267",
+  "doi_url": "https://doi.org/10.5281/zenodo.21554268",
+  "metadata": {
+    "title": "Eppur si muove!",
+    "doi": "10.5281/zenodo.21554268",
+    "publication_date": "2026-07-25",
+    "description": "<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong>Position preprint. Sixth and final document of the Utilitarismus 404 (SVE) series. Adds no new axiom; executes the comparison \"by declaredness and by fruits\" scheduled by the audit paper's Fiducial Symmetry proposition.</strong></p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">There is a class of human data &mdash; the birth of one's child, first love and love itself, vocation, grief, and the direct, unmediated experience of the Transcendent &mdash; with two properties: it is the most important class of data a human being ever receives, and it cannot be transmitted. Its epistemology is acquaintance, not description. From this the paper draws the only honest method: the Transcendent cannot be proved to another; what can be proved is that every system built to deny it destroys itself. Four results follow.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><em>First</em>, expected-utility choice is formally ill-posed across transformative experience: the preference relation the calculus needs is changed by the very act it evaluates, so arg max E[U] is undefined precisely at the hinges of a human life.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><em>Second</em>, the exclusion filter itself &mdash; \"only what can be third-person serialized is real\" &mdash; fails its own test, as verificationism did before it.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><em>Third</em>, the canonical sieve: the utilitarian&ndash;materialist canon from Bentham to longtermism, together with a 151-work corpus of the current professional literature on physicalism, utility foundations, and consciousness (1958&ndash;2026, assembled via systematic Elicit extraction), is passed through the series' five filters; no work passes all five, and the honest confessions inside the corpus itself &mdash; Fishburn's lexicographic survey, Kim's \"near enough,\" Strawson's forced mutation into panpsychism, a 2023 diagonal no-supervenience limitation &mdash; mark the same wall from inside.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><em>Fourth</em>, the ten-generation test: on the closed ontology's own scalar (material continuation), no population organised around it has yet demonstrated even three consecutive generations of self-replacement, while covenantal communities pass ten as routine; the arithmetic is exponential and the stakes asymmetric, since failing your own metric is terminal only for the ontology whose metric it is.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">Nothing here proves God, and fiducial symmetry stands. But the deniers' systems are self-refuting, their canon fails the sieve, their fruits are self-erasing &mdash; and the datum, reported across millennia, cultures, and instruments, keeps occurring. And yet it moves.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">One figure (the ten-generation log-survivorship chart) and one table (per-work sieve verdicts) carry the argument; scope limits and open wounds are stated inline. Licensed under SVE Meta-License v4.0 (Share-Alike, Attribution Required).</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Transcendence",
+      "Apophatic Method",
+      "Knowledge by Acquaintance",
+      "Transformative Experience",
+      "Verificationism",
+      "Physicalism",
+      "Utilitarianism",
+      "Lexicographic Preference",
+      "Second Demographic Transition",
+      "Fertility",
+      "Consciousness",
+      "AI Alignment",
+      "SVE"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21504392",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21498557",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21498740",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21498664",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21498357",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.18882036",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.18259040",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v1.0",
+    "language": "eng",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<p>Closing argument of the Utilitarismus 404 (SVE) series. The 151-work corpus was assembled via three systematic Elicit extractions (physicalism about consciousness; utility/decision-theory foundations; the consciousness&ndash;ethics interface); per L2 of the paper's self-audit, the raw CSV extractions are published alongside this record so the corpus-selection can itself be attacked. External attacks on the propositions, the sieve verdicts, and the demographic extrapolation are invited and are the only certification this series accepts. <br>Soli Deo Gloria.</p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21554268",
+      "recid": 21554268
+    }
+  },
+  "title": "Eppur si muove!",
+  "links": {
+    "self": "https://zenodo.org/api/deposit/depositions/21554268",
+    "html": "https://zenodo.org/deposit/21554268",
+    "doi": "https://doi.org/10.5281/zenodo.21554268",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21554268.svg",
+    "files": "https://zenodo.org/api/deposit/depositions/21554268/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21554268",
+    "latest_draft_html": "https://zenodo.org/deposit/21554268",
+    "publish": "https://zenodo.org/api/deposit/depositions/21554268/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21554268/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21554268/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21554268/actions/newversion",
+    "record": "https://zenodo.org/api/records/21554268",
+    "record_html": "https://zenodo.org/record/21554268",
+    "latest": "https://zenodo.org/api/records/21554268/versions/latest",
+    "latest_html": "https://zenodo.org/records/21554268/latest"
+  },
+  "record_id": 21554268,
+  "owner": 1503754,
+  "files": [],
+  "state": "inprogress",
+  "submitted": true
+}
