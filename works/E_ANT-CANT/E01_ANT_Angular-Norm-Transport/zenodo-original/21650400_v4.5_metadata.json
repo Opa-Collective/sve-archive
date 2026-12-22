@@ -1,0 +1,239 @@
+{
+  "created": "2026-07-28T17:31:14.845073+00:00",
+  "modified": "2026-09-06T19:19:19.584391+00:00",
+  "id": 21650400,
+  "conceptrecid": "21628614",
+  "doi": "10.5281/zenodo.21650400",
+  "conceptdoi": "10.5281/zenodo.21628614",
+  "doi_url": "https://doi.org/10.5281/zenodo.21650400",
+  "metadata": {
+    "title": "ANT (Angular-Norm Transport) & Agentized Neural Computation: A Living Colony for Turning Data, Graphs, Models, and Meaning Trajectories into Verified Executable Knowledge | [CPU-First [!]]",
+    "doi": "10.5281/zenodo.21650400",
+    "publication_date": "2026-07-28",
+    "description": "<blockquote>\n<p><em>ANT is not a new Taylor expansion. It is a mobile, route-aware and reliability-gated architecture for transporting and materializing local Taylor approximants.</em></p>\n<p><em>A gradient is not a number, but an entity. Memory is not a table, but a trace. Learning is not fitting, but digestion and search.</em></p>\n<p><em><span class=\"qwen-markdown-text\">Градиент &mdash; это не число, а </span><em class=\"qwen-markdown-em\"><span class=\"qwen-markdown-text\">сущность</span></em><span class=\"qwen-markdown-text\">. Память &mdash; это не таблица, а </span><em class=\"qwen-markdown-em\"><span class=\"qwen-markdown-text\">след</span></em><span class=\"qwen-markdown-text\">. Обучение &mdash; это не подгонка, а </span><em class=\"qwen-markdown-em\"><span class=\"qwen-markdown-text\">пищеварение и поиск</span></em><span class=\"qwen-markdown-text\">.</span></em></p>\n<p><em><strong>ANT &mdash; это не ещё одна нейросеть, а колония, которая может &laquo;есть&raquo; саму &laquo;пищу&raquo; &mdash; данные, сигналы, графы и наблюдения &mdash; и превращать найденные в них закономерности в короткие исполняемые законы; уже обученная модель является лишь частным, предварительно &laquo;пережёванным&raquo; источником, который можно тоже &laquo;съесть&raquo;. В отличие от современных подходов, которые сначала строят огромный суррогат, а затем сжимают его веса, ANT стремится извлекать, проверять и исполнять структуру реальности напрямую, сохраняя только то, что выдержало причинную, долгосрочную и нравственную проверку (аксиомы/максимы колонии).</strong></em></p>\n<p><em><strong><br></strong></em><em class=\"qwen-markdown-em\"><span class=\"qwen-markdown-text\">&laquo;Люби Истину и ближнего. Предлагай свободно. Проверяй независимо. Не причиняй скрытого вреда. Не давай никому непроверяемой власти. Всё испытывайте; хорошего держитесь.&raquo;</span></em></p>\n</blockquote>\n<p><strong>ANT v4.5 is the integrated final-candidate release of Angular-Norm Transport. </strong>It retains the mathematical angular/log-norm transport framework, one-reality residual sharing, manifold and graph transport, sparse trail programs, Queen codebooks, Ariadne whole-object model digestion, dual bottleneck scanning, admissible LP/bracket filtering, named-shock graph repair, `.antcolony` serialization, quality-matched inference, living-colony search, typed world hypotheses, the six-commandment v4.4 constitution, a limited Brother-Guardian, Witness logging, private Queen gate, Guardian wilderness, and sealed external audit.</p>\n<p>The v4.5 extension introduces protected dissent and horizon-aware verification. The proposed initial colony prior becomes `87 / 10 / 2 / 1`: validated exploitation, local exploration, creator-rebels, and Invariant Auditors. The one-percent figure is a role-share prior rather than an audit-coverage limit. Invariant Auditors receive no reward for compression, latency, Queen approval, popularity, or blocking volume. They search for counterexamples to a seven-commandment operational constitution, including delayed subgroup harm, ecological externalities, provenance loss, access asymmetry, resource runaway, rare triggers, and higher-order feedback effects.</p>\n<p>A signed auditor signal has a protected direct path to the Brother-Guardian. One credible signal pauses a transaction and freezes evidence, but cannot create an irreversible veto. Quarantine requires independent reproduction, a hard static violation, or a declared quorum. Every signal, timeout, override, and appeal is written to an append-only Witness hash-chain.</p>\n<p>The Seventh Commandment is &ldquo;Do not harm even an ant&rdquo;: people, animals, living systems, and ecosystems may not be treated as disposable fuel, obstacles, or experimental material. It is operationalized through declared stakeholders, finite consequence horizons, uncertainty, reversibility, least-harm fallback, and human review for external actuation. The release explicitly does not claim a computable guarantee of zero harm over an infinite future.</p>\n<p>The religious terms &ldquo;holy fool,&rdquo; &ldquo;martyr,&rdquo; &ldquo;death,&rdquo; and &ldquo;resurrection&rdquo; are retained only as metaphors. Executable objects are non-sentient disposable sandbox workers. A risky proposal is tested in a bounded copy-on-write environment without production credentials; the worker is terminated and returns a signed Resurrection Packet containing before/after hashes, causal-difference hash, environment, seed, tested horizons, suspected commandments, uncertainty, and replay data. No living being, production system, or irreplaceable data is sacrificed.</p>\n<p>Two new controlled experiment families use 60 deterministic seeds. In a 220-proposal planted stream, Queen-only median harmful-commit rate is 0.610. A targeted invariant-auditor policy using three independent sandbox panels reduces the median harmful-commit rate to 0.010, delayed-harm commits to zero, and median oracle regret to 3.49 while retaining all median good and novel-good proposals. It uses 459 panel calls rather than 657 for a full three-panel audit. An over-absolute negative control accepts no proposal, demonstrating that unbounded precaution without evidentiary proportionality produces complete adaptive paralysis.</p>\n<p>In a second 120-proposal sandbox stream, in-place probing produces 11.5 median active-state contamination events. Isolated probing produces zero median contamination. Signed Resurrection Packets obtain zero contamination, median harmful commits 1.0, median good acceptance 0.908, and median evidence completeness 0.983. Over-quarantine removes almost all harmful commits but reduces good acceptance to 0.586.</p>\n<p>These results are synthetic architecture tests. They do not prove moral alignment, Christian theological completeness, software sentience, reliable detection of deceptive alignment, infinite-horizon safety, universal optimality of `87/10/2/1`, or successful quality-matched compression of a real large language model. The retained Qwen2.5-3B pilot remains a negative result for independent aggressive low-rank digestion; the Stage-III Qwen runner remains executable infrastructure and synthetic self-test evidence.</p>\n<p>The package contains the full PDF and LaTeX, source code, raw CSV/JSON results, figures, protocols, prompts, claims matrix, checksums, and all retained companion experiment archives.</p>\n<p><span class=\"description\">A measured cascade for graph bottleneck detection in graphs efficiently at scale.</span><br><a href=\"https://codeberg.org/skovnats/graph_bottlenecks\">https://codeberg.org/skovnats/graph_bottlenecks</a></p>\n<div class=\"header\"><strong>S.V.E. Meta-License v4.0</strong></div>\n<div class=\"description\">[CC BY-NC-SA 4.0 + Symmetric Addendum]</div>\n<div class=\"description\">&nbsp;</div>\n<blockquote>\n<div class=\"description\">ANT_Preprint_v4_5_Final_Candidate.zip; <br>Experiments:<br>ANT_ariadne_labyrinth_addon_v0_1.zip<br>ANT_autonomous_native_metric_experiments_v0_1.zip<br>ANT_colony_format_addon_v0_1.zip<br>ANT_final_integrated_experiments_v1_0.zip<br>ANT_manifold_experiment_v0_1.zip<br>ANT_model_graph_digestion_v0_1.zip<br>ANT_multimetric_attention_experiment_v0_1.zip<br>ANT_oracle_digestion_digits_v1_0.zip<br>ANT_Preprint_v2_0_Final_Candidate.zip<br>ANT_queen_codebook_experiment_v0_1.zip<br>ANT_sparse_trail_model_v0_1.zip<br>ANT_spectral_phasor_addon_v0_1.zip<br>ANT_stage3_verified_qwen_digestion_v0_1.zip<br>ANT_tangent_path_experiment_v0_1.zip<br>ANT_taylor_shortcut_experiment_v0_1.zip<br>ANT_v4_4_constitutional_scanner_experiment_v0_1.zip<br>ANT_v4_5_invariant_auditor_experiment_v0_1.zip<br>ANT_verified_smart_digestion_v0_1.zip<br>ANT_whitebox_digestion_digits_v1_0.zip</div>\n</blockquote>\n<div class=\"description\">&nbsp;</div>\n<div class=\"description\">\n<h2>Главная поправка: настоящий Минотавр в ANT v5.0</h2>\n<p>В ANT v5.0 окончательно исправлено значение метафоры:</p>\n<blockquote>\n<p><strong>Минотавр &mdash; не цель, не аттрактор и не завершённый смысл. Это монстр потери смысла: гладкий, уверенный и правдоподобный бред, продолжающий двигаться после того, как причинная или доказательная Нить уже оборвалась.</strong></p>\n</blockquote>\n<p><strong>Выход из лабиринта</strong> &mdash; отдельный объект: конечная траектория, которая выдержала объявленные функциональные, доказательные, причинные, редкие и конституционные проверки.</p>\n<blockquote>\n<p><em class=\"qwen-markdown-em\"><span class=\"qwen-markdown-text\">&laquo;ANT выпускает муравьёв в разветвляющийся лабиринт следующих слов: они разматывают Нить Ариадны, возвращаются от тупиков и не дают гладкому правдоподобному бреду-Минотавру выдать себя за найденный смысл.&raquo;</span></em></p>\n</blockquote>\n</div>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Angular-Norm Transport",
+      "ANT optimization",
+      "neural network optimization",
+      "polar gradient representation",
+      "exact polar backpropagation",
+      "direction-magnitude decomposition",
+      "directional statistics",
+      "hyperspherical optimization",
+      "representation geometry",
+      "zeroth-order optimization",
+      "gradient-free optimization",
+      "hybrid first-order and zeroth-order optimization",
+      "mixed-precision training",
+      "quantized neural networks",
+      "gradient reliability",
+      "swarm refinement",
+      "manifold optimization",
+      "machine learning",
+      "deep learning",
+      "agentized credit assignment",
+      "angular-norm transport",
+      "polar backpropagation",
+      "graph-wave transport",
+      "discrete graph search",
+      "continuous-ray search",
+      "event-driven message passing",
+      "pheromone memory",
+      "reliability-gated optimization",
+      "discrete neural networks",
+      "graph bottlenecks",
+      "hardware-in-the-loop optimization",
+      "active learning",
+      "distributed residual harvesting",
+      "partial observability",
+      "standardized bites",
+      "verified model digestion",
+      "constitutional AI",
+      "Christian ethics interface",
+      "Brother-Guardian",
+      "Queen codebook",
+      "dual bottleneck scanner",
+      "Ollivier-Ricci curvature",
+      "LP bracket",
+      "causal intervention",
+      "mechanistic interpretability",
+      "subgroup safety",
+      "model compression",
+      "fast inference",
+      "model serialization",
+      "sealed audit",
+      "holdout reuse",
+      "eproducible machine learning",
+      "protected dissent",
+      "invariant auditor",
+      "consequence-horizon audit",
+      "disposable sandbox",
+      "resurrection packet",
+      "verified model digestion",
+      "Brother-Guardian",
+      "Queen codebook",
+      "dual bottleneck scanner",
+      "causal intervention",
+      "subgroup safety",
+      "ecological externality",
+      "model compression",
+      "quality-matched inference",
+      "sealed audit",
+      "adaptive holdout"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.20433697",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v4.5",
+    "language": "eng",
+    "custom": {
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h2>The <code>.antcolony</code> Format: Typed Executable Memory for Angular&ndash;Norm Transport</h2>\n<p class=\"isSelectedEnd\">The <code>.antcolony</code> format is a prototype container and runtime contract for <strong>typed executable memory</strong> in Angular&ndash;Norm Transport (ANT). It is not merely another archive for neural-network weights. An ANT colony may preserve shared geometric charts, reusable transport generators, sparse ordered genomes, functional-organ graphs, residual corrections, validation evidence, provenance, runtime requirements and incremental updates as one verifiable artifact.</p>\n<p class=\"isSelectedEnd\">The central idea is that useful knowledge need not be stored only as a large materialized tensor model. ANT may digest a trained model, but it may also digest data, signals, graphs or observations directly and preserve the discovered structure as executable laws. A trained neural network is therefore one possible food source&mdash;often a useful pre-digested surrogate&mdash;but not the definition or ultimate object of the format.</p>\n<p>A <code>.antcolony</code> archive is declarative: it contains canonical metadata and numerical payloads, but no embedded Python, pickle object graph or arbitrary executable code. Execution is supplied by a trusted runtime implementing a restricted, versioned registry of typed operators.</p>\n<blockquote>\n<p>The-antcolony-Format.pdf</p>\n</blockquote>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21650400",
+      "recid": 21650400
+    }
+  },
+  "title": "ANT (Angular-Norm Transport) & Agentized Neural Computation: A Living Colony for Turning Data, Graphs, Models, and Meaning Trajectories into Verified Executable Knowledge | [CPU-First [!]]",
+  "links": {
+    "self": "https://zenodo.org/api/records/21650400",
+    "html": "https://zenodo.org/records/21650400",
+    "doi": "https://doi.org/10.5281/zenodo.21650400",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21628614",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21650400.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21628614.svg",
+    "files": "https://zenodo.org/api/records/21650400/files",
+    "thumb250": "https://zenodo.org/record/21650400/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/21650400/thumb10",
+      "50": "https://zenodo.org/record/21650400/thumb50",
+      "100": "https://zenodo.org/record/21650400/thumb100",
+      "250": "https://zenodo.org/record/21650400/thumb250",
+      "750": "https://zenodo.org/record/21650400/thumb750",
+      "1200": "https://zenodo.org/record/21650400/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21650400",
+    "latest_draft_html": "https://zenodo.org/deposit/21650400",
+    "publish": "https://zenodo.org/api/deposit/depositions/21650400/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21650400/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21650400/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21650400/actions/newversion",
+    "record": "https://zenodo.org/api/records/21650400",
+    "record_html": "https://zenodo.org/record/21650400",
+    "latest": "https://zenodo.org/api/records/21650400/versions/latest",
+    "latest_html": "https://zenodo.org/records/21650400/latest"
+  },
+  "record_id": 21650400,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "9c3c17df-adeb-49de-b168-92e0eb3d95a5",
+      "filename": "The-antcolony-Format.pdf",
+      "filesize": 116482,
+      "checksum": "21e1f9a139ca61f85ef23a6dd7c674c8",
+      "links": {
+        "self": "https://zenodo.org/api/records/21650400/files/9c3c17df-adeb-49de-b168-92e0eb3d95a5",
+        "download": "https://zenodo.org/api/records/21650400/draft/files/The-antcolony-Format.pdf/content"
+      }
+    },
+    {
+      "id": "0ed7cdf3-404e-4b06-a2b6-025aca534d56",
+      "filename": "PROMPTS.md",
+      "filesize": 7241,
+      "checksum": "954c111d002382d76c600e0dd2f83e11",
+      "links": {
+        "self": "https://zenodo.org/api/records/21650400/files/0ed7cdf3-404e-4b06-a2b6-025aca534d56",
+        "download": "https://zenodo.org/api/records/21650400/draft/files/PROMPTS.md/content"
+      }
+    },
+    {
+      "id": "883e268c-a585-4fc0-89fe-b20a72bca93e",
+      "filename": "ANT_Angular_Norm_Transport_v4_5.tex",
+      "filesize": 255185,
+      "checksum": "a33adb1b627f3f192bab677f550b7060",
+      "links": {
+        "self": "https://zenodo.org/api/records/21650400/files/883e268c-a585-4fc0-89fe-b20a72bca93e",
+        "download": "https://zenodo.org/api/records/21650400/draft/files/ANT_Angular_Norm_Transport_v4_5.tex/content"
+      }
+    },
+    {
+      "id": "1dc6824a-9337-4844-9a9e-026086e6d1d4",
+      "filename": "ANT_Angular_Norm_Transport_v5_0.pdf",
+      "filesize": 2740436,
+      "checksum": "709b5c1f256bca27e8a72c04a4d5571e",
+      "links": {
+        "self": "https://zenodo.org/api/records/21650400/files/1dc6824a-9337-4844-9a9e-026086e6d1d4",
+        "download": "https://zenodo.org/api/records/21650400/draft/files/ANT_Angular_Norm_Transport_v5_0.pdf/content"
+      }
+    },
+    {
+      "id": "d19630bc-7b21-4fff-8af9-b1511fb0cb9e",
+      "filename": "ANT_Preprint_v5_0_Final_Candidate.zip",
+      "filesize": 34712913,
+      "checksum": "9698c7f0582feae3c3725574e7e16671",
+      "links": {
+        "self": "https://zenodo.org/api/records/21650400/files/d19630bc-7b21-4fff-8af9-b1511fb0cb9e",
+        "download": "https://zenodo.org/api/records/21650400/draft/files/ANT_Preprint_v5_0_Final_Candidate.zip/content"
+      }
+    },
+    {
+      "id": "2857cd7e-df64-4974-954e-b379e3d337b6",
+      "filename": "COVER_LETTER_TEMPLATE.pdf",
+      "filesize": 52159,
+      "checksum": "d185421268a8ff2647adb3700340a11a",
+      "links": {
+        "self": "https://zenodo.org/api/records/21650400/files/2857cd7e-df64-4974-954e-b379e3d337b6",
+        "download": "https://zenodo.org/api/records/21650400/draft/files/COVER_LETTER_TEMPLATE.pdf/content"
+      }
+    },
+    {
+      "id": "61f8032e-9e54-4760-94b0-e0498089b3e8",
+      "filename": "ANT_Angular_Norm_Transport_v4_5.pdf",
+      "filesize": 2483224,
+      "checksum": "84c55b4babb43a23e252e425a3c90ce1",
+      "links": {
+        "self": "https://zenodo.org/api/records/21650400/files/61f8032e-9e54-4760-94b0-e0498089b3e8",
+        "download": "https://zenodo.org/api/records/21650400/draft/files/ANT_Angular_Norm_Transport_v4_5.pdf/content"
+      }
+    },
+    {
+      "id": "a125420f-b11a-42ff-bb74-dfc353ed31cf",
+      "filename": "ANT_Preprint_v4_5_Final_Candidate.zip",
+      "filesize": 34034216,
+      "checksum": "8843abeb7e982d221531841eae34633c",
+      "links": {
+        "self": "https://zenodo.org/api/records/21650400/files/a125420f-b11a-42ff-bb74-dfc353ed31cf",
+        "download": "https://zenodo.org/api/records/21650400/draft/files/ANT_Preprint_v4_5_Final_Candidate.zip/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
