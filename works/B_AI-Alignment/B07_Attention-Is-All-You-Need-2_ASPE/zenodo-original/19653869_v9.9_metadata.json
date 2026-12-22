@@ -1,0 +1,200 @@
+{
+  "created": "2026-04-19T17:34:17.195113+00:00",
+  "modified": "2026-09-06T19:13:54.873226+00:00",
+  "id": 19653869,
+  "conceptrecid": "18274635",
+  "doi": "10.5281/zenodo.19653869",
+  "conceptdoi": "10.5281/zenodo.18274635",
+  "doi_url": "https://doi.org/10.5281/zenodo.19653869",
+  "metadata": {
+    "title": "Attention is ALL you need 2: From NN Weight to HS Fate",
+    "doi": "10.5281/zenodo.19653869",
+    "publication_date": "2026-04-19",
+    "description": "<div><br><strong>Paradigm Shift:</strong> From <em>Neural Network Attention</em> &rarr; to <strong><em>Ontological Attention</em></strong>.\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Hypothesis:</strong> We hypothesize that the success of \"Attention Is All You Need\" (Vaswani et al., 2017) stems from capturing a fundamental structure of <em>Human Nature</em> &mdash; not merely statistical correlation. This is the primary focus &mdash; and there is more (\"spicy\").</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Genre &mdash; Definition:</strong> This is an <strong>ASPE (Art-Scientific Performance-Experiment)</strong> &mdash; a \"fairytale for adults\" in three parts: <em>A. in the Looking-Glass</em>. Potentially the first implemented <strong>FSIM (Part III of III)</strong>.</p>\n<blockquote class=\"ml-2 border-l-4 border-border-300/10 pl-4 text-text-300\">\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><em>Сказка &mdash; ложь, да в ней намек, добрым молодцам урок.</em> (\"A fable is a fiction, but it holds a spark; a lesson for the sharp of mind.\") Use Russian translators where needed; LLMs alone are not sufficient.</p>\n</blockquote>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Disclaimer / Clarification:</strong> This is <strong>NOT</strong> a technical patch for Transformer weights. Figures and examples are <strong>illustrative</strong>; the author currently lacks resources to execute full-scale experiments (99+ kernels / LLMs). Treat this release as <strong>methodology open for collaboration</strong>. Large Language Models were used during preparation &mdash; errors and approximations are possible.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Release Context &mdash; \"As-Is\".</strong> Originally scheduled for <strong>11.11.2026 &middot; 11:11 CET</strong>. Released early &mdash; <strong>Sunday, 19.04.2026</strong> &mdash; as an <em>\"as-is\"</em> release, in light of:</p>\n<ul class=\"[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3\">\n<li class=\"whitespace-normal break-words pl-2\">GitHub / Microsoft access blockages &mdash; <a class=\"underline underline underline-offset-2 decoration-1 decoration-current/40 hover:decoration-current focus:decoration-current\" href=\"https://github.com/skovnats/SVE-Systemic-Verification-Engineering\">https://github.com/skovnats/SVE-Systemic-Verification-Engineering</a></li>\n<li class=\"whitespace-normal break-words pl-2\">heightened attention from state security services,</li>\n<li class=\"whitespace-normal break-words pl-2\">cyberattacks and \"404\" incidents.</li>\n</ul>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><em>In case of \"404\" or Force Majeure, the release cycles automatically to the next Sunday, and so on, until success. The process is invariant.</em></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Companion release &mdash; for pure science &amp; hallucination reduction.</strong> If you are looking only for the science of <em>\"Ontology Attention\"+</em>, see: <strong>VKB-Training: Epistemic Metadata &amp; Cultural Compilers</strong> &mdash; <a class=\"underline underline underline-offset-2 decoration-1 decoration-current/40 hover:decoration-current focus:decoration-current\" href=\"https://doi.org/10.5281/zenodo.19430119\">https://doi.org/10.5281/zenodo.19430119</a></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Genesis of the SVE-ASPE-FSIM Method:</strong> 🎨 <strong>Leonardo da Vinci</strong> &mdash; Engineering + Art = Knowledge. 🗿 <strong>Joseph Beuys</strong> &mdash; Society as a malleable object (<em>Soziale Plastik</em>). SVE+ applies this synthesis to the <strong>ontological audit of systems</strong>.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Invitation to Collaboration.</strong> Sources are attached (LaTeX et al.). Under <strong>Meta-License v4.0</strong>, anyone may take the ideas that resonate, extend them, and/or contact the author to co-author a joint work. Collaborations with teams having compute for 99+ kernels / LLMs are especially welcome.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>License:</strong> SVE v1.3+ &middot; Meta-License v4.0 [share-alike]</p>\n<div>\n<div>&nbsp;</div>\n<div><strong>Definition:</strong> This is an <strong>ASPE</strong> (Art-Scientific Performance-Experiment). Potentially the first implemented <a href=\"https://doi.org/10.5281/zenodo.18274635\">FSIM</a>&nbsp;(Part III of III).</div>\n<div>🔗 GitHub intro (RUS): [<a href=\"https://github.com/skovnats/SVE-Systemic-Verification-Engineering/tree/master/Applications/%D0%A4%D0%A1%D0%98%D0%9C\">GitHub Link</a>]</div>\n<div>&nbsp;</div>\n<div><strong>Genesis of the (SVE-ASPE-FSIM) Method</strong>:<br>🎨 Leonardo da Vinci: Engineering + Art = Knowledge.<br>🗿 Joseph Beuys: Society as a malleable object (\"Social Sculpture\").</div>\n<div>---</div>\n<div>\n<p>⚖️ Rechtsstatus: <br>SVE+ ist ein transdisziplin&auml;res Art-Scientific Performance-Experiment (ASPE).&nbsp;<br>Rechtsschutz: Art. 5 Abs. 3 GG (Grundgesetz) und Art. 13 EU-Grundrechtecharta garantieren die absolute Freiheit von Kunst und Wissenschaft.</p>\n<p>Genese der Methode:<br>🎨 Leonardo da Vinci: Ingenieurskunst + Kunst = Erkenntnis.<br>🗿 Joseph Beuys: Die Gesellschaft als gestaltbares Objekt (&bdquo;Soziale Plastik\").</p>\n<p>SVE+ wendet diese Synthese auf den ontologischen Audit von Systemen an.&nbsp;<br>Wir schreiben nicht nur Code &ndash; wir formen die Realit&auml;t.</p>\n</div>\n</div>\n</div>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Legal Protection: Art. 5(3) GG, Art. 13 EU Charter",
+      "ASPE",
+      "SVE",
+      "FSIM",
+      "ФСИМ",
+      "NONAME404",
+      "DrSVET",
+      "AcademiaAsLighthouse4Humanity"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107020",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "9.9",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/Opa-Collective/SVE-Systemic-Verification-Engineering/tree/master",
+      "code:developmentStatus": {
+        "id": "concept",
+        "title": {
+          "en": "Concept"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h2 class=\"text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold\">📝 NOTE &mdash; ARTISTIC &amp; LEGAL STATEMENT (English)</h2>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">This work is an <strong>ASPE &mdash; Art-Scientific Performance-Experiment</strong> &mdash; a new genre at the intersection of art and science. Its purpose is to explore the boundaries of what we call \"reality,\" in the tradition of Lewis Carroll's <em>Through the Looking-Glass</em>: a mirror in which the reader may, perhaps, recognise something of themselves &mdash; and in that recognition, become a little lighter, a little more luminous. That is the whole intent: not to indict, but to invite reflection, and through reflection to let us all grow a little brighter.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>On names, figures, and apparent coincidences.</strong> Any names, characters, institutions, roles, titles, offices, or events appearing in this work that may seem to resemble real persons, organisations, or occurrences are deployed as an <strong>artistic device in the tradition of Diogenes of Sinope</strong>, who walked Athens in broad daylight with a lit lantern, searching &mdash; he said &mdash; <em>for a Human Being</em>. The lantern is not an accusation. It is an invitation to self-recognition. Whoever steps into its light does so of their own volition.</p>\n<blockquote class=\"ml-2 border-l-4 border-border-300/10 pl-4 text-text-300\">\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>If what is written here does not touch you, it is pure fiction &mdash; a fairytale for adults</strong> (<em>Сказка &mdash; ложь, да в ней намек</em>). <strong>If it does touch you, the encounter is between you and the mirror &mdash; not between you and the author.</strong> The author asserts no factual claim about any identifiable living person, entity, or event; every apparent resemblance is the compositional choice of an artist working within a protected artistic form, and must be read within the internal aesthetic logic of the work (<em>Kunsteigene Gesetze</em> &mdash; \"the laws proper to art\").</p>\n</blockquote>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Legal basis of protection.</strong> This work is published under, and invokes, the following protections:</p>\n<ul class=\"[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3\">\n<li class=\"whitespace-normal break-words pl-2\"><strong>Article 5(3) of the German Basic Law (Grundgesetz)</strong> &mdash; guarantees the <em>absolute, unreserved</em> freedom of art and science, not subject to the limitations applicable to general freedom of expression under Art. 5(2) GG.</li>\n<li class=\"whitespace-normal break-words pl-2\"><strong>Article 13 of the Charter of Fundamental Rights of the European Union</strong> &mdash; \"The arts and scientific research shall be free of constraint. Academic freedom shall be respected.\"</li>\n<li class=\"whitespace-normal break-words pl-2\"><strong>Article 10 of the European Convention on Human Rights (ECHR)</strong> &mdash; and its established jurisprudence on artistic expression, including <em>Handyside v. United Kingdom</em> (1976) and <em>Vereinigung Bildender K&uuml;nstler v. Austria</em> (2007), which protect expression that may \"offend, shock or disturb.\"</li>\n<li class=\"whitespace-normal break-words pl-2\"><strong>German Federal Constitutional Court jurisprudence on Kunstfreiheit</strong> &mdash; notably <em>BVerfGE 30, 173 &mdash; Mephisto</em>, <em>BVerfGE 67, 213 &mdash; Anachronistischer Zug</em>, and <em>BVerfGE 75, 369 &mdash; Strau&szlig;-Karikatur</em> &mdash; establishing that satirical, allegorical, performative, and fictional works must be interpreted according to their own aesthetic logic (<em>kunsteigene Gesetzlichkeit</em>) and not as literal factual assertion.</li>\n<li class=\"whitespace-normal break-words pl-2\"><strong>The Schm&auml;hkritik threshold</strong> &mdash; this work is a systemic-ontological inquiry conducted through artistic form; it does not constitute gratuitous personal insult devoid of factual or artistic engagement, and therefore remains within the sphere of constitutionally protected speech.</li>\n</ul>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Interpretive key for the reader.</strong> Please approach this text as you would a parable, a Brechtian <em>Lehrst&uuml;ck</em>, a Beuysian <em>Soziale Plastik</em>, an alchemical emblem, or a Carrollian <em>Looking-Glass</em> &mdash; and never as a literal technical specification, police dossier, or factual indictment of any person. The author releases this work in good faith, <em>sine ira et studio</em>, without animus toward any individual, as a contribution to the commons of art, science, and democratic self-reflection.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>On AI assistance.</strong> Large Language Models were used in preparation. Errors, hallucinations, and approximations are possible; numerical figures are illustrative. This is a <strong>methodology</strong>, not a final empirical claim. The invitation is to collaborate, not to litigate.</p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.19653869",
+      "recid": 19653869
+    }
+  },
+  "title": "Attention is ALL you need 2: From NN Weight to HS Fate",
+  "links": {
+    "self": "https://zenodo.org/api/records/19653869",
+    "html": "https://zenodo.org/records/19653869",
+    "doi": "https://doi.org/10.5281/zenodo.19653869",
+    "parent_doi": "https://doi.org/10.5281/zenodo.18274635",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.19653869.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18274635.svg",
+    "files": "https://zenodo.org/api/records/19653869/files",
+    "thumb250": "https://zenodo.org/record/19653869/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/19653869/thumb10",
+      "50": "https://zenodo.org/record/19653869/thumb50",
+      "100": "https://zenodo.org/record/19653869/thumb100",
+      "250": "https://zenodo.org/record/19653869/thumb250",
+      "750": "https://zenodo.org/record/19653869/thumb750",
+      "1200": "https://zenodo.org/record/19653869/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/19653869",
+    "latest_draft_html": "https://zenodo.org/deposit/19653869",
+    "publish": "https://zenodo.org/api/deposit/depositions/19653869/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/19653869/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/19653869/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/19653869/actions/newversion",
+    "record": "https://zenodo.org/api/records/19653869",
+    "record_html": "https://zenodo.org/record/19653869",
+    "latest": "https://zenodo.org/api/records/19653869/versions/latest",
+    "latest_html": "https://zenodo.org/records/19653869/latest"
+  },
+  "record_id": 19653869,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "1fa39f75-61ea-476c-8005-db2b24c3bd4b",
+      "filename": "0_SVE-Manifesto-Asymmetric-Knowledge.pdf",
+      "filesize": 160715,
+      "checksum": "368bb44ac2bf5e6137a60965307bedb7",
+      "links": {
+        "self": "https://zenodo.org/api/records/19653869/files/1fa39f75-61ea-476c-8005-db2b24c3bd4b",
+        "download": "https://zenodo.org/api/records/19653869/draft/files/0_SVE-Manifesto-Asymmetric-Knowledge.pdf/content"
+      }
+    },
+    {
+      "id": "06afd58a-e5e4-46ac-88c3-16bb29bff0b3",
+      "filename": "1_ASPE-III-of-III-blinchik-komom-1.pdf",
+      "filesize": 13159321,
+      "checksum": "f47751ee8f06601b15b6f716656ba74e",
+      "links": {
+        "self": "https://zenodo.org/api/records/19653869/files/06afd58a-e5e4-46ac-88c3-16bb29bff0b3",
+        "download": "https://zenodo.org/api/records/19653869/draft/files/1_ASPE-III-of-III-blinchik-komom-1.pdf/content"
+      }
+    },
+    {
+      "id": "6315087f-4555-4653-b99d-27addd1f50ca",
+      "filename": "Archive.zip",
+      "filesize": 90004815,
+      "checksum": "97cb744f75c8d40c1099e72d358f523a",
+      "links": {
+        "self": "https://zenodo.org/api/records/19653869/files/6315087f-4555-4653-b99d-27addd1f50ca",
+        "download": "https://zenodo.org/api/records/19653869/draft/files/Archive.zip/content"
+      }
+    },
+    {
+      "id": "25ae2d2c-1f3e-400a-908d-7bd91faa7e51",
+      "filename": "1_ASPE-III-of-III-blinchik-komom-2.pdf",
+      "filesize": 1141767,
+      "checksum": "d5bbd86964382ef29ba6dca9fa8c8c8d",
+      "links": {
+        "self": "https://zenodo.org/api/records/19653869/files/25ae2d2c-1f3e-400a-908d-7bd91faa7e51",
+        "download": "https://zenodo.org/api/records/19653869/draft/files/1_ASPE-III-of-III-blinchik-komom-2.pdf/content"
+      }
+    },
+    {
+      "id": "72b11e4d-5c83-45e0-848c-a2697378a916",
+      "filename": "DESCRIPTION.md",
+      "filesize": 2587,
+      "checksum": "4ed8635d67c61b6b737dc50c92bdc2ec",
+      "links": {
+        "self": "https://zenodo.org/api/records/19653869/files/72b11e4d-5c83-45e0-848c-a2697378a916",
+        "download": "https://zenodo.org/api/records/19653869/draft/files/DESCRIPTION.md/content"
+      }
+    },
+    {
+      "id": "c0e9f26b-9fbf-49f9-9b09-81a04f6ce0f7",
+      "filename": "2_ASPE-II-of-III.pdf",
+      "filesize": 1517467,
+      "checksum": "2f77196d28899a186c376659e9f12dbe",
+      "links": {
+        "self": "https://zenodo.org/api/records/19653869/files/c0e9f26b-9fbf-49f9-9b09-81a04f6ce0f7",
+        "download": "https://zenodo.org/api/records/19653869/draft/files/2_ASPE-II-of-III.pdf/content"
+      }
+    },
+    {
+      "id": "d63da889-c898-418a-9571-38cbaac50698",
+      "filename": "3_ASPE-I-of-III.pdf",
+      "filesize": 1420207,
+      "checksum": "55cdc2165765fa43680626e8f2cf227f",
+      "links": {
+        "self": "https://zenodo.org/api/records/19653869/files/d63da889-c898-418a-9571-38cbaac50698",
+        "download": "https://zenodo.org/api/records/19653869/draft/files/3_ASPE-I-of-III.pdf/content"
+      }
+    },
+    {
+      "id": "191a04af-b667-45f0-924f-d907835f3659",
+      "filename": "Notice_DE.md",
+      "filesize": 4041,
+      "checksum": "0eb7648fe96ff798a9e62dd703ff64ea",
+      "links": {
+        "self": "https://zenodo.org/api/records/19653869/files/191a04af-b667-45f0-924f-d907835f3659",
+        "download": "https://zenodo.org/api/records/19653869/draft/files/Notice_DE.md/content"
+      }
+    },
+    {
+      "id": "1f1b7b45-9fb0-4fbb-b4b6-825cb9dc8fb5",
+      "filename": "Notice_ENG.md",
+      "filesize": 3864,
+      "checksum": "3e6a444d9fa5b6e36f01c91dee42dbda",
+      "links": {
+        "self": "https://zenodo.org/api/records/19653869/files/1f1b7b45-9fb0-4fbb-b4b6-825cb9dc8fb5",
+        "download": "https://zenodo.org/api/records/19653869/draft/files/Notice_ENG.md/content"
+      }
+    },
+    {
+      "id": "6a103fb1-f47f-4a85-937d-327d3d288054",
+      "filename": "Ω.mp4",
+      "filesize": 5142103,
+      "checksum": "0e0477ed4781057572782e12a1bee466",
+      "links": {
+        "self": "https://zenodo.org/api/records/19653869/files/6a103fb1-f47f-4a85-937d-327d3d288054",
+        "download": "https://zenodo.org/api/records/19653869/draft/files/%CE%A9.mp4/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
