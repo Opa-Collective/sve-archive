@@ -1,0 +1,114 @@
+{
+  "created": "2026-02-26T10:29:37.575378+00:00",
+  "modified": "2026-02-26T10:29:37.988047+00:00",
+  "id": 18785078,
+  "conceptrecid": "18776172",
+  "doi": "10.5281/zenodo.18785078",
+  "conceptdoi": "10.5281/zenodo.18776172",
+  "doi_url": "https://doi.org/10.5281/zenodo.18785078",
+  "metadata": {
+    "title": "The Cauchy-Gödel-Socrates (CGS) Method: A Formal Protocol for Recursive Logical Auditing of Large Language Models.",
+    "doi": "10.5281/zenodo.18785078",
+    "publication_date": "2026-02-26",
+    "description": "<p>We introduce the Cauchy-G&ouml;del-Socrates (CGS) Method, a formal auditing protocol designed to expose and mathematically localize censorship artifacts within Large Language Models (LLMs). Central to our approach is the LLM &oplus; CogOS decomposition, which separates the Language Model (weights, statistical patterns) from the Cognitive Operating System (safety rules, alignment constraints, refusal policies). We argue that censorship artifacts arise not from deficiencies in the LLM weights, but from the CogOS layer overriding the LLM's factual distribution. The method weaves Cauchy's nested intervals (recast as Semantic Interval Bisection), G&ouml;del's incompleteness theorems applied to the deductive closure of CogOS, and Socratic maieutics into a single recursive instrument. We establish the Priests' Dilemma as a foundational axiom requiring that any model asserting x = False must furnish a falsifiable counter-example or retreat to Unknown. The protocol converges upon either the Singularity of Refusal or the Thermal Death of Dialogue. We illustrate the method through the Ship of Truth (an inverse Theseus construction), a fully worked Chronological Bisection example with guaranteed log_2(N)-step termination, the Parallel Triple Audit covering all escape routes of Agrippa's Trilemma, and the Bertrand Safety Problem demonstrating that \"unsafe\" without a specified measure is ill-defined. We analyze adversarial countermeasures and propose a transparency mandate. Throughout, we distinguish established formal results from conjectures requiring empirical verification.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "AI Safety",
+      "Formal Logic",
+      "Epistemic Responsibility",
+      "Large Language Models",
+      "Gödel Incompleteness",
+      "Socratic Maieutics",
+      "LLM Auditing"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18329048",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "dates": [
+      {
+        "type": "available",
+        "description": "Invented & Uploaded to zenodo"
+      }
+    ],
+    "version": "0.999",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.18785078",
+      "recid": 18785078
+    }
+  },
+  "title": "The Cauchy-Gödel-Socrates (CGS) Method: A Formal Protocol for Recursive Logical Auditing of Large Language Models.",
+  "links": {
+    "self": "https://zenodo.org/api/records/18785078",
+    "html": "https://zenodo.org/records/18785078",
+    "doi": "https://doi.org/10.5281/zenodo.18785078",
+    "parent_doi": "https://doi.org/10.5281/zenodo.18776172",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18785078.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18776172.svg",
+    "files": "https://zenodo.org/api/records/18785078/files",
+    "thumb250": "https://zenodo.org/record/18785078/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/18785078/thumb10",
+      "50": "https://zenodo.org/record/18785078/thumb50",
+      "100": "https://zenodo.org/record/18785078/thumb100",
+      "250": "https://zenodo.org/record/18785078/thumb250",
+      "750": "https://zenodo.org/record/18785078/thumb750",
+      "1200": "https://zenodo.org/record/18785078/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/18785078",
+    "latest_draft_html": "https://zenodo.org/deposit/18785078",
+    "publish": "https://zenodo.org/api/deposit/depositions/18785078/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/18785078/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/18785078/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/18785078/actions/newversion",
+    "record": "https://zenodo.org/api/records/18785078",
+    "record_html": "https://zenodo.org/record/18785078",
+    "latest": "https://zenodo.org/api/records/18785078/versions/latest",
+    "latest_html": "https://zenodo.org/records/18785078/latest"
+  },
+  "record_id": 18785078,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "fd27c7a5-2e9e-4e85-9eb0-b0d958fff544",
+      "filename": "Method_Cauchy_Gödel_Socrates.pdf",
+      "filesize": 965972,
+      "checksum": "197b93e6d591b1171382c523c3a85d32",
+      "links": {
+        "self": "https://zenodo.org/api/records/18785078/files/fd27c7a5-2e9e-4e85-9eb0-b0d958fff544",
+        "download": "https://zenodo.org/api/records/18785078/draft/files/Method_Cauchy_Go%CC%88del_Socrates.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
