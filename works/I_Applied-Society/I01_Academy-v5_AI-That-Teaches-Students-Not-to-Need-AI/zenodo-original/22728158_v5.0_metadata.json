@@ -1,0 +1,277 @@
+{
+  "created": "2026-09-12T17:18:48.208556+00:00",
+  "modified": "2026-09-14T09:08:48.954213+00:00",
+  "id": 22728158,
+  "conceptrecid": "18325386",
+  "doi": "10.5281/zenodo.22728158",
+  "conceptdoi": "10.5281/zenodo.18325386",
+  "doi_url": "https://doi.org/10.5281/zenodo.22728158",
+  "metadata": {
+    "title": "Academy v5.0: AI That Teaches Students Not to Need AI",
+    "doi": "10.5281/zenodo.22728158",
+    "publication_date": "2026-09-12",
+    "description": "<blockquote>\n<p>[wAI ~ wErrors]</p>\n<p><em>&laquo;All models are wrong, but some are useful.&raquo;</em> &mdash; <strong>George E. P. Box (1976)</strong></p>\n</blockquote>\n<p>Educational AI is typically optimized to answer questions, complete work, and retain engagement. <strong>Academy v5.0</strong> inverts that objective: AI is treated as temporary cognitive scaffolding whose success is measured by the learner&rsquo;s increasing ability to reason, revise, collaborate, invent, verify, and audit the AI itself after the scaffold is removed.</p>\n<p>The design retains four modes &mdash; Socratic-Maieutic Coaching, Epistemological Duel/Boxing, Collaborative Truth-Seeking, and TRIZ Inventorship &mdash; and integrates Cognitive Operating Systems (CogOS), Dual Socratic Tails, the Triple Architect division of labor, Verifiable Learning Commons, versioned reasoning artifacts, semantic disambiguation, evidence provenance, and self-obsolescence.</p>\n<p>Version 5.0 hardens five implementation boundaries.</p>\n<ol>\n<li>\n<p><strong>Truth-preserving empathy.</strong> The Humane Delivery / Ivan function may soften wording or pacing but may not weaken a factual or logical correction. Empathy is separated from epistemic substance to make sycophancy measurable.</p>\n</li>\n<li>\n<p><strong>Grounded Evidence Gate.</strong> An Evidence Judge may mark a factual claim as supported only when it can attach traceable evidence from the declared source regime. Unsupported claims require abstention or an explicit <code>UNVERIFIED / CONTESTED / OUT-OF-SCOPE</code> status.</p>\n</li>\n<li>\n<p><strong>Invention Passport.</strong> TRIZ and representation-discovery work is evaluated through contradiction reduction, novelty relative to baselines, feasibility, testability, reversibility/safety, and external evidence or prototype performance &mdash; not through a single LLM creativity score.</p>\n</li>\n<li>\n<p><strong>Portable core / cultural skins.</strong> Socrates, Solomon, and Ivan are treated as memorable cultural masks over portable functions: Logic, Consequences, and Humane Delivery. Localization should not silently change the verification contract.</p>\n</li>\n<li>\n<p><strong>Operationalized cognitive autonomy.</strong> AI dependence is not measured by app visits. The preprint proposes an Assistance Profile separating answer outsourcing, scaffolding, counterargument/red-team use, verification use, and representation/invention partnership, together with delayed unassisted transfer and teach-back tests.</p>\n</li>\n</ol>\n<p>Additional v5.0 mechanisms include an Epistemic Apprenticeship Ladder, paper/offline fallback testing, reproducibility envelopes for model/prompt/source versions, epistemic source-supply-chain controls, accessibility and multilingual fairness checks, and protection against relational as well as cognitive dependence on AI.</p>\n<p>The project remains explicitly falsifiable. It should be redesigned or abandoned if its empathy layer produces false agreement, its evidence layer hallucinates authority, its invention mode rewards novelty theater, cultural skins change adjudication without evidential reason, its metrics Goodhart, teacher workload becomes unsustainable, or independent competence fails to survive tool removal.</p>\n<h2>Short description</h2>\n<p>An open, low-cost design for educational AI that trains learners to reason, verify, disagree honestly, invent, audit the AI itself, and progressively transfer those functions back to humans.</p>\n<h2>Key contributions of v5.0</h2>\n<ul>\n<li>\n<p>Truth-preserving empathy / Ivan anti-sycophancy contract.</p>\n</li>\n<li>\n<p>Portable Logic / Consequences / Humane Delivery core with optional cultural skins.</p>\n</li>\n<li>\n<p>Grounded Evidence Gate with explicit abstention states.</p>\n</li>\n<li>\n<p>Evidence/reproducibility envelope for model, prompt, retrieval, and source versions.</p>\n</li>\n<li>\n<p>Invention Passport and proof-by-prototype evaluation.</p>\n</li>\n<li>\n<p>Epistemic Apprenticeship Ladder: Apprentice &rarr; Challenger &rarr; Verifier &rarr; Architect &rarr; Mentor.</p>\n</li>\n<li>\n<p>AI Assistance Profile that distinguishes answer outsourcing from advanced adversarial/verification use.</p>\n</li>\n<li>\n<p>Five-phase graduation test including fading support and teach-back.</p>\n</li>\n<li>\n<p>Paper/offline fallback test as a self-obsolescence criterion.</p>\n</li>\n<li>\n<p>Epistemic supply-chain security for source packs.</p>\n</li>\n<li>\n<p>Accessibility, neurodiversity, multilingual fairness, and relational-dependence safeguards.</p>\n</li>\n<li>\n<p>Expanded boundary ablations and decisive falsifiers.</p>\n</li>\n</ul>\n<p><strong>S.V.E. Meta-License v5.0</strong></p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "AI for Education",
+      "CogOS",
+      "Socrates-dialogue",
+      "Epistemic-Boxing",
+      "Collaborative-Truth-Approximation",
+      "TRIZ",
+      "ELO-Epistemic-Boxing",
+      "critical thinking",
+      "AI in education",
+      "epistemic literacy",
+      "Socratic method",
+      "epistemological boxing",
+      "collaborative truth-seeking",
+      "metacognition",
+      "Bayesian calibration",
+      "uncertainty",
+      "AI literacy",
+      "human-AI collaboration",
+      "cognitive autonomy",
+      "open education",
+      "S.V.E.",
+      "Systemic Verification Engineering",
+      "Geometry of Intelligence",
+      "verified knowledge",
+      "self-obsoleting AI",
+      "educational technology",
+      "uncertainty calibration",
+      "semantic disambiguation",
+      "verifiable knowledge",
+      "knowledge graphs",
+      "learning portfolios",
+      "Triple Architect",
+      "Verifiable Learning Commons",
+      "cognitive operating systems",
+      "adversarial learning",
+      "intellectual humility",
+      "virtuous concession",
+      "retrieval augmented generation",
+      "sycophancy",
+      "inventive thinking"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107020",
+        "relation": "isPartOf",
+        "resource_type": "publication-proposal",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.18108307",
+        "relation": "cites",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.18108751",
+        "relation": "cites",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.18109172",
+        "relation": "cites",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.18109199",
+        "relation": "cites",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.18108863",
+        "relation": "cites",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.18109198",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.18109171",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "dates": [
+      {
+        "type": "available"
+      }
+    ],
+    "version": "v5.0",
+    "custom": {
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.5</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.5, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>\n<h3><strong>Brief Description:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md</a></p>\n<h3><strong>For Serious People:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md</a></p>",
+    "upload_type": "publication",
+    "publication_type": "proposal",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.22728158",
+      "recid": 22728158
+    }
+  },
+  "title": "Academy v5.0: AI That Teaches Students Not to Need AI",
+  "links": {
+    "self": "https://zenodo.org/api/records/22728158",
+    "html": "https://zenodo.org/records/22728158",
+    "doi": "https://doi.org/10.5281/zenodo.22728158",
+    "parent_doi": "https://doi.org/10.5281/zenodo.18325386",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22728158.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18325386.svg",
+    "files": "https://zenodo.org/api/records/22728158/files",
+    "thumb250": "https://zenodo.org/record/22728158/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/22728158/thumb10",
+      "50": "https://zenodo.org/record/22728158/thumb50",
+      "100": "https://zenodo.org/record/22728158/thumb100",
+      "250": "https://zenodo.org/record/22728158/thumb250",
+      "750": "https://zenodo.org/record/22728158/thumb750",
+      "1200": "https://zenodo.org/record/22728158/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/22728158",
+    "latest_draft_html": "https://zenodo.org/deposit/22728158",
+    "publish": "https://zenodo.org/api/deposit/depositions/22728158/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/22728158/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/22728158/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/22728158/actions/newversion",
+    "record": "https://zenodo.org/api/records/22728158",
+    "record_html": "https://zenodo.org/record/22728158",
+    "latest": "https://zenodo.org/api/records/22728158/versions/latest",
+    "latest_html": "https://zenodo.org/records/22728158/latest"
+  },
+  "record_id": 22728158,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "eafd9482-2842-4c56-a86e-c97384cedbab",
+      "filename": "academy_v2_0_epistemological_gymnasium.pptx",
+      "filesize": 17704328,
+      "checksum": "99556d4c7770e7399ed016086d291525",
+      "links": {
+        "self": "https://zenodo.org/api/records/22728158/files/eafd9482-2842-4c56-a86e-c97384cedbab",
+        "download": "https://zenodo.org/api/records/22728158/draft/files/academy_v2_0_epistemological_gymnasium.pptx/content"
+      }
+    },
+    {
+      "id": "7d4383fc-6c60-4aa4-b6a7-2a6ae0539f0a",
+      "filename": "academy_v2_0_epistemological_gymnasium.pdf",
+      "filesize": 2680672,
+      "checksum": "d34fc8ebd200eb5ac2782183923d667b",
+      "links": {
+        "self": "https://zenodo.org/api/records/22728158/files/7d4383fc-6c60-4aa4-b6a7-2a6ae0539f0a",
+        "download": "https://zenodo.org/api/records/22728158/draft/files/academy_v2_0_epistemological_gymnasium.pdf/content"
+      }
+    },
+    {
+      "id": "4e794711-0369-45f0-a91e-106e2601be22",
+      "filename": "src.zip",
+      "filesize": 48590588,
+      "checksum": "66f747a771bd6f05e039273918ff0342",
+      "links": {
+        "self": "https://zenodo.org/api/records/22728158/files/4e794711-0369-45f0-a91e-106e2601be22",
+        "download": "https://zenodo.org/api/records/22728158/draft/files/src.zip/content"
+      }
+    },
+    {
+      "id": "57790c61-7c55-411a-8451-6b714c14be8d",
+      "filename": "academy_v5_0_preprint.tex",
+      "filesize": 67656,
+      "checksum": "c05bd2edd2996f45aa29e84dd90b251e",
+      "links": {
+        "self": "https://zenodo.org/api/records/22728158/files/57790c61-7c55-411a-8451-6b714c14be8d",
+        "download": "https://zenodo.org/api/records/22728158/draft/files/academy_v5_0_preprint.tex/content"
+      }
+    },
+    {
+      "id": "62f5eecc-2858-48ed-a82a-6a1795f7899e",
+      "filename": "AI_review.pdf",
+      "filesize": 159589,
+      "checksum": "60d2ee8b6e8f2c3fb4c2910eb22026d0",
+      "links": {
+        "self": "https://zenodo.org/api/records/22728158/files/62f5eecc-2858-48ed-a82a-6a1795f7899e",
+        "download": "https://zenodo.org/api/records/22728158/draft/files/AI_review.pdf/content"
+      }
+    },
+    {
+      "id": "25c7c1a4-e639-416e-8947-79e89912b452",
+      "filename": "PROMPTS_ACADEMY_V5.pdf",
+      "filesize": 388244,
+      "checksum": "79133cda0f586277f0ea20e1d5a246db",
+      "links": {
+        "self": "https://zenodo.org/api/records/22728158/files/25c7c1a4-e639-416e-8947-79e89912b452",
+        "download": "https://zenodo.org/api/records/22728158/draft/files/PROMPTS_ACADEMY_V5.pdf/content"
+      }
+    },
+    {
+      "id": "3a94643e-c72a-4bf8-9a00-9b0d2486ac34",
+      "filename": "ACADEMY_V5_CHANGELOG.md",
+      "filesize": 1176,
+      "checksum": "78c51004cfdcd375ed14113f8c674db9",
+      "links": {
+        "self": "https://zenodo.org/api/records/22728158/files/3a94643e-c72a-4bf8-9a00-9b0d2486ac34",
+        "download": "https://zenodo.org/api/records/22728158/draft/files/ACADEMY_V5_CHANGELOG.md/content"
+      }
+    },
+    {
+      "id": "d87d9efd-0864-4f9b-b9f7-de5d9c397ad9",
+      "filename": "academy_v5_0_AI_that_teaches_students_not_to_need_AI_PREPRINT.pdf",
+      "filesize": 12351022,
+      "checksum": "ec730db8a159a22334f1ce4fcbbd57db",
+      "links": {
+        "self": "https://zenodo.org/api/records/22728158/files/d87d9efd-0864-4f9b-b9f7-de5d9c397ad9",
+        "download": "https://zenodo.org/api/records/22728158/draft/files/academy_v5_0_AI_that_teaches_students_not_to_need_AI_PREPRINT.pdf/content"
+      }
+    },
+    {
+      "id": "446c35db-bd0a-49aa-9548-1231d78c796c",
+      "filename": "PROMPTS_ACADEMY_V5.md",
+      "filesize": 14619,
+      "checksum": "15245f2395648e18e17c1d8c0e6bbbcb",
+      "links": {
+        "self": "https://zenodo.org/api/records/22728158/files/446c35db-bd0a-49aa-9548-1231d78c796c",
+        "download": "https://zenodo.org/api/records/22728158/draft/files/PROMPTS_ACADEMY_V5.md/content"
+      }
+    },
+    {
+      "id": "868f7328-679c-4aba-acad-9856b884ca04",
+      "filename": "ACADEMY_V2_IMPLEMENTATION_ROADMAP.pdf",
+      "filesize": 201081,
+      "checksum": "7d5d47dfe81a884431f6a1da7edbdb19",
+      "links": {
+        "self": "https://zenodo.org/api/records/22728158/files/868f7328-679c-4aba-acad-9856b884ca04",
+        "download": "https://zenodo.org/api/records/22728158/draft/files/ACADEMY_V2_IMPLEMENTATION_ROADMAP.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
