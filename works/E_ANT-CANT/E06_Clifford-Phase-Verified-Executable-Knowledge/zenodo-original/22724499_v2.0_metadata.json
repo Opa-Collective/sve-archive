@@ -1,0 +1,277 @@
+{
+  "created": "2026-09-12T11:06:01.003099+00:00",
+  "modified": "2026-09-14T09:19:40.534327+00:00",
+  "id": 22724499,
+  "conceptrecid": "22723473",
+  "doi": "10.5281/zenodo.22724499",
+  "conceptdoi": "10.5281/zenodo.22723473",
+  "doi_url": "https://doi.org/10.5281/zenodo.22724499",
+  "metadata": {
+    "title": "Clifford-Phase Verified Executable Knowledge: From Phase-Resonance SVD and Heterogeneous Tabular Geometry to Functional Digestion, Evidence-Gated AI, and Rotation-Native Hardware — Integrated & Extended Edition",
+    "doi": "10.5281/zenodo.22724499",
+    "publication_date": "2026-09-12",
+    "description": "<blockquote>\n<p>[wAI ~ wErrors]</p>\n</blockquote>\n<p>This preprint integrates three research manuscripts into one mathematical-engineering programme spanning local Clifford algebra, phase-rotor numerical methods, heterogeneous tabular geometry, verification-first model transformation, typed executable memory, evidence-gated inference, provenance, and rotation-native hardware hypotheses.</p>\n<p>The first layer reads a matrix as a network of Clifford multivectors. It develops an exact 2x2 Clifford microkernel, a 4x4 Hodge-star chiral split, phase diagnostics, PhaseFlow, golden-angle anti-resonance scheduling, Phase-JADE, two-sided joint SVD, BSS and tensor routes, and compilation of accepted rotations into an auditable layer/channel/angle schedule. The second layer extends the generator ontology to relational tables while preserving a hard semantic boundary: exact key equality, JOIN multiplicity, NULL semantics and schema migration remain discrete. It proves a closed-form identity for total bivector energy, shows that its scalar magnitude reduces to an effective-rank statistic, distinguishes row-side from column-side contractions, records the failure and repair of a Gram-free rectangular route, introduces oriented temporal circulation, and formulates subspace-coupled joint diagonalization for objects with heterogeneous axis sets without the zero-padding fallacy.</p>\n<p>The third layer supplies the S.V.E. systems discipline. Cheap structural or geometric diagnostics may propose candidates but may not commit them. Causal intervention, rare/OOD Sentinels, uncertainty tests and replay determine what survives. Accepted structure is represented as a verified executable law plus explicit residuals, provenance, validity scope and runtime semantics; <code>.antcolony</code>, CANTGit and CANTGBoost provide candidate containers and control mechanisms; ANT-ADAM formulates a falsifiable path toward rotation-native hardware.</p>\n<p>The integrated synthesis introduces explicitly marked research proposals rather than presenting them as established results: a Clifford-Phase specialization of Colony-Native IR; subspace-coupled federation for partially overlapping feature/ontology spaces; temporal-wedge executable trajectory memory; Clifford/phase features as candidate Sentinels for semantic drift; continuous geometric blocking before exact relational JOIN; energy-aware minimum-description objectives; and verification economics based on the value of additional evidence. A complete integration atlas maps the sections of all three source manuscripts into the combined document, while a claim/falsifier ledger separates exact mathematics, measured prototype results, implemented mechanisms, architecture hypotheses and new proposals.</p>\n<p>The central rule is deliberately conservative: <strong>compile only what is structurally shorter and functionally verified; preserve everything else as explicit residual, discrete semantics, or unresolved evidence.</strong> The preprint does not claim a universal Clifford theory of data, universal superiority over LAPACK/BLAS/backpropagation/quantization, solved hallucinations, validated federated ontology alignment, or a fabricated photonic accelerator.</p>\n<p>The central engineering rule is:</p>\n<blockquote>\n<p><strong>Keep the shortest executable law only when it remains faithful under declared tests. A faster, smaller, or more elegant wrong system is a rejected candidate, not a successful optimization.</strong></p>\n</blockquote>\n<p><strong>S.V.E. Meta-License v5.0</strong></p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Systemic Verification Engineering",
+      "S.V.E.",
+      "Verified Executable Knowledge",
+      "Angular-Norm Transport",
+      "ANT",
+      "CANTGBoost",
+      "CANTGit",
+      "antcolony",
+      "executable memory",
+      "causal model digestion",
+      "model compression",
+      "model editing",
+      "model surgery",
+      "causal intervention",
+      "detection-selection firewall",
+      "verification ladder",
+      "teacher-unloaded replay",
+      "rare-route Sentinel",
+      "out-of-distribution detection",
+      "conformal prediction",
+      "RCPS",
+      "extreme value theory",
+      "provenance",
+      "rollback",
+      "co-discovery",
+      "anti-Sybil",
+      "content-addressed knowledge",
+      "Queen codebooks",
+      "sparse ordered genomes",
+      "Lie generators",
+      "Riemannian geometry",
+      "phase geometry",
+      "FFT holographic binding",
+      "Kuramoto coherence",
+      "selective prediction",
+      "AI safety",
+      "AI auditing",
+      "uncertainty estimation",
+      "photonic computing",
+      "analog in-memory computing",
+      "hardware–software co-design",
+      "fused kernels",
+      "intermediate representation",
+      "energy-aware MDL",
+      "open science",
+      "falsifiability",
+      "falsifiable AI architecture",
+      "evidence-gated AI",
+      "hardware-software co-design",
+      "rotation-native hardware",
+      "Mach-Zehnder interferometer",
+      "heterogeneous sensor fusion",
+      "federated learning",
+      "Sentinel verification",
+      "Detection/Selection Firewall",
+      "model digestion",
+      ".antcolony",
+      "temporal circulation",
+      "padding fallacy",
+      "subspace-coupled joint diagonalization",
+      "heterogeneous dimensions",
+      "relational data",
+      "tabular data",
+      "effective rank",
+      "bivector energy",
+      "chirality",
+      "Hodge star",
+      "blind source separation",
+      "JADE",
+      "joint diagonalization",
+      "Givens rotations",
+      "Jacobi rotations",
+      "singular value decomposition",
+      "phase-resonance SVD",
+      "phase algebra",
+      "geometric algebra",
+      "Clifford algebra"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21699806",
+        "relation": "compiles",
+        "resource_type": "publication-milestone",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21681974",
+        "relation": "compiles",
+        "resource_type": "publication-milestone",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21676926",
+        "relation": "compiles",
+        "resource_type": "publication-milestone",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21628614",
+        "relation": "compiles",
+        "resource_type": "publication-milestone",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21641567",
+        "relation": "compiles",
+        "resource_type": "publication-milestone",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.22100479",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21947186",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21932855",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21922112",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "2.0",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://huggingface.co/skovnats/CANTGBoost-BP-MS-MuJi-K-WZZ19-ICHTHYS-84AOpA",
+      "code:programmingLanguage": [
+        {
+          "id": "python",
+          "title": {
+            "en": "Python"
+          }
+        },
+        {
+          "id": "rust",
+          "title": {
+            "en": "Rust"
+          }
+        },
+        {
+          "id": "dockerfile",
+          "title": {
+            "en": "Dockerfile"
+          }
+        }
+      ],
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.5</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.5, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>\n<h3><strong>Brief Description:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md</a></p>\n<h3><strong>For Serious People:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md</a></p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.22724499",
+      "recid": 22724499
+    }
+  },
+  "title": "Clifford-Phase Verified Executable Knowledge: From Phase-Resonance SVD and Heterogeneous Tabular Geometry to Functional Digestion, Evidence-Gated AI, and Rotation-Native Hardware — Integrated & Extended Edition",
+  "links": {
+    "self": "https://zenodo.org/api/records/22724499",
+    "html": "https://zenodo.org/records/22724499",
+    "doi": "https://doi.org/10.5281/zenodo.22724499",
+    "parent_doi": "https://doi.org/10.5281/zenodo.22723473",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22724499.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22723473.svg",
+    "files": "https://zenodo.org/api/records/22724499/files",
+    "thumb250": "https://zenodo.org/record/22724499/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/22724499/thumb10",
+      "50": "https://zenodo.org/record/22724499/thumb50",
+      "100": "https://zenodo.org/record/22724499/thumb100",
+      "250": "https://zenodo.org/record/22724499/thumb250",
+      "750": "https://zenodo.org/record/22724499/thumb750",
+      "1200": "https://zenodo.org/record/22724499/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/22724499",
+    "latest_draft_html": "https://zenodo.org/deposit/22724499",
+    "publish": "https://zenodo.org/api/deposit/depositions/22724499/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/22724499/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/22724499/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/22724499/actions/newversion",
+    "record": "https://zenodo.org/api/records/22724499",
+    "record_html": "https://zenodo.org/record/22724499",
+    "latest": "https://zenodo.org/api/records/22724499/versions/latest",
+    "latest_html": "https://zenodo.org/records/22724499/latest"
+  },
+  "record_id": 22724499,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "39210242-8341-423e-b03a-66ef1d7ab319",
+      "filename": "License",
+      "filesize": 2753,
+      "checksum": "19fcd1998e0570cf5ae27de9b5cb7408",
+      "links": {
+        "self": "https://zenodo.org/api/records/22724499/files/39210242-8341-423e-b03a-66ef1d7ab319",
+        "download": "https://zenodo.org/api/records/22724499/draft/files/License/content"
+      }
+    },
+    {
+      "id": "f8b6ad60-c377-4a77-9a7c-694b3d5bd08f",
+      "filename": "clifford_phase_verified_executable_knowledge.pdf",
+      "filesize": 641203,
+      "checksum": "e63e95f7542cbb6acd02a73408068adb",
+      "links": {
+        "self": "https://zenodo.org/api/records/22724499/files/f8b6ad60-c377-4a77-9a7c-694b3d5bd08f",
+        "download": "https://zenodo.org/api/records/22724499/draft/files/clifford_phase_verified_executable_knowledge.pdf/content"
+      }
+    },
+    {
+      "id": "b21d64d8-c7fb-46b3-b2e6-1d9f78d60181",
+      "filename": "PROMPTS.md",
+      "filesize": 15545,
+      "checksum": "cb33567059ef70e1c003a7c2ac191834",
+      "links": {
+        "self": "https://zenodo.org/api/records/22724499/files/b21d64d8-c7fb-46b3-b2e6-1d9f78d60181",
+        "download": "https://zenodo.org/api/records/22724499/draft/files/PROMPTS.md/content"
+      }
+    },
+    {
+      "id": "b989825c-cc20-4c82-b598-52957134ebf2",
+      "filename": "PROMPTS.pdf",
+      "filesize": 288553,
+      "checksum": "808ffa918672b885c47746ce3878a836",
+      "links": {
+        "self": "https://zenodo.org/api/records/22724499/files/b989825c-cc20-4c82-b598-52957134ebf2",
+        "download": "https://zenodo.org/api/records/22724499/draft/files/PROMPTS.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
