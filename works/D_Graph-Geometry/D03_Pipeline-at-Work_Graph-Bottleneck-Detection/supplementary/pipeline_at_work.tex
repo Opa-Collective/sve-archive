@@ -1,0 +1,695 @@
+% =====================================================================
+%  The Pipeline at Work
+%  Practitioner's note with a reference implementation
+%  Dr. Artiom Kovnatsky -- Independent Researcher
+%  Licence: SVE Meta-License v4.0 (Share-Alike, Attribution Required)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage{multicol}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{finding}{Finding}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem{caution}{Caution}
+
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\pkg}{\texttt{graph-bottlenecks}}
+
+\title{\LARGE The Pipeline at Work\\[2mm]
+\large Spectral Pre-Screening, Sinkhorn, Incremental Updates, and\\
+In-Library GNN Rewiring --- the Four Untested Items, Now Measured\\[2mm]
+\normalsize Practitioner's Note with a Reference Implementation\thanks{Companion to the
+consolidated note on the measured pipeline for bottleneck detection. Every figure in this
+note is produced by the scripts published with this record
+(\texttt{experiments/exp1\_baselines.py} \ldots{} \texttt{exp7b\_gnn\_conservative.py} in the
+\pkg{} package); nothing is extrapolated. Timings are single-machine CPU (2 vCPU) wall-clock
+and vary about $\pm20\%$ across runs. Licensed under SVE Meta-License v4.0 (Share-Alike,
+Attribution Required).}}
+
+\author{Dr.\ Artiom Kovnatsky\\
+Independent Researcher\\
+\texttt{artiomkovnatsky@pm.me}}
+
+\date{v1.0 --- July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.94\textwidth}{\footnotesize\textbf{Summary.}
+The consolidated note ended with four items marked \emph{not yet tested, and worth testing
+before any adoption}. This note tests them, and ships the apparatus for testing them as an
+installable Python package with planted-truth generators, every baseline behind one
+interface, and a PyTorch Geometric transform. Measured outcomes: (1)~a spectral
+Fiedler-boundary pre-screen cuts the edge universe to $0.3$--$1.1\%$ on sparse graphs and
+takes the cascade from $10.3\,$s to $1.3\,$s at $V{=}4000$ while keeping every planted
+bottleneck --- it is the single best addition, and it is worthless on dense graphs
+($31\%$ kept, no gain); (2)~Sinkhorn confirmation on CPU buys \emph{nothing} at
+neighbourhood sizes $d\le25$ (HiGHS is already as fast per call) though its decisions
+matched the exact LP $847$ of $847$ times --- the GPU-batching story remains untested;
+(3)~incremental updates maintain exact agreement with full recomputation ($17{,}606$ of
+$17{,}606$ edge labels across all streams) at a zone of $1.5$--$5\%$ of $E$ per event, but
+in pure Python beat a full cascade re-run by only $2$--$3\times$; (4)~curvature-guided
+rewiring inside a GNN training loop becomes $10$--$14\times$ cheaper with the cascade, and
+--- honestly --- SDRF-lite rewiring did not improve Cora accuracy at either setting tested.
+Beyond the four: on sparse graphs the threshold semantics $\kappa<\tau$ \emph{collapse}
+(everything is negatively curved; precision $2/586$), and on a stylised interbank
+core--periphery topology both the exact global min cut and effective resistance answer the
+wrong question. The application map (banks, social networks, and seven domains the thread
+had not considered) is written against these measured failure modes, not around them.}}
+\end{center}
+
+\section{What this note adds}\label{sec:adds}
+
+The consolidated note established the pipeline --- Tarjan promotion, overlap screen,
+greedy/Lipschitz bracket, exact LP confirmation --- at $59$--$129\times$ over exact
+all-edge Ollivier curvature with the recall caveat located precisely in the screen. It
+closed with an untested list. This note is that list, executed:
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item a \textbf{spectral stage} added where it belongs (a global pre-screen, stage $-1$),
+  not where it would be ruinous (per-edge spectral quantities at $\mathcal{O}(V^3)$);
+\item \textbf{Sinkhorn} \cite{cuturi2013,altschuler2017} as a drop-in confirmation stage,
+  with the Altschuler--Weed--Rigollet rounding so that every returned value is a
+  \emph{feasible-plan upper bound}, preserving the bracket logic;
+\item \textbf{effective resistance} \cite{spielman2011,black2023} as a rival stage-1
+  ranker, measured head-to-head against overlap on three graph families;
+\item \textbf{incremental updates} on edge streams, with agreement against ground truth;
+\item \textbf{weighted graphs} via a weighted overlap ranker and weighted local geometry;
+\item \textbf{in-library GNN rewiring}: an SDRF-lite \cite{topping2022} transform for
+  PyTorch Geometric \cite{fey2019} with the cascade paying the curvature bill, measured on
+  Cora \cite{yang2016} with a GCN \cite{kipf2017};
+\item a \textbf{reference implementation}, \pkg{}, so that every row of every table can be
+  reproduced with one command, and every competitor is called through the same harness.
+\end{itemize}
+
+Nothing here upgrades the epistemic status of the pipeline: stages $-1$ and $1$ remain
+heuristics, and everything downstream inherits their recall. What changes is that four
+speculative bullet points are replaced by measurements, three of which contain a negative
+result.
+
+\section{The artefact}\label{sec:artefact}
+
+\begin{figure}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small,
+  st/.style={draw, rounded corners=2pt, align=center, minimum height=11mm,
+             inner sep=2.2mm, fill=black!4, text width=25mm},
+  fl/.style={-{Stealth[length=2.6mm]}, thick}]
+\node[st, fill=violet!8] (sm1) {\textbf{$-1$. spectral}\\ \footnotesize Fiedler boundary};
+\node[st, right=6mm of sm1, fill=green!7] (s0) {\textbf{0. Tarjan}\\ \footnotesize bridges};
+\node[st, right=6mm of s0] (s1) {\textbf{1. overlap}\\ \footnotesize rank edges};
+\node[st, right=6mm of s1] (s2) {\textbf{2. bracket}\\ \footnotesize greedy UB / Lip.\ LB};
+\node[st, right=6mm of s2, fill=orange!8] (s3) {\textbf{3. confirm}\\ \footnotesize LP or Sinkhorn};
+\node[st, right=6mm of s3, fill=blue!6] (s4) {\textbf{output}\\ \footnotesize $\kappa<\tau$};
+\draw[fl] (sm1) -- (s0); \draw[fl] (s0) -- (s1); \draw[fl] (s1) -- (s2);
+\draw[fl] (s2) -- (s3); \draw[fl] (s3) -- (s4);
+\draw[fl, green!45!black] (s0.north) to[bend left=28]
+  node[above, font=\footnotesize, green!35!black] {promote} (s4.north);
+\node[below=2mm of sm1, font=\footnotesize, align=center, text width=27mm]
+  {$O(E)$/iter\\ \emph{heuristic, optional}};
+\node[below=2mm of s0, font=\footnotesize, align=center, text width=27mm]
+  {$O(V{+}E)$\\ exact};
+\node[below=2mm of s1, font=\footnotesize, align=center, text width=27mm]
+  {$O(E\,d)$\\ \textbf{heuristic}};
+\node[below=2mm of s2, font=\footnotesize, align=center, text width=27mm]
+  {$O(E\,d^2)$\\ exact per call};
+\node[below=2mm of s3, font=\footnotesize, align=center, text width=27mm]
+  {LP exact;\\ Sinkhorn $\varepsilon$-approx};
+\node[below=2mm of s4, font=\footnotesize, align=center, text width=27mm]
+  {exact \emph{given}\\ the candidates};
+\end{tikzpicture}}
+\caption{\textbf{The cascade with the new stage $-1$.} The spectral pre-screen restricts
+the \emph{universe} on which stage 1 ranks; it can only discard, so it is a second place
+where recall can be lost --- and on every graph tested it did not lose any
+(\S\ref{sec:spectral}). Rounded Sinkhorn is admissible at stage 3 because its output plan
+is feasible, hence an upper bound like the greedy plan --- but see the measured verdict in
+\S\ref{sec:sinkhorn}.}\label{fig:pipe}
+\end{figure}
+
+\pkg{} is an installable package (\texttt{pip install -e .}), MIT-free and
+licence-inherited from this thread, with four design decisions worth naming:
+
+\begin{enumerate}\setlength\itemsep{1pt}
+\item \textbf{Planted ground truth or no benchmark.} Every generator
+  (\texttt{planted}, \texttt{planted\_sbm}, \texttt{weighted\_planted},
+  \texttt{core\_periphery\_interbank}) returns the graph \emph{and} the list of edges it
+  planted. Recall and precision in every table below are computed against that list, never
+  against a method's own output.
+\item \textbf{One harness for every competitor.} Baselines
+  (\texttt{rank\_jaccard}, \texttt{rank\_forman}, \texttt{rank\_betweenness},
+  \texttt{rank\_effective\_resistance}, \texttt{rank\_ollivier\_exact},
+  \texttt{set\_gomory\_hu}, \texttt{set\_tarjan}) all return (answer, seconds) and are
+  scored by the same two functions. A comparison table in which each method was timed by
+  its own author is not a comparison table.
+\item \textbf{Local primitives only.} Curvature of an edge is computed from truncated
+  local distances (\texttt{batch\_distances}: one C-level BFS sweep shared by all
+  candidates), never from an all-pairs matrix. This is what makes the incremental path
+  (\S\ref{sec:incremental}) possible at all, and it means reported cascade times
+  \emph{include} distance computation --- the earlier notes excluded it for both sides of
+  the comparison.
+\item \textbf{The GNN path is a transform, not a fork.} Rewiring is exposed as
+  \texttt{CascadeRewire}, a standard PyTorch Geometric \texttt{pre\_transform}; it touches
+  \texttt{data.edge\_index} and nothing else, so it composes with any existing training
+  script in PyG, and the same pattern ports to DGL \cite{wang2019}.
+\end{enumerate}
+
+\section{The landscape, re-measured on three families}\label{sec:landscape}
+
+The consolidated note measured one family (dense planted communities). Applications do not
+look like that, so the harness now runs three: \emph{dense planted} ($V{=}200$,
+$E{=}2615$, $p{=}0.25$, $2$ planted bridges), \emph{sparse planted} ($V{=}1000$,
+$E{=}5861$, $p{=}0.02$, $2$ bridges --- mean degree ${\approx}12$, the regime of real
+social graphs), and a \emph{stylised interbank core--periphery} ($V{=}400$, $E{=}916$: two
+countries, each a dense core of $15$ banks with $185$ peripheral banks attached by $1$--$3$
+relationships, joined by $3$ cross-border exposures; the topology follows the stylised
+facts of \cite{boss2004,craig2014,soramaki2007}).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{All methods, three families.} ``Rank'' is the worst position of any
+planted edge in the method's ordering (lower is better); set-valued methods show recall of
+the planted set and the size of what they returned. Cascade rows: $10\%$ screen,
+$\tau=-0.20$, LP confirmation unless stated. Times include all distance
+computation.}\label{tab:landscape}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{dense} $E{=}2615$} & \multicolumn{2}{c}{\textbf{sparse}
+$E{=}5861$} & \multicolumn{2}{c}{\textbf{interbank} $E{=}916$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{method} & rank/recall & s & rank/recall & s & rank/recall & s\\
+\midrule
+Forman augmented            & 2    & 0.009 & \textbf{1798} & 0.014 & 3   & 0.002\\
+Jaccard overlap \cite{onnela2007} & 2 & 0.015 & \textbf{157} & 0.021 & \textbf{61} & 0.003\\
+Effective resistance \cite{spielman2011} & 2 & 0.018 & 2 & 0.388 & \textbf{356} & 0.026\\
+Edge betweenness \cite{brandes2001} & 2 & 0.134 & 2 & 2.313 & 3 & 0.218\\
+Ollivier exact, all edges   & 2    & 11.10 & 2    & 12.88 & 3   & 2.54\\
+Tarjan bridges \cite{tarjan1974} & 0\% & 0.007 & 0\% & 0.018 & 0\% & 0.004\\
+Gomory--Hu min cut \cite{gomoryhu1961} & 100\% ($\lambda{=}2$) & 0.374 & 100\%
+($\lambda{=}2$) & 4.92 & \textbf{0\% ($\lambda{=}1$)} & 0.351\\
+\midrule
+Cascade $10\%$ + LP         & 100\% (2 ed.) & 0.195 & 100\% (\textbf{586 ed.}) & 1.59 &
+100\% (136 ed.) & 0.109\\
+Cascade $10\%$ + Sinkhorn   & 100\% (2 ed.) & 0.177 & 100\% (586 ed.) & 2.52 &
+100\% (137 ed.) & 0.088\\
+Cascade spectral + $10\%$   & 100\% (2 ed.) & 0.222 & 100\% (\textbf{65 ed.}) &
+\textbf{0.320} & 100\% (174 ed.) & 0.240\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{finding}[The failure map is method-specific, and no cheap ranker survives all three
+families]\label{find:map}
+Augmented Forman collapses on the sparse family (rank $1798$ of $5861$: too few triangles
+to see). Jaccard overlap degrades on both sparse (rank $157$) and interbank (rank $61$:
+peripheral banks share no neighbours, so thousands of edges tie at overlap zero).
+Effective resistance is excellent on both planted families and \emph{catastrophic} on the
+interbank topology (rank $356$ of $916$): a degree-1 peripheral edge has the maximum
+possible resistance of $1$, so the periphery drowns the cross-border exposures. Edge
+betweenness is the only ranker that held rank $\le3$ everywhere --- at $O(VE)$
+\cite{brandes2001}, which is exactly what the cascade exists to avoid paying.
+\end{finding}
+
+\begin{finding}[The exact global min cut answers the wrong question on core--periphery
+graphs]\label{find:gh}
+On the interbank family the Gomory--Hu tree returns a $\lambda=1$ cut --- it severs a
+single peripheral bank with one relationship, which is the \emph{correct} minimum cut and
+a useless answer: the systemic edges are the three cross-border exposures, which carry
+$\lambda=3$. The consolidated note recommended Gomory--Hu below a few thousand nodes; that
+recommendation survives only on graphs without pendant structure, i.e.\ not on realistic
+financial or social topologies, unless the periphery is pruned first (iterated 1-core
+peeling) --- which is itself a preprocessing heuristic with its own failure modes. The
+recommendation is hereby narrowed, and the narrowing is measured, not rhetorical.
+\end{finding}
+
+\begin{finding}[On sparse graphs the threshold semantics collapse; ranking survives]
+\label{find:collapse}
+On the sparse family the cascade returned every candidate it examined: $586$ edges with
+$\kappa<-0.20$, all confirmed --- recall $100\%$, precision $2/586$. This is not a bug in
+the cascade; it is the geometry: in a graph of mean degree $12$ nearly every edge is
+negatively curved, so ``$\kappa<\tau$'' stops meaning \emph{bottleneck} and starts meaning
+\emph{sparse here}. The exact all-edge computation still \emph{ranks} the planted bridges
+at position $2$, so curvature-as-ordering survives where curvature-as-threshold does not.
+Consequently the bracket, which prunes by threshold, resolved $0$ of $586$ candidates
+(against $259$ of $261$ on the dense family): \textbf{bracket efficiency is a dense-graph
+phenomenon}. On sparse graphs report the $k$ most negative edges, not a level set.
+\end{finding}
+
+\section{Stage $-1$: the spectral pre-screen}\label{sec:spectral}
+
+The Fiedler vector \cite{fiedler1973,chung1997} is computed once by LOBPCG
+\cite{knyazev2001} on the sparse Laplacian --- $O(E)$ per iteration, no dense algebra ---
+and the edge universe is restricted to the sign-boundary plus one hop before stage 1 ever
+runs. Placement matters: per-edge spectral quantities (effective resistance via
+pseudo-inverse, spectral gaps per cut) cost $O(V^3)$ and would erase the cascade;
+a single global eigenvector costs less than the overlap screen itself.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{The spectral stage, measured.} Left: what the boundary keeps and whether
+the planted bridges survive. Right: end-to-end cascade with and without the stage ($10\%$
+screen, LP confirmation).}\label{tab:spectral}
+\footnotesize
+\begin{tabular}{@{}lrrrr|rrrr@{}}
+\toprule
+graph & $E$ & kept & bridges & eig (s) & plain (s) & recall & spectral (s) & recall\\
+\midrule
+dense $V{=}200$   & 2615  & 31.2\% & 2/2 & 0.010 & 0.201 & 100\% & 0.221 & 100\%\\
+sparse $V{=}1000$ & 5861  & 1.1\%  & 2/2 & 0.031 & 1.565 & 100\% & \textbf{0.319} & 100\%\\
+sparse $V{=}2000$ & 14041 & 0.5\%  & 2/2 & 0.032 & 4.384 & 100\% & \textbf{0.561} & 100\%\\
+sparse $V{=}4000$ & 28379 & 0.3\%  & 2/2 & 0.054 & 10.291 & 100\% & \textbf{1.320} & 100\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{finding}[The spectral stage is the single best addition on sparse graphs, and a
+dead weight on dense ones]\label{find:spectral}
+At $V{=}4000$ the boundary keeps $82$ of $28{,}379$ edges ($0.3\%$), contains both planted
+bridges, costs $0.054$\,s to compute, and takes the cascade from $10.3$\,s to $1.3$\,s
+($7.8\times$) at unchanged recall. It also repairs the precision collapse of
+Finding~\ref{find:collapse} as a side effect: the sparse-family output shrinks from $586$
+reported edges to $65$, because the universe no longer contains the merely-sparse bulk. On
+the dense family it keeps $31\%$ and buys nothing ($0.201 \to 0.221$\,s). The stage earns
+its place exactly when $\lambda_2$ is small and the cut is clean.
+\end{finding}
+
+\begin{caution}[What the Fiedler boundary cannot promise]
+One eigenvector sees one cut. With $k$ communities pairwise connected by bottlenecks, the
+sign boundary of $\lambda_2$ localises only the weakest global bisection; bottlenecks
+parallel to it need further eigenvectors (not measured here), and a boundary miss is a
+silent recall loss upstream of everything exact. On the interbank family the stage kept
+recall but \emph{worsened} precision ($174$ vs $136$ reported edges) --- core--periphery
+graphs have poor spectral separation ($\lambda_2$ is governed by the periphery, not the
+cross-border cut). The stage is a dial like the screen width: report whether it was on.
+\end{caution}
+
+\section{Stage 3 alternative: Sinkhorn, measured honestly}\label{sec:sinkhorn}
+
+Entropic OT with the AWR rounding \cite{altschuler2017} returns the cost of a
+\emph{feasible} plan, so it slots into the bracket as a valid upper bound and can also
+serve as the confirmation solver. The proposal from the thread was a $10$--$50\times$
+GPU speedup; the CPU measurement says:
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Sinkhorn vs.\ exact LP on the actual candidate populations} ($10\%$
+screen). ``Match'' = same side of $\tau=-0.20$ as the exact LP, per candidate.}
+\label{tab:sinkhorn}
+\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+family & solver & total (s) & per call (ms) & max $|\Delta\W_1|$ & mean & match\\
+\midrule
+dense, $261$ cands, $25{\times}24$ & LP (HiGHS) & 0.941 & 3.61 & --- & --- & ---\\
+ & Sinkhorn $\varepsilon{=}0.05$ & 0.921 & 3.53 & 0.0038 & 0.0002 & 261/261\\
+sparse, $586$ cands, $13{\times}12$ & LP (HiGHS) & \textbf{1.208} & \textbf{2.06} & --- & --- & ---\\
+ & Sinkhorn $\varepsilon{=}0.05$ & 2.117 & 3.61 & 0.0119 & 0.0002 & 586/586\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{finding}[On CPU, at these matrix sizes, Sinkhorn buys nothing]\label{find:sinkhorn}
+At $25\times24$ Sinkhorn ties the exact LP ($3.53$ vs $3.61$\,ms per call); at
+$13\times12$ it \emph{loses} by $1.75\times$ --- a modern simplex on a tiny dense problem
+is simply hard to beat with $200$ Python-level matrix iterations. The accuracy story is
+clean: every one of $847$ threshold decisions matched the exact solver, the rounded plan
+never violated the upper-bound property ($0$ of $847$), and the mean $\W_1$ error at
+$\varepsilon=0.05$ was $2\cdot10^{-4}$. The honest conclusion: \textbf{Sinkhorn is
+admissible and currently pointless here}. The case that remains open --- and it is a real
+one --- is batching thousands of \emph{same-shape} cost matrices on a GPU as one tensor
+operation, where the LP has no batched form at all. That experiment needs different
+hardware than this note's; it is named, not claimed.
+\end{finding}
+
+\section{Incremental updates on a changing graph}\label{sec:incremental}
+
+When one edge arrives or departs, the curvature of edge $(x,y)$ can change only through
+$N(x)$, $N(y)$, or the local distances between them, so recomputation is confined to a
+zone around the event. The implementation recomputes every edge incident to
+$N(u)\cup N(v)\cup\{u,v\}$, with one shared truncated-BFS sweep and the bracket doing most
+of the disposal; \texttt{exact=True} forces LPs everywhere for the audit.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Edge streams, 30 insert/delete events per family.} ``Agreement'' audits
+every label the incremental state holds against a from-scratch exact recomputation of the
+final graph: certified-above-$\tau$ labels must have exact $\kappa\ge\tau$, below-$\tau$
+labels the converse, exact values must coincide.}\label{tab:incremental}
+\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+family & full exact (s) & cascade re-run (s) & per event (ms) & zone & vs full & agreement\\
+\midrule
+dense $V{=}200$   & 11.13 & 0.196 & 721  & 38.5\% of $E$ & $15\times$ & 2616/2616\\
+sparse $V{=}1000$ & 13.07 & 1.779 & 872  & 5.0\% of $E$  & $15\times$ & 4580/4580\\
+sparse $V{=}4000$ & ---   & 10.42 & 3250 & 1.5\% of $E$  & ---        & 10410/10410\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{finding}[Locality is real; the Python constant eats most of it]\label{find:incr}
+The audit is the headline: $17{,}606$ of $17{,}606$ labels agreed with full recomputation
+across all three streams --- the 1-hop zone lost nothing on these families. The economics
+are more modest: $15\times$ over full exact recomputation, but only $0.3$--$3.2\times$
+against simply re-running the whole cascade, because each event pays a fixed Python-side
+cost (graph-to-CSR conversion, distance oracle) that dwarfs the zone's actual work. The
+scalable quantity is the zone fraction --- $38.5\%$ on the dense toy, $5.0\%$, then
+$1.5\%$ as the graph grows --- which is what a C++ or Rust port would monetise. On the
+evidence of this note, incremental updates are \emph{correct and not yet profitable}; the
+thread's claim of ``microseconds per event'' is downgraded to
+``milliseconds-per-event architecture, constant-bound in Python''.
+\end{finding}
+
+\section{Weighted graphs, briefly}\label{sec:weighted}
+
+The weighted screen ranks by weighted tie-overlap (inverse-length weights, in the spirit
+of \cite{onnela2007}); the geometry switches to Dijkstra distances,
+weight-proportional neighbourhood measures, and the threshold test
+$\W_1 > (1-\tau)\, d(x,y)$. The adversarial configuration --- bridges \emph{short}
+(length $0.1$--$0.3$, i.e.\ strong cross-community ties) against community edges of
+$0.5$--$2.0$ --- was planted on the dense family:
+both the unweighted and the weighted ranker put the bridges at rank $2$ of $2615$; the
+unweighted cascade reported exactly the $2$ planted edges in $0.200$\,s; the weighted
+geometry kept recall $100\%$ but reported $29$ edges in $0.402$\,s, because short bridges
+deepen negative curvature and drag a shell of adjacent edges below $\tau$ with them.
+Weighted support is functional, and its \emph{reported-set semantics differ}: thresholds
+calibrated on unit-length graphs do not transfer. Directed graphs remain wholly
+unmeasured --- the overlap proxy has no clean directed analogue, and no directed claim is
+made anywhere in this note.
+
+\section{In-library training: the GNN experiment}\label{sec:gnn}
+
+Over-squashing \cite{alon2021} is the standing argument for curvature inside deep-learning
+libraries: negatively curved edges are where messages compress \cite{topping2022}, and
+SDRF-style rewiring widens exactly those channels. The blocker was always price --- exact
+curvature for every edge, repeatedly. The experiment: 2-layer GCN \cite{kipf2017} on Cora
+($V{=}2708$, $E{=}5278$, public Planetoid splits \cite{yang2016}), 200 epochs, best-val
+test accuracy over 5 seeds; rewiring adds up to $k$ supportive edges between the
+neighbourhoods of every flagged edge, with the flagged set produced either by exact
+all-edge curvature or by the cascade (\texttt{CascadeRewire}, $10\%$ screen).
+
+\begin{table}[h]
+\centering
+\caption{\textbf{GCN on Cora with SDRF-lite rewiring.} Two settings; 5 seeds each.
+``Flag price'' is the one-off cost of producing the flagged set and rewiring.}
+\label{tab:gnn}
+\footnotesize
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+setting & variant & flag price (s) & edges added & test accuracy\\
+\midrule
+--- & no rewiring & 0 & 0 & $0.8008 \pm 0.0064$\\
+\midrule
+$\tau{=}-0.5$, $k{=}2$ & exact curvature & 18.28 & 4326 & $0.7678 \pm 0.0118$\\
+ & cascade & \textbf{1.80} & 775 & $0.7918 \pm 0.0028$\\
+\midrule
+$\tau{=}-1.0$, $k{=}1$ & exact curvature & 18.36 & 737 & $0.8008 \pm 0.0071$\\
+ & cascade & \textbf{1.33} & 206 & $0.7974 \pm 0.0069$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{finding}[The cascade changes the price of rewiring, not (here) its value]
+\label{find:gnn}
+The economics reproduce cleanly: flagging via the cascade is $10$--$14\times$ cheaper than
+exact all-edge curvature ($1.3$--$1.8$\,s vs $18.3$\,s per pass on Cora), which is the
+difference between rewiring once at preprocessing and rewiring \emph{inside} the training
+loop (a pass per epoch would cost $\sim$$6$ minutes vs $\sim$$1$ hour per 200 epochs). The
+value does not reproduce: at $\tau{=}-0.5$ rewiring \emph{hurt} ($-3.3$ points exact,
+$-0.9$ cascade --- Cora is sparse, so the flagged ``set'' was $41\%$ of all edges,
+Finding~\ref{find:collapse} again), and at the conservative $\tau{=}-1.0$ it was
+accuracy-neutral. No claim is made that SDRF-lite improves Cora; the published SDRF
+gains involve careful per-edge selection and hyperparameter search this note did not
+perform. What is claimed, measured: \textbf{curvature-guided rewiring at in-training
+frequency is now affordable}, and whoever wants to search that space can do it
+$10\times$ faster.
+\end{finding}
+
+\begin{remark}[The differentiable-layer roadmap, stated as a roadmap]
+The thread proposed Sinkhorn + greedy bracket as a differentiable layer for in-flight GNN
+rewiring. Ingredients now in place: Sinkhorn's iterations are differentiable and its
+decisions matched the LP $847/847$ (\S\ref{sec:sinkhorn}); the cascade makes per-epoch
+flagging affordable (Table~\ref{tab:gnn}). Still missing, and not claimed: a batched-GPU
+Sinkhorn measurement, a straight-through or soft relaxation for the discrete
+add-edge decision, and any evidence that the gradient through the rewiring helps. That is
+the correctly sized statement.
+\end{remark}
+
+\section{The application map, against the measured failure modes}\label{sec:apps}
+
+Each row is written against this note's tables, not against enthusiasm: the configuration
+column exists because Findings \ref{find:map}--\ref{find:collapse} show no single setting
+survives all topologies.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Where the cascade earns its keep.} ``Config'' abbreviations:
+S = spectral stage on, W = weighted geometry, I = incremental maintenance,
+top-$k$ = report most-negative edges instead of a level set.}\label{tab:apps}
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}p{0.185\textwidth}p{0.30\textwidth}p{0.115\textwidth}p{0.31\textwidth}@{}}
+\toprule
+\textbf{domain} & \textbf{bottleneck question} & \textbf{config} & \textbf{measured caveat that applies}\\
+\midrule
+Interbank / systemic risk & which exposures partition the system; contagion chokepoints
+\cite{boss2004,craig2014} & W, I, top-$k$ & min cut and eff.\ resistance both fail on
+core--periphery (Findings \ref{find:map}, \ref{find:gh}); periphery must not be pruned
+blindly --- it is the retail banks\\
+Payment systems (RTGS) & intraday liquidity chokepoints on a near-real-time stream
+\cite{soramaki2007} & W, I & directed flows unmeasured; treat as undirected exposure
+first, or wait\\
+Fraud / AML & mule accounts and shell hubs are low-overlap, negatively curved connectors
+between communities & S, top-$k$ & threshold collapse on sparse transaction graphs
+(Finding \ref{find:collapse}); rank, do not threshold\\
+Social networks & weak ties / brokers between communities \cite{granovetter1973,
+onnela2007}; moderation and information-flow control & S, I, top-$k$ & Jaccard's own
+degradation on sparse graphs is measured (rank 157); the bracket saves less where degrees
+are small\\
+GNN training & over-squashing rewiring inside PyG/DGL \cite{alon2021,topping2022} &
+top-$k$, per-epoch & accuracy gain not reproduced here (Finding \ref{find:gnn}); only the
+price reduction is\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Domains the thread had not considered:}}\\
+\midrule
+Power grids & lines whose loss islands the grid; cascading-failure precursors
+\cite{pagani2013} & W, I & weighted thresholds do not transfer (\S\ref{sec:weighted});
+electrical flow $\ne$ shortest-path geometry --- validate against DC power flow first\\
+Supply chains & single-supplier chokepoints between industry clusters & W, top-$k$ &
+directed (supplier$\to$buyer) unmeasured; undirected reading finds mutual dependence
+only\\
+Epidemiology & contact-network edges whose removal separates communities = targeted
+quarantine \cite{salathe2010} & S, I & contact graphs are sparse: rank, do not
+threshold\\
+Telecom / data centres & inter-pod links, oversubscription points & I & planned
+topologies have known cuts; the value is drift detection on the \emph{as-built} graph\\
+Cybersecurity & lateral-movement chokepoints in auth/trust graphs (the defender wants to
+\emph{create} bottlenecks) & S, top-$k$ & inverse use (maximise $\kappa$ across zones) is
+plausible and wholly unmeasured\\
+Payment channels (Lightning) & channels bridging otherwise-separate liquidity clusters &
+W, I & fee/capacity semantics need the weighted geometry whose set semantics shift
+(\S\ref{sec:weighted})\\
+Brain connectomics & inter-module tracts in structural connectomes & W, top-$k$ & small
+dense graphs: exact all-edge curvature is affordable there; the cascade adds little\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two of these rows deserve a sentence each. \emph{Banks:} the interbank experiment in
+Table~\ref{tab:landscape} is the note's most transferable result --- on the one topology
+built to resemble a financial system, the two ``exact'' global answers (min cut, effective
+resistance) are the two that failed, while the cascade kept recall at a tenth of the cost
+of exact curvature; systemic-risk monitoring is also the use case where incremental
+maintenance (\S\ref{sec:incremental}) matters most, since exposure networks change by a
+few edges a day. \emph{Social networks:} the cascade's output is Granovetter's weak-tie
+layer computed with a geometric certificate per edge; at Facebook scale the missing pieces
+are exactly the unmeasured ones --- GPU batching and the multi-eigenvector spectral stage
+--- and pretending otherwise would repeat the framing error the consolidated note
+corrected.
+
+\section{Getting into the libraries}\label{sec:libraries}
+
+The measured path of least resistance, in increasing order of ambition:
+
+\begin{enumerate}\setlength\itemsep{1pt}
+\item \textbf{NetworkX \cite{hagberg2008}:} \texttt{nx.bridges} and
+  \texttt{nx.gomory\_hu\_tree} already exist; the cascade fits as an
+  \texttt{approximation} module function
+  (\texttt{bottleneck\_edges(G, tau, screen\_frac, spectral=...)}) with the recall caveat
+  in the docstring, the same way \texttt{networkx} already ships heuristic
+  \texttt{treewidth\_min\_degree}. The package's only dependencies are numpy/scipy, which
+  are networkx's optional ones already.
+\item \textbf{GraphRicciCurvature \cite{ni2019}:} the de-facto Ollivier package computes
+  all edges exactly (with multiprocessing and heuristics); the bracket is complementary
+  and could sit behind its existing API as a \texttt{threshold=} fast path. This is the
+  lowest-friction upstream contribution because the audience already wants curvature.
+\item \textbf{PyTorch Geometric / DGL:} \texttt{CascadeRewire} follows the
+  \texttt{BaseTransform} contract and composes with \texttt{Compose}; PyG already ships
+  SDRF-adjacent transforms (e.g.\ \texttt{GDC}), so the contribution is a PR with the
+  Cora table of this note as its honesty section, including the negative accuracy rows.
+\item \textbf{C++/CUDA kernel:} the only item on this list that would change the
+  \emph{measurements} rather than the packaging: batched same-shape Sinkhorn
+  (\S\ref{sec:sinkhorn}) and a zone-local distance oracle (\S\ref{sec:incremental}) are
+  both GPU-shaped, and both are exactly where the Python constant currently sits.
+\end{enumerate}
+
+\section{What was not measured}\label{sec:notmeasured}
+
+Directed graphs (no directed overlap proxy exists; nothing was claimed). GPU batching of
+any stage. Multi-eigenvector spectral screens for $k>2$ communities. Real --- as opposed
+to stylised --- financial exposure data, which is confidential almost everywhere; the
+interbank family copies published stylised facts \cite{boss2004,craig2014}, and a reader
+with access to true exposure data can run \texttt{exp1} on it unchanged. LFR benchmarks.
+Hyperparameter-searched SDRF against hyperparameter-searched baselines (the GNN table is
+deliberately search-free on both sides). Graphs above $V=4000$: the trends in
+Table~\ref{tab:spectral} are monotone and encouraging, and they remain trends, not
+measurements, beyond the last row.
+
+\section{Recommendation}\label{sec:rec}
+
+\textbf{Dense graphs, moderate size:} the consolidated note's recipe stands ---
+$10\%$ screen, bracket, two LPs; add nothing. The spectral stage costs more than it saves.
+
+\textbf{Sparse graphs (most real networks):} spectral stage on, report top-$k$ by
+curvature rather than a level set (Findings \ref{find:collapse}, \ref{find:spectral});
+expect the bracket to help little and the Fiedler restriction to help a lot.
+
+\textbf{Core--periphery topologies (financial systems above all):} do not trust any
+single method --- this note measured the exact min cut and effective resistance failing
+on the same graph where overlap degraded; run the cascade for the set and betweenness as
+the cross-check, and treat disagreement as information.
+
+\textbf{Streams:} incremental maintenance is exact-in-audit and architecturally right;
+in Python it beats a cascade re-run by at most $3.2\times$, so adopt it for the
+interface, not the speed, until the kernel exists.
+
+\textbf{Sinkhorn:} not on CPU. The bracket already removes the LPs that matter on dense
+graphs, and HiGHS wins the small-matrix race outright.
+
+\textbf{GNN rewiring:} use the cascade to make the experiment cheap; do not cite this
+note as evidence the experiment succeeds.
+
+\subsection*{Code}
+\begin{sloppypar}
+The \pkg{} package (generators, cascade, baselines, incremental updates,
+\texttt{CascadeRewire}) with \texttt{experiments/exp1\_baselines.py},
+\texttt{exp2\_sinkhorn.py}, \texttt{exp3\_spectral.py}, \texttt{exp4\_resistance.py},
+\texttt{exp5\_incremental.py}, \texttt{exp6\_weighted.py}, \texttt{exp7\_gnn.py},
+\texttt{exp7b\_gnn\_conservative.py} reproduces every number in this note; raw outputs
+ship under \texttt{results/}. Exact $\W_1$ by linear programming wherever a bound or an
+audit requires it.
+\end{sloppypar}
+
+\begin{multicols}{2}\raggedright
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1.5pt}
+
+\bibitem{tarjan1974} Tarjan, R. E. (1974). A note on finding the bridges of a graph.
+\emph{Information Processing Letters}, 2(6):160--161.
+
+\bibitem{gomoryhu1961} Gomory, R. E. and Hu, T. C. (1961). Multi-terminal network flows.
+\emph{J.\ SIAM}, 9(4):551--570.
+
+\bibitem{brandes2001} Brandes, U. (2001). A faster algorithm for betweenness centrality.
+\emph{Journal of Mathematical Sociology}, 25(2):163--177.
+
+\bibitem{onnela2007} Onnela, J.-P. et al. (2007). Structure and tie strengths in mobile
+communication networks. \emph{PNAS}, 104(18):7332--7336.
+
+\bibitem{granovetter1973} Granovetter, M. S. (1973). The strength of weak ties.
+\emph{American Journal of Sociology}, 78(6):1360--1380.
+
+\bibitem{topping2022} Topping, J., Di Giovanni, F., Chamberlain, B. P., Dong, X., and
+Bronstein, M. M. (2022). Understanding over-squashing and bottlenecks on graphs via
+curvature. \emph{ICLR}.
+
+\bibitem{alon2021} Alon, U. and Yahav, E. (2021). On the bottleneck of graph neural
+networks and its practical implications. \emph{ICLR}.
+
+\bibitem{black2023} Black, M., Wan, Z., Nayyeri, A., and Wang, Y. (2023). Understanding
+oversquashing in GNNs through the lens of effective resistance. \emph{ICML}.
+
+\bibitem{spielman2011} Spielman, D. A. and Srivastava, N. (2011). Graph sparsification by
+effective resistances. \emph{SIAM Journal on Computing}, 40(6):1913--1926.
+
+\bibitem{cuturi2013} Cuturi, M. (2013). Sinkhorn distances: lightspeed computation of
+optimal transport. \emph{NeurIPS}.
+
+\bibitem{altschuler2017} Altschuler, J., Weed, J., and Rigollet, P. (2017). Near-linear
+time approximation algorithms for optimal transport via Sinkhorn iteration.
+\emph{NeurIPS}.
+
+\bibitem{villani2009} Villani, C. (2009). \emph{Optimal Transport: Old and New}. Berlin:
+Springer.
+
+\bibitem{fiedler1973} Fiedler, M. (1973). Algebraic connectivity of graphs.
+\emph{Czechoslovak Mathematical Journal}, 23(2):298--305.
+
+\bibitem{chung1997} Chung, F. R. K. (1997). \emph{Spectral Graph Theory}. Providence: AMS.
+
+\bibitem{knyazev2001} Knyazev, A. V. (2001). Toward the optimal preconditioned
+eigensolver: locally optimal block preconditioned conjugate gradient method. \emph{SIAM
+Journal on Scientific Computing}, 23(2):517--541.
+
+\bibitem{kipf2017} Kipf, T. N. and Welling, M. (2017). Semi-supervised classification
+with graph convolutional networks. \emph{ICLR}.
+
+\bibitem{yang2016} Yang, Z., Cohen, W. W., and Salakhutdinov, R. (2016). Revisiting
+semi-supervised learning with graph embeddings. \emph{ICML}.
+
+\bibitem{fey2019} Fey, M. and Lenssen, J. E. (2019). Fast graph representation learning
+with PyTorch Geometric. \emph{ICLR Workshop on Representation Learning on Graphs and
+Manifolds}.
+
+\bibitem{wang2019} Wang, M. et al. (2019). Deep Graph Library: a graph-centric,
+highly-performant package for graph neural networks. \emph{arXiv:1909.01315}.
+
+\bibitem{hagberg2008} Hagberg, A. A., Schult, D. A., and Swart, P. J. (2008). Exploring
+network structure, dynamics, and function using NetworkX. \emph{Proc.\ SciPy 2008}.
+
+\bibitem{ni2019} Ni, C.-C., Lin, Y.-Y., Luo, F., and Gao, J. (2019). Community detection
+on networks with Ricci flow. \emph{Scientific Reports}, 9:9984.
+
+\bibitem{boss2004} Boss, M., Elsinger, H., Summer, M., and Thurner, S. (2004). Network
+topology of the interbank market. \emph{Quantitative Finance}, 4(6):677--684.
+
+\bibitem{craig2014} Craig, B. and von Peter, G. (2014). Interbank tiering and money
+center banks. \emph{Journal of Financial Intermediation}, 23(3):322--347.
+
+\bibitem{soramaki2007} Soram\"aki, K., Bech, M. L., Arnold, J., Glass, R. J., and
+Beyeler, W. E. (2007). The topology of interbank payment flows. \emph{Physica A},
+379(1):317--333.
+
+\bibitem{salathe2010} Salath\'e, M. and Jones, J. H. (2010). Dynamics and control of
+diseases in networks with community structure. \emph{PLoS Computational Biology},
+6(4):e1000736.
+
+\bibitem{pagani2013} Pagani, G. A. and Aiello, M. (2013). The Power Grid as a complex
+network: a survey. \emph{Physica A}, 392(11):2688--2700.
+
+\end{thebibliography}
+\end{multicols}
+
+\vspace{2mm}
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\centering\small
+\emph{Licensed under SVE Meta-License v4.0 (Share-Alike, Attribution Required). Soli Deo
+Gloria.}}}
+\end{center}
+
+\end{document}
