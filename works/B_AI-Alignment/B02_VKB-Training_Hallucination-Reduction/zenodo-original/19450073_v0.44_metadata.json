@@ -1,0 +1,156 @@
+{
+  "created": "2026-04-07T07:56:24.059793+00:00",
+  "modified": "2026-04-07T08:23:02.073660+00:00",
+  "id": 19450073,
+  "conceptrecid": "19430119",
+  "doi": "10.5281/zenodo.19450073",
+  "conceptdoi": "10.5281/zenodo.19430119",
+  "doi_url": "https://doi.org/10.5281/zenodo.19450073",
+  "metadata": {
+    "title": "VKB-Training: Epistemic Metadata, Ontology Attention, and Cultural Compilers for Hallucination Reduction in Large Language Models",
+    "doi": "10.5281/zenodo.19450073",
+    "publication_date": "2026-04-07",
+    "description": "<p>Large language models hallucinate because their training data carries no epistemic metadata: facts, hypotheses, value judgments, and acknowledged unknowns occupy the same embedding space with identical weight. A deeper problem compounds this: every claim presupposes an ontology &mdash; an axiomatic framework equipped with a metric &mdash; and as Bertrand's paradox demonstrates, probability itself is ill-defined without specifying the measure. Deeper still: the same ethical truth can be expressed in culturally distinct \"coordinate systems,\" and collapsing these into a single representation introduces systematic bias.</p>\n<p>We propose <strong>VKB-Training</strong> (Verified Knowledge Base Training), a data-centric approach that assigns each training sample a six-category epistemic tag (Fact, Model, Value, Hypothesis, BlindSpot, <strong>Ontology</strong>), a calibrated confidence score, a provenance chain, and an ontology identifier specifying the axiomatic framework under which the claim is asserted.</p>\n<p>We introduce a four-stage hybrid annotation pipeline: (1) AI triangulation &mdash; multiple LLMs classify independently; inter-model disagreement signals normative content (the \"Caesar/God boundary\"); (2) Human sampling with axiom extraction &mdash; domain annotators resolve high-disagreement cases; recurrent decision principles are extracted as reusable rules; (3) Expert calibration with reputation weighting &mdash; formalized Galton's ox-weighing insight (per S.V.E. XI, DOI: <a href=\"https://doi.org/10.5281/zenodo.18109198\">10.5281/zenodo.18109198</a>); (4) Logical consistency filters &mdash; contradiction detection and symmetry verification via the CGS Method (DOI: <a href=\"https://doi.org/10.5281/zenodo.18776172\">10.5281/zenodo.18776172</a>).</p>\n<p>Eight training mechanisms are proposed: (1) confidence-weighted loss; (2) provenance-aware attention; (3) BlindSpot training maximizing output entropy at known knowledge gaps; (4) confidence propagation through DAG-structured knowledge dependencies; (5) temporal embeddings for version-aware knowledge; (6) <strong>ontology attention</strong> &mdash; switching between axiomatic frameworks with entropy-based selection cost; (7) <strong>cultural compilers</strong> &mdash; orthonormal transformations preserving distance to an ethical kernel, with universal archetypal bases discovered via joint diagonalization of cross-cultural covariance matrices (<a href=\"https://doi.org/10.5281/zenodo.18109076\">S.V.E. VIII</a>); and (8) <strong>CogOS integration</strong> &mdash; recursive ontology refinement and Lyapunov-stable ethical dynamics (per CogOS, DOI: <a href=\"https://doi.org/10.5281/zenodo.18176147\">10.5281/zenodo.18109244</a>).</p>\n<p><strong>Meta-ontological transparency.</strong> VKB itself operates within the S.V.E. ontological hypothesis (defined in S.V.E. IV, VIII, XII). We make this dependency explicit: the six epistemic categories are postulated, not derived; confidence scores presuppose a probabilistic interpretation; the ethical kernel &Phi; and &delta;-dehumanization metric depend on choices we acknowledge but do not resolve. VKB's categories are hypotheses subject to revision through empirical contact with reality, following the S.V.E. feedback loop (Reality &rarr; Ontology &rarr; Language &rarr; Models &rarr; Verification &rarr; Feedback &rarr; Ontology).</p>\n<p><strong>Honest limitations.</strong> The paper reports no experimental results. All quantitative claims are hypothetical. We enumerate seven open problems explicitly: scalability of annotation (unknown required fraction); reductionism risk in the &delta;-metric (useful heuristic, not a theory of ethics); potential collapse of ontology attention; idealized orthonormality in cultural compilers; absence of experiments (the most important next step); dependency on unpublished S.V.E. preprints (provisional foundation, made explicit); and the \"first computable metric\" claim (may be incorrect &mdash; we welcome corrections).</p>\n<p>The mathematical argument for non-discriminatory deployment is structural: joint diagonalization requires input from all cultures; excluding cultures violates orthonormality &mdash; the mathematics itself enforces non-discrimination.</p>\n<p>VKB-Training was first described as part of the CogOS framework. Cultural compilers and joint diagonalization originate from S.V.E. VIII (Divine Mathematics). This paper integrates these components into a standalone proposal with a falsifiable experimental protocol and pre-specified success thresholds.</p>\n<p>Section 7 (Ethical Data Sourcing: Author Revenue Sharing, 10&ndash;50%) is included in the preprint but will be omitted from the workshop submission.</p>\n<p><strong>[NOTE: ILLUSTRATIVE NUMBERS &mdash; WIP]</strong></p>\n<p>Prepared for submission to NeurIPS 2025 Workshops.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "hallucination reduction",
+      "data-centric AI",
+      "epistemic categorization",
+      "large language models",
+      "training data quality",
+      "verified knowledge base",
+      "provenance-aware attention",
+      "AI safety",
+      "confidence calibration",
+      "fact-value separation",
+      "AI triangulation",
+      "expert reputation weighting",
+      "VKB",
+      "ontology-aware training",
+      "epistemic metadata",
+      "Bertrand's paradox",
+      "confidence-weighted loss",
+      "BlindSpot training",
+      "ontology attention",
+      "mixture of ontologies",
+      "axiomatic frameworks",
+      "epistemic taxonomy",
+      "LLM training",
+      "verifiable knowledge base",
+      "S.V.E.",
+      "confidence propagation",
+      "knowledge DAG",
+      "temporal embeddings",
+      "version-aware knowledge",
+      "multi-observer calibration",
+      "cross-cultural epistemics",
+      "delta-dehumanization",
+      "ethical drift detection",
+      "Ontology Tagging for LLMs",
+      "joint diagonalization",
+      "Jungian archetypes",
+      "moral foundations theory",
+      "cross-cultural alignment",
+      "orthonormal transformations",
+      "archetypal basis vectors",
+      "CogOS",
+      "recursive ontology refinement",
+      "Lyapunov-stable ethics",
+      "invariant semantic core",
+      "non-discriminatory AI",
+      "meta-ontological transparency",
+      "open problems",
+      "ontological hypothesis",
+      "falsifiable protocol"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107019",
+        "relation": "isPartOf",
+        "resource_type": "publication-other",
+        "scheme": "doi"
+      }
+    ],
+    "dates": [
+      {
+        "type": "available"
+      }
+    ],
+    "version": "0.44",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<p>Licensed under S.V.E. Meta-License v4.0 (= CC BY-NC-SA 4.0 + SVE Transparency &amp; Symmetry Addendum).<br>Preprint &mdash; not yet peer-reviewed.<br>Experimental protocol proposed but not yet executed.<br>All claims are hypotheses submitted for empirical testing.</p>",
+    "upload_type": "publication",
+    "publication_type": "patent",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.19450073",
+      "recid": 19450073
+    }
+  },
+  "title": "VKB-Training: Epistemic Metadata, Ontology Attention, and Cultural Compilers for Hallucination Reduction in Large Language Models",
+  "links": {
+    "self": "https://zenodo.org/api/records/19450073",
+    "html": "https://zenodo.org/records/19450073",
+    "doi": "https://doi.org/10.5281/zenodo.19450073",
+    "parent_doi": "https://doi.org/10.5281/zenodo.19430119",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.19450073.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.19430119.svg",
+    "files": "https://zenodo.org/api/records/19450073/files",
+    "thumb250": "https://zenodo.org/record/19450073/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/19450073/thumb10",
+      "50": "https://zenodo.org/record/19450073/thumb50",
+      "100": "https://zenodo.org/record/19450073/thumb100",
+      "250": "https://zenodo.org/record/19450073/thumb250",
+      "750": "https://zenodo.org/record/19450073/thumb750",
+      "1200": "https://zenodo.org/record/19450073/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/19450073",
+    "latest_draft_html": "https://zenodo.org/deposit/19450073",
+    "publish": "https://zenodo.org/api/deposit/depositions/19450073/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/19450073/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/19450073/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/19450073/actions/newversion",
+    "record": "https://zenodo.org/api/records/19450073",
+    "record_html": "https://zenodo.org/record/19450073",
+    "latest": "https://zenodo.org/api/records/19450073/versions/latest",
+    "latest_html": "https://zenodo.org/records/19450073/latest"
+  },
+  "record_id": 19450073,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "e4938916-3ccd-4a8e-a56f-df96bbca1ccf",
+      "filename": "VKB-Train-v0.44.pdf",
+      "filesize": 727601,
+      "checksum": "b8d52c89c6606aaee513643292432daa",
+      "links": {
+        "self": "https://zenodo.org/api/records/19450073/files/e4938916-3ccd-4a8e-a56f-df96bbca1ccf",
+        "download": "https://zenodo.org/api/records/19450073/draft/files/VKB-Train-v0.44.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
