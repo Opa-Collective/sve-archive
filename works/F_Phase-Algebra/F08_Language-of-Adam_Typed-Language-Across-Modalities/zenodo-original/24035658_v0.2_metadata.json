@@ -1,0 +1,175 @@
+{
+  "created": "2026-11-07T12:46:40.332149+00:00",
+  "modified": "2026-11-07T12:46:41.253010+00:00",
+  "id": 24035658,
+  "conceptrecid": "24034615",
+  "doi": "10.5281/zenodo.24035658",
+  "conceptdoi": "10.5281/zenodo.24034615",
+  "doi_url": "https://doi.org/10.5281/zenodo.24035658",
+  "metadata": {
+    "title": "The Language of Adam: an integral architecture for one typed language across modalities via Phase Algebra (working specification v0.1; prior art)",
+    "doi": "10.5281/zenodo.24035658",
+    "publication_date": "2026-11-07",
+    "description": "<blockquote>\n<p>prior art</p>\n</blockquote>\n<p>A working specification (status: DESIGN, with small measured receipts) of a common record format and grammar for heterogeneous data: numbers, categories, time, text, tables, time series, graphs, game positions and operators. Each data type enters through a canonical typed chart (circles, spheres, trees) with stored parameters; transformations are written as words of rotors and scales (Iwasawa K&middot;A&middot;N = QR, Cartan K&middot;A&middot;K = SVD); every object carries a passport with independent residuals and a ledger, and cross-modal bridges are admitted only after a passed test, otherwise the system abstains. Tables are treated in detail (typed columns, missingness masks, relations as sheaf conditions, bitwise round trip). The note is deliberately sober: small sandbox checks show that a K&middot;A&middot;N word has as many parameters as a dense matrix (no free compression), that a Cayley time chart loses resolution far from its anchor, and that a single Magnus exponential is not an exact \"O(1) time jump\" for non-commuting generators. It lists statements of the working draft that must be corrected, and an MVP plan with admitting tests and falsifiers. Hypotheses (Higgs-type word mass, Ricci-flow nonlinearity, adelic resonance) are marked HYP or PARK. No universal solver and no P = NP claim.</p>\n<pre class=\"language-markup\"><code>FOOD\n &darr;\nAdam compiler\n &darr;\nAdam objects\n &darr;\nphase/semantic graph\n &darr;\nants\n &darr;\ncandidate operators/code\n &darr;\nexperiments\n &darr;\nPhasePassport\n &darr;\nconsortium\n &darr;\nHuman\n &darr;\nBODY</code></pre>\n<p>S.V.E. Meta-License 5.5 (v6.0 signed, effective 2026-12-22 21:22 CET): share-alike &amp; earnBIG-openly &amp; free4Human4Ever. Details: https://doi.org/10.5281/zenodo.19373736</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Phase Algebra",
+      "Clifford algebra",
+      "Iwasawa decomposition",
+      "QR",
+      "SVD",
+      "Fisher–Rao",
+      "Cayley chart",
+      "Magnus expansion",
+      "tabular data",
+      "multimodal representation",
+      "verification"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.22762011",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.19373736",
+        "relation": "isDescribedBy",
+        "resource_type": "publication-standard",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.23816587",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v0.2",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<p>Adam is not one representation of everything. Adam is one grammar in which every representation can speak.</p>\n<p>Phase Algebra:</p>\n<blockquote>\n<p><strong>не обязана уничтожить различия между таблицей, словом, графом и фильмом &mdash; она должна дать им общий язык преобразований, транспорта метрик, фаз, масштаба, неопределённости и доказательства.</strong></p>\n</blockquote>\n<p><strong>What's new in v0.2:</strong></p>\n<ul>\n<li>\n<p><span class=\"\"><strong>Architecture split:</strong> decoupled into standalone <code>Adam-Core</code> (typed interchange, Arrow/Parquet, masks, round-trip lens laws, provable passports) and optional <code>Adam-Phase</code> (Clifford <span class=\"math-inline\">$Cl(4,1)$</span>, Iwasawa/Cartan rotors, Magnus flows)</span><span class=\"\"><sup class=\"superscript\"></sup></span><span>.</span> </p>\n</li>\n<li>\n<p><span class=\"\"><strong>Layer V added:</strong> audit-ready verification profiles aligning passports with ISO/IEC/IEEE 15026-2 (Assurance Cases), IEEE 754 (IEEE-word determinism), GUM/JCGM 101, and tool qualification baselines (ISO 26262 / IEC 61508 / DO-330)</span><span class=\"\"><sup class=\"superscript\"></sup></span><span>.</span> </p>\n</li>\n<li>\n<p><span class=\"\"><strong>Zero claims of instant certification:</strong> Adam does not claim compliance; it produces structured evidence artifacts required by accredited auditors</span><span class=\"\"><sup class=\"superscript\"></sup></span><span>.</span> </p>\n</li>\n<li>\n<p><span class=\"\"><strong>Roadmaps:</strong> A0&ndash;A9 implementation plan and V0&ndash;V6 verification track with explicit gates and numeric falsifiers</span><span class=\"\"><sup class=\"superscript\"></sup></span><span>.</span> </p>\n</li>\n</ul>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.24035658",
+      "recid": 24035658
+    }
+  },
+  "title": "The Language of Adam: an integral architecture for one typed language across modalities via Phase Algebra (working specification v0.1; prior art)",
+  "links": {
+    "self": "https://zenodo.org/api/records/24035658",
+    "html": "https://zenodo.org/records/24035658",
+    "doi": "https://doi.org/10.5281/zenodo.24035658",
+    "parent_doi": "https://doi.org/10.5281/zenodo.24034615",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24035658.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24034615.svg",
+    "files": "https://zenodo.org/api/records/24035658/files",
+    "thumb250": "https://zenodo.org/record/24035658/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/24035658/thumb10",
+      "50": "https://zenodo.org/record/24035658/thumb50",
+      "100": "https://zenodo.org/record/24035658/thumb100",
+      "250": "https://zenodo.org/record/24035658/thumb250",
+      "750": "https://zenodo.org/record/24035658/thumb750",
+      "1200": "https://zenodo.org/record/24035658/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/24035658",
+    "latest_draft_html": "https://zenodo.org/deposit/24035658",
+    "publish": "https://zenodo.org/api/deposit/depositions/24035658/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/24035658/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/24035658/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/24035658/actions/newversion",
+    "record": "https://zenodo.org/api/records/24035658",
+    "record_html": "https://zenodo.org/record/24035658",
+    "latest": "https://zenodo.org/api/records/24035658/versions/latest",
+    "latest_html": "https://zenodo.org/records/24035658/latest"
+  },
+  "record_id": 24035658,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "3bb8679e-08b8-43d4-b162-225249a24077",
+      "filename": "Adam_Layer_V_Verification_Standards_RU.pdf",
+      "filesize": 334358,
+      "checksum": "d00806675f4c0fd31afb11af864e9849",
+      "links": {
+        "self": "https://zenodo.org/api/records/24035658/files/3bb8679e-08b8-43d4-b162-225249a24077",
+        "download": "https://zenodo.org/api/records/24035658/draft/files/Adam_Layer_V_Verification_Standards_RU.pdf/content"
+      }
+    },
+    {
+      "id": "ac8bd2ea-a333-4244-9013-607486c59716",
+      "filename": "Adam_Language_v0_2_RU.pdf",
+      "filesize": 314943,
+      "checksum": "0bdddf12435f936a20bf29ff6c969b47",
+      "links": {
+        "self": "https://zenodo.org/api/records/24035658/files/ac8bd2ea-a333-4244-9013-607486c59716",
+        "download": "https://zenodo.org/api/records/24035658/draft/files/Adam_Language_v0_2_RU.pdf/content"
+      }
+    },
+    {
+      "id": "066452fc-8f91-4df8-90b5-13ddf1d63a17",
+      "filename": "adam_ir_types.rs",
+      "filesize": 2704,
+      "checksum": "cb9a8ba8df4797fb9ed837b701c2a5a5",
+      "links": {
+        "self": "https://zenodo.org/api/records/24035658/files/066452fc-8f91-4df8-90b5-13ddf1d63a17",
+        "download": "https://zenodo.org/api/records/24035658/draft/files/adam_ir_types.rs/content"
+      }
+    },
+    {
+      "id": "5792fff0-b94b-4e9f-bdee-edce8b8f0665",
+      "filename": "Adam_Language_Integral_Architecture.pdf",
+      "filesize": 308730,
+      "checksum": "cfe533a7436716f4fa649f551055c3d9",
+      "links": {
+        "self": "https://zenodo.org/api/records/24035658/files/5792fff0-b94b-4e9f-bdee-edce8b8f0665",
+        "download": "https://zenodo.org/api/records/24035658/draft/files/Adam_Language_Integral_Architecture.pdf/content"
+      }
+    },
+    {
+      "id": "b530810f-1ce5-446c-9ae7-93ac39c5a156",
+      "filename": "ADAM_Phase_IR_v0_1.pdf",
+      "filesize": 451738,
+      "checksum": "46d689c2f94e4bf8578c27452da3dfa3",
+      "links": {
+        "self": "https://zenodo.org/api/records/24035658/files/b530810f-1ce5-446c-9ae7-93ac39c5a156",
+        "download": "https://zenodo.org/api/records/24035658/draft/files/ADAM_Phase_IR_v0_1.pdf/content"
+      }
+    },
+    {
+      "id": "a2bd5689-532c-42b2-a6f2-8d1dd5a018f8",
+      "filename": "adam_ir.schema.json",
+      "filesize": 7042,
+      "checksum": "fb6489ff625bd22926727f7135ba37a6",
+      "links": {
+        "self": "https://zenodo.org/api/records/24035658/files/a2bd5689-532c-42b2-a6f2-8d1dd5a018f8",
+        "download": "https://zenodo.org/api/records/24035658/draft/files/adam_ir.schema.json/content"
+      }
+    },
+    {
+      "id": "4a7b9fbc-9048-4f84-869e-9e48a3f9adea",
+      "filename": "Adam_Language_Integral_Architecture_EN.pdf",
+      "filesize": 286271,
+      "checksum": "f24916fb97991a66362b112c8f97e652",
+      "links": {
+        "self": "https://zenodo.org/api/records/24035658/files/4a7b9fbc-9048-4f84-869e-9e48a3f9adea",
+        "download": "https://zenodo.org/api/records/24035658/draft/files/Adam_Language_Integral_Architecture_EN.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
