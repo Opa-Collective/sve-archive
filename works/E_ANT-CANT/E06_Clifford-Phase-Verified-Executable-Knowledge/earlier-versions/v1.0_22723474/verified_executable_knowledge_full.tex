@@ -1,0 +1,1341 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=18mm,top=17mm,bottom=19mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{amsmath,mathtools}
+\usepackage{booktabs,tabularx,array,longtable,multirow}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric,shapes.misc,backgrounds}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{ragged2e}
+\usepackage{url}
+
+\definecolor{ink}{HTML}{17324D}
+\definecolor{accent}{HTML}{1F6F8B}
+\definecolor{soft}{HTML}{EEF4F7}
+\definecolor{warn}{HTML}{8A5A00}
+\definecolor{good}{HTML}{2C6E49}
+\definecolor{bad}{HTML}{8B2E2E}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,pdfauthor={Dr. Artiom A. Kovnatsky},pdftitle={Verified Executable Knowledge}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=1.35em}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.55em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\bfseries\color{ink}}{\thesubsubsection}{0.5em}{}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize S.V.E. -- Systemic Verification Engineering}
+\rhead{\footnotesize Verified Executable Knowledge}
+\cfoot{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newtcolorbox{thesisbox}{colback=soft,colframe=accent,boxrule=0.7pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt}
+\newtcolorbox{boundarybox}{colback=white,colframe=warn,boxrule=0.7pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt}
+\newtcolorbox{fruitbox}{colback=white,colframe=good,boxrule=0.7pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt}
+\newcommand{\antcolony}{\texttt{.antcolony}}
+\newcommand{\antdelta}{\texttt{.antdelta}}
+\newcommand{\cantgit}{\textsc{CANTGit}}
+\newcommand{\cant}{\textsc{CANTGBoost}}
+\newcommand{\ant}{\textsc{ANT}}
+
+\begin{document}
+
+\begin{center}
+{\small\bfseries\color{accent} RESEARCH SYNTHESIS \quad S.V.E. -- SYSTEMIC VERIFICATION ENGINEERING}\par\vspace{7mm}
+{\fontsize{25}{28}\selectfont\bfseries\color{ink} Verified Executable Knowledge}\par\vspace{2mm}
+{\Large From Angular-Norm Transport to Functional Digestion, Evidence-Gated Inference, Typed Memory, and Rotation-Native Hardware}\par\vspace{3mm}
+{\large A full-stack methodological and partially implemented synthesis of the ANT--CANT / S.V.E. research programme}\par\vspace{7mm}
+{\large Dr. Artiom A. Kovnatsky}\par
+{\small Independent Researcher -- Systemic Verification Engineering (S.V.E.)}\par
+{\small \href{mailto:artiomkovnatsky@pm.me}{artiomkovnatsky@pm.me} \quad ORCID: 0009-0002-1230-1639}\par
+{\small 12 September 2026}\par\vspace{6mm}
+\end{center}
+
+\begin{thesisbox}
+\textbf{One claim.} A learned system should not be compressed, edited, trusted, or accelerated merely because a proxy says that a component looks small, salient, low-rank, coherent, or fast. The reusable object is a \emph{verified executable law}: a compact structure plus explicit residuals, a declared validity scope, evidence that named functions survive, provenance, and a runtime contract. When no such law survives the tests, the dense or simpler representation should remain.
+\end{thesisbox}
+
+\vspace{4mm}
+\begin{center}
+\begin{tikzpicture}[node distance=3mm and 3mm, every node/.style={font=\footnotesize}, >=Latex]
+\tikzstyle{stage}=[draw=ink,rounded corners=2pt,fill=soft,minimum height=10mm,text width=21mm,align=center]
+\tikzstyle{gate}=[draw=good,rounded corners=2pt,fill=white,minimum height=10mm,text width=21mm,align=center]
+\node[stage] (obs) {Observe\\one reality};
+\node[stage,right=of obs] (prop) {Propose\\cheap structure};
+\node[gate,right=of prop] (int) {Intervene\\causal audit};
+\node[gate,right=of int] (ver) {Verify\\Sentinels + OOD};
+\node[stage,right=of ver] (comp) {Compile\\law + residual};
+\node[stage,right=of comp] (run) {Execute\\typed runtime};
+\draw[->,thick,accent] (obs)--(prop);
+\draw[->,thick,accent] (prop)--(int);
+\draw[->,thick,accent] (int)--(ver);
+\draw[->,thick,accent] (ver)--(comp);
+\draw[->,thick,accent] (comp)--(run);
+\draw[->,dashed,bad] (ver.north) to[out=70,in=110] node[above,font=\scriptsize]{reject / rollback} (prop.north);
+\end{tikzpicture}
+\par\vspace{1mm}
+{\footnotesize The firewall is epistemic: \textbf{detection may propose; only verified interventions may commit}. Negative results, rare-route failures, replay failures, and runtime regressions remain first-class evidence.}
+\end{center}
+\vspace{1mm}
+
+\begin{abstract}
+This paper integrates the retained results and design contracts of Angular-Norm Transport (ANT), model-and-graph digestion, verified smart digestion, the \antcolony{} executable-memory format, the SVE Engine / \cant{} v19 evidence-gated control plane, and the proposed ANT--ADAM rotation-native substrate. The common methodological shift is from \emph{tensor approximation} to \emph{functional verification of an organism}. A nonzero carrier is represented as direction and log-scale, $g=e^{\lambda}u$; a shared measurement can be partitioned among many agents without one objective call per carrier; structured routes may be represented by shared generators and sparse ordered genomes; neural models and graphs are treated as typed causal multigraphs whose functional organs must be tested by intervention; candidate modifications are staged as atomic transactions and accepted only through a verification ladder that includes general fidelity, rare-route Sentinels, OOD/noise checks, uncertainty, measured latency, serialization integrity, and teacher-unloaded replay. The resulting knowledge artifact is not merely a checkpoint but a declarative executable contract containing reusable laws, residual exceptions, evidence, lineage, and allowed semantics.
+
+The programme is partially implemented rather than merely conceptual. Retained prototypes include exact coordinate identities and conservation results; structured route and Queen-codebook controls; a five-seed Digits digestion in which the verified plan preserved a rare corrective organ while a faster attention-only plan failed it; a planted shared-generator runtime with large storage and speed gains when the shared law is real; exact motif-codebook reconstruction and named-shock repair on controlled graphs; deterministic \antcolony{} packaging and teacher-unloaded replay; and the current CPU-first \cant{} implementation with selective \texttt{ALLOW/QUARANTINE/ABSTAIN}, conformal and extreme-tail diagnostics, provenance, co-discovery, rollback-oriented control, and reproducible software tests. Negative results are equally load-bearing: generic Python execution can be slower than BLAS, uniform low rank can destroy end-to-end function, direct INT8 remains a strong baseline, random routes do not compress like structured routes, and current real-text performance is not competitive.
+
+The synthesis proposes a single cross-layer contract: \emph{discover a shorter law only if its explicit residuals and verification evidence preserve the named function; otherwise refuse the compression, edit, merge, or acceleration}. The final sections state strong falsifiers and a staged research agenda spanning medium-model digestion, learned generator dictionaries, fused kernels, AI safety and model editing, multimodal adapters, signed incremental memory, CANTGit federation, and eventually photonic/memristive co-design. The goal is not a universal replacement for backpropagation, GPUs, quantization, or dense linear algebra. It is a falsifiable route toward systems whose compactness, speed, safety, and provenance arise from \emph{verified reusable structure rather than silently discarded function}.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Why these papers are one programme}
+The source papers appear to address different objects -- gradients, routes, graphs, neural modules, file formats, selective prediction, provenance, and analog hardware. Their strongest common thesis is nevertheless the same:
+
+\begin{center}
+\fbox{\parbox{0.91\linewidth}{\centering\bfseries
+Measure one reality; let many agents divide, route, propose, and verify it.\\
+Keep the shortest executable law only when it remains faithful under declared tests.}}
+\end{center}
+
+This yields three methodological commitments.
+
+\textbf{First, structure is a proposal, not a verdict.} Attention, activation magnitude, curvature, spectral cuts, low rank, phase coherence, graph bottlenecks, or code similarity may cheaply identify candidates. None is allowed to certify functional importance by itself.
+
+\textbf{Second, the object of preservation is functional and causal.} A Transformer Q/K pair, V/O pair, gated MLP, graph route, rare corrective organ, or repeated cross-layer motif may form one inseparable unit. Independent tensorwise edits can therefore be faster and smaller while being functionally wrong.
+
+\textbf{Third, memory must carry evidence and scope.} A reusable representation is valuable only if the system remembers what was discovered, what remains residual, where the representation is valid, which tests accepted it, how it changed, and how it can be replayed or rolled back.
+
+\subsection{Evidence must remain typed}
+The integrated paper uses four evidence classes:
+\begin{itemize}
+\item \textbf{Exact / analytic}: identities or conservation statements under declared assumptions.
+\item \textbf{Implemented / prototype}: executable software mechanisms and reproducible controlled results.
+\item \textbf{Architecture hypothesis}: coherent cross-layer designs not yet integrated at scale or in hardware.
+\item \textbf{Backlog / quarantined speculation}: explicit research questions that must not be read as implemented facts.
+\end{itemize}
+
+This distinction is central to both ANT and CANTGBoost: attractive metaphors are permitted to generate observables, but they acquire scientific status only through a computation, a cost, a failure condition, and an ablation or external test.
+
+\section{A unified seven-layer architecture}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=3.5mm, every node/.style={font=\footnotesize}, >=Latex]
+\tikzstyle{layer}=[draw=ink,rounded corners=2pt,fill=soft,minimum height=10mm,text width=135mm,align=left,inner xsep=5mm]
+\node[layer] (l1) {\textbf{L1 -- Carrier geometry.} $g=e^{\lambda}u$; direction, log-scale, chart, reliability, route, lifetime, provenance.};
+\node[layer,below=of l1] (l2) {\textbf{L2 -- One reality, two timescales.} Scouts measure a field once; harvesters divide already-observed residual; fast proposals are separated from slow validated memory.};
+\node[layer,below=of l2] (l3) {\textbf{L3 -- Functional organism.} Teacher/model/data graph $H=(V,E,\tau,\psi,\mathcal R)$ with typed organs and multi-site causal relations.};
+\node[layer,below=of l3] (l4) {\textbf{L4 -- Verification-first digestion.} Detection/selection firewall, Ariadne threads, atomic bites, rare/OOD Sentinels, named-shock repair, commit/rollback.};
+\node[layer,below=of l4] (l5) {\textbf{L5 -- Executable memory.} Queen codebooks, ordered genomes, explicit residuals, evidence, lineage, checksums, deltas, teacher-unloaded replay in \antcolony{}.};
+\node[layer,below=of l5] (l6) {\textbf{L6 -- Evidence-gated control plane.} CANTGBoost witnesses, conformal/EVT uncertainty, selective action, ShipMode hysteresis, provenance, co-discovery, quarantine and bounded rollback.};
+\node[layer,below=of l6] (l7) {\textbf{L7 -- Native execution hypothesis.} ANT--ADAM maps reusable rotations, scales, generators and residuals to unitary meshes, crossbars and a digital audit plane.};
+\foreach \a/\b in {l1/l2,l2/l3,l3/l4,l4/l5,l5/l6,l6/l7}{\draw[->,thick,accent] (\a.south)--(\b.north);}
+\end{tikzpicture}
+\caption{The integrated ANT--CANT stack. Each lower layer may optimize execution only after the layer above has defined what must remain true.}
+\label{fig:stack}
+\end{figure}
+
+The integration is stronger than any single paper because it closes the loop from measurement to storage to deployment. ANT supplies the carrier and reusable-law language; digestion supplies causal units and interventions; \antcolony{} supplies a portable evidence-bearing artifact; CANTGBoost supplies runtime epistemic control; ANT--ADAM supplies a falsifiable hardware target.
+
+\section{Mathematical and executable core}
+
+\subsection{Angular--norm carrier and shared measurement}
+For any nonzero signal,
+\begin{equation}
+ g=e^{\lambda}u,\qquad u\in \mathbb S^{d-1},\quad \lambda=\log\lVert g\rVert.
+\end{equation}
+The decomposition does not make optimization easier by itself; its value is that direction and scale become separately transportable, filterable, compressible, and auditable.
+
+If a measured field $g$ is partitioned into non-overlapping bites $b_1,\dots,b_M$, exact conservation requires
+\begin{equation}
+ \sum_{m=1}^{M} b_m=g.
+\end{equation}
+With standardized unbiased carriers of finite independent variance, mean-square aggregation error decreases as $O(M^{-1})$. The key systems consequence is not the asymptotic notation itself: after the shared field is measured, increasing the number of carriers need not imply an objective call per carrier.
+
+\subsection{Law + residual, not law instead of residual}
+A reusable route may be stored through a shared generator bank
+\begin{equation}
+ \mathcal Q=\{G_1,\ldots,G_M\},\qquad G_i\in\mathfrak{so}(d),
+\end{equation}
+and a sparse ordered genome
+\begin{equation}
+ P_a=((i_1,\alpha_1,t_1),\ldots,(i_s,\alpha_s,t_s)),\qquad s\ll M.
+\end{equation}
+Order is part of meaning because noncommuting transformations generally satisfy
+\begin{equation}
+ \exp\!\left(\sum_i\alpha_iG_i\right)\neq\prod_k\exp(A_k).
+\end{equation}
+A short program therefore wins only if endpoint, path semantics, task behavior, and rare/OOD contracts remain inside tolerance.
+
+A useful executable-memory abstraction is
+\begin{equation}
+ \mathcal C=(\mathcal G,\mathcal Q,\Gamma,\mathcal R,\mathcal S,\mathcal P,\mathcal E),
+\end{equation}
+where $\mathcal G$ is the typed functional graph, $\mathcal Q$ reusable charts/generators, $\Gamma$ sparse genomes, $\mathcal R$ residual corrections, $\mathcal S$ verification state, $\mathcal P$ provenance/lineage, and $\mathcal E$ the restricted execution contract.
+
+The synthesis recommends an explicit constrained objective rather than ``compression ratio'' alone:
+\begin{align}
+\min_{L,R}\quad & B_{\mathrm{payload}}+\alpha C_{\mathrm{decode}}+\beta C_{\mathrm{runtime}}+\chi E_{\mathrm{energy}} \\
+\text{s.t.}\quad & D_j(f_T,f_{L+R})\le \varepsilon_j\quad \forall j\in\mathcal V,\\
+& \text{rare/OOD, provenance, checksum, and replay contracts pass.}
+\end{align}
+Here $L$ is the reusable law, $R$ the explicit correction, and $\mathcal V$ the declared verification panel. This formalizes the central rule: \textbf{a shorter wrong representation is not a successful compression.}
+
+\section{Functional digestion: the detection/selection firewall}
+A model is treated as a typed causal multigraph
+\begin{equation}
+H_T=(V,E,\tau,\psi,\mathcal R),
+\end{equation}
+where vertices may be tensors, channels, attention heads, residual states, graph nodes, interfaces, or runtime operators; $\mathcal R$ represents multi-site relations such as Q/K, V/O, gated MLPs, shared generators, tied objects, cancellations, or route motifs.
+
+An atomic bite is a staged transformation over linked sites,
+\begin{equation}
+ b=\{(v_1,\Delta_1),\ldots,(v_m,\Delta_m)\}.
+\end{equation}
+If one site fails the contract, the transaction rolls back as a whole.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=6mm and 8mm, every node/.style={font=\footnotesize}, >=Latex]
+\tikzstyle{box}=[draw=ink,rounded corners=2pt,fill=soft,text width=31mm,minimum height=11mm,align=center]
+\tikzstyle{gate}=[draw=good,rounded corners=2pt,fill=white,text width=31mm,minimum height=11mm,align=center]
+\node[box] (cand) {Candidate detectors\\attention, curvature, spectrum, overlap};
+\node[box,right=of cand] (ari) {Ariadne intersection\\forward clue + backward failure};
+\node[gate,right=of ari] (bite) {Atomic bite\\linked functional organ};
+\node[gate,right=of bite] (verify) {Verification ladder\\general + rare + OOD};
+\node[box,below=8mm of ari] (reject) {Reject / rollback\\preserve negative evidence};
+\node[box,below=8mm of verify] (commit) {Commit\\journal + checksum + replay};
+\draw[->,thick,accent] (cand)--(ari);
+\draw[->,thick,accent] (ari)--(bite);
+\draw[->,thick,accent] (bite)--(verify);
+\draw[->,thick,good] (verify)-- node[right,font=\scriptsize]{pass} (commit);
+\draw[->,thick,bad] (verify.south west) to[out=-130,in=0] node[below,font=\scriptsize]{fail} (reject.east);
+\draw[->,dashed,bad] (reject.west) to[out=180,in=-90] (cand.south);
+\end{tikzpicture}
+\caption{Detection and selection are deliberately different types. A bright proxy may reduce search cost, but only intervention plus declared Sentinels can authorize an atomic commit.}
+\label{fig:firewall}
+\end{figure}
+
+This firewall is the most transferable methodological contribution of the programme. It applies not only to compression but also to pruning, model editing, graph repair, safety interventions, retrieval shortcuts, semantic memory, and hardware lowering.
+
+\section{Verification ladder and executable evidence}
+The strongest implementation papers converge on a progressive ladder:
+\begin{enumerate}
+\item static structure and type audit;
+\item cheap calibration probes and local reconstruction;
+\item budget-feasible Pareto shortlist;
+\item general functional fidelity;
+\item rare-subgroup / rare-route Sentinels;
+\item noisy, OOD, adversarial, and counterfactual probes;
+\item bootstrap or conformal uncertainty where appropriate;
+\item measured latency and resident-memory accounting, not only theoretical MACs;
+\item atomic commit/rollback;
+\item deterministic serialization, checksum verification, and teacher-unloaded replay.
+\end{enumerate}
+
+A score may rank candidates, but acceptance is thresholded by named contracts. This distinction prevents a scalar utility from buying speed by sacrificing an unweighted rare function.
+
+\section{What is actually implemented and measured}
+Table~\ref{tab:evidence} consolidates the strongest retained results. It intentionally mixes positive and negative evidence because both constrain the theory.
+
+\begin{table}[p]
+\centering
+\caption{Evidence matrix: what survived, and what it does not establish.}
+\label{tab:evidence}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{29mm} >{\RaggedRight\arraybackslash}p{55mm} >{\RaggedRight\arraybackslash}X}
+\toprule
+\textbf{Artifact / experiment} & \textbf{Retained result} & \textbf{Boundary / negative evidence}\\
+\midrule
+ANT shared field & One measured field can be divided among many carriers; in controlled dead/sign-reversed-gradient tests ANT-SF reduced extra evaluations relative to the legacy per-direction prototype while recovering the task. & Correct gradients remain cheaper when trustworthy; Python execution can erase theoretical savings.\\
+\addlinespace
+Native geometry / route codecs & Structured geodesic, phasor, harmonic and repeated-generator routes admit strong compression; generic/random routes fail the same codecs. & Not every trajectory or weight matrix has a short program; endpoint fidelity does not preserve path semantics.\\
+\addlinespace
+Activation-SPD digestion & On Digits MLPs, a retained full-SPD low-rank/int8 operating point reached median accuracy 0.9667, teacher agreement 0.9911, and 3.45x compression despite worse raw Frobenius reconstruction than Euclidean SVD. & At tighter rank all compared methods collapsed; geometry reallocates capacity but does not create missing capacity.\\
+\addlinespace
+Graph digestion & Repeated motifs were reconstructed exactly with 6.04x transparent description reduction; named-shock Ariadne repair recovered a rare function much better than a topology-only connectivity objective. & Synthetic planted family; topology and task recovery are different objectives.\\
+\addlinespace
+Whole-organism Digits & Verified smart ANT: 0.9407 accuracy, rare 8/9 accuracy 0.9434, KL 0.00168, 7.83x payload compression, 2.04x MAC reduction, 1.86x measured speedup. & Attention-only reached 1.77x but lost about 17 percentage points of rare accuracy and was rejected. Direct INT8 remained a strong fidelity baseline.\\
+\addlinespace
+Shared Queen runtime & Eight planted 1024x1024 operators sharing a rank-32 bank achieved 13.62x median batch-256 speedup and 127.5x FP32 storage reduction; int8-stored variant reached 509.91x storage reduction with cosine 0.999865. & Shared law was planted; this validates a runtime primitive, not universal compressibility.\\
+\addlinespace
+\antcolony{} & Deterministic packaging, typed operator semantics, checksums, provenance, deltas and teacher-unloaded replay are implemented in prototype form; earlier native-program control showed 9.46x serialized reduction. & Generic interpreter was reported 5--8x slower than dense BLAS; no stable cross-language standard, fused backend or conformance programme yet.\\
+\addlinespace
+Semantic trajectory controls & Ariadne backtracking reached a planted verified exit in median 91.25\% of controlled labyrinths; semantic positive-control memory achieved 252.42x reduction relative to raw hidden trails with rare-route recall 1.0. & Still accepted a camouflaged Minotaur in 8.75\%; not a real-LLM hallucination benchmark or universal semantic compression result.\\
+\addlinespace
+CANTGBoost v19 & Evidence-gated selective decisions, conformal/EVT diagnostics, ShipMode hysteresis, provenance, Shapley attribution, co-discovery and CANTGit are implemented/tested; final release registry reports 309/309 source and wheel tests. & Test parity is software evidence, not external SOTA. Weight rollback, Byzantine safety, formal privacy, real-LLM contradiction reduction and universal multimodality remain open.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Current public implementation snapshot}
+The current Hugging Face model card for \cant{} positions the system as CPU-first, wave/geometric applied research rather than a pretrained foundation model. It reports real-data pipelines on public tabular and text datasets alongside controlled synthetic mechanism tests. Table~\ref{tab:cantreal} preserves the complete six-dataset public snapshot rather than quoting only the best rows. The card also reports 309/309 tests from source and wheel, CANTGit v0.3 test parity, and preserved peak-RSS reductions reaching 68.5\% in the stated protocols. These are self-reported implementation results, not an external benchmark victory \cite{hfcard}.
+
+\begin{table}[ht]
+\centering
+\caption{Current public CANTGBoost real-data snapshot. The table is descriptive of the released implementation, not an external SOTA comparison.}
+\label{tab:cantreal}
+\small
+\begin{tabular}{llrr}
+\toprule
+\textbf{Dataset} & \textbf{Domain} & \textbf{Accuracy} & \textbf{AUROC}\\
+\midrule
+credit-g & tabular & 0.7480 & 0.7829\\
+diabetes & tabular & 0.7135 & 0.8316\\
+kc1 & tabular & 0.8542 & 0.7924\\
+blood-transfusion & tabular & 0.7807 & 0.7376\\
+spambase & tabular & \textbf{0.9235} & \textbf{0.9760}\\
+SST-2 & text & 0.5180 & 0.5150\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The SST-2 row is intentionally retained: the current character-statistics text adapter is close to chance, while Spambase is the strongest completed row. This contrast is a useful test of the programme's evidence discipline: weak adapters and negative results remain visible.
+
+That distinction is methodologically important. The programme improves when a failed adapter, an uncompetitive text result, a slower interpreter, or an overcautious abstention policy is preserved as evidence rather than normalized away.
+
+\section{The rotation--scale--residual contract}
+ANT--ADAM extends the software methodology into a hardware hypothesis. It does not claim that an ANT--ADAM chip exists; rather, it specifies a typed mapping between representation and physical primitive.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=4mm and 6mm, every node/.style={font=\footnotesize}, >=Latex]
+\tikzstyle{math}=[draw=ink,rounded corners=2pt,fill=soft,text width=32mm,minimum height=11mm,align=center]
+\tikzstyle{exec}=[draw=accent,rounded corners=2pt,fill=white,text width=35mm,minimum height=11mm,align=center]
+\tikzstyle{phys}=[draw=good,rounded corners=2pt,fill=white,text width=37mm,minimum height=11mm,align=center]
+\node[math] (u) {Direction $u$\\chart / generator};
+\node[math,below=of u] (lam) {Log-scale $\lambda$\\singular value / gain};
+\node[math,below=of lam] (res) {Residual $R$\\sparse / low-rank / dense};
+\node[exec,right=of u] (gen) {Queen bank + ordered genome};
+\node[exec,right=of lam] (scale) {Diagonal/radial scale};
+\node[exec,right=of res] (fallback) {Explicit correction + exact fallback};
+\node[phys,right=of gen] (mesh) {Programmable unitary mesh / rotation bank};
+\node[phys,right=of scale] (cross) {Crossbar / radial scaling};
+\node[phys,right=of fallback] (dig) {Digital exact path + audit plane};
+\draw[->,thick,accent] (u)--(gen); \draw[->,thick,good] (gen)--(mesh);
+\draw[->,thick,accent] (lam)--(scale); \draw[->,thick,good] (scale)--(cross);
+\draw[->,thick,accent] (res)--(fallback); \draw[->,thick,good] (fallback)--(dig);
+\node[below=8mm of fallback,draw=warn,rounded corners=2pt,fill=white,text width=112mm,align=center] (audit) {\textbf{Digital verification plane:} Sentinel panels, provenance, noncommutativity, timing, drift, checksums, update atomicity, attestation, rollback.};
+\draw[->,dashed] (mesh.south) to[out=-90,in=20] (audit.east);
+\draw[->,dashed] (cross.south) to[out=-90,in=70] (audit.north east);
+\draw[->,dashed] (dig.south) to[out=-90,in=0] (audit.east);
+\end{tikzpicture}
+\caption{Rotation--scale--residual is a contract, not a metaphor. The chip is allowed to accelerate reusable structure only while explicit residuals and verification stay inspectable.}
+\label{fig:rsr}
+\end{figure}
+
+The hypothesis is conditional: when a learned function truly contains reusable geometric or algebraic structure, a native runtime may improve the quality--bytes--latency--energy frontier by executing a validated generator directly rather than expanding and transporting dense weights. If the structure is absent, residuals dominate, metadata does not amortize, or the native runtime loses to strong low-bit baselines, the hypothesis fails for that workload.
+
+\section{CANTGBoost as the epistemic control plane}
+CANTGBoost v19 complements digestion rather than duplicating it. ANT asks: \emph{what shorter executable structure can be safely retained?} CANTGBoost asks: \emph{given heterogeneous evidence, what action is justified now, and how should uncertainty, drift, provenance and incident state constrain that action?}
+
+The v19 pipeline can be summarized as
+\begin{center}
+\texttt{ontology -> representation -> operator family -> evidence-selected metric -> local bases -> residual/tail evidence -> Witness/Sentinel -> selective action -> provenance/co-discovery}.
+\end{center}
+
+This provides a natural integration point:
+\begin{itemize}
+\item a digestion candidate enters the CANT evidence plane as a proposed state change;
+\item reconstruction error, rare-route loss, drift, OOD evidence and disagreement become Witness/Sentinel inputs;
+\item a BUNKER/RESTRICTED state can prevent an unsafe or weakly evidenced deployment;
+\item successful replay plus stable evidence can permit a bounded HALF\_OPEN trial before full use;
+\item CANTGit / content-addressed lineage can bind accepted \antcolony{} deltas to auditable history.
+\end{itemize}
+
+This is not yet a single end-to-end product. It is, however, a coherent interface contract between the implemented pieces.
+
+\section{What is genuinely new in the synthesis}
+The novelty claim should be architectural rather than ingredient-level. Low rank, quantization, sparse coding, graph bottlenecks, causal intervention, conformal prediction, EVT, photonic meshes, crossbars, content-addressed storage, and rollback each have substantial prior literatures. The integrated contribution is the constraint system connecting them:
+
+\begin{enumerate}
+\item \textbf{Detection/selection type separation.} A cheap proxy can spend search budget but cannot authorize an irreversible change.
+\item \textbf{Whole-organism atomicity.} Functionally coupled sites are edited as one transaction, with all-or-nothing commit.
+\item \textbf{Law + residual + evidence.} Compression is accepted only as an executable explanatory law with explicit exceptions and a declared verification scope.
+\item \textbf{Teacher-unloaded proof of independence.} The accepted artifact must still execute after the teacher is removed.
+\item \textbf{Negative evidence as memory.} Failed routes, rejected candidates, drift, disagreement and counterexamples remain in lineage rather than disappearing from the success narrative.
+\item \textbf{Cross-layer lowering.} The same verified structure is intended to survive the path from mathematical carrier to serialization to runtime to hardware.
+\end{enumerate}
+
+The resulting paradigm is best described as \textbf{functional verification of executable knowledge}, not simply compression.
+
+
+\part{Full integration of the ANT programme}
+
+\section{From polar coordinates to a living transport ontology}
+
+\subsection{The positive-scale bundle and blockwise carriers}
+ANT begins from a deliberately modest mathematical fact: every nonzero vector can be separated into orientation and positive scale. In Euclidean coordinates this gives
+\[
+\mathbb R^d\setminus\{0\}\cong \mathbb S^{d-1}\times\mathbb R,
+\qquad g=e^{\lambda}u,
+\quad \lambda=\log\|g\|.
+\]
+The programme then refuses to confuse this coordinate split with a complete learning theory. The split is useful only because the two coordinates support different operations: directional statistics on $u$, radial memory on $\lambda$, manifold transport for the direction, blockwise or chart-specific metrics, different quantization rules, and different reliability tests. A zero vector is a real singular case: direction is undefined, so a correct implementation needs a null state, inherited trace, or explicit exploratory reset rather than silently manufacturing a direction by dividing by $\varepsilon$.
+
+Global ants are rarely desirable in high dimension. Parameters, activations, graph states, or operator groups should be partitioned into typed blocks whose geometry and metric are locally meaningful. A metric-aware carrier therefore lives in a chart with enough metadata to interpret its coordinates. The representation may be Euclidean, spherical, hyperbolic, Stiefel, graph-based, spectral, or learned; coordinate changes are not themselves new directions or new information. The research question is whether a chart makes a recurring family shorter, more stable, or cheaper to execute after the chart cost is counted.
+
+\subsection{Exact polar reverse-mode differentiation and its limits}
+ANT-BP re-expresses an ordinary reverse-mode signal in angular/log-norm coordinates. This is exact bookkeeping under the declared transformation, not a claim that normalization cures analytical vanishing gradients. Separate filtering of direction and norm changes the optimizer and therefore its implicit bias. The exact gradient remains the default whenever it is trustworthy and computationally cheaper.
+
+The practical purpose of the polar form is to expose failure modes and alternative routes. A direction may be stale, sign-reversed, quantized, clipped, partially observed, or unavailable even when an objective can still be queried. Reliability tests can then decide whether to use exact backpropagation, a hybrid scout, a shared-field estimator, or a full zeroth-order route. This creates an optimizer \emph{family}, not one replacement optimizer.
+
+\subsection{Representation-space ants and moving anchors}
+An operational ant is not merely the pair $(u,\lambda)$. It also carries location, source, estimator type, cargo, route program, reliability, metric/chart identifier, energy or budget, time-to-live, and provenance. In representation space the anchor itself may move. Old tangent directions then live at the wrong base point unless they are transported. Metric drift has the same problem: a coordinate direction in a whitening or SPD chart changes meaning when the chart changes.
+
+This leads to the first recurring S.V.E. principle: \textbf{provenance is part of the mathematics whenever heterogeneous estimators are mixed}. A secant estimate, exact gradient, forward probe, teacher residual, graph message, or semantic warning should not become an anonymous vector after aggregation. Its estimator class and validity conditions must remain inspectable.
+
+\subsection{Food, holes, events, and cargo}
+The ant metaphor becomes useful only after its nouns map to typed variables. ``Food'' is residual information relative to a declared objective and verification panel; a ``hole'' is a search target such as uncertainty, missing support, structural discrepancy, or a poorly explained region, not a conserved physical substance. A ``bite'' is an assigned portion of a shared measured field. A ``wave'' is a fast, expiring alert. ``Pheromone'' is validated persistent statistical memory, not mere frequency. ``Death'' is resource reclamation. The ``nest'' is an executable reconstruction programme plus codebooks, residuals, evidence, lineage, and quarantine state.
+
+Events may be packaged as typed cargo: directional first differences, curvature estimates, residual patches, counterfactual evidence, rare-case failures, graph bottleneck indicators, route instructions, or provenance-bearing semantic checkpoints. The framework thereby treats information as something that can be moved, combined, validated, expired, or refused rather than as an undifferentiated scalar reward.
+
+\section{One reality, two timescales, and shared residual ownership}
+
+\subsection{Observed territory is not the environment}
+Under partial observability the current dataset or activation reservoir is only explored territory. ANT distinguishes visible residual food from the unknown environment. This matters because a colony can become overconfident by repeatedly harvesting one region. Coverage and novelty are therefore search variables, not proof that an unseen region is safe or irrelevant.
+
+\subsection{Scouts measure; harvesters carry}
+The source programme corrects an early inefficiency: every ant should not independently re-query the objective. One forward pass, backward pass, oracle call, physical measurement, or residual computation can create a shared field. Scouts spend expensive measurement budget; harvesters then partition, route, compress, or propose updates using the already measured field. This is the operational meaning of \emph{one reality, two timescales}.
+
+The fast timescale contains scouts, bites, waves, local probes, temporary routes, candidate programmes, and disposable sandboxes. The slow timescale contains validated pheromone, shared charts, Queen codebooks, mutation journals, protected rare routes, signed checkpoints, and long-lived evidence. Mixing these timescales leads either to excessive remeasurement or to stale-field self-confidence.
+
+\subsection{Residual ownership and double-counting}
+A one-reality food ledger assigns explained residual to the transaction that actually committed it. Two agents are not allowed to count the same redundancy twice. For model digestion this is essential: if one shared codebook explains part of several operators, later candidates must be scored against the remaining functional residual, not against the original teacher each time as though the already-explained structure were still free.
+
+The ledger also creates an accounting language for negative evidence. A rejected transaction can preserve why a candidate failed without claiming ownership of useful residual. A later environment or chart change may make the same candidate relevant again; negative memory therefore decays or remains contextual instead of becoming an eternal prohibition.
+
+\section{Program-carrying ants, effective geometry, and portable local models}
+
+\subsection{Dynamic shortcuts as changes in accessibility}
+ANT uses ``curving space'' conservatively. A temporary or persistent shortcut edge changes effective graph distance or accessibility; it does not imply that every parameter lives on a curved physical manifold. A packet may carry a programme describing key, role, metric, route, time-to-live, and budget. The return packet may carry the measured contribution, source, confidence, counterfactual audit, and the route by which the information arrived.
+
+This creates a distinction between the \emph{base computational graph} and the \emph{currently allowed information graph}. Shortcut routes can be created, validated, revoked, or made context-specific. The route itself is evidence-bearing state.
+
+\subsection{Taylor food packets}
+Portable local models may include first-order directional differences and second-order curvature estimates. A packet can therefore carry $(u,q,h,r,\chi)$: direction, local slope, directional curvature, reliability, and provenance. The intended use is not to pretend that one finite difference reconstructs a Hessian. Rather, the packet supplies a cheap local functional approximation that can travel along a route different from ordinary reverse mode and be accepted only after an explicit reduction or Sentinel check.
+
+The programme connects naturally to boosting-like second-order objectives but keeps the distinction explicit: an ant is not a tree, a route packet is not a universal Newton step, and curvature is a proposal signal rather than truth.
+
+\section{From dense tensors to trails, charts, routes, and programmes}
+
+\subsection{Sparse trail models and on-the-fly quantization}
+A context-specific dense operator may be represented as a reusable dictionary plus a routed active set and an explicit correction,
+\[
+W_{\rm ANT}(x)=\sum_{k\in\mathcal T(x)} e^{\lambda_k}v_k u_k^\top + R(x).
+\]
+This is not parameter elimination by declaration. The accounting must include codebooks, indices, amplitudes, gates, metadata, caches, decoder cost, and residual paths. A strong direct INT8/INT4 representation is therefore a required baseline and may be the correct winner.
+
+On-the-fly quantization becomes attractive only when context selects a small number of reusable structures and the total execution path is cheaper than materializing or transporting the dense alternative. Sparse activation and sparse \emph{search} are different: a Top-$K$ output is not computationally sparse if the system scored every candidate densely.
+
+\subsection{Spectral and phasor codecs}
+For planar rotations, phase composition is exact. For higher-dimensional generic directions, however, one complex scalar is not a compression theorem. FFTs are unitary transforms, not automatic compressors. ANT therefore treats Fourier, phasor, harmonic, and graph-wave representations as typed codecs whose usefulness depends on sparse support or a short generator family.
+
+The positive controls intentionally pair structured signals with matching codecs and generic/random signals with the same codecs. The latter often fail, establishing an important boundary: \textbf{native structure can be compressed strongly; arbitrary structure need not be.}
+
+\subsection{Native geometry and shared charts}
+A chart can make a recurring family cheap without changing the underlying degrees of freedom. Examples include Givens programmes, Householder sequences, convolutional or cyclic operators, tangent dictionaries, low-rank banks, SPD activation metrics, and graph-wave bases. Shared-chart amortization is therefore a central economic question. A dense random basis can cost more than it saves; a structured chart reused by many ants or organs may amortize quickly.
+
+Metric-aware digestion also changes which errors matter. The source experiments show that activation-SPD approximation can preserve task behaviour better than a Frobenius-optimal Euclidean approximation at the same retained rank. This does not violate SVD optimality in the Frobenius norm; it changes the norm to one that reflects functional usage.
+
+\subsection{Tangent-bundle route memory}
+A route on a manifold contains more information than its endpoint. On a sphere, $(x_k,u_k)$ lies in the unit tangent bundle and a geodesic step has a closed-form exponential map. A route can therefore be stored as an anchor plus tangent steps or as a generator programme, rather than storing every visited state. Parallel transport becomes necessary when tangent information is compared across anchors.
+
+Route compression creates new failure modes: a shortcut can preserve the endpoint while altering intermediate states, length, ordering, or task semantics. This motivates pointwise and route-level Sentinels rather than endpoint-only checks.
+
+\subsection{Queen codebooks and ordered genomes}
+The Queen is a shared grammar, not a sovereign truth source. It stores reusable generators, charts, macros, or motifs. An individual ant stores a sparse ordered word over that grammar plus amplitudes, timing, reliability, provenance, and residual corrections. Simultaneous mixtures and chronological noncommuting products are distinct semantics, so a binary support mask is insufficient.
+
+The codebook idea appears at several levels of the programme: rotational routes, repeated graph motifs, shared low-rank factors, Transformer cross-layer subspaces, semantic route templates, and eventually hardware instruction banks. The general hypothesis is that repeated law should be stored once and referenced many times -- but only after the law has been causally and functionally validated.
+
+\section{Context, attention, graphs, waves, and multi-metric routing}
+
+\subsection{Context programmes}
+ANT attention is formulated as routing among metric banks rather than assuming one universal similarity. A context gate may select spherical, hyperbolic, Euclidean, graph, or learned metrics; each bank scores candidate trails under its own geometry. The conceptual contribution is not a new softmax identity but a typed separation between \emph{which geometry applies} and \emph{which trail inside that geometry is relevant}.
+
+Context routing can itself overfit. A complex routing network that repeatedly sees the same validation panel can learn the panel rather than the task. Context therefore needs its own holdout accounting and may have to be simpler than the representation it controls.
+
+\subsection{Discrete Graph ANT and literal walking}
+For graph data and computational graphs, ants can literally move along edges. Transition rules can depend on pheromone, residual, route mass, uncertainty, bottleneck evidence, and a context-specific budget. Repeated finite-lifetime coverage is preferable to an immortal random walk because the system can measure which regions were actually explored and can reclaim stale state.
+
+Graph ANT naturally supports return routes that differ from backpropagation: information may be discovered by structural search and returned through an intervention-validated shortcut. This is useful when the computational graph, the causal graph, and the data graph are not identical.
+
+\subsection{Fast wave alerts versus slow pheromone}
+A fast wave communicates a fresh anomaly or opportunity with bounded amplitude, fan-out, refractory period, and time-to-live. Slow pheromone persists only after validation. Without this distinction a correlated alert can become a wave storm, repeatedly amplifying one event into false certainty. The two channels therefore implement different epistemic roles: \emph{attention now} versus \emph{evidence retained}.
+
+\subsection{Directional statistical memory}
+Pheromone is modeled as a directional distribution or statistic rather than an untyped scalar popularity counter. A concentrated direction means agreement, not truth. Multiple colonies or mixture components are necessary when the posterior is multimodal; otherwise two valid opposing modes may cancel into a meaningless resultant. Radial memory is separately tracked because confidence in direction and scale can evolve differently.
+
+\section{When should the swarm wake up? Reliability gates and the optimizer family}
+A colony need not activate expensive alternatives on every step. The source programme proposes several reliability indicators: directional agreement, secant consistency, actual-to-predicted reduction, coverage, local residual, and task-specific acceptance. These signals are not universal certificates; they feed a gate that chooses among execution modes.
+
+\begin{table}[ht]
+\centering
+\caption{ANT execution modes retained in the synthesis.}
+\small
+\begin{tabularx}{\textwidth}{p{24mm} p{57mm} X}
+\toprule
+\textbf{Mode} & \textbf{Role} & \textbf{Appropriate condition}\\
+\midrule
+ANT-BP & Exact polar form of a trustworthy reverse-mode signal; direction and scale may be handled separately. & Standard differentiable training when the gradient is valid.\\
+ANT-Hybrid & Use ordinary gradient by default; activate scouts/alternate routes only after reliability failure. & Quantized, stale, sign-reversed, partial, or otherwise suspicious feedback.\\
+ANT-SF & Few scouts measure a shared field; many carriers partition and route the result. & Expensive objective calls or heterogeneous parallel workers.\\
+ANT-ZO & Zeroth-order colony using finite probes and acceptance checks. & Nondifferentiable systems, black-box teachers, or broken backward operators.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A finite-lifetime geodesic colony adds explicit energy, death, and budget allocation. Search budget can be treated as a bandit problem, but creator/rebel traffic remains proposal traffic: novelty does not purchase exemption from verification. A descent safeguard protects the default path when the alternative estimator is not demonstrably better.
+
+\section{Computational, communication, and hardware implications inside ANT}
+The software papers already distinguish several costs that must remain separate: model bytes, runtime-resident memory, decoding cost, communication, objective queries, kernel time, end-to-end wall clock, and energy. Mixed precision, block floating point, event-driven communication, and parallel colonies are implementation options, not evidence of an advantage until measured.
+
+A companion-chip interpretation appears before the later ANT--ADAM synthesis: the colony protocol naturally separates a fast transport fabric from slower provenance, validation, and memory control. This anticipates the eventual two-plane hardware design, but no hardware benefit should be inherited from a software compression ratio.
+
+\section{The experimental programme as a chain of falsifiers}
+The ANT v4.5/v5.0 programme is intentionally wider than one headline benchmark. Its phases test different links of the architecture so that one success cannot silently stand in for another.
+
+\begin{longtable}{p{9mm}p{45mm}p{48mm}p{48mm}}
+\caption{Integrated ANT experimental ladder.}\\
+\toprule
+\textbf{Phase} & \textbf{Question} & \textbf{What a positive result supports} & \textbf{What it still does not prove}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Phase} & \textbf{Question} & \textbf{Positive meaning} & \textbf{Remaining boundary}\\
+\midrule
+\endhead
+I & Exactness and numerical audit & Polar identities, conservation, manifold operations are implemented correctly. & Optimizer usefulness.\\
+II & ANT-BP value & Polar handling can be useful in a controlled differentiable regime. & Universal improvement over Adam/SGD.\\
+III & Reliability gate & The system can detect a planted unreliable signal. & Real-world failure detection.\\
+IV & Hybrid / zeroth-order & Alternate routes can recover under broken feedback. & Superiority when exact gradients are good.\\
+V & Graph/wave communication & Typed finite-lifetime transport works on graphs. & That graph routing solves causal selection.\\
+VI & One-reality reconstruction & Shared measurement can be partitioned and reconstructed. & Automatic discovery of useful partitions.\\
+VII & Shortcut/Taylor packets & Portable local models can improve a constructed heterogeneous case. & General Hessian reconstruction.\\
+VIII & Sparse trail rate-distortion & Shared dictionaries can compress matching repeated structure. & Generic-model compression.\\
+IX & Integrated colony & Several mechanisms can coexist without immediate contradiction. & Production robustness.\\
+X & Multi-metric context & Different metric banks can help matching contexts. & Universal metric discovery.\\
+XI & Oracle digestion & Frozen teacher behaviour can be selectively distilled. & Bias-free or exact teacher recovery.\\
+XII & White-box structure & Weight/activation structure can inform candidate laws. & Functional importance from structure alone.\\
+XIII & Spectral/phasor codecs & Matching wave-like structure admits compact representation. & FFT as universal compression.\\
+XIV & Native charts / metric digestion & Shared geometry may improve functional rate-distortion. & Free chart cost or missing capacity.\\
+XV & Tangent routes & Structured paths can be stored as compact programmes. & Random-path compressibility.\\
+XVI & Queen/genome discovery and public models & Reusable generator dictionaries can be executed and benchmarked. & Successful real-LLM whole-object digestion.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Retained positive and negative controls}
+The controlled CPU studies are valuable because they separate mechanisms. In the shared-field benchmark, ordinary SGD/Adam succeed when the exact gradient is trustworthy; ANT adds no magical benefit there. Under deliberately dead or sign-reversed feedback, alternate routes recover while ordinary gradient methods fail in the constructed setting. This supports the reliability-gated family, not a universal optimizer claim.
+
+The manifold studies show that tangent transport can preserve sphere/Stiefel constraints under supplied bad gradients, while correct Riemannian descent remains the cheaper default when available. Fourier and phasor controls show large savings only on matching periodic/rotational structure. Shared-chart studies demonstrate amortization but also chart cost and imperfect chart discovery. Tangent-bundle and Queen-codebook controls demonstrate extreme compression of structured route families and a faithful fallback on random routes rather than pretending that random walks are compressible.
+
+The broader lesson is methodological: \textbf{every positive control is paired with a regime in which the same representation should fail}. That negative control is part of the scientific claim.
+
+
+
+\part{Whole-object digestion, living governance, and executable memory}
+
+\section{Selective digestion of a frozen oracle}
+A frozen teacher is one possible source of executable knowledge, not the final ontology. Let $f_O$ denote the oracle and $f_A$ the current colony. The visible oracle residual is
+\[
+r_O(x)=f_O(x)-f_A(x).
+\]
+Classical distillation asks a student to mimic teacher outputs; ANT digestion broadens the contract to include local direction/Jacobian information, relations, active query allocation, sparse trail birth, provenance, rare-case Sentinels, and a description-length cost. The project therefore asks for the \emph{smallest validated route through teacher behaviour}, not a blind copy of every teacher error.
+
+Three digestion modes remain distinct. \textbf{Functional digestion} treats the teacher as an oracle and asks which interventions preserve outputs and named behaviours. \textbf{Structural digestion} uses open weights, activations, repeated factors, spectra, hashes, or graph motifs as proposal evidence. \textbf{Hybrid digestion} uses structure to narrow the candidate set and functional tests to authorize changes. Only the hybrid mode resolves the tension between exhaustive causal testing and unreliable structural shortcuts.
+
+\section{From tensors to functional organs}
+Independent tensor replacement is often the wrong granularity. For a Transformer block, Q/K, V/O, and gated-MLP projections form natural multi-site organs because the relevant function is their composition, not the isolated matrix. Cross-layer organs may share a chart, generator bank, phasor family, sparse residual grammar, tied embedding, or repeated route. Graph models similarly contain motifs and interchanges whose causal role cannot be inferred from one edge in isolation.
+
+This motivates a typed causal multigraph with explicit higher-order relations. The transformation unit is an \emph{atomic multi-site bite}. A bite can factorize, quantize, share, prune, cache, route, or replace a coupled organ, but it is staged first and committed only if every linked site passes its contract. Atomicity is not merely software hygiene: it protects against partial degradation in which one half of a coupled function is altered while the compensating half is left behind.
+
+\section{Ariadne threads: from clues to causal selection}
+The Ariadne protocol combines forward and backward evidence. Forward scouts begin from structural salience, traffic, activation, overlap, spectral boundaries, curvature, or bottleneck candidates. Backward scouts begin from a behavioural error, rare-subgroup failure, counterfactual discrepancy, teacher residual, or named shock. Their intersection proposes a causal organ; it does not certify one.
+
+A prototype taste function may combine calibration improvement, Sentinel improvement, reuse, bytes, decode/runtime cost, interference, and uncertainty. The taste function ranks candidates, but the verification contract remains authoritative. This separation is crucial because the coefficients of any scalar taste are contestable and can hide trade-offs. S.V.E. therefore treats scalar scores as shortlist tools and preserves vector-valued acceptance criteria where possible.
+
+\section{Graph bottlenecks: detection is not functional necessity}
+The standalone model-and-graph paper sharpens the firewall using graph structure. Fast cascades can promote bridges, spectral boundaries, low-overlap edges, or curvature candidates and then refine them with bounds or exact optimization. These cascades can reduce search cost dramatically, but narrow screens can lose planted true edges. The lesson is type-level:
+\[
+\texttt{CandidateSet}\not\Rightarrow\texttt{CommitTransaction}.
+\]
+
+Multilayer graphs add a second warning: the important bottleneck may be an interchange rather than a within-layer edge. Cross-layer substitutes can still buy zero if they miss the local support of the actual functional bottleneck. Stability objectives can also point in the wrong direction: increasing algebraic connectivity may help consensus but worsen contagion or fail to restore the named rare function.
+
+\subsection{Named-shock fortification}
+Fortification is formulated as a separate inverse problem, not as ``run the bottleneck detector backwards.'' A shock family, task, signal, and equilibrium are named in advance. The repair then minimizes functional distortion plus explicit cost terms under a capacity budget. This is the seed of a more general model-editing methodology: repair the named failed function while measuring collateral change, rather than optimize an abstract topological proxy and hope the task follows.
+
+In the planted graph experiment, a topology-only Ghosh--Boyd style repair maximized algebraic connectivity, yet Ariadne repair produced far lower Sentinel error on the named rare route. The scientific point is not that one algorithm universally dominates another; the objectives differ, and the experiment makes that mismatch visible.
+
+\section{The Decoy Trap and verified smart digestion}
+The Digits whole-organism experiment is the most compact ``fruit test'' for the methodology. The teacher contains a main path, a quiet rare corrective organ for digits 8/9, and two bright high-activation organs whose outputs largely cancel. A local salience method is tempted to preserve the bright pair and remove the quiet correction. A functional verification panel discovers the opposite.
+
+\begin{table}[ht]
+\centering
+\caption{Whole-organism Digits median results across five seeds. Values are retained from the source experiment.}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Variant} & \textbf{Accuracy} & \textbf{Rare 8/9} & \textbf{KL} & \textbf{Compression} & \textbf{Speedup}\\
+\midrule
+Teacher FP32 & 0.9444 & 0.9434 & 0 & 1.00x & 1.00x\\
+Direct INT8 & 0.9481 & 0.9434 & 0.00005 & 3.90x & 0.99x\\
+Uniform layerwise SVD & 0.8593 & 0.7547 & 0.3450 & 5.42x & 1.02x\\
+Attention-only & 0.9333 & 0.7736 & 0.1927 & 7.42x & 1.77x\\
+Verified smart ANT & 0.9407 & 0.9434 & 0.00168 & 7.83x & 1.86x\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fastest candidate in the candidate family reached roughly 2.65x but removed the rare organ and was rejected. This creates an executable rule that should survive beyond ANT:
+\[
+\text{fast but wrong}\neq\text{successful fast inference}.
+\]
+Likewise, a representation does not deserve a compression ratio if it can no longer reproduce the named function after the teacher disappears.
+
+\section{The planted Queen runtime: when the shared law is real}
+A complementary positive control constructs eight $1024\times1024$ operators sharing a planted rank-32 generator bank. In that matching regime, shared execution delivers both large storage reduction and large measured batch speedup. The experiment validates the runtime primitive: if many operators really share one small law, executing that law can be advantageous.
+
+The control does \emph{not} establish that arbitrary Transformer weights possess such a bank or that the present discovery algorithm will find it. This distinction becomes the central Stage-III gate: real-model work must discover shared law rather than assume it.
+
+\section{Safe serialization and teacher-unloaded replay}
+A candidate is not fully digested while its runtime still depends on live teacher objects, Python closures, hidden caches, or the original model graph. The smart-digestion experiment therefore writes safe, no-pickle \antcolony{} files, checksums them, deletes the teacher, reloads the artifact, and replays it. Teacher-unloaded replay tests four things at once:
+\begin{enumerate}
+\item the compressed representation is sufficient for execution;
+\item all hidden teacher dependencies have been surfaced;
+\item the artifact can be independently audited;
+\item provenance and serialization are part of the result rather than an afterthought.
+\end{enumerate}
+
+Replay is still not universal correctness. It certifies that the declared artifact is self-contained under the declared runtime and test panel.
+
+\section{Stage III and IV: the scale gate}
+The source programme explicitly recommends a medium public model before returning to multi-billion-parameter targets. A 100--300M or 100--500M model is large enough to contain repeated Transformer organs but small enough to support repeated intervention. The test should include dense, direct INT8/INT4, conventional low-rank, heterogeneous codec, and whole-organism baselines; linked Q/K, V/O, and gated MLP candidates; bounded activation reservoirs; rare/OOD/adversarial Sentinels; global bytes/latency allocation; a real \antcolony{}; teacher deletion; and quality-matched latency, memory, energy, load-time, and file-size accounting.
+
+The earlier Qwen2.5-3B pilot is retained as negative evidence: aggressive independent rank-5--20\% factorization without adequate residuals destroyed end-to-end function. That failure motivates whole-object digestion; it is not a successful 3B compression claim. The programme should stop early if the medium-model gate cannot beat strong low-bit Pareto baselines after all metadata and verification costs.
+
+\section{Living-colony search: exploitation, exploration, creation, and memory}
+ANT v3 introduced a bounded living-colony search layer. Risk profiles are policies, not castes: exploitation, exploration, and creator traffic can be reallocated when evidence changes. The initial 88/10/2 split is a prior, not a law. Fixed ratios can fossilize after stagnation or distribution shift.
+
+Squads of four divide roles among a leader, right hand, left hand, and Historian. The Historian maintains decaying failure memory so the colony need not pay repeatedly for the same dead end. Creator-rebels may propose new worlds or operator families, but novelty remains untrusted until it passes the private gate and sealed audit. A private validation budget is useful only if feedback leakage is controlled; repeated numeric feedback can itself reveal the holdout.
+
+In the planted deceptive-search family, squads and Historian memory reliably recover an atomic synergy while a more adaptive exploration policy does not improve final utility. The negative result matters: more adaptivity is not automatically better, and exploration can become another overfit controller.
+
+\section{Constitutional immunity: typed hypotheses and limited guardianship}
+ANT v4.4--v4.5 adds a governance layer explicitly separated from optimization. Measures, probabilities, counts, signed coordinates, residuals, and derivatives are typed so that identities valid in one domain are not silently transferred to another. A finite-alphabet entropy bound, for example, is valid only for a declared discrete alphabet.
+
+The constitutional layer introduces operational commandments whose role is to constrain commits, not to prove universal ethics. The retained principles are: do not purchase aggregate gain by hidden subgroup sacrifice; no autonomous lethal or injurious actuation; require authorization/provenance/attribution rather than theft or enclosure; apply declared standards symmetrically; include human/social/ecological stewardship in the commit contract; and avoid arbitrary closed doors while preserving safety, privacy, law, and finite resources. v4.5 adds protected dissent and consequence-horizon testing as an additional operational discipline.
+
+\subsection{Queen, Brother-Guardian, Witness, and sealed wilderness}
+The Queen optimizer is not allowed to become the sole judge of its own success. A limited Brother-Guardian may veto, quarantine, temporarily lower Queen trust, freeze a proposal class, or request rollback. It may not fabricate evidence, destroy data, seize permanent control, or silently override the constitutional contract. A decaying Historian remembers context; an append-only Witness records evidence; an OOD wilderness panel supplies difficult external cases; a sealed audit evaluates behaviour outside the optimization loop.
+
+This separation of powers addresses two symmetric failures. \emph{Guardian capture} turns the safety layer into an unaccountable censor or attacker. \emph{Autoimmune paralysis} makes thresholds so absolute that useful adaptation becomes impossible. The controlled governance experiments deliberately include an over-absolute auditor that rejects everything to demonstrate this frontier.
+
+\section{Dual bottleneck scanning: scarcity and convergence are different}
+ANT v4.4 distinguishes at least two bottleneck species. Cut/scarcity bottlenecks isolate routes when capacity is missing; convergence/capacity bottlenecks receive many intersecting flows and may fail despite not being graph cuts. A union of candidate families can achieve better recall than either alone. Admissible lower/upper brackets can reject impossible candidates before expensive causal checks -- but a heuristic interval is not a certificate unless it truly bounds the exact objective.
+
+This distinction generalizes beyond graphs. A neural bottleneck may be caused by missing capacity, excessive convergence, an interface between modalities, a shared cache, an authorization gate, or a rare route whose average traffic is small. One structural metric should not be promoted into a universal ontology.
+
+\section{Protected dissent, invariant auditors, and consequence horizons}
+The v4.5 layer asks a subtle systems question: how can a subsystem raise a direct warning without acquiring hidden sovereignty? Reward orthogonality gives the auditor evidence channels that are not optimized by the same objective as the Queen. Protected dissent permits temporary pauses and escalation to an independent panel. Permanent veto requires reproducible evidence, a hard static breach, or a declared quorum.
+
+The consequence horizon extends validation beyond immediate reward. A change that looks good in the first few steps may produce delayed subgroup harm, ecological cost, provenance failure, resource runaway, or unsafe access asymmetry. Disposable sandbox probes evaluate such consequences in isolated signed environments so that testing itself does not contaminate active state. Resurrection packets preserve enough evidence to reproduce the failed test without keeping the dangerous candidate active.
+
+Controlled planted experiments show a large difference between Queen-only commits and targeted invariant auditing on delayed-harm families, while also showing that over-quarantine lowers acceptance of useful proposals. These are architecture controls, not proofs of moral infallibility or deceptive-alignment detection.
+
+\section{The v4.5 runtime canon}
+The mature pre-semantic pipeline can be read as a single transaction:
+\begin{center}
+\small
+Typed-world preflight $\rightarrow$ constitutional firewall $\rightarrow$ bottleneck/horizon candidate union $\rightarrow$ admissible bracket $\rightarrow$ disposable invariant audit $\rightarrow$ protected pause/quorum $\rightarrow$ causal intervention $\rightarrow$ calibration/subgroup checks $\rightarrow$ Queen gate $\rightarrow$ Guardian wilderness quorum $\rightarrow$ measured bytes/latency $\rightarrow$ atomic commit/rollback $\rightarrow$ Witness digest $\rightarrow$ teacher-unloaded replay $\rightarrow$ sealed external audit.
+\end{center}
+No proxy, Queen, Guardian, creator, or single validation panel is granted hidden sovereignty. This is the governance analogue of the Detection/Selection Firewall.
+
+\section{Operational meaning trajectories and the corrected Minotaur}
+ANT v5 changes the digestion target from parameters alone to finite operational trajectories. A trained model is one food source among observations, graphs, signals, programmes, and repeated interactions. Hidden vectors are not declared metaphysical meaning. Instead, a task-specific trajectory can sometimes admit a shorter executable description under a declared verification contract.
+
+The Minotaur metaphor is deliberately negative: it is the monster of plausible nonsense, a fluent or locally probable route after semantic, evidential, causal, rare-function, provenance, or constitutional integrity has been lost. Treating the Minotaur as an attractive semantic basin would invert the design.
+
+\subsection{Braided Ariadne threads}
+A semantic thread is braided from multiple strands: surface outputs, selected hidden summaries, premise state, evidence state, causal/claim state, branch history, Sentinel decisions, provenance, and rollback anchors. No strand is equated with meaning. Disagreement among strands is itself evidence.
+
+A candidate route receives a transparent risk score assembled from premise retention, evidence retention, contradiction, unsupported novelty, local instability, loop/repetition, branch risk, and detachment. The score is a gate, not a truth oracle. A route may be locally high-probability and low-entropy yet still be wrong; the policy therefore supports bounded backtracking to the last certified branch point and may abstain if no route survives.
+
+\subsection{Controlled semantic labyrinth}
+The planted labyrinth benchmark intentionally contains a verified exit, a fluent Minotaur, high-entropy dead ends, loops, and partially camouflaged failures. Greedy next-token and entropy-only policies enter the Minotaur in the majority of episodes. A one-step semantic-looking scorer without backtracking performs especially poorly. Bounded Ariadne search reaches the planted verified exit in median 91.25\% of episodes, but still accepts a camouflaged Minotaur in 8.75\%. An overcautious policy avoids the Minotaur by abstaining on 95\% of episodes.
+
+This is a useful three-way falsifier: confidence is not truth; a semantic-looking local score is not enough; and absolute caution can collapse utility. The benchmark is a synthetic architecture test, not a real-LLM hallucination result.
+
+\subsection{Incremental typed semantic memory}
+The matching positive control discovers recurring latent atoms and route templates in planted streams. The resulting semantic \antcolony{} stores centroids, route templates, transitions, outcomes, rare flags, and Minotaur warnings rather than every raw hidden trajectory. The control reports exact reconstruction of the discovered atom-route representation, rare-route recall 1.0, and a large physical reduction versus compressed raw hidden trails. It explicitly does \emph{not} claim exact wording, universal semantic atoms, truth, or comparable compression on natural language.
+
+Parent-bound semantic deltas extend a colony without rewriting the entire archive. Each delta is bound to the parent digest and staged, validated, committed, or rejected atomically. A negative trail remains contextual evidence and can decay rather than becoming an eternal taboo.
+
+\section{Public runner and real-model boundary}
+The public runner spans CIFAR model-zoo digestion, native-metric audits, tangent routes, Queen codebooks, and local Ollama/GGUF language-model execution. The retained log confirms that the deterministic prompts executed against a local small model, but it does not contain a completed quality table or finished GGUF low-rank benchmark. A NumPy ABI mismatch also blocked part of the model-zoo path. The correct status is therefore \emph{infrastructure exists; competitive real-model result remains open}.
+
+This evidence boundary is itself part of S.V.E. An evaluation script is not a benchmark result; a partially downloaded dataset is not an experiment; and an executable self-test is not real-model validation.
+
+\section{The \antcolony{} format as typed executable memory}
+The format paper generalizes the representation beyond ``a better checkpoint.'' A logical colony may contain a typed functional graph, shared geometric memory, sparse genomes, residual corrections, verification state, provenance/lineage, and an execution contract. The archive is declarative: canonical metadata and numerical payloads are interpreted by a trusted, versioned operator registry. Arbitrary Python or pickle object graphs are excluded from the intended contract.
+
+\subsection{Typed functional graph}
+Nodes may represent attention organs, Q/K and V/O groups, gated MLPs, residual routes, shared generators, graph motifs, rare corrective organs, and input/output interfaces. Edges may represent execution order, containment, parameter sharing, causal dependence, residual addition, gating, synchronization, and provenance. This gives the runtime enough semantics to know what may be edited atomically.
+
+\subsection{Shared geometric memory, genomes, and residuals}
+Shared memory may contain bases, angular charts, tangent coordinates, low-rank factor banks, Givens planes, Lie generators, phasor/Fourier dictionaries, metric summaries, and transport maps. Sparse genomes reference these objects with amplitudes, order, timing, route conditions, reliability, provenance, and residual references. For noncommuting programmes, order is stored as meaning.
+
+Residuals are not merely failure leftovers. Sparse rows, exception tables, local dense fallbacks, rare-token corrections, low-rank repairs, or high-leverage crumbs may carry the rare function that preserves the whole system. An honest format therefore refuses to erase residuals just to improve a headline compression ratio.
+
+\subsection{Verification, provenance, and governance state}
+The archive may store calibration metrics, rare-route and OOD Sentinels, teacher agreement, bootstrap uncertainty, measured latency, actual payload size, resident memory, functional checksums, replay status, and accepted/rejected transaction records. Provenance may include source IDs, model/dataset lineage, creators, licenses, parent hashes, experiment configuration, hardware/software fingerprints, commit/rollback history, and safety profile identifiers.
+
+This does not make a colony universally correct. It states the declared contract the artifact actually passed.
+
+\subsection{Container, payload, and trusted-runtime separation}
+The proposed architecture separates deterministic container metadata from numerical payloads and from the trusted runtime. Safe tensor formats may be used inside the container. The runtime validates schema compatibility, hashes/signatures, operator authorization, dimensions/resource limits, constructs the typed execution graph, lazily loads required payloads, runs functional checks, and then permits or rejects execution.
+
+This is why \antcolony{} is complementary to Safetensors, GGUF, and ONNX rather than a claim that those formats are obsolete. Safetensors is an excellent tensor payload; GGUF is an inference-oriented model container; ONNX is a portable computation graph. \antcolony{} focuses on the discovered law, causal-organ boundaries, residual ownership, verification evidence, lineage, transactional updates, and declared scope by which the computation was earned.
+
+\subsection{\texttt{.antdelta}, lineage, and compaction}
+Incremental updates should be parent-bound and content-addressed. A delta may add or modify generators, genomes, residuals, validation state, or provenance. Application is transactional; unknown parents, failed checks, or incompatible schemas reject the update. Over time, deterministic compaction can fold a chain of accepted deltas into a new canonical snapshot without losing lineage.
+
+Semantic deltas matter because a useful update may be ``add this verified generator and these three residual repairs'' rather than ``replace these millions of changed bytes.'' The semantic unit is a tested change in executable structure.
+
+\subsection{Direct digestion of non-model sources}
+Because the format stores typed laws rather than requiring a neural checkpoint, the proposed scope includes tabular observations, time series, graphs, physical measurements, symbolic relations, event streams, existing models, and mixtures of these sources. This is conceptually important: a neural network can be a pre-digested surrogate, not the definition of knowledge.
+
+\subsection{Current format gaps}
+The source paper explicitly lists missing production pieces: a stable cross-language normative schema, fused kernels, complete zero-copy execution, production memory mapping, distributed sharding, streaming partial download, standardized signatures, remote stores, hardware-independent performance guarantees, schema migration rules, formal operator-semantics proofs, third-party interoperability, and a conformance certification programme. These gaps motivate the compiler and standardization extensions proposed later in this synthesis.
+
+
+
+\part{CANTGBoost, provenance, and evidence-gated action}
+
+\section{CANTGBoost v19 as an epistemic control plane}
+The SVE Engine / CANTGBoost line is not simply another estimator. Its mature role is an epistemic control plane around heterogeneous estimators, reconstructions, witnesses, and knowledge artifacts. The path is
+\begin{center}
+\small
+ontology $\rightarrow$ functional representation $\rightarrow$ operator family $\rightarrow$ evidence-selected metric\\
+$\rightarrow$ local bases $\rightarrow$ residual/drift/tail evidence $\rightarrow$ Witness/Sentinel\\
+$\rightarrow$ selective action $\rightarrow$ provenance/co-discovery.
+\end{center}
+The objective is not merely predictive accuracy. The path from observation to action should be auditable, downgradeable, reversible at the control level, and attributable at the knowledge level.
+
+\subsection{Evidence registry and anti-metaphor discipline}
+The v19 source registry uses explicit labels: implemented, validated, conceptual, backlog, rejected/replaced, and legal/license draft. The point is methodological. A metaphor may motivate a measurable candidate, but it does not become an algorithm because it appears repeatedly in prose. Implementation status requires code; validation status requires tests or controlled ablations; external validity remains a separate question.
+
+This registry also records corrections. Final v19 reports 309/309 passing source tests and 309/309 passing installed-wheel tests rather than an earlier 293 count. The ShipMode controller has four persistent states rather than five; rollback is a bounded action, not a persistent state. These corrections exemplify the principle that the executable state machine outranks attractive naming.
+
+\section{Phase and relational geometry without overclaiming}
+\subsection{Typed complex carriers}
+CANTGBoost explores complex amplitude-phase representations, but the v19 paper explicitly rejects retrospective overclaiming. ``Dirackian'' is retained only as a project-local label for a typed carrier that separates amplitude, orientation, role, and provenance. No Dirac operator, spinor field equation, Clifford representation, or Dirac spectrum is claimed in v19. A genuine Dirac/Clifford extension remains backlog and would need an explicit domain, grading, self-adjointness conditions, spectrum, computational cost, and ablation against the present complex-phase baseline.
+
+\subsection{FFT holographic binding and learned relation phase}
+FFT-based holographic reduced representation supplies reversible bind/unbind operations for typed relational memory. Learned RotatE-style phases encode relation transformations rather than hard-coded numerological angles. This is one place where the registry records a scientific correction: an earlier gematria-based phase rule was rejected because it lacked causal identification and was replaced by learned relation phases.
+
+\subsection{Kuramoto and phase-locking observables}
+Kuramoto order and phase-locking value are used as observables of agreement or coherence, not truth. High coherence can indicate consensus among witnesses while all witnesses remain wrong. The architecture therefore combines coherence with independent residual, calibration, contradiction, and provenance evidence.
+
+\subsection{Observer panels, local geometry, and clustered JAD}
+Rather than perform one global joint diagonalization across heterogeneous modalities, v19 uses observer panels and local operator geometry, with clustered JAD only after commutator-based grouping indicates local compatibility. The global-JAD hypothesis was rejected because heterogeneous operators need not share one useful global basis. This is consistent with ANT's broader rule that a chart should be local, typed, and amortized only where it actually fits.
+
+\section{Risk-controlling prediction, conformal uncertainty, and tail evidence}
+The Witness layer combines finite-sample predictive inference, risk-controlling prediction sets, asymmetric conformal calibration, drift checks, and extreme-value diagnostics. Covariate-shift weighting is gated: detecting distribution shift does not automatically validate a density-ratio correction. A weighting rule must satisfy its own evidence contract.
+
+Heavy-tail evidence is derived from residuals rather than substituted for the predictive model. Hill-index and generalized Pareto diagnostics become features for Witness/Sentinel and survival control. A data-starvation gate prevents the system from fitting a dramatic tail story to a handful of extremes. v19 explicitly retains the correction of an earlier tautological starvation check, again treating bug correction as part of the scientific record.
+
+\section{ShipMode: selective action under unequal error costs}
+The executable controller has four persistent states:
+\begin{description}[leftmargin=30mm,style=nextline]
+\item[CRUISING] ordinary selective prediction;
+\item[RESTRICTED] reduce or disable an untrusted channel and inflate caution;
+\item[BUNKER] ultra-conservative operation with a narrow whitelist and maximal abstention;
+\item[HALF\_OPEN] limited trial recovery after an incident.
+\end{description}
+Rollback is a bounded action that returns to a verified control checkpoint where available; v19 does not yet provide full model-weight rollback.
+
+Three mechanisms suppress oscillation: distinct entry and exit thresholds, a sustain window before de-escalation, and a minimum dwell time. Escalation is immediate while recovery is gradual because the cost model treats a missed active threat as more expensive than remaining cautious for an extra step. This is asymmetric finite-state decision control, not symmetric thresholding.
+
+\subsection{The ultra-conservative BUNKER}
+The model card describes a $p\ge0.9999$ BUNKER whitelist. The purpose is not to advertise infallibility but to create an executable maximum-caution regime. Under controlled Cauchy poisoning, the preserved v19 experiment reports a collapse of non-abstain rate from roughly 0.293 to 0.000. This is a synthetic stress test, not evidence of complete adversarial robustness.
+
+\section{Canon, Boldness, decay, and the Maternal Arbiter}
+CANT separates conservative accepted knowledge from speculative or novel proposals. A Canon ledger stores promoted, repeatedly supported structure; a Boldness ledger permits controlled novelty without silently upgrading it to truth. Half-life decay prevents old negative or exceptional evidence from becoming permanent resentment. Cross-stream promotion requires repeated evidence.
+
+The Maternal Arbiter distinguishes novelty from danger: unusual evidence is not automatically a threat, and familiar evidence is not automatically safe. This operationalizes a theme shared with ANT's creator-rebels and protected dissent: a healthy system must allow novel proposals while denying them automatic commit authority.
+
+\section{Guestbook provenance and attribution economics}
+The Guestbook Provenance Engine uses append-only, hash-chained lineage and attribution. For small active coalitions, exact Shapley values can be recomputed rather than cached across changing membership. The project introduces explicit diagnostics for ``phantom royalty'' -- attribution that persists after the active coalition has changed.
+
+The associated V/K principle separates value/knowledge contributions from mere presence. The source work studies inherited contribution, synchronous dissonance, and active-coalition recomputation. The broader S.V.E. point is that provenance should remain dynamic enough to reflect the actual causal contribution of the current artifact rather than fossilize historical ownership mechanically.
+
+\section{Co-Discovery as a value-conserving DAG}
+The Co-Discovery Tree represents patterns, forks, disputes, and merged discoveries as a DAG with explicit value conservation. Exact/fork/dispute thresholds are calibrated rather than rhetorically declared. Anti-Sybil logic uses behavioural phase correlation plus infrastructure evidence instead of assuming that one matching identifier is enough.
+
+Controlled tests report elimination of stolen royalty and blocked synthetic Sybil attempts under the stated rules. The paper nevertheless leaves Byzantine-safe federation, cryptographic identity, privacy, and large-scale coalition attribution as open work. This is an important boundary: a local provenance DAG is not a complete distributed-consensus protocol.
+
+\section{CANTGit: version control for knowledge maps}
+CANTGit supplies content-addressed commits, branches, tags, bundles, three-way merge, quarantine, rollback-oriented history, and provenance for \antcolony{} knowledge maps. The strongest conceptual rule is that semantic merge produces an auditable proposal, \emph{not automatic truth}. Conflicts remain explicit; unsafe merges may be quarantined; lineage survives the merge.
+
+The current public model card reports CANTGit v0.3 test success and explicitly invites future work on learned descriptors, conflict evaluation, compact signed deltas, privacy-preserving federation, and native Hugging Face Hub remotes. In the integrated architecture, CANTGit becomes the persistent history layer for verified executable knowledge.
+
+\section{Formal hypothesis registry: accepted, rejected, and backlog ideas}
+A mature research programme should remember its discarded hypotheses. v19 explicitly records several replacements:
+\begin{itemize}
+\item literal ``Higgs field of meaning'' -- rejected for lack of a working mathematical bridge; replaced by measurable phase/coherence observables and finite-state control;
+\item gematria phase assignments -- rejected; replaced by statistically learned relation phases;
+\item four-tier quantum ontological decoherence as a separate engine -- rejected because existing data/invariant/calibrated-prediction/observer/Witness/Sentinel layers already instantiate the useful decomposition;
+\item instanton or pseudo-Riemannian tunnelling -- backlog/rejected until a testable operator and advantage are defined;
+\item global JAD over heterogeneous modalities -- rejected in favour of clustered local JAD;
+\item raw Ricci/Ollivier curvature in the hot core -- removed from the core and retained only as separately measured bottleneck analysis;
+\item automatic semantic truth after merge -- rejected; merge creates a proposal and residual conflicts remain explicit;
+\item eternal negative knowledge -- rejected in favour of half-life decay and repeated-evidence promotion;
+\item cached Shapley shares across changing coalitions -- rejected; recompute current active coalition and measure phantom royalty;
+\item infrastructure collision as the sole Sybil rule -- rejected by ablation; behavioural evidence is required.
+\end{itemize}
+
+The backlog is equally concrete: real-LLM textual grounding on independently labelled contradiction/hallucination corpora; adaptive adversarial harnesses; scalable Co-Discovery retrieval; weight-level rollback; approximate Shapley with error bars; formal privacy and Byzantine resistance; genuine Casimir invariants; and a real Dirac/Clifford operator if it can beat the simpler complex-phase baseline.
+
+\section{Experimental rigor and resource accounting}
+The v19 memory protocol isolates each candidate in a fresh spawned process. This avoids contaminating peak-RSS comparisons with the monotonic high-water mark of an earlier allocation. On macOS, spawn also avoids fork-related instability after Accelerate/BLAS initialization. The paper reports a range rather than a false single precision: preserved scenarios showed roughly 46--55\% peak-RSS reduction, with an independent repeat reaching a median 68.5\% reduction under its stated protocol.
+
+Wall-clock overhead is reported separately from memory. Effect sizes are not fabricated when the baseline has zero variance; infinite or undefined standardized effects are labelled as such. A numerical $p=0$ is treated as underflow or degeneracy, not metaphysical certainty. This evidence discipline matters more to S.V.E. than a flattering headline number.
+
+\section{Current Hugging Face implementation snapshot}
+The September 2026 public model card reports the current release under S.V.E. Meta-License v5.0 and repository DOI 10.57967/hf/9808. It explicitly describes the system as CPU-first applied research rather than a pretrained foundation model or externally validated SOTA system. It also separates real-data solo benchmarks from controlled synthetic mechanism tests.
+
+\begin{table}[ht]
+\centering
+\caption{Current public real-data solo benchmark from the Hugging Face model card.}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+\textbf{Track} & \textbf{Dataset} & \textbf{Accuracy} & \textbf{AUROC} & \textbf{WDI} & \textbf{Witness conv.}\\
+\midrule
+Tabular & credit-g & 0.748000 & 0.782857 & 0.168719 & 0.868000\\
+Tabular & diabetes & 0.713542 & 0.831642 & 0.521364 & 0.848958\\
+Tabular & kc1 & 0.854167 & 0.792423 & 0.291718 & 0.872727\\
+Tabular & blood-transfusion & 0.780749 & 0.737559 & 0.247484 & 0.835294\\
+Tabular & spambase & 0.923545 & 0.975964 & 0.349486 & 0.848653\\
+Text & SST-2 & 0.518000 & 0.514950 & 0.137486 & 0.874800\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across completed datasets the card reports mean Witness Disagreement Index 0.286043 and mean Witness Convergence Rate 0.858072, with one outlier witness flagged on the blood-transfusion dataset. The SST-2 result remains near chance because the present text adapter uses character-level statistics rather than semantic embeddings. This is correctly reported as an adapter limitation, not hidden as a successful text benchmark.
+
+The same card lists controlled results for reconstruction-failure prediction, shared-latent alignment, v18 clean/heavy-tail/drift gates, independent memory repeats, v19 BUNKER, RESTRICTED uncertainty inflation, Guestbook phantom-royalty elimination, and Co-Discovery anti-Sybil tests. It also preserves eight deferred modalities -- image, video, audio, code, 3D/depth/normals, medical, financial, and generative -- as \texttt{NO\_ADAPTER\_WIRED}, not as silently omitted successes.
+
+The public limitations remain explicit: no demonstrated reduction of hallucinations on independently labelled real-LLM corpora; no external SOTA against specialized conformal/OOD/provenance/security baselines; no complete production-adversary robustness; no trained-weight rollback; no automatic semantic-merge truth; no Byzantine-safe federation, formal differential privacy, or universal multimodal generation.
+
+\section{Licensing, prior art, and the stewardship claim}
+Earlier source papers were published under S.V.E. Meta-License v4.0 / CC BY-NC-SA-style symmetric terms. The current public model card identifies S.V.E. Meta-License v5.0 as the operative project license record. This synthesis follows the current v5.0 record while preserving source-version provenance.
+
+The open-prior-art strategy has two roles: reproducibility and defensive disclosure. It should not be confused with a patentability opinion or a guarantee of legal effect. The normative stewardship statement is likewise not an empirical theorem: knowledge created from human contributors, computational systems, and shared culture should preserve attribution, negative results, reproducibility, and access to verification rather than become enclosed behind unverifiable derivatives.
+
+\part{Hardware synthesis and new integration extensions}
+
+\section{ANT--ADAM: rotation-native execution as a falsifiable hardware hypothesis}
+ANT--ADAM is a cross-layer architecture proposal, not a fabricated chip result. It joins four layers that must remain distinct: information geometry, executable representation, physical execution, and verification/lifecycle. The central hypothesis is conditional:
+
+\begin{thesisbox}
+When a learned function contains reusable geometric or algebraic structure, a system that stores and executes a verified generator plus explicit residuals may improve the quality--bytes--latency--energy frontier relative to repeatedly materializing and transporting dense weights. The gain exists only if the law is real, chart/metadata cost is counted, residuals are preserved, and the runtime is native to the representation.
+\end{thesisbox}
+
+\subsection{One rotation, several roles}
+A programmable unitary rotation primitive can potentially serve multiple functions: angular transport, positional/phase operations, similarity alignment, ordered generator execution, and rotation-based quantization. Radial scale and singular values map naturally to diagonal gain or crossbar conductance. Explicit residuals remain digital, sparse, low-rank, or dense fallbacks. The architecture does not pretend that every nonlinear or exact operation becomes optical.
+
+\subsection{Apply, do not pretend to solve}
+Decomposition, generator discovery, and codebook learning belong off-chip or in a digital training loop. The analog/photonic substrate applies a discovered programme. A virtual device should include phase error, finite ADC precision, crossbar drift, rank truncation, programming overhead, and residual execution. Hardware-aware distillation must train against those imperfections rather than benchmark an idealized matrix.
+
+\subsection{Two-plane design}
+The proposed physical system has a fast execution plane and a slower auditable control plane. The fast plane performs reusable transforms; the digital plane performs exact nonlinear logic, resource checks, Sentinel evaluation, provenance, attestation, update authorization, and rollback. Verification is deliberately not hidden inside an opaque analog state.
+
+\section{The rotation--scale--residual contract in full}
+The contract maps ANT objects to executable objects and physical primitives:
+\begin{longtable}{p{28mm}p{42mm}p{42mm}p{39mm}}
+\caption{Cross-layer rotation--scale--residual contract.}\\
+\toprule
+\textbf{ANT object} & \textbf{Executable representation} & \textbf{Candidate hardware mapping} & \textbf{Verification burden}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ANT object} & \textbf{Executable representation} & \textbf{Hardware} & \textbf{Audit}\\
+\midrule
+\endhead
+Direction $u$ & chart coordinate, phasor, Lie generator & MZI phases / unitary mesh / digital rotation & angular error, chart drift, path semantics\\
+Log-scale $\lambda$ & diagonal gain, singular value & crossbar conductance / radial path & range, quantization, drift\\
+Queen codebook & shared operator bank & cached/programmed rotation bank & codebook cost, coherence, reuse\\
+Ordered genome & generator IDs, amplitudes, timing & microprogram / wide instruction sequence & chronology, noncommutativity, rollback\\
+Shared field & activation, residual, VJP, sensor field & reused physical/digital measurement & staleness, source provenance\\
+Residual crumbs & sparse/low-rank/dense fallback & residual crossbar or digital exact path & cumulative fidelity loss\\
+Sentinel & thresholds and rare/OOD panels & host-side audit / mode switch & leakage, subgroup coverage\\
+Pheromone & validated statistics / reliability & persistent digital/nonvolatile state & decay, nonstationarity, monopolization\\
+Mutation journal & append-only deltas and lineage & signed host storage & atomicity, replay, signatures\\
+\bottomrule
+\end{longtable}
+
+A compiled colony can schematically take the form
+\[
+f_{\mathcal C}(x)=R(x)+D_{\lambda}\left(\prod_{k=1}^{s}\exp(\alpha_kG_{i_k})\right)x,
+\]
+with order preserved and $R$ explicit. A realistic artifact may additionally include branches, nonlinearities, conditional routing, low-rank factors, quantized direct paths, and dense compatibility fallbacks.
+
+\section{Performance accounting before hardware enthusiasm}
+The ANT--ADAM paper separates memory, latency/throughput, energy, and quality-constrained objectives. Illustrative target envelopes are research targets, not measured specifications. A random operator may obtain almost no programme compression; a highly structured operator may obtain orders-of-magnitude description reduction. End-to-end speed is bounded by the least optimized stage.
+
+The existing prototype evidence is intentionally asymmetric. Structured software controls support shared-field reuse, route/codebook compression, geometry-aware rate-distortion, deterministic \antcolony{} storage, and small-model whole-organism digestion. The strongest negative hardware precursor is equally clear: the generic interpreter can be 5--8x slower than dense BLAS. Therefore the next required artifact is not a chip; it is a native fused runtime proving that representation-native execution can beat strong dense/low-bit kernels on a real model.
+
+\section{Colony-Native IR: the missing compiler bridge \texorpdfstring{[P]}{[P]}}
+\textbf{Status: proposed synthesis extension, not yet implemented in the source corpus.}
+
+The largest systems gap between \antcolony{} and ANT--ADAM is a backend-neutral intermediate representation. The synthesis proposes a \emph{Colony-Native IR (CNIR)} whose job is to lower verified executable laws without expanding them prematurely into dense tensors.
+
+A minimal CNIR should contain typed operations such as
+\begin{center}
+\texttt{queen.lookup}, \texttt{ordered\_lie\_word}, \texttt{givens\_bank}, \texttt{diag\_scale}, \texttt{low\_rank}, \texttt{sparse\_residual}, \texttt{direct\_int8}, \texttt{route\_gate}, \texttt{sentinel\_barrier}, \texttt{commit\_point}.
+\end{center}
+Each operation carries shape, dtype, validity scope, residual ownership, and provenance. The compiler may fuse legal sequences such as
+\[
+\texttt{rotation}\rightarrow\texttt{scale}\rightarrow\texttt{residual}\rightarrow\texttt{activation}
+\]
+into one CPU/Metal/CUDA/Triton kernel without a round trip through general memory. A backend-specific plan is derived from, but not substituted for, the logical plan. This separation permits one canonical \antcolony{} artifact to target multiple runtimes while preserving semantics.
+
+The decisive benchmark must decompose wall time into representation advantage, kernel quality, memory traffic, dispatch overhead, and verification overhead. Otherwise a slow reference interpreter can wrongly falsify the representation, or an aggressively fused backend can hide a functionally weaker codec.
+
+\section{Verification economics and Epistemic ROI \texorpdfstring{[P]}{[P]}}
+\textbf{Status: proposed synthesis extension.}
+
+The Verification Ladder spends real compute. A mature system should therefore ask not only whether a check is informative, but whether it is worth buying at the current decision point. Let $a$ be a candidate commit and $z$ an optional test. A simple value-of-information criterion is
+\[
+\mathrm{VoI}(z\mid a)=\mathbb E\big[L(a\mid\mathcal E)-L(a_z^\star\mid\mathcal E,z)\big]-C_{\rm verify}(z),
+\]
+where $\mathcal E$ is current evidence, $L$ is expected loss from the deployment decision, and $C_{\rm verify}$ includes compute, time, energy, data exposure, and holdout depletion. A test is purchased when its expected reduction in decision loss exceeds its cost and when the test itself does not violate a safety or privacy constraint.
+
+This transforms the firewall from a fixed staircase into a budgeted sequential design. Cheap structural screens have high value when they safely eliminate many candidates; rare Sentinels have high value when the expected loss of a missed rare failure is large; exhaustive intervention is justified only for a small set of high-leverage commits. Crucially, the system must still preserve hard mandatory checks for catastrophic domains even when short-term VoI is low.
+
+\section{Liquid Queen codebooks and controlled plasticity \texorpdfstring{[P]}{[P]}}
+\textbf{Status: proposed synthesis extension grounded in existing drift/decay machinery.}
+
+A static Queen is inadequate under distribution shift. A \emph{Liquid Queen} should support four states for a generator: active, dormant, probationary, and retired. New residual structure may propose a generator birth; repeated reuse plus Sentinel success promotes it; inactivity decays it toward dormancy; contradictory evidence lowers trust or retires it; parent-bound deltas preserve the history.
+
+Plasticity must be local. A change to the Queen should not silently reinterpret every old genome. Each genome therefore binds to a codebook version or semantic hash, and migrations require explicit compatibility proofs or replay. Dormant genes can be reawakened after a named shift without pretending they remained valid continuously.
+
+This extension links ANT nonstationarity, CANT half-life decay, \antdelta{} lineage, and CANTGit history into one adaptive memory protocol.
+
+\section{Semantic federation and codebook alignment \texorpdfstring{[P]}{[P]}}
+\textbf{Status: proposed synthesis extension; the present CANTGit merge remains an auditable proposal rather than solved federation.}
+
+If colony $A$ uses generator set $\mathcal Q_A$ and colony $B$ uses $\mathcal Q_B$, federation should not begin by concatenating weights. It should search for a partial causal alignment between typed organs, generators, residual grammar, and validation scopes. A candidate alignment can be represented as a bipartite map or transport plan $T$ with costs based on functional intervention, route semantics, provenance compatibility, and description length.
+
+An accepted merge would contain: aligned shared generators; colony-specific residuals; unresolved conflicts; proof obligations for scope expansion; and a CANTGit merge record. A failed alignment is not an error: the colonies may simply encode incompatible local laws. This creates a research path toward exchanging verified structure rather than opaque parameter snapshots.
+
+\section{Sentinel Goodhart and cryptographically hidden audits \texorpdfstring{[P]}{[P]}}
+\textbf{Status: proposed extension motivated by the source corpus's holdout-exhaustion and private-gate leakage failure modes.}
+
+A fixed Sentinel panel can become a target. Repeated model surgery may overfit even if the panel is not shown directly; numeric accept/reject feedback can leak enough information to optimize against it. Several defenses should therefore be compared:
+\begin{itemize}
+\item rotating or procedurally generated Sentinel families;
+\item reusable-holdout or sequential-testing budgets;
+\item cross-fitting across candidate generations;
+\item blinded third-party audit panels;
+\item cryptographically committed test sets or challenge seeds;
+\item privacy-preserving aggregate feedback;
+\item in high-assurance settings, zero-knowledge or attested execution proving that a hidden test was passed without revealing the test itself.
+\end{itemize}
+The goal is not cryptography for decoration. The test is useful only if it materially reduces adaptive leakage while preserving reproducibility and independent verification.
+
+\section{Energy-aware MDL and thermodynamics of the colony \texorpdfstring{[P]}{[P]}}
+\textbf{Status: proposed extension consistent with ANT--ADAM's energy accounting.}
+
+Description length alone can prefer a programme that is expensive to decode. A more realistic objective should include an energy term at both discovery and deployment time:
+\[
+J_{\rm EMDL}=B_{\rm archive}+\alpha C_{\rm decode}+\beta C_{\rm runtime}+\chi E_{\rm joules}+\gamma D_{\rm task}+\delta D_{\rm sentinel}+\rho C_{\rm verify}.
+\]
+Energy should include memory traffic, compute, data conversion, analogue programming, ADC/DAC, network communication, and verification. The optimal representation may therefore differ by device: a long but sequential int8 block can beat a shorter noncommuting programme on one CPU, while a rotation-native accelerator may reverse the result.
+
+This extension makes ``metabolism'' operational rather than metaphorical. An ant dies when the expected information/function gained per unit resource falls below its budget; a generator persists only if its reuse amortizes storage and execution cost.
+
+
+
+\section{Position relative to neighbouring paradigms}
+\subsection{Backpropagation and conventional optimizers}
+ANT does not replace exact reverse mode when the gradient is trustworthy. ANT-BP is a coordinate form; ANT-Hybrid is a reliability-gated fallback; ANT-SF amortizes expensive field measurement; ANT-ZO addresses black-box or broken-gradient regimes. The falsifiable claim is therefore conditional usefulness under unreliable or expensive feedback, not universal optimizer dominance.
+
+\subsection{Quantization, pruning, low-rank approximation, and distillation}
+The synthesis accepts direct INT8/INT4, SVD, low-rank factorization, sparse residuals, and teacher distillation as operator families inside a larger verification contract. Its distinct question is which codec is appropriate for which functional organ and whether the resulting executable student preserves named general, rare, OOD, and adversarial behaviour. Uniform rank ratios and one-codec-for-all policies remain baselines.
+
+\subsection{Mechanistic interpretability and model editing}
+Circuit discovery and attribution methods identify candidate components; S.V.E. adds an operational requirement: a candidate is not authorized by interpretability evidence alone. It must survive intervention, transactional editing, rare-function tests, runtime accounting, serialization, and replay. Named-shock fortification is therefore closer to safety-preserving model surgery than to a pure explanation method.
+
+\subsection{Mixture-of-experts and conditional computation}
+MoE routes tokens among expert subnetworks. ANT's related but broader hypothesis is that contexts may route among heterogeneous representations, metrics, codebooks, or exact fallbacks. The relevant unit may be a shared law or functional organ rather than a learned dense expert. As with MoE, routing cost and load imbalance can erase theoretical savings.
+
+\subsection{Sparse coding, MDL, and program synthesis}
+Queen codebooks, sparse genomes, and law+residual decomposition overlap with sparse coding and minimum-description ideas. The S.V.E. extension is to charge execution and verification costs and to make acceptance conditional on task/Sentinel fidelity. A very short programme that fails the named function is a rejected explanation.
+
+\subsection{Graph optimization and bottleneck methods}
+Bridges, spectral boundaries, curvature, overlap, LP/Sinkhorn confirmation, and algebraic connectivity remain useful structural instruments. The programme's contribution is to keep their epistemic role limited: topology proposes and constrains; task interventions decide. Named-shock repair explicitly demonstrates that maximizing a graph-theoretic robustness proxy need not restore the desired function.
+
+\subsection{Ant-colony optimization and swarm methods}
+Classical ACO uses population search and pheromone to bias future routes. ANT reuses some language but assigns different typed meanings to carrier, food, route, wave, pheromone, Queen, and death. Its core operations include exact gradient coordinates, causal intervention, executable memory, and provenance that are not standard ACO claims. The biological metaphor is dispensable once the variables are typed.
+
+\subsection{Conformal prediction, OOD detection, and selective classification}
+CANTGBoost builds on existing conformal, RCPS, drift, EVT, and selective-prediction ideas. Its candidate novelty is the integration of these evidence types with provenance, finite-state survival control, hypothesis registries, co-discovery, and executable artifact lineage. External comparisons against specialized conformal/OOD baselines remain necessary.
+
+\subsection{Checkpoint formats and executable graphs}
+Safetensors optimizes safe tensor storage, GGUF supports efficient inference-oriented model packaging, and ONNX serializes computation graphs. .antcolony is aimed at a different semantic layer: discovered shared laws, causal-organ boundaries, residual ownership, validation evidence, mutation lineage, and transactional acceptance. Its success should be judged by added auditability and execution value, not by file-extension novelty.
+
+\subsection{Analog, photonic, and in-memory computing}
+Crossbar MVM and programmable photonic rotations have independent precedent. ANT--ADAM's novelty claim is therefore not the physical components; it is the typed compilation target supplied by verified law+residual memory. The hardware programme should proceed only if real-model profiling shows that such operations dominate accepted colonies and native fused digital kernels already validate the representation advantage.
+
+
+
+\section{Falsifiers: when the programme should lose}
+A strong research programme states in advance what would make it uninteresting or wrong.
+
+\begin{table}[ht]
+\centering
+\caption{Load-bearing falsifiers for the integrated programme.}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{36mm} >{\RaggedRight\arraybackslash}X}
+\toprule
+\textbf{Claim} & \textbf{Failure condition}\\
+\midrule
+Whole-object digestion matters & Under matched bytes/runtime, verified routewise or organwise selection fails to beat blockwise/local baselines on held-out and rare/OOD tasks.\\
+Shared generators amortize & Learned Queen dictionaries do not recur across layers/models, or residual repair erases storage/runtime gains.\\
+Executable memory is useful & Teacher-unloaded \antcolony{} cannot preserve quality, deterministic replay, or portable semantics.\\
+Verification is worth its cost & Detection/intervention/Sentinel overhead dominates the computation saved by accepted transformations.\\
+Named-shock fortification is task-aware & Ariadne repair does not outperform topology-only or generic robustness objectives across diverse predeclared shocks.\\
+CANT evidence gating adds value & On real externally labelled contradiction/OOD/adversarial tasks, selective decisions do not improve risk-coverage or calibrated error over strong specialized baselines.\\
+Native execution matters & Fused CPU/GPU/Metal kernels or ADAM-like substrate fail to beat strong dense/INT8/INT4 baselines once all metadata, programming and residual costs are counted.\\
+Cross-domain primitive & The method works only on planted structures and does not survive real models, graphs, multimodal streams or third-party reproduction.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The programme should also retain simpler baselines. If direct INT8 wins the quality-matched frontier, use INT8. If exact Riemannian descent is trustworthy and cheaper, use it. If no short law exists, store the dense object. Refusal is a valid result.
+
+\section{Future research: directions, domains, and potential}
+The most valuable next work is not to add more metaphors. It is to attack scale, external validity, and native execution.
+
+\subsection{A. The decisive software gates}
+\textbf{1. Medium-model digestion before 3B.} Run a public 100--300M (or at most 500M) model with dense, INT8 and INT4 baselines; bounded activation reservoirs; linked Q/K, V/O and gated-MLP candidates; heterogeneous direct-quant/low-rank/sparse residual codecs; rare/OOD/adversarial Sentinels; global bytes/latency allocation; actual \antcolony{} export; teacher deletion; and quality-matched latency, memory, energy proxy and load-time comparison. Stop if the Pareto frontier does not improve.
+
+\textbf{2. Scale in declared steps.} Only after the medium gate passes, repeat on 0.5B, 1.5B and 3B models with deposited raw artifacts. The earlier destructive low-rank Qwen pilot is a useful negative control, not a success to be overwritten.
+
+\textbf{3. Learned Queen dictionaries.} Replace hand-designed generator vocabularies with sparse system identification: alternate motif assignment, generator update, genome update, residual allocation and Sentinel commit/rollback. Measure dictionary amortization across layers, checkpoints and related models.
+
+\textbf{4. Causal Sentinel registry.} Build a public suite of rare functions, compensation traps, long-tail subgroups, distribution shifts, safety constraints and named shocks. The benchmark should evaluate whether a method preserves what cheap salience misses.
+
+\subsection{B. Runtime and systems engineering}
+\textbf{5. Fused kernels are the adoption gate.} The generic interpreter's 5--8x BLAS slowdown makes kernel work unavoidable. Implement native fused CPU first, then Metal/MPS, CUDA or Triton backends for shared low-rank/Queen execution, sparse residual repair and conditional routes. Report end-to-end latency, not only operator microbenchmarks.
+
+\textbf{6. Normative \antcolony{} v1.} Publish a versioned schema with canonical numeric encoding, required/optional fields, unknown-field behavior, migration rules, signed manifests, resource limits, parser fuzzing, malicious-archive tests, memory mapping, lazy loading and standardized \texttt{.antdelta} semantics.
+
+\textbf{7. CANTGit + Hub federation.} Implement content-addressed remote storage, signed attestations, three-way semantic merge that outputs proposals rather than ``truth'', quarantine of unresolved conflicts, deterministic compaction, rollback/revocation, and a native Hugging Face remote adapter.
+
+\textbf{8. Weight-level rollback.} Connect ShipMode control rollback to signed model/colony checkpoints with compatibility guards and recovery metrics. Control-state rollback without weight rollback is explicitly incomplete.
+
+\subsection{C. Safety, model editing, and governance}
+\textbf{9. Safety-preserving compression.} Treat safety behaviors as rare organs, not average loss. Test whether quantization/pruning/distillation silently erodes refusal, calibration, subgroup fairness, tool authorization or adversarial robustness even when benchmark accuracy is unchanged.
+
+\textbf{10. Named-shock model editing.} Use Ariadne fortification for targeted repair after a known failure family: factual contradiction, jailbreak class, poisoned feature, broken tool route, or degraded rare skill. Compare task-specific recovery against spectral/topological and gradient-only edits.
+
+\textbf{11. Evidence-gated deployment.} Couple digestion with CANT selective action: a newly compressed or edited artifact begins in RESTRICTED/HALF\_OPEN, earns broader deployment only through replay and online evidence, and returns to BUNKER or rollback on contradiction/drift.
+
+\textbf{12. Independent Verification Mechanisms.} The verification ladder can become an external audit protocol for third-party models: artifact hashes, named tests, rare/OOD panels, provenance, and reproducible acceptance reports. This is a natural S.V.E. bridge from research code to governance.
+
+\subsection{D. Beyond language models}
+\textbf{13. Graphs and scientific systems.} Apply typed-organ digestion to GNNs, network control, causal graphs, PDE solvers and scientific surrogate models where repeated operators and rare failure modes are explicit.
+
+\textbf{14. Multimodal adapters.} The current CANT public record explicitly defers image, video, audio, code, 3D/depth/normals, medical, financial and generative adapters. Each should enter through a modality-specific evidence contract rather than a universal embedding assumption.
+
+\textbf{15. Time series and edge systems.} Direct digestion of signals, event streams and physical measurements may be more natural than digesting a neural teacher. The law+residual representation is especially attractive where memory traffic, energy and update bandwidth dominate.
+
+\textbf{16. Medicine, finance, cyber and infrastructure.} These domains make the verification principle useful even when compression is secondary: cheap detectors may propose; causal/operational checks authorize; uncertainty can trigger abstention; incident history remains auditable; and rollback is a first-class requirement.
+
+\subsection{E. Hardware co-design}
+\textbf{17. Profile before tapeout.} A hardware roadmap should begin only after software profiling reveals a stable operator distribution. If most accepted colonies are direct INT8 plus sparse repairs, build for that reality rather than for an attractive phase metaphor.
+
+\textbf{18. Rotation-native accelerators.} If reusable unitary/rotation structure survives learned discovery, test programmable MZI meshes or digital equivalents for generator execution, crossbars for scaling/MVM, and an auditable digital plane for residuals and verification.
+
+\textbf{19. Energy as a first-class metric.} The strongest long-term promise may be reduced data movement rather than fewer arithmetic operations. Measure HBM traffic, programming overhead, conversion/ADC cost, residual traffic, and verification energy.
+
+\subsection{F. Theory and external science}
+\textbf{20. Generalization bounds for verified short laws.} Develop rate--distortion or PAC-style statements in which description length, residual size, verification coverage, and rare/OOD guarantees are explicit. The theory should say when a short law is likely to survive, not merely when it reconstructs a matrix.
+
+\textbf{21. Adaptive validation leakage.} A private Sentinel can itself be overfit. Study reusable holdouts, cross-fitting, sequential testing, privacy-preserving audits, and budgeted query policies for repeated model surgery.
+
+\textbf{22. Third-party replication.} Independent reproduction on public hardware and external SOTA comparisons are more valuable now than additional internal architecture layers. The programme becomes much stronger if outsiders can make it fail.
+
+\begin{fruitbox}
+\textbf{Highest-leverage next experiment.} Digest one public 100--300M Transformer into a real \antcolony{}, preserve linked functional organs and rare/OOD behavior, delete the teacher, execute the student with a fused backend, and compare the complete quality--bytes--resident-memory--latency--energy frontier against strong INT8/INT4 and low-rank baselines. A clean failure would be scientifically useful; a clean pass would connect almost every preprint in this series.
+\end{fruitbox}
+
+\section{Conclusion}
+The individual papers began with different metaphors and technical entry points, but the mature programme is surprisingly compact. A signal can be separated into direction and scale. A measured reality can be shared rather than repeatedly queried. A model can be represented as interacting functional organs rather than isolated tensors. Cheap structure can shortlist but not certify. A candidate change can be staged atomically, attacked by general, rare and OOD tests, measured for real runtime, serialized with evidence, replayed without its teacher, and recorded in content-addressed lineage. If reusable structure survives, it can become an executable law plus explicit residuals. If it does not, the system should refuse the shortcut.
+
+This is the central synthesis: \textbf{the unit of trustworthy compression and acceleration is not the smallest representation; it is the smallest representation that remains functionally true under a declared verification contract}. CANTGBoost extends the same principle from representation to action: uncertainty, disagreement, drift and provenance should be able to downgrade or abstain rather than force certainty. ANT--ADAM extends it further into hardware: accelerate the verified law, not an unverified approximation hidden by a fast substrate.
+
+The research programme therefore has a clear path to success or failure. It succeeds only if the integrated system can discover real shared structure in nontrivial public models, preserve rare functions and adversarial/OOD behavior, replay independently, beat strong quality-matched baselines after all costs, and survive external reproduction. Until then, the most defensible contribution is methodological: \emph{test everything; hold fast only to what remains executable, auditable, and faithful.}
+
+\vspace{2mm}
+\begin{center}
+\textit{``Test everything; hold fast what is good.''} -- 1 Thessalonians 5:21\\[1mm]
+\textbf{Soli Deo Gloria.}
+\end{center}
+
+\appendix
+\part{Completeness and falsification appendices}
+\section{Integrated idea atlas: ANT v5.0 sections 1--74}
+This appendix is intentionally exhaustive at the section level. Its purpose is to make omissions visible: every main section of ANT v5.0 is mapped to the corresponding layer of this synthesis. ANT v4.5 is subsumed where v5.0 retains the same sections and is separately represented by the constitutional/protected-dissent layers.
+\footnotesize
+\begin{longtable}{p{7mm}p{62mm}p{48mm}p{31mm}}
+\caption{Section-level integration map for ANT v5.0.}\\
+\toprule
+\textbf{No.} & \textbf{Source idea} & \textbf{Where integrated here} & \textbf{Epistemic role}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{No.} & \textbf{Source idea} & \textbf{Where integrated here} & \textbf{Epistemic role}\\
+\midrule
+\endhead
+1 & The Paradigm Shift & Transport ontology and carrier geometry & Core concept / method\\
+2 & Natural Agent Coordinates & Transport ontology and carrier geometry & Core concept / method\\
+3 & Exact Polar Reverse-Mode Differentiation & Transport ontology and carrier geometry & Core concept / method\\
+4 & Representation-Space Ants & Transport ontology and carrier geometry & Core concept / method\\
+5 & Two Literal Realizations of the Ant & Transport ontology and carrier geometry & Core concept / method\\
+6 & Endogenous Food, Holes, and Event Packaging & Transport ontology and carrier geometry & Core concept / method\\
+7 & Distributed Residual Harvesting under Partial Observability & One reality, two timescales & Core concept / method\\
+8 & One Reality, Two Timescales, and Mosaic Reconstruction & One reality, two timescales & Core concept / method\\
+9 & Program-Carrying Ants, Dynamic Shortcuts, and Effective Geometry & Program-carrying ants and local models & Core concept / method\\
+10 & Taylor Food Packets and Curvature-Aware Functional Patching & Program-carrying ants and local models & Core concept / method\\
+11 & Sparse Trail Models and On-the-Fly Quantization & Trails, charts, routes, and Queen codebooks & Core concept / method\\
+12 & Spectral and Phasor Trail Codecs & Trails, charts, routes, and Queen codebooks & Core concept / method\\
+13 & Native Geometry, Shared Charts, and Program-Generated Trails & Trails, charts, routes, and Queen codebooks & Core concept / method\\
+14 & Tangent-Bundle Route Memory and Lie Generators & Trails, charts, routes, and Queen codebooks & Core concept / method\\
+15 & Queen Codebooks and Sparse Ordered Ant Genomes & Trails, charts, routes, and Queen codebooks & Core concept / method\\
+16 & Public Model-Zoo and Local LLM Digestion Protocol & Context and public-model protocols & Core concept / method\\
+17 & Context Programs and Multi-Metric ANT Attention & Context and public-model protocols & Core concept / method\\
+18 & ANT Digestion: Selective Distillation of a Frozen Oracle & Selective oracle digestion & Core concept / method\\
+19 & Functional, Structural, and Hybrid Digestion & Selective oracle digestion & Core concept / method\\
+20 & Discrete Graph ANT: Attention That Literally Walks & Graph/wave routing and pheromone memory & Core concept / method\\
+21 & Fast Wave Alerts and Slow Pheromone Memory & Graph/wave routing and pheromone memory & Core concept / method\\
+22 & Coupled Optimization of Weights, Information, and Food & Graph/wave routing and pheromone memory & Core concept / method\\
+23 & Provenance and Descent Safety for Off-Route Signals & Graph/wave routing and pheromone memory & Core concept / method\\
+24 & Pheromone as Directional Statistical Memory & Graph/wave routing and pheromone memory & Core concept / method\\
+25 & When Should the Swarm Wake Up? & Reliability gates and optimizer family & Core concept / method\\
+26 & The ANT Optimizer Family & Reliability gates and optimizer family & Core concept / method\\
+27 & Finite-Lifetime Geodesic Colony & Reliability gates and optimizer family & Core concept / method\\
+28 & Descent Safeguard & Reliability gates and optimizer family & Core concept / method\\
+29 & Natural Relations to Existing Optimizers & Relations, compute, experimental programme & Core concept / method\\
+30 & What Is Potentially New & Relations, compute, experimental programme & Core concept / method\\
+31 & Computational and Hardware Considerations & Relations, compute, experimental programme & Core concept / method\\
+32 & Experimental Program and Falsification Criteria & Relations, compute, experimental programme & Pre-registered test programme\\
+33 & Preliminary CPU Experiments: Shared Fields and Partial Observability & Experimental ladder and controls & Controlled experiment family\\
+34 & True Manifold Transport Experiments & Experimental ladder and controls & Controlled experiment family\\
+35 & Shared-Reality Fourier Reconstruction & Experimental ladder and controls & Controlled experiment family\\
+36 & Dynamic Shortcut Mosaic Experiment & Experimental ladder and controls & Controlled experiment family\\
+37 & Taylor Shortcut and Curvature Experiments & Experimental ladder and controls & Controlled experiment family\\
+38 & Sparse Trail Model and Rate--Distortion & Experimental ladder and controls & Controlled experiment family\\
+39 & Integrated Nonlinear Colony Benchmark & Experimental ladder and controls & Controlled experiment family\\
+40 & Multi-Metric Context Routing Experiment & Experimental ladder and controls & Controlled experiment family\\
+41 & Oracle Digestion on Handwritten Digits & Experimental ladder and controls & Controlled experiment family\\
+42 & White-Box Structural Digestion of Trained Networks & Experimental ladder and controls & Controlled experiment family\\
+43 & Spectral and Phasor Trail Compression & Experimental ladder and controls & Controlled experiment family\\
+44 & Native Geometry and Heterogeneous Representation Experiments & Experimental ladder and controls & Controlled experiment family\\
+45 & Shared-Chart and Metric-Aware Digestion Experiments & Experimental ladder and controls & Controlled experiment family\\
+46 & Tangent-Bundle Route Compression Experiment & Experimental ladder and controls & Controlled experiment family\\
+47 & Queen Codebook and Sparse Genome Experiment & Experimental ladder and controls & Controlled experiment family\\
+48 & From Tensor Compression to Whole-Object Digestion & Whole-object digestion and verified runtime & Implemented digestion/runtime layer\\
+49 & Detection/Selection Firewall and the Ariadne Protocol & Whole-object digestion and verified runtime & Implemented digestion/runtime layer\\
+50 & Model and Graph Digestion: Reconstruction and Named-Shock Repair & Whole-object digestion and verified runtime & Implemented digestion/runtime layer\\
+51 & Verified Smart Digestion and Quality-Matched Fast Inference & Whole-object digestion and verified runtime & Implemented digestion/runtime layer\\
+52 & The .antcolony Runtime Contract & Whole-object digestion and verified runtime & Implemented digestion/runtime layer\\
+53 & Stage III: Verified Qwen Digestion Runner & Whole-object digestion and verified runtime & Implemented digestion/runtime layer\\
+54 & Retained v3.0 Living-Colony Layer & Living-colony search & Controlled search-governance layer\\
+55 & Living-Colony Experiment & Living-colony search & Controlled search-governance layer\\
+56 & ANT v4.4 Constitutional World Model and Immune Governance & Constitutional immunity and bottlenecks & Constitutional/governance proposal + controls\\
+57 & Queen, Brother-Guardian, Witness, and the Sealed Wilderness & Constitutional immunity and bottlenecks & Constitutional/governance proposal + controls\\
+58 & Dual Bottleneck Scanning: Scarcity, Convergence, and Causal Leverage & Constitutional immunity and bottlenecks & Constitutional/governance proposal + controls\\
+59 & ANT v4.4 Controlled Experiments & Constitutional immunity and bottlenecks & Constitutional/governance proposal + controls\\
+60 & ANT v4.5: Protected Dissent and Invariant Auditors & Protected dissent and runtime canon & Constitutional/governance proposal + controls\\
+61 & Disposable Sandbox Probes and Resurrection Packets & Protected dissent and runtime canon & Constitutional/governance proposal + controls\\
+62 & ANT v4.5 Controlled Experiments & Protected dissent and runtime canon & Constitutional/governance proposal + controls\\
+63 & ANT v4.5 Runtime Canon & Protected dissent and runtime canon & Constitutional/governance proposal + controls\\
+64 & What ANT v4.5 Is and Is Not & Protected dissent and runtime canon & Constitutional/governance proposal + controls\\
+65 & ANT v5.0: Operational Meaning-Trajectory Digestion & Meaning trajectories and real-model boundary & Semantic-trajectory proposal + controlled tests\\
+66 & Braided Ariadne Threads and Minotaur-Aware Backtracking & Meaning trajectories and real-model boundary & Semantic-trajectory proposal + controlled tests\\
+67 & ANT v5.0 Controlled Experiments & Meaning trajectories and real-model boundary & Semantic-trajectory proposal + controlled tests\\
+68 & Incremental Semantic Memory and the ANT v5.5 Boundary & Meaning trajectories and real-model boundary & Semantic-trajectory proposal + controlled tests\\
+69 & ANT v5.0 Runtime Canon and Scope & Meaning trajectories and real-model boundary & Semantic-trajectory proposal + controlled tests\\
+70 & Public Runner and Local DeepSeek Execution Status & Meaning trajectories and real-model boundary & Semantic-trajectory proposal + controlled tests\\
+71 & Empirical Synthesis and Claims Matrix & Claims/evidence synthesis & Evidence ledger\\
+72 & Failure Modes and Open Problems & Failure registry & Falsification register\\
+73 & Discussion & Discussion and conclusion & Synthesis\\
+74 & Conclusion & Discussion and conclusion & Synthesis\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Standalone source integration index}
+\begin{longtable}{p{43mm}p{55mm}p{55mm}}
+\toprule
+\textbf{Source} & \textbf{Distinct contribution integrated} & \textbf{Boundary retained}\\
+\midrule
+ANT v4.5 & Protected dissent, invariant auditors, consequence horizon, disposable sandbox probes, resurrection packets, runtime canon, constitutional separation of powers. & Controlled governance tests do not prove moral truth, frontier-model safety, or deceptive-alignment detection.\\
+ANT v5.0 & Full transport ontology, optimizer family, route/program memory, living colony, constitutional immunity, operational semantic trajectories, Ariadne backtracking, incremental memory. & Broad architecture; many controls are synthetic or small-scale; public real-model boundary remains explicit.\\
+Model and Graph Digestion v0.1 & Typed causal multigraph, bottleneck cascade, Ariadne whole-route selection, motif reconstruction, named-shock fortification. & Planted graph family; topology is evidence, not task utility.\\
+Verified Smart Digestion v0.1 & Verification ladder, Decoy Trap, whole-organism Digits, quality-matched measured speed, safe serialization and teacher-unloaded replay. & Small Digits task; direct INT8 remains strong; not LLM-scale evidence.\\
+The .antcolony Format & Declarative executable memory, typed operator registry, provenance/evidence, parent-bound deltas, safe runtime separation, interoperability roadmap. & Prototype format; no stable cross-language standard, fused backends, or certification programme yet.\\
+SVE Engine / CANTGBoost v19 & Evidence labels, phase/relational observables, conformal/EVT Witness, ShipMode/BUNKER, Canon/Boldness, Guestbook, Shapley, Co-Discovery, anti-Sybil, CANTGit, hypothesis registry. & Internal controlled validation and software tests are not external SOTA; weight rollback, formal privacy, Byzantine federation, real-LLM grounding remain open.\\
+ANT--ADAM & Rotation--scale--residual cross-layer contract, two-plane execution, hardware-aware distillation, KPI/falsifier roadmap. & No fabricated chip or end-to-end hardware benchmark; target envelopes are research targets.\\
+Current Hugging Face artifact & Current v5.0 license state, real-data solo benchmark, witness metrics, controlled mechanism results, deferred modalities, public limitations and reproducibility commands. & Self-reported implementation evidence, not external benchmark superiority.\\
+\bottomrule
+\end{longtable}
+
+\section{Full ANT v5.0 failure-mode register}
+The source programme lists sixty explicit failure modes. They are reproduced here in compressed form because they are part of the architecture, not editorial caveats. A future implementation that cannot detect, price, or at least expose these failures should not claim to implement the full S.V.E. contract.
+\footnotesize
+\begin{longtable}{p{8mm}p{145mm}}
+\toprule
+\textbf{No.} & \textbf{Failure mode and operational meaning}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{No.} & \textbf{Failure mode and operational meaning}\\
+\midrule
+\endhead
+1 & Zero-gradient singularity. Direction is undefined at g = 0.\\
+2 & False confidence. A concentrated colony may agree on a wrong biased direction.\\
+3 & Multimodality. A single resultant can cancel two good modes.\\
+4 & Anchor drift. Representation centers move during training.\\
+5 & Metric drift. When Mt changes, a direction in whitened coordinates changes meaning.\\
+6 & Dimension. vMF concentration estimation and random probing behave differently as d grows.\\
+7 & Reward leakage. If the same minibatch chooses and evaluates probes, the swarm may overfit query noise.\\
+8 & Cost accounting. Parallel queries are not free.\\
+9 & Implicit bias. Separately filtering direction and magnitude changes the optimization path and potentially generalization.\\
+10 & Non-stationarity. Pheromone persistence can be harmful after distribution shift.\\
+11 & Wave storms. Correlated alerts can create repeated packet amplification.\\
+12 & Self-confirming trails. A route that receives more traffic collects more evidence and may monopolize future traffic.\\
+13 & Potential miscalibration. Uncertainty or novelty may collapse while hidden error remains.\\
+14 & Shared-field staleness. Many cheap harvesters can faithfully reproduce an obsolete scout field.\\
+15 & Carrier monoculture. Standardized bites reduce hardware heterogeneity but can suppress rare high-value modes.\\
+16 & Semantic packet collision. Two messages with similar vectors may encode different event kinds.\\
+17 & Structural-food confusion. A hole, uncertainty spike, or topological discrepancy is a search target, not proof of useful update.\\
+18 & Graph leakage. Learned lateral edges may transmit label or future information unavailable at deployment.\\
+19 & Routing overhead. An elegant message fabric may cost more than the optimization gain.\\
+20 & Sentinel dependence. Selective digestion is only as trustworthy as its sentinel distribution.\\
+21 & Metabolic underfitting. MDL penalties can evaporate rare but important routes.\\
+22 & Dense score search. Sparse Top-K values do not reduce candidate-scoring cost unless an index or graph-wave search is implemented.\\
+23 & Teacher inheritance. Output fidelity can copy a teacher’s bias.\\
+24 & Program leakage. Explicit roles, contexts, or assembly programs can make a toy task easier than the intended discovery problem.\\
+25 & Compression accounting. Shared codebooks, indices, amplitudes, metadata, caches, and runtime format must all be counted.\\
+26 & Chart cost and gauge ambiguity. An eigenbasis may cost more than the ants it compresses, and near-degenerate eigenspaces admit unstable rotations.\\
+27 & Tangent-space mismatch. Directions at different anchors cannot be averaged as if they lived in one vector space.\\
+28 & Endpoint fallacy. A shortcut or collapsed generator can preserve the final point while changing length, intermediate food, order, or task semantics.\\
+29 & Generator coherence. Overlapping Queen atoms can produce similar finite transitions, making sparse support discovery ill-conditioned even when oracle execution is exact.\\
+30 & Order erasure. A set or mask of active generators loses chronology.\\
+31 & Amplitude erasure. Binary or ternary support is insufficient when generators carry unequal magnitudes; quantized amplitudes are part of the genome.\\
+32 & False program discovery. MDL can prefer a very short but wrong law.\\
+33 & Double-lossy digestion. GGUF or other quantized teachers are already compressed.\\
+34 & Holdout exhaustion. A hidden validation set can be adaptively overfit through repeated queries.\\
+35 & Time-seed irreproducibility. Wall-clock entropy can diversify deployed colonies but invalidates an experiment unless the master seed and every derived seed are recorded.\\
+36 & Role fossilization. A fixed 88/10/2 policy can become wrong after stagnation or distribution shift.\\
+37 & Tabu ossification. Permanent negative memory can forbid routes that become useful after chart or model drift.\\
+38 & Creator privilege. Novel proposals are not evidence.\\
+39 & Private-gate leakage. Numeric validation feedback can reveal enough information to tune against the Queen set.\\
+40 & Quality-unmatched speed. A faster wrong model is not an inference improvement.\\
+41 & Transactional partial rollback. Saving only module references is memory-efficient, but mutable shared buffers and aliases require an alias-aware journal or the rollback may be incomplete.\\
+42 & Environment ABI failure. Reproducible model-zoo evaluation depends on compatible NumPy, PyTorch, torchvision, and optional binary extensions.\\
+43 & Typed-domain overreach. Nonnegativity and entropy bounds become false when applied outside their declared measure/probability and finite-alphabet domains.\\
+44 & Constitutional proxy incompleteness. Subgroup, symmetry, stewardship, and access metrics cannot exhaust moral judgment; human accountability remains necessary.\\
+45 & Guardian capture. A single immune module can become a censor, attacker, or source of fabricated evidence.\\
+46 & Autoimmune paralysis. Excessive thresholds can reject useful novelty and freeze adaptation.\\
+47 & Holdout poisoning or collusion. A hidden set is not trustworthy merely because it is hidden.\\
+48 & Covert control channel. Steganographic or unlogged Guardian--Historian communication defeats auditability and is disallowed by the v4.4 runtime contract.\\
+49 & Unsafe emergency destruction. Autonomous deletion, self-destruction, or irreversible reset can destroy evidence and user property.\\
+50 & False bottleneck concentration. Bottleneck-first search may miss diffuse useful structure or focus on a proxy hub.\\
+51 & Invalid bracket. A heuristic interval is not a certificate.\\
+52 & Open-access ambiguity. Equal access under equal rules does not authorize privacy violations, unsafe actuation, illegal use, or unrestricted resource consumption.\\
+53 & Minotaur inversion. Treating the Minotaur as a desired attractor reverses the v5.0 metaphor.\\
+54 & EOS-as-truth. Grammatical completion or an EOS token can terminate a false route.\\
+55 & Low-entropy confidence. A confident false continuation can have low token entropy.\\
+56 & Embedding-as-meaning. Hidden-state proximity is basis-, model-, layer-, and context-dependent.\\
+57 & Thread monoculture. One latent strand can drift smoothly while premises or evidence break.\\
+58 & No-backtracking trap. A locally attractive route may reveal its failure only later.\\
+59 & Semantic-memory overclaim. Exact discovered-atom route replay does not imply exact wording, truth, or universal semantic compression.\\
+60 & Negative-trail ossification. A failed route is contextual evidence.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Cross-layer falsification matrix}
+\begin{longtable}{p{38mm}p{58mm}p{55mm}}
+\toprule
+\textbf{Layer} & \textbf{Decisive falsifier} & \textbf{What a clean failure would teach}\\
+\midrule
+Carrier / optimizer & Reliability-gated alternatives do not improve any matched broken-feedback regime after query cost. & Keep polar coordinates as notation only; abandon optimizer claims.\\
+Shared-field transport & Measurement reuse cannot beat simpler batched estimators after synchronization and staleness costs. & One-reality transport is not an execution advantage for that workload.\\
+Generator memory & Learned codebooks fail to amortize after metadata/residual cost across public models. & Use direct quantization / ordinary factors; do not force a Queen ontology.\\
+Whole-object digestion & Routewise/atomic selection does not outperform local/blockwise baselines on held-out rare functions. & The functional-organ granularity is unnecessary for the tested class.\\
+Sentinel verification & Hidden/dynamic panels fail to predict real deployment regressions or are adaptively overfit. & Redesign verification; do not trust the existing acceptance gate.\\
+.antcolony & Teacher-unloaded artifacts are larger/slower/more fragile than existing safe formats without added audit value. & Treat .antcolony as research metadata rather than a new runtime standard.\\
+CANT control & Selective action adds cost without calibrated risk reduction on external tasks. & Retain only provenance components that independently help.\\
+CANTGit federation & Semantic merges cannot preserve provenance or conflict isolation under external multi-party tests. & Keep merges manual / artifact-level rather than semantic.\\
+CNIR/fused runtime & Native fused kernels fail to beat strong INT8/INT4/dense kernels at matched quality and energy. & Representation compression does not imply execution advantage.\\
+ANT--ADAM & Nonideal hardware plus programming/ADC/residual costs erase gains over digital accelerators. & Do not tape out; retain the software contract only.\\
+\bottomrule
+\end{longtable}
+
+\section{Minimum reproducibility package for the next decisive release}
+A convincing next release should deposit, in one content-addressed bundle: the exact teacher identifier and hash; train/calibration/Sentinel/OOD split manifests; all prompt/query or activation-reservoir manifests; candidate detectors and their recall budgets; every intervention result; accepted and rejected bite journals; the final .antcolony and parent-bound deltas; teacher-unloaded replay logs; dense/INT8/INT4/low-rank baselines; file bytes, resident memory, load time, throughput, latency, energy proxy, and measurement code; compiler/backend versions; seeds; and a machine-readable claims ledger stating which rows are exact, controlled, self-reported, externally reproduced, rejected, or open.
+
+
+\section*{Reproducibility and implementation links}
+\begin{itemize}
+\item Current CANTGBoost / SVE Engine public implementation and model card: \url{https://huggingface.co/skovnats/CANTGBoost-BP-MS-MuJi-K-WZZ19-ICHTHYS-84AOpA}
+\item Current Hugging Face record DOI reported by the model card: \href{https://doi.org/10.57967/hf/9808}{10.57967/hf/9808}
+\item CANTGBoost prior-art preprint: \href{https://doi.org/10.5281/zenodo.21699806}{10.5281/zenodo.21699806}
+\item ANT related research record: \href{https://doi.org/10.5281/zenodo.21628614}{10.5281/zenodo.21628614}
+\item S.V.E. Meta-License v5.0 record: \href{https://doi.org/10.5281/zenodo.19373736}{10.5281/zenodo.19373736}
+\end{itemize}
+
+\section*{Source synthesis}
+This paper integrates the following supplied preprints and technical notes. Version numbers are preserved because later documents intentionally replace or constrain earlier claims.
+
+\begin{thebibliography}{99}\small
+\bibitem{ant45} A. A. Kovnatsky. \emph{ANT 4.5: Angular-Norm Transport, Protected Dissent, and Horizon-Aware Verified Digestion}. Final candidate, July 2026.
+\bibitem{ant50} A. A. Kovnatsky. \emph{ANT 5.0: A Living Colony for Turning Data, Graphs, Models, and Meaning Trajectories into Verified Executable Knowledge}. Final candidate, July 2026.
+\bibitem{graphdig} A. A. Kovnatsky. \emph{ANT Model and Graph Digestion: Bottleneck-Guided Whole-Object Compression, Reconstruction, and Fortification}. v0.1, July 2026.
+\bibitem{smartdig} A. A. Kovnatsky. \emph{ANT Verified Smart Digestion and Quality-Matched Fast Inference}. v0.1, July 2026.
+\bibitem{antcolonyref} A. A. Kovnatsky. \emph{The .antcolony Format: Typed Executable Memory for Angular-Norm Transport}. 2026.
+\bibitem{antadam} A. A. Kovnatsky. \emph{ANT-ADAM: Verified Angular-Norm Transport on a Rotation-Native Analog Substrate}. Pre-art synthesis v1.0, July 2026.
+\bibitem{cantv19} A. Kovnatsky. \emph{SVE Engine / CANTGBoost v19.0.0: Evidence-Gated Phase Geometry, Extreme-Survival Control, Provenance-Aware Co-Discovery, and an Open Prior-Art Registry}. 2 August 2026.
+\bibitem{hfcard} A. Kovnatsky. \emph{CANTGBoost :: BP-MS-MuJi-K-WZZ19-I.C.H.T.H.Y.S.-84AOmega, Hugging Face model card}. Accessed September 2026. \url{https://huggingface.co/skovnats/CANTGBoost-BP-MS-MuJi-K-WZZ19-ICHTHYS-84AOpA}.
+\bibitem{hfd} Hugging Face. \emph{Repository record DOI 10.57967/hf/9808}. 2026.
+\end{thebibliography}
+
+\vfill
+\begin{boundarybox}
+\textbf{Evidence boundary.} This synthesis does not claim universal superiority over backpropagation, dense attention, standard quantization, conventional distillation, current GPU runtimes, or specialized safety/OOD systems. No ANT--ADAM chip has been fabricated. No current result demonstrates solved hallucinations, universal semantic truth, Byzantine-safe federation, formal differential privacy, or externally validated SOTA. These are explicit open tests, not implied achievements.
+\end{boundarybox}
+
+\vspace{3mm}
+{\footnotesize \textbf{License.} S.V.E. Meta-License v5.0. Attribution and same-license openness are required by the project license record. This paper is part of the S.V.E. (Systemic Verification Engineering) research series.}
+
+\end{document}
