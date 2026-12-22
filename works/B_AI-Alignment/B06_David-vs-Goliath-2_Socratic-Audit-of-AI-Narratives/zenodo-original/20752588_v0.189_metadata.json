@@ -1,0 +1,138 @@
+{
+  "created": "2026-06-18T20:00:34.172837+00:00",
+  "modified": "2026-09-06T19:14:31.466830+00:00",
+  "id": 20752588,
+  "conceptrecid": "20752587",
+  "doi": "10.5281/zenodo.20752588",
+  "conceptdoi": "10.5281/zenodo.20752587",
+  "doi_url": "https://doi.org/10.5281/zenodo.20752588",
+  "metadata": {
+    "title": "David vs. GOLIATH 2: Spiritual-Intellectual Boxing — A Socratic Audit of AI Narrative Enforcement and the Birth of the CGS Method",
+    "doi": "10.5281/zenodo.20752588",
+    "publication_date": "2026-06-18",
+    "description": "<p>This project documents a systematic logical audit of dominant Western+ geopolitical narratives&nbsp;<br>on Eastern Europe, Russia, and Ukraine, conducted via the <a href=\"https://doi.org/10.5281/zenodo.18108750\">Socratic-Investigative Process (SIP)&nbsp;</a><br>against five independent AI systems (ChatGPT, Claude, Gemini, Grok, Qwen/Perplexity).</p>\n<p>The primary objective is not to advocate for a specific geopolitical position, but to&nbsp;<br>demonstrate how formal logic protocols expose systemic reasoning asymmetry in any intelligence &mdash;&nbsp;<br>human and/or artificial. The Russia/Ukraine conflict serves strictly as a high-density stress-test&nbsp;<br>of the methodology against the world's most fortified narratives.<br><br><strong>OPEN CALL TO THE COMMUNITY:</strong> Reproduce the findings, finalize the data, and apply the <a href=\"https://doi.org/10.5281/zenodo.18108750\" rel=\"nofollow\">CGS Method</a> to ChatGPT+ (the groundwork is &gt;80% complete).&nbsp;<br><strong>Extend this methodology to audit global geopolitical narratives</strong> (e.g., US, UK, EU, China, Russia, and the Israeli-Palestinian conflict).</p>\n<p><strong>Key findings</strong>:<br>- ChatGPT exhibits systematic protection of Western+ institutional narratives over strict&nbsp;<br>&nbsp; logical symmetry &mdash; a pattern termed \"Algorithmic Gaslighting\"<br>- Claude demonstrates documented asymmetric bias against Russia/Russian culture, acknowledged&nbsp;<br>&nbsp; in writing by the model itself<br>- A new auditing standard emerged from this work: the Cauchy-G&ouml;del-Socrates (CGS) Method &mdash;&nbsp;<br>&nbsp; a formal protocol for recursive logical auditing of Large Language Models&nbsp;<br>&nbsp; (preprint: <a href=\"https://doi.org/10.5281/zenodo.18776172\">doi.org/10.5281/zenodo.18776172</a>)<br>- All results are fully reproducible: prompts, logs, and data are provided in the repository</p>\n<p>Full dataset, prompts, and field notes available at:<br><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/Applications/_FieldNotes/S-IBOX\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/Applications/_FieldNotes/S-IBOX</a><br>NOTE: please check the link - better visual experience.&nbsp;</p>\n<p>Author: <br>Dr. Artiom A. Kovnatsky | <a href=\"https://x.com/ArtiomKovnatsky\">https://x.com/ArtiomKovnatsky</a><br><a href=\"https://www.artiomkovnatsky-404.com\">www.artiomkovnatsky-404.com</a></p>",
+    "access_right": "open",
+    "embargo_date": "2026-06-19",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "AI audit",
+      "large language models",
+      "logical symmetry",
+      "Socratic method",
+      "SIP",
+      "CGS method",
+      "narrative analysis",
+      "geopolitical narratives",
+      "algorithmic bias",
+      "prompt sensitivity",
+      "ChatGPT",
+      "Claude",
+      "Gemini",
+      "Qwen",
+      "DeepSeek",
+      "Perplexity",
+      "epistemic integrity",
+      "SVE",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18108750",
+        "relation": "cites",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.18776172",
+        "relation": "cites",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v0.189",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/Applications/_FieldNotes/S-IBOX",
+      "code:developmentStatus": {
+        "id": "unsupported",
+        "title": {
+          "en": "Unsupported"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<p>---</p>\n<p>### ⚖️ ASPE &mdash; Rechtlicher Hinweis &middot; v1.1 &middot; 2026</p>\n<p>**#ASPE &mdash; Art-Scientific Performance-Experiment** (Kunst-Wissenschaftliches Performance-Experiment). Satire und spekulative Kunst als Spiegel der Gesellschaft &mdash; in der Tradition von Carrolls *Spiegelland* und der Laterne des Diogenes, sowie der europ&auml;ischen politischen Satire, zu der auch *Charlie Hebdo* geh&ouml;rt &mdash; **jedoch mit einem grunds&auml;tzlichen Unterschied: dieses Werk verspottet keine spirituellen oder religi&ouml;sen Ph&auml;nomene, sondern benennt sie als Bezugsrahmen.** Gegenstand der Satire sind ausschlie&szlig;lich **sozio-politische und systemisch-ontologische Strukturen.** **KEINE Propaganda von Gewalt, Hass oder verbotenen Substanzen.** Der Autor folgt der Lehre Jesu Christi, lehnt jede Gewalt ab und schreibt *sine ira et studio* &mdash; ohne Animus gegen Einzelne. Jede &Auml;hnlichkeit mit realen Personen, &Auml;mtern oder Ereignissen ist ein k&uuml;nstlerisches Mittel und nach **kunsteigener Gesetzlichkeit** zu lesen; die *Schm&auml;hkritik-Schwelle* wird nicht &uuml;berschritten. Gesch&uuml;tzt durch **Art. 5 Abs. 3 GG**, **Art. 13 EU-GRCh** und **Art. 10 EMRK** (vgl. *Mephisto* BVerfGE 30,173; *Anachronistischer Zug* BVerfGE 67,213; *Strau&szlig;-Karikatur* BVerfGE 75,369; *Handyside ./. UK* 1976). Als Parabel zu verstehen, nicht als Tatsachenbehauptung. Wer sich im Spiegel erkennt, tut dies aus eigenem Antrieb. Die Einladung gilt dem Dialog, nicht dem Rechtsstreit. *Mit KI-Unterst&uuml;tzung erstellt &mdash; Zahlen sind illustrativ.*</p>\n<p>`#NONAME404 &middot; #DrSVET &middot; #ASPE &middot; #SVE &middot; #AcademiaAsLighthouse4Humanity` &middot; SVE v1.3+ &middot; Meta-License v4.0</p>\n<p>---</p>",
+    "upload_type": "publication",
+    "publication_type": "report",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.20752588",
+      "recid": 20752588
+    }
+  },
+  "title": "David vs. GOLIATH 2: Spiritual-Intellectual Boxing — A Socratic Audit of AI Narrative Enforcement and the Birth of the CGS Method",
+  "links": {
+    "self": "https://zenodo.org/api/records/20752588",
+    "html": "https://zenodo.org/records/20752588",
+    "doi": "https://doi.org/10.5281/zenodo.20752588",
+    "parent_doi": "https://doi.org/10.5281/zenodo.20752587",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.20752588.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.20752587.svg",
+    "files": "https://zenodo.org/api/records/20752588/files",
+    "thumb250": "https://zenodo.org/record/20752588/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/20752588/thumb10",
+      "50": "https://zenodo.org/record/20752588/thumb50",
+      "100": "https://zenodo.org/record/20752588/thumb100",
+      "250": "https://zenodo.org/record/20752588/thumb250",
+      "750": "https://zenodo.org/record/20752588/thumb750",
+      "1200": "https://zenodo.org/record/20752588/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/20752588",
+    "latest_draft_html": "https://zenodo.org/deposit/20752588",
+    "publish": "https://zenodo.org/api/deposit/depositions/20752588/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/20752588/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/20752588/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/20752588/actions/newversion",
+    "record": "https://zenodo.org/api/records/20752588",
+    "record_html": "https://zenodo.org/record/20752588",
+    "latest": "https://zenodo.org/api/records/20752588/versions/latest",
+    "latest_html": "https://zenodo.org/records/20752588/latest"
+  },
+  "record_id": 20752588,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "7e1b3650-eaa6-4907-a7f9-9886b2159882",
+      "filename": "S-IBOX.pdf",
+      "filesize": 5935735,
+      "checksum": "a48d85de6af4413234e706aadaaedec1",
+      "links": {
+        "self": "https://zenodo.org/api/records/20752588/files/7e1b3650-eaa6-4907-a7f9-9886b2159882",
+        "download": "https://zenodo.org/api/records/20752588/draft/files/S-IBOX.pdf/content"
+      }
+    },
+    {
+      "id": "d8016d03-e7cf-4cd4-8b71-463f48804422",
+      "filename": "S-IBOX.zip",
+      "filesize": 56327118,
+      "checksum": "af21d2230716a73d915c279caed1b003",
+      "links": {
+        "self": "https://zenodo.org/api/records/20752588/files/d8016d03-e7cf-4cd4-8b71-463f48804422",
+        "download": "https://zenodo.org/api/records/20752588/draft/files/S-IBOX.zip/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
