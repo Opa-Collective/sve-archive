@@ -1,0 +1,124 @@
+{
+  "created": "2026-01-21T16:16:02.855603+00:00",
+  "modified": "2026-02-25T17:24:14.600761+00:00",
+  "id": 18329048,
+  "conceptrecid": "18327484",
+  "doi": "10.5281/zenodo.18329048",
+  "conceptdoi": "10.5281/zenodo.18327484",
+  "doi_url": "https://doi.org/10.5281/zenodo.18329048",
+  "metadata": {
+    "title": "2026 Pre-Art: CogOS Framework and SVE Research Protocols (SVE License v1.3+) [WIP]",
+    "doi": "10.5281/zenodo.18329048",
+    "publication_date": "2026-01-21",
+    "description": "<p>This pre-print artifact, titled&nbsp;<strong>\"2026 Pre Art Artiom Kovnatsky SVE License v1.3+,\"</strong> comprises a foundational theoretical framework and a comprehensive suite of 33+ scientific papers and protocols designed for the era of Strong AI (AGI). The collection establishes <strong>Systemic Verification Engineering (SVE)</strong> as a rigorous discipline at the intersection of differential geometry, topology, and formal ethics.</p>\n<p>File 1: Main Article &mdash; \"And Who are the Judges? Formal Verification of AI-Ethics\"</p>\n<p>The core paper introduces CogOS, a cognitive operating system that replaces heuristic AI alignment with the physics of semantic manifolds. Key contributions include:</p>\n<ul>\n<li>\n<p><strong>Invariant Semantic Core (ISC):</strong> A proof, based on G&ouml;del&rsquo;s incompleteness theorems, of the necessity for a non-computable invariant to prevent infinite semantic regress.</p>\n</li>\n<li>\n<p><strong>Geodesic Ethics Vector (GEV / Christ-Vector):</strong> A mathematical proof using <strong>Lyapunov Stability</strong> of agent ethical dynamics converging to a humanity-centric attractor.</p>\n</li>\n<li>\n<p><strong>$\\epsilon$-Dehumanization:</strong> A differential metric for real-time tracking of systemic degradation in AI agents.</p>\n</li>\n<li>\n<p><strong>Socrates-Solomon-Ivan Architecture:</strong> A recursive ontology refinement system for autonomous moral discovery.</p>\n</li>\n<li><strong>Ethics as (Differential) Geometry</strong> (invariants, operators, physics theorems etc.) &amp;<strong> Topological interpretations&nbsp;</strong></li>\n<li><strong>...</strong></li>\n</ul>\n<p>File 2: Workshops and Artifacts &mdash; \"The Blueprint of SVE\"</p>\n<p>A collection of specialized protocols and stress-tests, including:</p>\n<ul>\n<li>\n<p><strong>The Betti Numbers of Morality:</strong> Using <strong>Persistent Homology (TDA)</strong> to identify \"logical holes\" and utilitarian biases in ethical benchmarks.</p>\n</li>\n<li>\n<p><strong>The Maieutic Reversal Protocol:</strong> A Socratic framework for extracting latent ontological priors from \"LLM-as-a-judge\" systems.</p>\n</li>\n<li>\n<p><strong>The Jabbar Test:</strong> A non-verbal empathy assessment protocol for evaluating Right Hemisphere capabilities in VLM/AGI.</p>\n</li>\n<li>\n<p><strong>Anti-Judas Protocol:</strong> A game-theoretic safeguard against adversarial information markets.</p>\n</li>\n<li>\n<p><strong>Regime Mobility:</strong> Adaptive governance models for AI under existential stress.</p>\n</li>\n<li>...</li>\n</ul>\n<blockquote>\n<p><em>&laquo;All models are wrong, but some are useful.&raquo;</em> &mdash; <strong>George E. P. Box (1976)</strong></p>\n</blockquote>\n<p>Licensing:</p>\n<p>All materials are released under <strong>the S.V.E. Public License v1.3+</strong>, which mandates ethical disclosure, prohibits military/exploitative applications, and ensures that advancements remain a common good for humanity. <strong>MUST share-alike</strong>.&nbsp;</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "SVE License",
+      "AGI",
+      "Systemic Verification Engineering (SVE)",
+      "AI Alignment",
+      "Formal Verification",
+      "Cognitive Operating Systems (CogOS)",
+      "Differential Geometry",
+      "Semantic Manifolds",
+      "Persistent Homology",
+      "Topological Data Analysis (TDA)",
+      "Betti Numbers",
+      "Betti Numbers for Ethics",
+      "Lyapunov Stability",
+      "Gödel's Incompleteness Theorems",
+      "Ricci Curvature",
+      "Spectral Gap Analysis",
+      "Invariant Theory",
+      "Computational Ethics",
+      "Maieutic Reversal",
+      "Socratic Method",
+      "Ontological Priors",
+      "Transcendental Kernels",
+      "Geodesic Ethics Vector (GEV)",
+      "Ethics Vector Attractor",
+      "Ethical Symmetry",
+      "Collective Punishment",
+      "The Jabbar Test",
+      "Moral Machine Audit",
+      "Anti-Judas Protocol",
+      "$\\epsilon$-Dehumanization Metric",
+      "Recursive Ontology Refinement (ROR)",
+      "Invariant Semantic Core (ISC)",
+      "Game Theory",
+      "Universal Basic Income for Researchers",
+      "Decentralized Science (DeSci)",
+      "Algorithmic Governance",
+      "Intellectual Sovereignty",
+      "S.V.E. Public License",
+      "LLM-as-a-judge",
+      "Robustness Verification",
+      "Stress-Testing (Room 101 Protocol)",
+      "Safety-Critical AI",
+      "Hybrid AI-Human Systems (Exoskeletons)",
+      "Philosophical/theoretical foundations of artificial intelligence",
+      "General topics in AI",
+      "Persistent homology",
+      "Game theory applications",
+      "Technological Change: Choices and Consequences",
+      "Christ-Vector"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107020",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "dates": [
+      {
+        "type": "available",
+        "description": "zenodo upload"
+      }
+    ],
+    "version": "0.03",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.18329048",
+      "recid": 18329048
+    }
+  },
+  "title": "2026 Pre-Art: CogOS Framework and SVE Research Protocols (SVE License v1.3+) [WIP]",
+  "links": {
+    "self": "https://zenodo.org/api/deposit/depositions/18329048",
+    "html": "https://zenodo.org/deposit/18329048",
+    "doi": "https://doi.org/10.5281/zenodo.18329048",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18329048.svg",
+    "files": "https://zenodo.org/api/deposit/depositions/18329048/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/18329048",
+    "latest_draft_html": "https://zenodo.org/deposit/18329048",
+    "publish": "https://zenodo.org/api/deposit/depositions/18329048/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/18329048/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/18329048/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/18329048/actions/newversion",
+    "record": "https://zenodo.org/api/records/18329048",
+    "record_html": "https://zenodo.org/record/18329048",
+    "latest": "https://zenodo.org/api/records/18329048/versions/latest",
+    "latest_html": "https://zenodo.org/records/18329048/latest"
+  },
+  "record_id": 18329048,
+  "owner": 1503754,
+  "files": [],
+  "state": "inprogress",
+  "submitted": true
+}
