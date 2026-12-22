@@ -1,0 +1,211 @@
+{
+  "created": "2026-09-12T13:36:56.906318+00:00",
+  "modified": "2026-09-12T13:36:57.409722+00:00",
+  "id": 22726016,
+  "conceptrecid": "22726015",
+  "doi": "10.5281/zenodo.22726016",
+  "conceptdoi": "10.5281/zenodo.22726015",
+  "doi_url": "https://doi.org/10.5281/zenodo.22726016",
+  "metadata": {
+    "title": "FSIM: The Open Door — A Sincerity-Grounded Architecture for Ontological Verification — Integrated & Extended Edition",
+    "doi": "10.5281/zenodo.22726016",
+    "publication_date": "2026-09-12",
+    "description": "<blockquote>\n<p>[wAI ~ wErrors]</p>\n</blockquote>\n<p><span></span>This preprint is a source-complete synthesis of the S.V.E. open-architecture series and the FSIM (Fractal Semantic-Intellectual Matryoshka) ontology-engineering programme.</p>\n<p>The first part reconstructs a sequence of formal and position papers that attack two structurally similar &ldquo;sealed-room&rdquo; calculi. <em>The Bankruptcy of Trolley Calculus</em> argues that a procedure which scalarizes persons, aggregates the scalars, optimizes the aggregate, and self-certifies encounters independent problems of representation, aggregation, Goodhart stability, foundation, and subject fungibility. <em>Good Bye, Lenin v3.0</em> applies an analogous audit to balance-of-power Realpolitik through explicit assumptions of closure, conservation, additivity, fixed-agent objecthood, and state primacy. <em>Hello, World v1.0</em> then supplies a positive construction: persons remain primitives, incomplete orders are permitted, a negative floor precedes trade-off, genuine novelty and synergy can enter, and the terminal kernel is declared rather than self-issued. A finite model establishes consistency of the stated architecture, while maximality provides choice without a total scalar order. <em>Red Team v1.0</em> adversarially audits the construction through sixteen attacks, publishes four unresolved wounds, and gives a gated, version-controlled extension algorithm. <em>The Sealed Room and the Open Door</em> compresses the architecture in plain language, while <em>Eppur si muove!</em> adds an apophatic treatment of first-person acquaintance, a five-filter canonical sieve, and a long-horizon cultural-viability proposal.</p>\n<p>The second part integrates FSIM: a WIP framework for nested self-referential ontologies, version control, contradiction tracking, declared grounding, &ldquo;4+1 AI&rdquo; review, and a rich design vocabulary drawn from git, immunology, psychology, theology, and systems engineering. Rather than simply concatenating the claims, the synthesis type-checks them. Literal uses of G&ouml;del, Tarski, Debreu, Sen, model theory, and related mathematics are separated from bridge premises, metaphors, theological commitments, empirical claims, and research hypotheses. Several attractive but unsupported upgrades are explicitly rejected: institutional rejection does not confirm truth; silence or aggression are not self-validating evidence; Kolmogorov complexity does not imply that truth is always shorter than falsehood; Brouwer&rsquo;s fixed-point theorem does not make sincerity a mathematical fixed point without a defined map and space; quantum no-cloning does not prove that a human ontology cannot be copied; Byzantine thresholds do not transfer automatically to social truth networks; and AI agreement is not independent validation.</p>\n<p>The integration produces a concrete engineering proposal: a typed <strong>Ontology Commit</strong> carrying a claim, declared axioms, evidence, bridge premises, scope, falsifiers, provenance, consequence ownership, and revision history. A proposed <strong>SVE Ontology CI</strong> runs consistency/type checks, subject and negative-floor safeguards, empirical evidence checks, declared-anchor checks, adversarial tests, and consequence-ownership checks before provisional merge, quarantine, rejection, or abstention. Negative results and reverts are retained as first-class memory. &ldquo;Ultimate Sincerity&rdquo; is preserved as a theological/ethical motif of non-transferable commitment, but not as a truth oracle; no empirical protocol proposed here requires self-harm, death, coercion, or dangerous sacrifice.</p>\n<p>The paper closes with a staged research programme: ontology-repository schemas, planted-contradiction benchmarks, blinded multi-model red teams, tests of an MDL repair-debt hypothesis, safe &ldquo;one-touch collapse&rdquo; experiments, partial-order/floor decision engines, dynamic ontology ecologies, federated ontology merge, institutional and AI-governance pilots, distributed negative-result memory, and the ambitious &ldquo;Noah&rsquo;s Ark&rdquo; horizon of preserving auditable ontologies under corruption and epistemic collapse. A separate interface section connects this work &mdash; without transferring evidential status &mdash; to S.V.E. Systemic Geometry Under Stress, Verified Executable Knowledge / ANT&ndash;CANT, Phase Algebra V, Clifford&ndash;Phase methods, and the Consequence Gap methodology.</p>\n<p>The central methodological claim is deliberately narrower than the strongest FSIM rhetoric: <strong>an ontology earns engineering status only when its axioms are declared, its claims are typed, its contradictions are versioned, its bridge premises are visible, its falsifiers are executable, its consequences are owned, and its auditors are allowed to say no.</strong></p>\n<p><strong><span>S.V.E. Meta-License v5.0</span></strong></p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Systemic Verification Engineering",
+      "S.V.E.",
+      "FSIM",
+      "Fractal Semantic-Intellectual Matryoshka",
+      "Fractal Semantic-Intellectual Matrioshka",
+      "ontological verification",
+      "ontology engineering",
+      "open systems",
+      "partial orders",
+      "maximality",
+      "external grounding",
+      "negative ethical floor",
+      "adversarial audit",
+      "red teaming",
+      "Gödel incompleteness",
+      "Tarski undefinability",
+      "Goodhart's law",
+      "provenance",
+      "version control",
+      "epistemic engineering",
+      "cognitive security",
+      "AI governance",
+      "AI alignment",
+      "computational theology",
+      "transformative experience",
+      "knowledge by acquaintance",
+      "doctrinal audit",
+      "git ontology",
+      "negative results",
+      "falsifiability",
+      "ontology CI",
+      "multi-agent epistemics"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.19322868",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21498357",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21498664",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21498740",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21498557",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21504392",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21554267",
+        "relation": "compiles",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v1.0",
+    "language": "eng",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h1>Plain-English License Note</h1>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.0</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.0, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.22726016",
+      "recid": 22726016
+    }
+  },
+  "title": "FSIM: The Open Door — A Sincerity-Grounded Architecture for Ontological Verification — Integrated & Extended Edition",
+  "links": {
+    "self": "https://zenodo.org/api/records/22726016",
+    "html": "https://zenodo.org/records/22726016",
+    "doi": "https://doi.org/10.5281/zenodo.22726016",
+    "parent_doi": "https://doi.org/10.5281/zenodo.22726015",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22726016.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22726015.svg",
+    "files": "https://zenodo.org/api/records/22726016/files",
+    "thumb250": "https://zenodo.org/record/22726016/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/22726016/thumb10",
+      "50": "https://zenodo.org/record/22726016/thumb50",
+      "100": "https://zenodo.org/record/22726016/thumb100",
+      "250": "https://zenodo.org/record/22726016/thumb250",
+      "750": "https://zenodo.org/record/22726016/thumb750",
+      "1200": "https://zenodo.org/record/22726016/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/22726016",
+    "latest_draft_html": "https://zenodo.org/deposit/22726016",
+    "publish": "https://zenodo.org/api/deposit/depositions/22726016/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/22726016/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/22726016/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/22726016/actions/newversion",
+    "record": "https://zenodo.org/api/records/22726016",
+    "record_html": "https://zenodo.org/record/22726016",
+    "latest": "https://zenodo.org/api/records/22726016/versions/latest",
+    "latest_html": "https://zenodo.org/records/22726016/latest"
+  },
+  "record_id": 22726016,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "8f2be554-c9fc-42ee-83df-63e0d7c8ced7",
+      "filename": "fsim_open_door_FINAL.pdf",
+      "filesize": 681448,
+      "checksum": "890a69184f0f5c70821cc80a90cccf2d",
+      "links": {
+        "self": "https://zenodo.org/api/records/22726016/files/8f2be554-c9fc-42ee-83df-63e0d7c8ced7",
+        "download": "https://zenodo.org/api/records/22726016/draft/files/fsim_open_door_FINAL.pdf/content"
+      }
+    },
+    {
+      "id": "5fd6e063-f82d-4830-a0ad-e43f249e3d6c",
+      "filename": "src.zip",
+      "filesize": 13336332,
+      "checksum": "19da6539fd88685212916906c83cec63",
+      "links": {
+        "self": "https://zenodo.org/api/records/22726016/files/5fd6e063-f82d-4830-a0ad-e43f249e3d6c",
+        "download": "https://zenodo.org/api/records/22726016/draft/files/src.zip/content"
+      }
+    },
+    {
+      "id": "4e32dff9-a368-428d-bf33-2d889fa05f26",
+      "filename": "PROMPTS.md",
+      "filesize": 10676,
+      "checksum": "76b2ff71f0c06feb1962dc510295df42",
+      "links": {
+        "self": "https://zenodo.org/api/records/22726016/files/4e32dff9-a368-428d-bf33-2d889fa05f26",
+        "download": "https://zenodo.org/api/records/22726016/draft/files/PROMPTS.md/content"
+      }
+    },
+    {
+      "id": "06796560-b685-4c05-b904-047089b46306",
+      "filename": "License",
+      "filesize": 2753,
+      "checksum": "19fcd1998e0570cf5ae27de9b5cb7408",
+      "links": {
+        "self": "https://zenodo.org/api/records/22726016/files/06796560-b685-4c05-b904-047089b46306",
+        "download": "https://zenodo.org/api/records/22726016/draft/files/License/content"
+      }
+    },
+    {
+      "id": "5d8688da-ddc0-46bc-8ca2-4872dc671d0b",
+      "filename": "fsim_open_door_FINAL.tex",
+      "filesize": 120095,
+      "checksum": "81b32e79ae178de03348b40138dc51cf",
+      "links": {
+        "self": "https://zenodo.org/api/records/22726016/files/5d8688da-ddc0-46bc-8ca2-4872dc671d0b",
+        "download": "https://zenodo.org/api/records/22726016/draft/files/fsim_open_door_FINAL.tex/content"
+      }
+    },
+    {
+      "id": "0ed44a99-50fa-4898-9825-1793af68c10d",
+      "filename": "PROMPTS.pdf",
+      "filesize": 257701,
+      "checksum": "cda23b3344f02f47b1107341f0d23c36",
+      "links": {
+        "self": "https://zenodo.org/api/records/22726016/files/0ed44a99-50fa-4898-9825-1793af68c10d",
+        "download": "https://zenodo.org/api/records/22726016/draft/files/PROMPTS.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
