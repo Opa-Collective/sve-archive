@@ -1,0 +1,139 @@
+{
+  "created": "2026-07-23T06:12:32.338508+00:00",
+  "modified": "2026-09-06T19:16:16.882218+00:00",
+  "id": 21504393,
+  "conceptrecid": "21504392",
+  "doi": "10.5281/zenodo.21504393",
+  "conceptdoi": "10.5281/zenodo.21504392",
+  "doi_url": "https://doi.org/10.5281/zenodo.21504393",
+  "metadata": {
+    "title": "Utilitarismus 404 | The Sealed Room and the Open Door: What Four Preprints Prove About Ethics, Power, and Machines",
+    "doi": "10.5281/zenodo.21504393",
+    "publication_date": "2026-07-23",
+    "description": "<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong>Plain-language synthesis. Paper 5 of the SVE series. Contains no new results: it compresses the four preceding preprints and the adversarial audit into one argument readable without a mathematics degree.</strong></p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">Two machines were built by people who despised each other's politics. One prices human lives so that a policy, a hospital or a self-driving car can choose whom to sacrifice. The other prices nations so that a chancellery can choose whom to contain. Pull off the casing and the wiring is identical: both convert subjects into numbers, add the numbers, maximise the total, and then certify their own soundness from inside.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">Each of those four stages fails independently &mdash; at <strong>existence</strong> (lexicographic dignity admits no real-valued representation; framing cycles make moral value a non-exact one-form), at <strong>closure</strong> (Arrow, Arrhenius, unbounded utilities, transfinite absorption), at <strong>stability</strong> (Goodhart: the series' own RL demonstration scored 0.94 on its benchmark while human raters gave the same behaviour 2.1 out of 7), and at <strong>foundation</strong> (G&ouml;del II and Tarski, which apply literally to benchmarks and reward models because those are computable formal systems). The consequence is a single theorem in two categories: <strong>trolley calculus</strong> and <strong>Realpolitik</strong> are one architecture running on different data, and both make persons interchangeable by construction.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">The paper then states what runs instead &mdash; subjects as primitives, an open boundary, superadditive union, a hard \"<strong>do not do wrong</strong>\" floor, maximality instead of arg max, and an external anchor &mdash; and shows why the three standard objections fail: choice without a scalar is a three-line theorem (Sen), coherence is settled by exhibiting a model (<strong>G&ouml;del's completeness theorem</strong>), and the empirical case for open systems is aggressively unsentimental (Ricardo, Axelrod, Ostrom, Prigogine; strictly competitive games are a measure-zero exception).</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong>A consolidated verdict on the balance-of-power school follows</strong>: reduction of the subject, axioms false on their own terms, self-refutation via negative curvature versus multi-decade foresight, the collapse of the \"collectives cannot transcend self-interest\" dogma against documented acts of collective self-transcendence (Nikolaev-Mykolaiv 1944, Le Chambon, Denmark 1943), and the observation that the school's genuine achievements were open-system moves violating its own axioms.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">Two structural tables carry the argument: a comparison of closed and open world models, and a worked demonstration of the metrological trap by which share-normalised metrics manufacture zero-sum scarcity in a growing world. The closing sections show that every position &mdash; including metaphysical materialism &mdash; terminates in undemonstrated commitments, so the operative demand is not \"no faith\" but \"declared axioms\", and reduce the architecture to four instructions usable on Monday morning.</p>\n<p><strong>S.V.E. Meta-License v4.0</strong><br>[CC BY-NC-SA 4.0 + Symmetric Addendum]</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Popular Science",
+      "Synthesis",
+      "Utilitarianism",
+      "Realpolitik",
+      "Goodhart's Law",
+      "Gödelian Incompleteness",
+      "Open Systems",
+      "Partial Orders",
+      "Maximality",
+      "Metrology",
+      "AI Alignment",
+      "Human Dignity",
+      "SVE"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21498740",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21498664",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21498557",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21498357",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.18882036",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v1.0",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<p>Popular-science synthesis of the SVE series; no new results. Written to be the entry point: read this first, then the five technical preprints for proofs, hypotheses and scope limitations. <br>Licensed under SVE Meta-License v4.0 (Share-Alike, Attribution Required). <br>Soli Deo Gloria.</p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21504393",
+      "recid": 21504393
+    }
+  },
+  "title": "Utilitarismus 404 | The Sealed Room and the Open Door: What Four Preprints Prove About Ethics, Power, and Machines",
+  "links": {
+    "self": "https://zenodo.org/api/records/21504393",
+    "html": "https://zenodo.org/records/21504393",
+    "doi": "https://doi.org/10.5281/zenodo.21504393",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21504392",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21504393.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21504392.svg",
+    "files": "https://zenodo.org/api/records/21504393/files",
+    "thumb250": "https://zenodo.org/record/21504393/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/21504393/thumb10",
+      "50": "https://zenodo.org/record/21504393/thumb50",
+      "100": "https://zenodo.org/record/21504393/thumb100",
+      "250": "https://zenodo.org/record/21504393/thumb250",
+      "750": "https://zenodo.org/record/21504393/thumb750",
+      "1200": "https://zenodo.org/record/21504393/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21504393",
+    "latest_draft_html": "https://zenodo.org/deposit/21504393",
+    "publish": "https://zenodo.org/api/deposit/depositions/21504393/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21504393/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21504393/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21504393/actions/newversion",
+    "record": "https://zenodo.org/api/records/21504393",
+    "record_html": "https://zenodo.org/record/21504393",
+    "latest": "https://zenodo.org/api/records/21504393/versions/latest",
+    "latest_html": "https://zenodo.org/records/21504393/latest"
+  },
+  "record_id": 21504393,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "cda0071d-6d4d-4104-a0b2-d93c9e8ec5cd",
+      "filename": "5-sealed_room_open_door.pdf",
+      "filesize": 242314,
+      "checksum": "7461356eca080ad7af38e2bb736ce3d0",
+      "links": {
+        "self": "https://zenodo.org/api/records/21504393/files/cda0071d-6d4d-4104-a0b2-d93c9e8ec5cd",
+        "download": "https://zenodo.org/api/records/21504393/draft/files/5-sealed_room_open_door.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
