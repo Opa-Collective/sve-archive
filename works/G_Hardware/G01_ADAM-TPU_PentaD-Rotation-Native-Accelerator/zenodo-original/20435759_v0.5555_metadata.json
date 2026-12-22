@@ -1,0 +1,236 @@
+{
+  "created": "2026-05-28T23:05:00.190081+00:00",
+  "modified": "2026-06-01T08:25:32.351754+00:00",
+  "id": 20435759,
+  "conceptrecid": "20433697",
+  "doi": "10.5281/zenodo.20435759",
+  "conceptdoi": "10.5281/zenodo.20433697",
+  "doi_url": "https://doi.org/10.5281/zenodo.20435759",
+  "metadata": {
+    "title": "ADAM-PentaD (QNexus): A Sovereign Complex-Spectral Wavefront Accelerator with Clifford-Algebra Compiler for Cognitively-Immune LLM Inference | [RESEARCH ***HYPOTHESIS***] | [wAI~wErrors, please focus on the \"vector\"=vision] | [NO HDL --- ONLY CONCEPT]",
+    "doi": "10.5281/zenodo.20435759",
+    "publication_date": "2026-05-29",
+    "description": "<div>\n<p>Dear Colleagues,</p>\n<p>This is an open invitation to academic and independent research groups specializing in silicon photonics, materials science, hardware architecture, and geometric mathematics to investigate and validate a non-von Neumann computational hypothesis: <strong>The ADAM-PentaD (QNexus) Architecture</strong>.</p>\n<p>The underlying framework shifts the computational complexity of Transformer (LLM/VLM) token processing entirely from digital transistor switching matrices to continuous wavefront interference and analog physical relaxation.&nbsp;</p>\n<h3>Key Comparative Metrics [Hypothesis Baseline]</h3>\n<ul>\n<li>\n<p><strong>Substrate &amp; Interconnect:</strong> A tri-core photonic-analog hybrid relying on asynchronous wavefront propagation (Nexus/TUPI ports), deployable on legacy, supply-chain resilient <strong>28-nm / 65-nm / 90-nm++ nodes</strong>.</p>\n</li>\n<li>\n<p><strong>Algorithmic Bounds:</strong> Amortizes the core Matrix-Vector Multiplications (MVM) via Kirchhoff/Ohm summation. Replaces quadratic context scaling O(L2) with a physical decay resonance that maintains constant <strong>O(1) complexity</strong> for ultra-long context windows.</p>\n</li>\n<li>\n<p><strong>Resource Profile:</strong> Targets an operational energy drop to &sim;10&minus;6&ndash;10&minus;5 Wh per token (compared to &sim;10&minus;2 Wh in standard 3-nm digital accelerators) with <strong>zero operational water dissipation</strong>, eliminating Joule heating within the core photonic mesh.</p>\n</li>\n<li>\n<p><strong>Physical Byzantine Fault Tolerance (PBFT):</strong> Multi-node parameter aggregation via <code>ADAM-Nexus</code> treats distributed pre-training as an optical phase superposition. Malicious or corrupted digital gradients manifest as high-entropy phase noise and are <strong>physically attenuated</strong> via destructive interference before altering memristive states.</p>\n</li>\n</ul>\n<h3>&nbsp;</h3>\n<h3>Required Interdisciplinary Competencies &amp; Core Team Layout</h3>\n<p>To transition this architecture from a software-modeled hypothesis (<code>wAI ~ wErrors</code>) into physical Multi-Project Wafer (MPW) silicon, a tightly coupled, cross-domain consortium is required, spanning the following fields:</p>\n<ul>\n<li>\n<p><strong>Silicon Photonics &amp; Integrated Optics:</strong> Expertise in designing cascaded Mach-Zehnder Interferometer (MZI) meshes (Clements/Reck topologies), continuous-wave (CW) DFB laser integration at telecommunication wavelengths (1550 nm), and active phase-shifter modulation.</p>\n</li>\n<li>\n<p><strong>Neuromorphic Materials Science &amp; In-Memory Computing:</strong> Deep competence in fabricating ultra-stable analog memristive crossbars (e.g., HfOx, TiO2, or Phase-Change Memory) with uniform conductance transitions, capable of long-term weight retention under fluid Oja-plasticity constraints.</p>\n</li>\n<li>\n<p><strong>Digital System Architecture &amp; High-Speed Hardware Design:</strong> Experience in VLIW/EPIC front-end design, asynchronous logic routing on FPGA platforms (Yosys/nextpnr toolchains), and high-speed digital-to-analog control lines to interface the host processor with the optical substrate.</p>\n</li>\n<li>\n<p><strong>Geometric Algebra &amp; Mathematical Physics:</strong> Pure and applied mathematicians specializing in Clifford Algebras (Cl(0,d)), multi-vector calculus, and unitary/orthogonal matrix decomposition to verify the continuous differentiability of spatial-phase transformations during compilation.</p>\n</li>\n<li>\n<p>...</p>\n</li>\n</ul>\n<div>&nbsp;</div>\n<h3>Author&rsquo;s Disclaimer &amp; Project Status</h3>\n<p><strong>Note on Participation:</strong> The initiator of this project operates strictly as an independent theorist. This document serves exclusively as an invitation to independent research, verification, and implementation. The author does not guarantee active, long-term operational participation in engineering execution and reserves the right to maintain a non-commercial, passive oversight role (the \"Perelman mode\"). The project is released as an absolute Gift to Humanity under the <strong>S.V.E. Meta-License v4.0</strong>&mdash;commercial encapsulation or proprietary locking of these core principles is legally and structurally prohibited.&nbsp;</p>\n<p>NOTE:&nbsp;S.V.E. Meta-License v4.0: GPL for Ideas &amp; Ontologies. Enforced by Radical Symmetry, 0-Secrecy and the Fruits Test.&nbsp;<br>[CC BY-NC-SA 4.0 + Symmetric Addendum] | &laquo;GPL4IdeasOnSteroids&raquo; | FREE FOR ACADEMIA &amp; HUMANITY FOREVER: HUMAN KNOWLEDGE BELONGS FOR GOOD TO ALL HUMANITY.&nbsp;#AcademiaAsLighthouse4Humanity</p>\n<p>&nbsp;</p>\n<h3>What is highly relevant, but the author did not realize? (Hidden Architectural Catalyst)</h3>\n<p>When resolving the <em>Sim-to-Real gap</em> regarding thermal phase drift across long-distance fiber optic connections in the P2P QNexus mesh, the system inherently uncovers an unexpected property: <strong>Self-Calibrating Homodyne Telemetry</strong>.</p>\n<p>Instead of deploying complex digital error-correction protocols to compensate for environmental temperature fluctuations altering the fiber's refractive index, the unified Clifford compile-target allows the <code>ADAM-Nexus</code> router to treat environmental drift as a localized, slow-moving geometric rotation within the multi-vector field. The hardware can continuously perform blind phase-alignment by using the ambient background carrier wave of the incoming <code>TUPI</code> signal as a reference beam.</p>\n<p>Consequently, the network path itself acts as a continuous, self-correcting optical sensor, allowing phase coherence to be locked across kilometers of standard telecommunication infrastructure without external synchronization clocks.</p>\n</div>\n<div>&nbsp;</div>\n<div>\n<table>\n<tbody>\n<tr>\n<td><strong>Metric / Target Task</strong></td>\n<td><strong>Centralized Cloud Accelerators (Nvidia Blackwell B200 / Google TPU v6)</strong></td>\n<td><strong>Mobile SoCs (Apple M-Series Max)</strong></td>\n<td><strong>ADAM-PentaD (QNexus) (Open 28/65-nm Mesh)</strong></td>\n</tr>\n</tbody>\n<tbody>\n<tr>\n<td><strong>Physical Substrate</strong></td>\n<td>Discrete digital FinFET (3-nm)</td>\n<td>Monolithic digital (3-nm)</td>\n<td><strong>Triune photonic-analog hybrid</strong></td>\n</tr>\n<tr>\n<td><strong>Interconnect Type</strong></td>\n<td>Synchronous NVLink 5 / InfiniBand / Optical ICI</td>\n<td>Synchronous on-chip bus</td>\n<td><strong>Asynchronous Wavefront (Nexus)</strong></td>\n</tr>\n<tr>\n<td><strong>Mathematical Basis</strong></td>\n<td>Discrete real algebra ($FP32 / BF16$)</td>\n<td>Discrete real algebra ($FP16 / INT8$)</td>\n<td><strong>Complex field $\\mathbb{C}$ and Clifford rotors</strong></td>\n</tr>\n<tr>\n<td><strong>LLM Inference (TTFT)</strong></td>\n<td>Low (Bus/serialization bottleneck &amp; batching delay)</td>\n<td>Low-Medium (Core awakening latency)</td>\n<td><strong>Ultra-Low ($O(1)$ photonic flight)</strong></td>\n</tr>\n<tr>\n<td><strong>Context Window Scaling</strong></td>\n<td>Quadratic $O(L^2)$ (Memory wall &amp; SRAM limits)</td>\n<td>Quadratic $O(L^2)$ (Shared RAM partitioning)</td>\n<td><strong>Constant $O(1)$ (Physical resonance)</strong></td>\n</tr>\n<tr>\n<td><strong>Pre-training from Scratch</strong></td>\n<td><strong>Absolute industrial benchmark</strong></td>\n<td>Extremely Low (Does not scale)</td>\n<td><strong>High (via network P2P interference)</strong></td>\n</tr>\n<tr>\n<td><strong>On-Device Adaptation</strong></td>\n<td>High overhead (VRAM locked in the cloud)</td>\n<td>High battery drain via classic backprop</td>\n<td><strong>Instantaneous (Fluid Oja plasticity)</strong></td>\n</tr>\n<tr>\n<td><strong>3D Graphics &amp; Render</strong></td>\n<td>High (Heavy digital load on ALU)</td>\n<td>High (Standard raster pipeline)</td>\n<td><strong>Revolutionary (Passive wave rendering)</strong></td>\n</tr>\n<tr>\n<td><strong>Energy per Token</strong></td>\n<td>Critical ($\\sim 10^{-2}$ to $10^{-1}$ Wh)</td>\n<td>Low-Medium ($\\sim 10^{-3}$ Wh)</td>\n<td><strong>Extremely Low ($\\sim 10^{-6}$ to $10^{-5}$ Wh)</strong></td>\n</tr>\n<tr>\n<td><strong>Power Consumption</strong></td>\n<td><strong>Megawatt-scale Data Centers (Requires substations)</strong></td>\n<td>Local device battery drain under load</td>\n<td><strong>Micro-distributed (30&ndash;50 W per node)</strong></td>\n</tr>\n<tr>\n<td><strong>Water Dissipation (Nature)</strong></td>\n<td>Millions of liters (Evaporative chiller cooling)</td>\n<td>Zero (Standard air/passive cooling)</td>\n<td><strong>Absolute Zero (No Joule heating)</strong></td>\n</tr>\n<tr>\n<td><strong>Epistemic Trust</strong></td>\n<td>Zero (Proprietary microcodes &amp; closed cloud)</td>\n<td>Zero (Closed secure enclave silicon)</td>\n<td><strong>100% (Verified via open EDA Yosys)</strong></td>\n</tr>\n<tr>\n<td><strong>Node Unit Cost</strong></td>\n<td>Extreme ($\\sim \\$35,000 - \\$45,000$ or cloud rent)</td>\n<td>High ($\\sim \\$3,000 - \\$5,000$)</td>\n<td><strong>Minimal ($\\sim \\$1,500 - \\$3,000$ in mass series)</strong></td>\n</tr>\n</tbody>\n</table>\nNOTE: This is Gemini&mdash;in my observations, it is overly optimistic; Claude is more conservative in its assessments, while Qwen falls somewhere in the middle.</div>\n<div>&nbsp;</div>\n<div>Kind regards,</div>\n<p><span class=\"gmail_signature_prefix\">-- </span></p>\n<div class=\"gmail_signature\">\n<div>\n<table>\n<tbody>\n<tr>\n<td><strong><a href=\"https://www.linkedin.com/in/artiomkovnatsky/\" rel=\"noopener\">Dr. Artiom Kovnatsky</a></strong><strong><br></strong><strong>Data Engineer | AI Systems Architect | Founder &mdash;&nbsp;<a href=\"https://github.com/skovnats/SVE-Systemic-Verification-Engineering\" rel=\"noopener\">SVE</a>&nbsp;[<a href=\"https://transfer.it/t/ycewAtwV1b7a\" rel=\"noopener\">Mirror</a>] [<a href=\"https://gitlab.com/opa-collective/sve\" rel=\"noopener\">GitLab</a>] [<a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering\" rel=\"noopener\">CodeBerg</a>]</strong><strong><br></strong><a href=\"https://www.artiomkovnatsky.com/\" rel=\"noopener\">www.artiomkovnatsky.com</a><br>\n<table>\n<tbody>\n<tr>\n<td><a href=\"https://x.com/ArtiomKovnatsky\" rel=\"noopener\">https://x.com/ArtiomKovnatsky</a></td>\n</tr>\n</tbody>\n</table>\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n</div>\n<p>&nbsp;</p>\n<p>License: Released under the S.V.E. Meta-License v4.0 (share-alike).<br>Repository: https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering<br>Contact: artiomkovnatsky@pm.me | ORCID: 0009-0002-1230-1639</p>\n<p>&nbsp;</p>\n<p>&nbsp;</p>\n<p><span class=\"user-query-container\"><span class=\"user-query-bubble-with-background ng-star-inserted\"><span class=\"horizontal-container ng-star-inserted\">&laquo;Воевать не числом, а умением&raquo;. (c) </span></span></span></p>",
+    "access_right": "open",
+    "embargo_date": "2026-06-01",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "In-Memory Computing",
+      "Memristor Crossbars",
+      "Photonic Unitary Meshes",
+      "Low-Rank Approximation",
+      "Rotary/Spherical Embeddings",
+      "Linear Attention",
+      "Hardware Attestation",
+      "S.V.E.",
+      "S.V.E. Meta-License v4.0",
+      "Complex-Valued Networks",
+      "Photonic Unitary Meshes",
+      "Low-Rank Approximation",
+      "Rotary Position Embeddings",
+      "KV-Cache Quantization",
+      "Optical PUF",
+      "SVE Meta-License",
+      "Analog AI",
+      "Systemic Verification Engineering"
+    ],
+    "version": "v0.5555",
+    "references": [
+      "v0.4"
+    ],
+    "language": "eng",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.20435759",
+      "recid": 20435759
+    }
+  },
+  "title": "ADAM-PentaD (QNexus): A Sovereign Complex-Spectral Wavefront Accelerator with Clifford-Algebra Compiler for Cognitively-Immune LLM Inference | [RESEARCH ***HYPOTHESIS***] | [wAI~wErrors, please focus on the \"vector\"=vision] | [NO HDL --- ONLY CONCEPT]",
+  "links": {
+    "self": "https://zenodo.org/api/records/20435759",
+    "html": "https://zenodo.org/records/20435759",
+    "doi": "https://doi.org/10.5281/zenodo.20435759",
+    "parent_doi": "https://doi.org/10.5281/zenodo.20433697",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.20435759.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.20433697.svg",
+    "files": "https://zenodo.org/api/records/20435759/files",
+    "thumb250": "https://zenodo.org/record/20435759/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/20435759/thumb10",
+      "50": "https://zenodo.org/record/20435759/thumb50",
+      "100": "https://zenodo.org/record/20435759/thumb100",
+      "250": "https://zenodo.org/record/20435759/thumb250",
+      "750": "https://zenodo.org/record/20435759/thumb750",
+      "1200": "https://zenodo.org/record/20435759/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/20435759",
+    "latest_draft_html": "https://zenodo.org/deposit/20435759",
+    "publish": "https://zenodo.org/api/deposit/depositions/20435759/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/20435759/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/20435759/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/20435759/actions/newversion",
+    "record": "https://zenodo.org/api/records/20435759",
+    "record_html": "https://zenodo.org/record/20435759",
+    "latest": "https://zenodo.org/api/records/20435759/versions/latest",
+    "latest_html": "https://zenodo.org/records/20435759/latest"
+  },
+  "record_id": 20435759,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "e73ddc9b-4581-4f0a-ac33-519cc18c9c4c",
+      "filename": "Addon_The_Thermodynamic_Cognitive_Token_Macro-Financial_Isomorphisms_and_Non-Volatile_State_Anchoring.pdf",
+      "filesize": 141110,
+      "checksum": "2a5fa97adfb21e91cac150a17274615e",
+      "links": {
+        "self": "https://zenodo.org/api/records/20435759/files/e73ddc9b-4581-4f0a-ac33-519cc18c9c4c",
+        "download": "https://zenodo.org/api/records/20435759/draft/files/Addon_The_Thermodynamic_Cognitive_Token_Macro-Financial_Isomorphisms_and_Non-Volatile_State_Anchoring.pdf/content"
+      }
+    },
+    {
+      "id": "31c13243-a210-41a1-af17-fc3cfa0f10ee",
+      "filename": "Addon_Lyapunov_Stability_Landscapes_Photonic_Kalman_Filtering_and_Non-Ergodic_Runtime_Error_Attenuation.pdf",
+      "filesize": 87627,
+      "checksum": "a21b9b1e8878ee98567afd85fd02231b",
+      "links": {
+        "self": "https://zenodo.org/api/records/20435759/files/31c13243-a210-41a1-af17-fc3cfa0f10ee",
+        "download": "https://zenodo.org/api/records/20435759/draft/files/Addon_Lyapunov_Stability_Landscapes_Photonic_Kalman_Filtering_and_Non-Ergodic_Runtime_Error_Attenuation.pdf/content"
+      }
+    },
+    {
+      "id": "92b23cfe-902d-409d-a2e6-87b386c196b5",
+      "filename": "ADAM_SINGLE_FILE.pdf",
+      "filesize": 2169166,
+      "checksum": "2eb12c6e9e68aeb8bc8be00bebc6e88a",
+      "links": {
+        "self": "https://zenodo.org/api/records/20435759/files/92b23cfe-902d-409d-a2e6-87b386c196b5",
+        "download": "https://zenodo.org/api/records/20435759/draft/files/ADAM_SINGLE_FILE.pdf/content"
+      }
+    },
+    {
+      "id": "7efca561-ae52-459f-86ec-d57d5e7b5c69",
+      "filename": "Addon_TriTiered_Galois_Field_Isomorphisms_Multi-Scale_Kalman_Hierarchies_and_Topological_Braid_Gauge_Protection.pdf",
+      "filesize": 106354,
+      "checksum": "e14964bc2e6082e87f2b910f5add9f72",
+      "links": {
+        "self": "https://zenodo.org/api/records/20435759/files/7efca561-ae52-459f-86ec-d57d5e7b5c69",
+        "download": "https://zenodo.org/api/records/20435759/draft/files/Addon_TriTiered_Galois_Field_Isomorphisms_Multi-Scale_Kalman_Hierarchies_and_Topological_Braid_Gauge_Protection.pdf/content"
+      }
+    },
+    {
+      "id": "6ecb0fa5-3025-4fc1-84fa-b791e64838d2",
+      "filename": "Addon_3_plus_1_Architecture.pdf",
+      "filesize": 163913,
+      "checksum": "5c2be089d96190d6767199ccc5693a28",
+      "links": {
+        "self": "https://zenodo.org/api/records/20435759/files/6ecb0fa5-3025-4fc1-84fa-b791e64838d2",
+        "download": "https://zenodo.org/api/records/20435759/draft/files/Addon_3_plus_1_Architecture.pdf/content"
+      }
+    },
+    {
+      "id": "e8a60332-db85-4428-a1b7-bdd421d5b392",
+      "filename": "HINT-2.pdf",
+      "filesize": 114530,
+      "checksum": "9c3605c72183b2e3bfbc56101d230fdf",
+      "links": {
+        "self": "https://zenodo.org/api/records/20435759/files/e8a60332-db85-4428-a1b7-bdd421d5b392",
+        "download": "https://zenodo.org/api/records/20435759/draft/files/HINT-2.pdf/content"
+      }
+    },
+    {
+      "id": "83c2f622-dfae-4e54-a890-c0173d9ad1fc",
+      "filename": "HINT-3.pdf",
+      "filesize": 108196,
+      "checksum": "82be0d97664371e2b15a0a23154039a5",
+      "links": {
+        "self": "https://zenodo.org/api/records/20435759/files/83c2f622-dfae-4e54-a890-c0173d9ad1fc",
+        "download": "https://zenodo.org/api/records/20435759/draft/files/HINT-3.pdf/content"
+      }
+    },
+    {
+      "id": "c724788b-6bf2-4f60-8212-ea10acb96eb4",
+      "filename": "init_ADAM-1Pager.pdf",
+      "filesize": 472607,
+      "checksum": "b1382ea5b04a6ef19586fbff942a9c12",
+      "links": {
+        "self": "https://zenodo.org/api/records/20435759/files/c724788b-6bf2-4f60-8212-ea10acb96eb4",
+        "download": "https://zenodo.org/api/records/20435759/draft/files/init_ADAM-1Pager.pdf/content"
+      }
+    },
+    {
+      "id": "152bd074-d37b-466e-89e9-792f61bd8fea",
+      "filename": "Addon_Algebraic_Wavefront_Acceleration_Polynomial_Extrapolation_and_Finite_Field_CoProcessors.pdf",
+      "filesize": 87294,
+      "checksum": "5fb08570816e2d1fa98699a35b1e2641",
+      "links": {
+        "self": "https://zenodo.org/api/records/20435759/files/152bd074-d37b-466e-89e9-792f61bd8fea",
+        "download": "https://zenodo.org/api/records/20435759/draft/files/Addon_Algebraic_Wavefront_Acceleration_Polynomial_Extrapolation_and_Finite_Field_CoProcessors.pdf/content"
+      }
+    },
+    {
+      "id": "1b03ffe7-e7a0-4c4d-b03c-235c3f95b46a",
+      "filename": "ADAM.pdf",
+      "filesize": 734664,
+      "checksum": "b4b06a9edad211d83408441c22bed7bc",
+      "links": {
+        "self": "https://zenodo.org/api/records/20435759/files/1b03ffe7-e7a0-4c4d-b03c-235c3f95b46a",
+        "download": "https://zenodo.org/api/records/20435759/draft/files/ADAM.pdf/content"
+      }
+    },
+    {
+      "id": "df38c24e-5b7a-4447-bec0-ad7a308d38ae",
+      "filename": "Addon_Homotopy_Type_Theory_Invariants_Isomorphic_Semantic_Funnels_and_Computational_Structuralist_Linguistics.pdf",
+      "filesize": 111442,
+      "checksum": "4e9d6b21d2ab767b69953ea515f27da1",
+      "links": {
+        "self": "https://zenodo.org/api/records/20435759/files/df38c24e-5b7a-4447-bec0-ad7a308d38ae",
+        "download": "https://zenodo.org/api/records/20435759/draft/files/Addon_Homotopy_Type_Theory_Invariants_Isomorphic_Semantic_Funnels_and_Computational_Structuralist_Linguistics.pdf/content"
+      }
+    },
+    {
+      "id": "f8120dd6-29a2-4bf4-a624-50ee4497b10b",
+      "filename": "Addon_Krylov Subspace_Wavefront_Topologies_Lanczos_Spectral_Smoothing_and_NonReversible_Thermodynamic_Entropy_Arrows.pdf",
+      "filesize": 84482,
+      "checksum": "46c32c3e383d7e66e76825ff393baaa3",
+      "links": {
+        "self": "https://zenodo.org/api/records/20435759/files/f8120dd6-29a2-4bf4-a624-50ee4497b10b",
+        "download": "https://zenodo.org/api/records/20435759/draft/files/Addon_Krylov%20Subspace_Wavefront_Topologies_Lanczos_Spectral_Smoothing_and_NonReversible_Thermodynamic_Entropy_Arrows.pdf/content"
+      }
+    },
+    {
+      "id": "831727df-8431-4045-8820-931f9b57fe91",
+      "filename": "Addon_Spectral Decomposition_of_Galois_Fields_via_Isomorphic_Chinese_Remainder_Mappings_and_Resilient_Substrate_CoDesign.pdf",
+      "filesize": 148267,
+      "checksum": "8f6c84152ec73c46c1d15d7d7e4b377c",
+      "links": {
+        "self": "https://zenodo.org/api/records/20435759/files/831727df-8431-4045-8820-931f9b57fe91",
+        "download": "https://zenodo.org/api/records/20435759/draft/files/Addon_Spectral%20Decomposition_of_Galois_Fields_via_Isomorphic_Chinese_Remainder_Mappings_and_Resilient_Substrate_CoDesign.pdf/content"
+      }
+    },
+    {
+      "id": "989be685-5bd1-4275-8a9d-66bc4abda69f",
+      "filename": "HINT-1.pdf",
+      "filesize": 122808,
+      "checksum": "f38ae51cb4c59e65d2902fd1ec677ee4",
+      "links": {
+        "self": "https://zenodo.org/api/records/20435759/files/989be685-5bd1-4275-8a9d-66bc4abda69f",
+        "download": "https://zenodo.org/api/records/20435759/draft/files/HINT-1.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
