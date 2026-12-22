@@ -1,0 +1,82 @@
+{
+  "created": "2026-11-26T16:47:25.933103+00:00",
+  "modified": "2026-11-26T16:47:26.460164+00:00",
+  "id": 24566213,
+  "conceptrecid": "19502808",
+  "doi": "10.5281/zenodo.24566213",
+  "conceptdoi": "10.5281/zenodo.19502808",
+  "doi_url": "https://doi.org/10.5281/zenodo.24566213",
+  "metadata": {
+    "title": "Opa-Collective/SVE-Systemic-Verification-Engineering: vΩπ.Α | ___ARCHIVE___",
+    "doi": "10.5281/zenodo.24566213",
+    "publication_date": "2026-11-26",
+    "description": "<p><strong>Full Changelog</strong>: https://github.com/Opa-Collective/SVE-Systemic-Verification-Engineering/commits/v%CE%A9%CF%80.%CE%91</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Artiom Kovnatsky",
+        "affiliation": null
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/Opa-Collective/SVE-Systemic-Verification-Engineering/tree/vΩπ.Α",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "version": "vΩπ.Α",
+    "custom": {
+      "code:codeRepository": "https://github.com/Opa-Collective/SVE-Systemic-Verification-Engineering"
+    },
+    "license": "cc-by-4.0",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "software",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.24566213",
+      "recid": 24566213
+    }
+  },
+  "title": "Opa-Collective/SVE-Systemic-Verification-Engineering: vΩπ.Α | ___ARCHIVE___",
+  "links": {
+    "self": "https://zenodo.org/api/records/24566213",
+    "html": "https://zenodo.org/records/24566213",
+    "doi": "https://doi.org/10.5281/zenodo.24566213",
+    "parent_doi": "https://doi.org/10.5281/zenodo.19502808",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24566213.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.19502808.svg",
+    "files": "https://zenodo.org/api/records/24566213/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/24566213",
+    "latest_draft_html": "https://zenodo.org/deposit/24566213",
+    "publish": "https://zenodo.org/api/deposit/depositions/24566213/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/24566213/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/24566213/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/24566213/actions/newversion",
+    "record": "https://zenodo.org/api/records/24566213",
+    "record_html": "https://zenodo.org/record/24566213",
+    "latest": "https://zenodo.org/api/records/24566213/versions/latest",
+    "latest_html": "https://zenodo.org/records/24566213/latest"
+  },
+  "record_id": 24566213,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "d00ef5bd-d93c-438a-89ac-5cad3a889422",
+      "filename": "Opa-Collective/SVE-Systemic-Verification-Engineering-vΩπ.Α.zip",
+      "filesize": 6760078908,
+      "checksum": "91d0c19b71c39cf2f373198edde8c5af",
+      "links": {
+        "self": "https://zenodo.org/api/records/24566213/files/d00ef5bd-d93c-438a-89ac-5cad3a889422",
+        "download": "https://zenodo.org/api/records/24566213/draft/files/Opa-Collective/SVE-Systemic-Verification-Engineering-v%CE%A9%CF%80.%CE%91.zip/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
