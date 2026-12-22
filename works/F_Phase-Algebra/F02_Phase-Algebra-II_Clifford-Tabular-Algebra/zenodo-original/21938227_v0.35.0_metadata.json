@@ -1,0 +1,269 @@
+{
+  "created": "2026-08-14T18:12:09.656322+00:00",
+  "modified": "2026-08-15T06:09:24.373987+00:00",
+  "id": 21938227,
+  "conceptrecid": "21932855",
+  "doi": "10.5281/zenodo.21938227",
+  "conceptdoi": "10.5281/zenodo.21932855",
+  "doi_url": "https://doi.org/10.5281/zenodo.21938227",
+  "metadata": {
+    "title": "Clifford Tabular Algebra: A Multivector Data Model for Relational Tables, Subspace-Coupled Joint Diagonalization across Heterogeneous Dimensions, and Measured Limits (A Rust Prototype, Part II) | [wAI ~ wErrors]",
+    "doi": "10.5281/zenodo.21938227",
+    "publication_date": "2026-08-14",
+    "description": "<h3><strong>Description / Abstract</strong></h3>\n<p>Part I of this work read a matrix as a network of Clifford multivectors and built phase-rotor solvers on that reading. This note asks whether the same mental model extends to the foundational object of modern data systems: <strong>the relational table</strong>.</p>\n<p>We establish the geometric ontology:</p>\n<ul>\n<li>\n<p><strong>Columns</strong> are basis generators (<span class=\"math-inline\">$e_1, \\dots, e_d$</span>).</p>\n</li>\n<li>\n<p><strong>Rows</strong> are grade-1 multivectors in a Euclidean <span class=\"math-inline\">$\\mathcal{C}\\ell(d, 0)$</span> Clifford algebra.</p>\n</li>\n<li>\n<p><strong>Schemas</strong> are blades.</p>\n</li>\n</ul>\n<p>Rather than asserting theoretical equivalence, we implement and empirically measure the consequences of this representation.</p>\n<h3><strong>Key Findings &amp; Measured Results</strong></h3>\n<ol>\n<li>\n<p><strong>Row vs. Column Geometry (Dual vs. Primal):</strong></p>\n<p>Which generator family is wedged decides the contraction index. The geometric product of two rows yields the classical linear kernel (<span class=\"math-inline\">$x_i \\cdot x_j$</span>), providing sample&ndash;sample structure (<span class=\"math-inline\">$n \\times n$</span>). Conversely, the product of two columns provides the feature&ndash;feature correlations (<span class=\"math-inline\">$d \\times d$</span>) required by the normal equations.</p>\n</li>\n<li>\n<p><strong>Closed-Form Bivector Energy:</strong></p>\n<p>The total pairwise bivector energy computed in <span class=\"math-inline\">$\\mathcal{O}(n^2 d^2)$</span> has an exact closed form:</p>\n<div>\n<div class=\"math-block\">$$\\mathcal{E}_{\\wedge} = \\frac{1}{2} \\left[ (\\text{tr}\\,G)^2 - \\Vert{}G\\Vert{}_F^2 \\right]$$</div>\n</div>\n<p>where <span class=\"math-inline\">$G = X X^T$</span> (or <span class=\"math-inline\">$X^T X$</span>). This equals the second elementary symmetric polynomial of the covariance spectrum, reducing computation to <span class=\"math-inline\">$\\mathcal{O}(n d^2)$</span>. It is invariant to whether rows or columns are wedged, and the normalized column-wedge ratio is shown to equal <span class=\"math-inline\">$\\text{PR} - 1$</span> (where <span class=\"math-inline\">$\\text{PR}$</span> is the participation ratio).</p>\n</li>\n<li>\n<p><strong>Rectangular SVD vs. Gram Squaring:</strong></p>\n<p>The natural <em>\"avoid squaring the condition number\"</em> route initially showed a <span class=\"math-inline\">$50\\text{--}96\\%$</span> reconstruction error. Diagnosing this revealed a missing rectangular exact solver (rather than a flaw in the principle). Introducing direct rectangular QR reduction (<code>solve_rectangular</code>) resolved this, achieving machine precision (<span class=\"math-inline\">$&lt; 10^{-10}$</span>) and outperforming the Gram route by three orders of magnitude on ill-conditioned features (<span class=\"math-inline\">$3.3 \\times 10^{-9}$</span> vs. <span class=\"math-inline\">$1.1 \\times 10^{-6}$</span> residual).</p>\n</li>\n<li>\n<p><strong>Subspace-Coupled Joint Diagonalization (Heterogeneous JADE):</strong></p>\n<p>When multiple tables share only a subset of columns, they form a family of matrices sharing only a subset of generator axes. We formulate <strong>Subspace-Coupled JADE</strong>: a shared axis pair receives a single rotation angle computed and applied <em>only</em> to matrices observing both axes at their local indices. We demonstrate that the alternative&mdash;padding into a single ambient space&mdash;artificially fabricates energy on unmeasured axes.</p>\n</li>\n</ol>\n<h3><strong>Architecture &amp; Tabular Geometry</strong></h3>\n<p>We argue for a <strong>two-layer architecture</strong>:</p>\n<ul>\n<li>\n<p><strong>Discrete Layer:</strong> Relational semantics, key lookups, and schemas are rigorously maintained within a functorial data model.</p>\n</li>\n<li>\n<p><strong>Geometric Layer:</strong> Clifford multivector geometry operates directly on the numeric feature substrate.</p>\n</li>\n</ul>\n<p>Practical capabilities enabled by this geometry include:</p>\n<ul>\n<li>\n<p><strong>Dual/Primal Dispatch:</strong> Automatic routing based on table aspect ratio (<span class=\"math-inline\">$n \\gg d$</span> vs. <span class=\"math-inline\">$d &gt; n$</span>).</p>\n</li>\n<li>\n<p><strong>Missingness by Subspace Projectors:</strong> Robust pairwise deletion preserving multivector norms.</p>\n</li>\n<li>\n<p><strong>Label-Free Domain Transfer:</strong> Orthogonal Procrustes rotor alignment across shared subspaces.</p>\n</li>\n<li>\n<p><strong>Directed-Flow Diagnostics:</strong> Temporal circulation statistics utilizing bivector <em>orientation</em> rather than magnitude.</p>\n</li>\n</ul>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "PhaseFlow",
+      "SVD",
+      "singular value decomposition",
+      "phase locking phase",
+      "rotors Lie algebra",
+      "Clifford algebra",
+      "joint diagonalization",
+      "Phase-JADE",
+      "JADE",
+      "row-column phase signature",
+      "numerical linear algebra",
+      "matrix factorization",
+      "Rust",
+      "analog computing",
+      "photonic computing",
+      "neuromorphic hardware",
+      "Mach-Zehnder interferometer",
+      "golden angle",
+      "complex SVD",
+      "Tucker decomposition",
+      "higher-order SVD",
+      "independent component analysis",
+      "blind source separation",
+      "Lie group methods",
+      "geometric algebra",
+      "Kogbetliantz method",
+      "Jacobi rotations",
+      "multivector",
+      "bivector",
+      "relational data",
+      "tabular data",
+      "data model",
+      "functorial data model",
+      "category theory",
+      "Plücker coordinates",
+      "Gram matrix",
+      "effective rank",
+      "participation ratio",
+      "ridge regression",
+      "kernel methods",
+      "negative results",
+      "reproducibility",
+      "kernel ridge regression",
+      "anisotropic regularization",
+      "QR decomposition",
+      "heterogeneous dimensions",
+      "orthogonal Procrustes",
+      "transfer learning",
+      "missing data",
+      "benchmarking",
+      "test matrices",
+      "Pei matrix",
+      "Kahan matrix",
+      "Hilbert matrix",
+      "Amari performance index",
+      "condition number",
+      "numerical validation"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21922112",
+        "relation": "continues",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.20433697",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v0.35.0",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/lie_cliffalg_analog_svd",
+      "code:programmingLanguage": [
+        {
+          "id": "rust",
+          "title": {
+            "en": "Rust"
+          }
+        },
+        {
+          "id": "dockerfile",
+          "title": {
+            "en": "Dockerfile"
+          }
+        }
+      ],
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<p class=\"font-claude-response-body break-words whitespace-normal\"><strong>VALIDATION AND BENCHMARKS</strong> (software versions 0.34.0&ndash;0.41.0)</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\">The main crate carries no LAPACK, BLAS or faer dependency by design. External comparison therefore lives in an isolated package (<code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">compare/</code>) with its own workspace marker and Dockerfile, reachable only by a one-directional path dependency; isolation was verified rather than asserted, and the main crate's lockfile contains no reference to <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">ndarray-linalg</code>, <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">rug</code>, <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">openblas-src</code>, <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">lapack-sys</code> or <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">gmp-mpfr-sys</code> after the comparison image is built.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\">Evidence is ranked by what each case establishes: <strong>exact</strong> closed-form ground truth derived independently of any solver here; <strong>derived identity</strong>, a theorem-level target for the measured quantity; <strong>external reference</strong>, production LAPACK or 200-bit MPFR; <strong>known asymptotics</strong> from the literature; <strong>constructed</strong> ground truth; <strong>batch reference</strong>, an independent code path inside the crate; and <strong>self-consistency</strong> where none of the above is available or mathematically meaningful.</p>\n<h4 class=\"mt-2 -mb-1 text-base font-bold\">External reference: LAPACK <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">dgesdd</code> and 200-bit MPFR</h4>\n<div class=\"overflow-x-auto w-full pl-[var(--msg-block-inset,0.5rem)] pr-2 mb-6 print:overflow-x-visible\">\n<table class=\"min-w-full border-collapse text-sm leading-[1.7] whitespace-normal\">\n\n<tbody><tr>\n<th class=\"text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold\">Case</th>\n<th class=\"text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold\">Finding</th>\n</tr>\n\n</tbody><tbody>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Kahan, Pei (well-conditioned)</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">agreement with LAPACK to <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~1e-12</code> / <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~1e-13</code> relative on singular values; both near machine-precision orthogonality and reconstruction</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Speed</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">LAPACK consistently faster, <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~10&ndash;40&times;</code> in these runs &mdash; expected, and never claimed otherwise</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Hilbert, Vandermonde (&kappa; beyond <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">f64</code> range)</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">substantial disagreement on the smallest singular values (<code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~16&times;</code> relative on Hilbert n=32)</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Hilbert determinant, MPFR vs <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">f64</code></td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\"><code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">f64</code> is already <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~5.4 %</code> off the 200-bit reference by n=12</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Pei, n=64</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">exact closed-form spectrum reconfirmed independently: max relative error <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">1.0e-12</code></td>\n</tr>\n</tbody>\n</table>\n</div>\n<p class=\"font-claude-response-body break-words whitespace-normal\">The disagreement row is the informative one and is not a defect in either solver. Past the point where the condition number leaves the representable range, both are recovering numerical noise, and two independent noise floors have no reason to agree. The MPFR determinant measurement quantifies that separately from any algorithm's choices: a large share of <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">f64</code>'s Hilbert behaviour is representation error alone.</p>\n<h4 class=\"mt-2 -mb-1 text-base font-bold\">Named hard matrices</h4>\n<div class=\"overflow-x-auto w-full pl-[var(--msg-block-inset,0.5rem)] pr-2 mb-6 print:overflow-x-visible\">\n<table class=\"min-w-full border-collapse text-sm leading-[1.7] whitespace-normal\">\n\n<tbody><tr>\n<th class=\"text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold\">Matrix / profile</th>\n<th class=\"text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold\">Evidence</th>\n<th class=\"text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold\">Result</th>\n</tr>\n\n</tbody><tbody>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Pei, <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">&alpha;I + J</code>, &alpha;=0.01</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">exact spectrum</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">max rel. error <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">8.8e-14</code> (n=16), <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">7.8e-13</code> (n=64)</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Parter, <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">1/(i&minus;j+0.5)</code></td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">known asymptotics (cluster near &pi;)</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">within <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">0.05</code> of &pi; for <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">81.25 / 90.6 / 95.3 %</code> at n=16/32/64, rising with n</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Forsythe (Jordan block + corner)</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">exact recovery</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\"><code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">0</code> for n&le;32; <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~1e-16</code>, <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~5e-23</code> at n=64</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Marchenko&ndash;Pastur edge</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">known asymptotics, <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">&radic;rows+&radic;cols</code></td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">upper edge tracks prediction to <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">2.5&ndash;4 %</code></td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">DegenerateSpectrum, &kappa;&asymp;1e14</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">constructed</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">top cluster <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~1e-16</code> rel.; tail a few percent (note 1)</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">ExtremeIllConditioned, &kappa;=1e18</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">constructed</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">abs. error <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~1e-14&hellip;1e-17</code> across full spectrum (note 2)</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Kahan</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">self-consistency</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">orth. <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~3&ndash;8e-14</code>; spread preserved to <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">9.4e10</code> at n=64</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Frank, Ginibre</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">self-consistency</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">orth. &le; <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">9e-14</code> / <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">2.8e-14</code>, recon. &le; <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">7e-15</code> / <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">4.7e-15</code></td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Vandermonde</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">self-consistency</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">&kappa; from <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">9.5e8</code> (n=8) to <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">5.6e15</code> (n=12)</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Hilbert, Cauchy</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">graceful degradation</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\"><code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~1e-14</code> past the point where &kappa; leaves <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">f64</code> range (note 3)</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Dynamic range <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">1e-150&hellip;1e150</code>, &kappa;&asymp;1e300</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">self-consistency</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">orth. and recon. <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~1e-15&hellip;1e-16</code>, no measurable degradation</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Subnormal entries <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~1e-310</code></td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">self-consistency</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">errors exactly <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">0.0</code>; singular values stay subnormal, not crushed</td>\n</tr>\n</tbody>\n</table>\n</div>\n<h4 class=\"mt-2 -mb-1 text-base font-bold\">Derived subsystems</h4>\n<div class=\"overflow-x-auto w-full pl-[var(--msg-block-inset,0.5rem)] pr-2 mb-6 print:overflow-x-visible\">\n<table class=\"min-w-full border-collapse text-sm leading-[1.7] whitespace-normal\">\n\n<tbody><tr>\n<th class=\"text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold\">Benchmark</th>\n<th class=\"text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold\">Evidence</th>\n<th class=\"text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold\">Result</th>\n</tr>\n\n</tbody><tbody>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Lorenz-96 Lyapunov spectrum (continuous QR)</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">derived identity: <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">&Sigma;&lambda; = ⟨tr J⟩ = &minus;K</code> exactly</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">K=10: sum <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">&minus;9.999993</code>, diff <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">6.6e-6</code>; frame orth. <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">5.5e-16</code>; four positive exponents</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Hubbard dimer, <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">N=2, S_z=0</code></td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">exact spectrum, derived twice and cross-checked</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">agreement <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">&lt;1e-14</code>; near-degenerate gap at <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">u=1e-12</code> resolved to <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~1.00008e-12</code> (note 4)</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Streaming rank tracker</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">batch reference (<code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">solve_rectangular</code>)</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">&sigma; rel. error <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">1&ndash;2e-15</code>, orth. <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">8e-15</code>, subspace residual <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">4&ndash;6e-15</code>; rank jump 2&rarr;3 captured, residual <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">&lt;1e-6</code></td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Hansen <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">heat</code> / <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">shaw</code></td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">textbook regularization behaviour</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">accurate at a sensible floor (<code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">4.7e-5</code> / <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">1.0e-4</code>); at no truncation, reconstruction explodes to <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">78&times;</code> / <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">73&times;</code> the true norm</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Hansen <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">phillips</code></td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">contrasting regime, &kappa;&asymp;2.9e5</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\"><code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">4.8e-11</code> with <em>no</em> truncation &mdash; not every hard-looking inverse problem needs regularization</td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">Rotor drift, 1e7 sequential updates</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">self-consistency</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">real (Givens) <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">1.4e-11</code>; complex <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">U(2)</code> <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">3.7e-12</code> &mdash; no sign the complex branch drifts faster</td>\n</tr>\n</tbody>\n</table>\n</div>\n<h4 class=\"mt-2 -mb-1 text-base font-bold\">Blind source separation &mdash; Amari performance index</h4>\n<p class=\"font-claude-response-body break-words whitespace-normal\">Amari, Cichocki &amp; Yang (NeurIPS 1996): the standard permutation- and scale-invariant metric, added alongside rather than replacing the earlier ad-hoc SIR estimate, since a raw matrix-difference norm is meaningless when sources are identified only up to permutation and sign. Six cells, one independent seed each.</p>\n<div class=\"overflow-x-auto w-full pl-[var(--msg-block-inset,0.5rem)] pr-2 mb-6 print:overflow-x-visible\">\n<table class=\"min-w-full border-collapse text-sm leading-[1.7] whitespace-normal\">\n\n<tbody><tr>\n<th class=\"text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold\">channels</th>\n<th class=\"text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold\">&kappa; = 1e3</th>\n<th class=\"text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold\">&kappa; = 1e5</th>\n<th class=\"text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold\">&kappa; = 1e7</th>\n</tr>\n\n</tbody><tbody>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">4</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\"><code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">3.88e-1 &rarr; 6.46e-4</code></td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\"><code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">4.94e-1 &rarr; 2.03e-1</code></td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\"><code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">5.21e-1 &rarr; 5.08e-2</code></td>\n</tr>\n<tr>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\">8</td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\"><code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">3.31e-1 &rarr; 5.40e-2</code></td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\"><code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">3.33e-1 &rarr; 1.14e-1</code></td>\n<td class=\"border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top\"><code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">3.39e-1 &rarr; 1.50e-1</code></td>\n</tr>\n</tbody>\n</table>\n</div>\n<p class=\"font-claude-response-body break-words whitespace-normal\">Separation improves the index at all six points, but not monotonically in &kappa;. With one seed per cell that is expected sampling variation, not evidence that worse conditioning reliably hurts separation.</p>\n<h4 class=\"mt-2 -mb-1 text-base font-bold\">Notes</h4>\n<ol class=\"[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal flex flex-col gap-1 pl-8 mb-3 print:block print:space-y-1\">\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">The smallest imposed value sits only ~45&times; above that matrix's own per-entry rounding floor, so the few-percent tail reflects proximity to the floor, not a solver defect.</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">Relative error grows smoothly rather than breaking at a threshold, exploding once a singular value falls below the fixed absolute floor. The first version of this test assumed a clean \"top three quarters are relatively accurate\" cutoff; measurement showed no such edge exists, and the test was rewritten accordingly.</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">Hilbert's condition number grows roughly as <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">e^{3.5n}</code> and leaves the representable <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">f64</code> range beyond n&asymp;13; Cauchy is a second, independently constructed case of the same kind. The claim is confined to the solver staying well behaved everywhere else &mdash; now corroborated externally by the LAPACK disagreement above. Forsythe's near-defectiveness likewise troubles eigenvalue algorithms, not an SVD route built on polar decomposition.</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">The <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~8e-5</code> relative error on a <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">1e-12</code>-scale eigenvalue is consistent with the absolute-precision floor (<code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~1e-16</code>) set by the matrix's other order-1 entries, which is already <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">~1e-4</code> relative at that scale.</li>\n</ol>\n<h4 class=\"mt-2 -mb-1 text-base font-bold\">Method, and what was deliberately not done</h4>\n<p class=\"font-claude-response-body break-words whitespace-normal\">A recurring constraint shaped these cycles: where a classical construction could not be verified here, it was not reproduced from memory. Brand's rank-1 SVD update was replaced by a simpler basis-plus-core design checked against a batch reference; Hansen's problems are built from the parts of each construction statable exactly, with right-hand sides forward-generated rather than recalled; the Hubbard spectrum was derived from scratch by two independent arguments and cross-checked; the Lyapunov spectrum is validated against an exact trace identity rather than a published exponent. One earlier draft claim &mdash; that Vandermonde conditions worse than Hilbert &mdash; was removed before merging because it had not been measured. A <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">lapack-sys</code> FFI char-signedness bug on <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">aarch64</code> was documented and worked around explicitly rather than left as a silent \"just works\".</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\">Kuramoto&ndash;Sivashinsky (a stiff 4th-order PDE needing a spectral discretization and an IMEX integrator) and Trefethen pseudospectra (a diagnostic visualization, not a pass/fail check) are deferred rather than dropped. SuiteSparse / Matrix Market and Cardoso's EEG/MEG datasets require network access, which would break the offline-reproducible <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">docker build --no-cache</code> pattern.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal\">157/157 main-crate tests pass, unchanged by the comparison harness, which has no test suite of its own by design &mdash; it is a comparison tool, not a correctness-asserting one &mdash; and whose build was verified end to end on <code class=\"bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]\">linux/amd64</code>.</p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21938227",
+      "recid": 21938227
+    }
+  },
+  "title": "Clifford Tabular Algebra: A Multivector Data Model for Relational Tables, Subspace-Coupled Joint Diagonalization across Heterogeneous Dimensions, and Measured Limits (A Rust Prototype, Part II) | [wAI ~ wErrors]",
+  "links": {
+    "self": "https://zenodo.org/api/records/21938227",
+    "html": "https://zenodo.org/records/21938227",
+    "doi": "https://doi.org/10.5281/zenodo.21938227",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21932855",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21938227.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21932855.svg",
+    "files": "https://zenodo.org/api/records/21938227/files",
+    "thumb250": "https://zenodo.org/record/21938227/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/21938227/thumb10",
+      "50": "https://zenodo.org/record/21938227/thumb50",
+      "100": "https://zenodo.org/record/21938227/thumb100",
+      "250": "https://zenodo.org/record/21938227/thumb250",
+      "750": "https://zenodo.org/record/21938227/thumb750",
+      "1200": "https://zenodo.org/record/21938227/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21938227",
+    "latest_draft_html": "https://zenodo.org/deposit/21938227",
+    "publish": "https://zenodo.org/api/deposit/depositions/21938227/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21938227/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21938227/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21938227/actions/newversion",
+    "record": "https://zenodo.org/api/records/21938227",
+    "record_html": "https://zenodo.org/record/21938227",
+    "latest": "https://zenodo.org/api/records/21938227/versions/latest",
+    "latest_html": "https://zenodo.org/records/21938227/latest"
+  },
+  "record_id": 21938227,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "5147a70c-174c-4d59-943c-996b825e1ec4",
+      "filename": "lie_cliffalg_analog_svd_v0.35.0.zip",
+      "filesize": 2302828,
+      "checksum": "4d3715f4258b3c9ee9af3ce13e8257cb",
+      "links": {
+        "self": "https://zenodo.org/api/records/21938227/files/5147a70c-174c-4d59-943c-996b825e1ec4",
+        "download": "https://zenodo.org/api/records/21938227/draft/files/lie_cliffalg_analog_svd_v0.35.0.zip/content"
+      }
+    },
+    {
+      "id": "eeeb69d3-7201-4739-970f-5517d7e70ac7",
+      "filename": "Clifford_Tabular_Algebra_Subspace_Coupled_Joint_Diagonalization.pdf",
+      "filesize": 517485,
+      "checksum": "ffaa06b387494cf03695917d3beb06d9",
+      "links": {
+        "self": "https://zenodo.org/api/records/21938227/files/eeeb69d3-7201-4739-970f-5517d7e70ac7",
+        "download": "https://zenodo.org/api/records/21938227/draft/files/Clifford_Tabular_Algebra_Subspace_Coupled_Joint_Diagonalization.pdf/content"
+      }
+    },
+    {
+      "id": "ff6afe9b-702f-4aeb-bb06-ca2b9208f256",
+      "filename": "Clifford_Tabular_Algebra_Subspace_Coupled_Joint_Diagonalization.tex",
+      "filesize": 54044,
+      "checksum": "071dd485f9a244e62b9c64394e279d30",
+      "links": {
+        "self": "https://zenodo.org/api/records/21938227/files/ff6afe9b-702f-4aeb-bb06-ca2b9208f256",
+        "download": "https://zenodo.org/api/records/21938227/draft/files/Clifford_Tabular_Algebra_Subspace_Coupled_Joint_Diagonalization.tex/content"
+      }
+    },
+    {
+      "id": "28c2b91d-9412-4932-ae65-f539ab66ffd5",
+      "filename": "lie_cliffalg_analog_svd_v0.34.0.zip",
+      "filesize": 2296659,
+      "checksum": "95248c16dbec7707d9ce925356fbcee6",
+      "links": {
+        "self": "https://zenodo.org/api/records/21938227/files/28c2b91d-9412-4932-ae65-f539ab66ffd5",
+        "download": "https://zenodo.org/api/records/21938227/draft/files/lie_cliffalg_analog_svd_v0.34.0.zip/content"
+      }
+    },
+    {
+      "id": "6074246b-1b9a-4b49-9a97-c5a87aa22963",
+      "filename": "fig2_subspace.pdf",
+      "filesize": 30841,
+      "checksum": "e67fb05eac5e7768f89e58bf8ee23c35",
+      "links": {
+        "self": "https://zenodo.org/api/records/21938227/files/6074246b-1b9a-4b49-9a97-c5a87aa22963",
+        "download": "https://zenodo.org/api/records/21938227/draft/files/fig2_subspace.pdf/content"
+      }
+    },
+    {
+      "id": "64ca115c-4201-46ef-a578-991c56c59099",
+      "filename": "fig2_indices.pdf",
+      "filesize": 29864,
+      "checksum": "3df18adb547683b067d1ea025338e072",
+      "links": {
+        "self": "https://zenodo.org/api/records/21938227/files/64ca115c-4201-46ef-a578-991c56c59099",
+        "download": "https://zenodo.org/api/records/21938227/draft/files/fig2_indices.pdf/content"
+      }
+    },
+    {
+      "id": "87720c32-a6f9-49c4-aa88-1492301acbed",
+      "filename": "fig2_layers.pdf",
+      "filesize": 28043,
+      "checksum": "f7d0fb890b7b112556bcce2b592fec8d",
+      "links": {
+        "self": "https://zenodo.org/api/records/21938227/files/87720c32-a6f9-49c4-aa88-1492301acbed",
+        "download": "https://zenodo.org/api/records/21938227/draft/files/fig2_layers.pdf/content"
+      }
+    },
+    {
+      "id": "0be27418-4515-4263-b90c-d86f59de5dd5",
+      "filename": "make_figures2.py",
+      "filesize": 19417,
+      "checksum": "e549b2a031655416b9d003c0deb375dc",
+      "links": {
+        "self": "https://zenodo.org/api/records/21938227/files/0be27418-4515-4263-b90c-d86f59de5dd5",
+        "download": "https://zenodo.org/api/records/21938227/draft/files/make_figures2.py/content"
+      }
+    },
+    {
+      "id": "35694db8-5757-4644-aba7-4224b3dd9356",
+      "filename": "lie_cliffalg_analog_svd_v0.41.0.zip",
+      "filesize": 2363320,
+      "checksum": "3c597e3235055f3b09c1908c95e83c38",
+      "links": {
+        "self": "https://zenodo.org/api/records/21938227/files/35694db8-5757-4644-aba7-4224b3dd9356",
+        "download": "https://zenodo.org/api/records/21938227/draft/files/lie_cliffalg_analog_svd_v0.41.0.zip/content"
+      }
+    },
+    {
+      "id": "bbb6f4bf-6f4a-4905-9082-f1f2a8bc51de",
+      "filename": "fig2_bivector.pdf",
+      "filesize": 33785,
+      "checksum": "e17422f3762ee9fcf3f43011cdce1817",
+      "links": {
+        "self": "https://zenodo.org/api/records/21938227/files/bbb6f4bf-6f4a-4905-9082-f1f2a8bc51de",
+        "download": "https://zenodo.org/api/records/21938227/draft/files/fig2_bivector.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
