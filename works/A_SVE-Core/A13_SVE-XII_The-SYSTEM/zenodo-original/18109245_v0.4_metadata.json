@@ -1,0 +1,138 @@
+{
+  "created": "2025-12-31T16:29:13.865314+00:00",
+  "modified": "2026-09-06T19:11:38.006189+00:00",
+  "id": 18109245,
+  "conceptrecid": "18109244",
+  "doi": "10.5281/zenodo.18109245",
+  "conceptdoi": "10.5281/zenodo.18109244",
+  "doi_url": "https://doi.org/10.5281/zenodo.18109245",
+  "metadata": {
+    "title": "S.V.E. XII: The SYSTEM",
+    "doi": "10.5281/zenodo.18109245",
+    "publication_date": "2025-12-31",
+    "description": "<p>This preprint presents S.V.E. XII, the integrative capstone of the Systemic Verification Engineering (SVE) series. The paper consolidates the full SVE architecture into a unified system combining epistemic verification, ethical constraint navigation, and collective intelligence into a coherent, reproducible framework.</p>\n<p>S.V.E. XII formalizes the interaction between Independent Verification Mechanisms (IVMs), Verifiable Knowledge Bases (VKBs), and cognitive operating systems for human&ndash;AI collaboration. It introduces a system-level view in which truth approximation, ethical decision-making, and institutional reliability are modeled as coupled processes subject to adversarial testing, transparency constraints, and iterative refinement.</p>\n<p>The framework is designed for high-stakes domains, including AI alignment, governance, policy analysis, conflict resolution, and large-scale information systems. Rather than proposing new truths, the system specifies verifiable procedures for approaching truth under uncertainty and disagreement.</p>\n<p>This document serves as an architectural and methodological skeleton intended for public audit, critique, and empirical extension.</p>\n<p>Status: work in progress / preprint.</p>\n<p>License: S.V.E. Public License v1.3 &nbsp;<br>Repository: https://github.com/skovnats/SVE-Systemic-Verification-Engineering</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Systemic Verification Engineering",
+      "S.V.E.",
+      "epistemology",
+      "systems theory",
+      "ethics",
+      "verification",
+      "collective dynamics",
+      "systemic verification",
+      "collective intelligence",
+      "epistemic protocols",
+      "independent verification mechanisms",
+      "verifiable knowledge bases",
+      "AI alignment",
+      "ethical decision-making",
+      "high-stakes systems",
+      "human–AI collaboration",
+      "institutional reliability"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107020",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "dates": [
+      {
+        "type": "available",
+        "description": "Generated pdf from LateX"
+      }
+    ],
+    "version": "0.4",
+    "references": [
+      "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/blob/master/Papers/SVE_universe.pdf"
+    ],
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/tree/master/Papers",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.0</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.0, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.18109245",
+      "recid": 18109245
+    }
+  },
+  "title": "S.V.E. XII: The SYSTEM",
+  "links": {
+    "self": "https://zenodo.org/api/records/18109245",
+    "html": "https://zenodo.org/records/18109245",
+    "doi": "https://doi.org/10.5281/zenodo.18109245",
+    "parent_doi": "https://doi.org/10.5281/zenodo.18109244",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18109245.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18109244.svg",
+    "files": "https://zenodo.org/api/records/18109245/files",
+    "thumb250": "https://zenodo.org/record/18109245/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/18109245/thumb10",
+      "50": "https://zenodo.org/record/18109245/thumb50",
+      "100": "https://zenodo.org/record/18109245/thumb100",
+      "250": "https://zenodo.org/record/18109245/thumb250",
+      "750": "https://zenodo.org/record/18109245/thumb750",
+      "1200": "https://zenodo.org/record/18109245/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/18109245",
+    "latest_draft_html": "https://zenodo.org/deposit/18109245",
+    "publish": "https://zenodo.org/api/deposit/depositions/18109245/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/18109245/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/18109245/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/18109245/actions/newversion",
+    "record": "https://zenodo.org/api/records/18109245",
+    "record_html": "https://zenodo.org/record/18109245",
+    "latest": "https://zenodo.org/api/records/18109245/versions/latest",
+    "latest_html": "https://zenodo.org/records/18109245/latest"
+  },
+  "record_id": 18109245,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "6f4c5792-d24d-4c0f-9f6f-364f7d017167",
+      "filename": "SVE-12_compressed.pdf",
+      "filesize": 1021174,
+      "checksum": "c329f3cc6adb3014efdc62b441ee9b69",
+      "links": {
+        "self": "https://zenodo.org/api/records/18109245/files/6f4c5792-d24d-4c0f-9f6f-364f7d017167",
+        "download": "https://zenodo.org/api/records/18109245/draft/files/SVE-12_compressed.pdf/content"
+      }
+    },
+    {
+      "id": "b7890487-a127-4e80-b767-2c0ac3f32021",
+      "filename": "SVE-12.pdf",
+      "filesize": 14804782,
+      "checksum": "34a440e35ccc8f450d6e1ff8fc9ba19b",
+      "links": {
+        "self": "https://zenodo.org/api/records/18109245/files/b7890487-a127-4e80-b767-2c0ac3f32021",
+        "download": "https://zenodo.org/api/records/18109245/draft/files/SVE-12.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
