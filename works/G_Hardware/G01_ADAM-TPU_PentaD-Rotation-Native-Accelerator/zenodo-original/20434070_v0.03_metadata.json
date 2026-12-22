@@ -1,0 +1,80 @@
+{
+  "created": "2026-05-28T18:40:28.866692+00:00",
+  "modified": "2026-05-28T19:29:17.344014+00:00",
+  "id": 20434070,
+  "conceptrecid": "20433697",
+  "doi": "10.5281/zenodo.20434070",
+  "conceptdoi": "10.5281/zenodo.20433697",
+  "doi_url": "https://doi.org/10.5281/zenodo.20434070",
+  "metadata": {
+    "title": "ADAM-TPU: A Sovereign Complex-Spectral Lattice for Cognitively-Immune LLM Inference and Training via Radial Coalescence",
+    "doi": "10.5281/zenodo.20434070",
+    "publication_date": "2026-05-28",
+    "description": "<p>This paper presents an architectural proposal for ADAM-TPU, a non&ndash;von Neumann tensorial core for Large Language Model (LLM) inference and constrained on-device adaptation, built on an analog memristive&ndash;photonic substrate operating natively in the complex field ℂ.</p>\n<p>Key contributions:<br>&bull; A clean distinction between applying a pre-computed factorization on a crossbar (well supported) and solving a decomposition physically in a closed analog loop (supported only at small scale);<br>&bull; A complex-valued core: photonic phase as the imaginary axis, paired memristor cells for Re/Im conductance, and the spectral theorem for Hermitian operators&mdash;with an honest scope on where the Hermitian-real-spectrum property actually applies;<br>&bull; A radial/CORDIC datapath motivated by the geometry that already makes rotary position embeddings (RoPE) effective;<br>&bull; A context layer linking recurrent low-rank state (linear-attention/state-space) with rotation-based KV-cache quantization, observing that a photonic unitary mesh can physically supply the random rotation those methods perform in software;<br>&bull; An execution-integrity layer built from feasible primitives: measured boot, control-flow integrity, and an optical PUF;<br>&bull; A hardware-aware distillation pipeline that trains models directly into the substrate's low-rank, rotated, quantized, noisy regime&mdash;resolving the \"apply &ne; solve\" risk&mdash;and repurposes device noise as sampling temperature and physical decay as recurrent state, each with stated bounds.</p>\n<p>STATUS: This is a position and architecture paper, not a fabricated-and-measured result. ADAM-TPU has not been fabricated, taped out, or benchmarked. All claims are intended to be falsifiable; the open problems in &sect;7 are part of the contribution.</p>\n<p>License: Released under the S.V.E. Meta-License v4.0 (share-alike).<br>Repository: https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering<br>Contact: artiomkovnatsky@pm.me | ORCID: 0009-0002-1230-1639</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "In-Memory Computing",
+      "Memristor Crossbars",
+      "Photonic Unitary Meshes",
+      "Low-Rank Approximation",
+      "Rotary/Spherical Embeddings",
+      "Linear Attention",
+      "Hardware Attestation",
+      "S.V.E.",
+      "S.V.E. Meta-License v4.0",
+      "Complex-Valued Networks",
+      "Photonic Unitary Meshes",
+      "Low-Rank Approximation",
+      "Rotary Position Embeddings",
+      "KV-Cache Quantization",
+      "Optical PUF",
+      "SVE Meta-License",
+      "Analog AI",
+      "Systemic Verification Engineering"
+    ],
+    "version": "v0.03",
+    "language": "eng",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.20434070",
+      "recid": 20434070
+    }
+  },
+  "title": "ADAM-TPU: A Sovereign Complex-Spectral Lattice for Cognitively-Immune LLM Inference and Training via Radial Coalescence",
+  "links": {
+    "self": "https://zenodo.org/api/deposit/depositions/20434070",
+    "html": "https://zenodo.org/deposit/20434070",
+    "doi": "https://doi.org/10.5281/zenodo.20434070",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.20434070.svg",
+    "files": "https://zenodo.org/api/deposit/depositions/20434070/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/20434070",
+    "latest_draft_html": "https://zenodo.org/deposit/20434070",
+    "publish": "https://zenodo.org/api/deposit/depositions/20434070/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/20434070/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/20434070/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/20434070/actions/newversion",
+    "record": "https://zenodo.org/api/records/20434070",
+    "record_html": "https://zenodo.org/record/20434070",
+    "latest": "https://zenodo.org/api/records/20434070/versions/latest",
+    "latest_html": "https://zenodo.org/records/20434070/latest"
+  },
+  "record_id": 20434070,
+  "owner": 1503754,
+  "files": [],
+  "state": "inprogress",
+  "submitted": true
+}
