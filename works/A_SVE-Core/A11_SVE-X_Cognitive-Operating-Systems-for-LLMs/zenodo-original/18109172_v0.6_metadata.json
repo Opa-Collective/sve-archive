@@ -1,0 +1,119 @@
+{
+  "created": "2025-12-31T15:22:17.753786+00:00",
+  "modified": "2026-09-06T19:10:50.419696+00:00",
+  "id": 18109172,
+  "conceptrecid": "18109171",
+  "doi": "10.5281/zenodo.18109172",
+  "conceptdoi": "10.5281/zenodo.18109171",
+  "doi_url": "https://doi.org/10.5281/zenodo.18109172",
+  "metadata": {
+    "title": "S.V.E. X: Cognitive Operating Systems for LLMs",
+    "doi": "10.5281/zenodo.18109172",
+    "publication_date": "2025-12-31",
+    "description": "<p>This preprint introduces the Cognitive Operating System (CogOS) paradigm for Large Language Models (LLMs), reframing LLMs as general-purpose cognitive hardware requiring structured operating systems to achieve reliable, verifiable, task-specific cognition.</p>\n<p>The paper presents the Triple Architect framework as a concrete CogOS implementation, integrating three complementary personas: Socrates (formal logic and falsification), Solomon (ethical arbitration and value assessment), and Ivan the Fool (humility and empathetic delivery). The architecture operates through five core mechanisms, including humility calibration with Dunning&ndash;Kruger correction, Bayesian prior elicitation, a five-column verification table separating facts, models, and values, dual Socratic feedback loops for mutual correction, and four-dimensional growth tracking.</p>\n<p>The framework demonstrates applicability across strategic analysis, intellectual self-audit, education, and collaborative knowledge creation. Integrated within the broader Systemic Verification Engineering (SVE) program, S.V.E. X provides the operational layer translating abstract verification principles into executable cognitive processes for human&ndash;AI collaboration.</p>\n<p>This publication represents a methodological and architectural skeleton intended for public audit, critique, and iterative refinement.</p>\n<p>Status: work in progress / preprint.</p>\n<p>License: S.V.E. Public License v1.3 &nbsp;<br>Repository: https://github.com/skovnats/SVE-Systemic-Verification-Engineering</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "cognitive operating systems",
+      "large language models",
+      "hybrid intelligence",
+      "AI verification",
+      "socratic method",
+      "AI alignment",
+      "human-AI collaboration",
+      "epistemic protocols"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107020",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "dates": [
+      {
+        "type": "available",
+        "description": "Generated pdf from LateX"
+      }
+    ],
+    "version": "0.6",
+    "references": [
+      "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/blob/master/Papers/SVE_universe.pdf"
+    ],
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/tree/master/Papers",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.0</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.0, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.18109172",
+      "recid": 18109172
+    }
+  },
+  "title": "S.V.E. X: Cognitive Operating Systems for LLMs",
+  "links": {
+    "self": "https://zenodo.org/api/records/18109172",
+    "html": "https://zenodo.org/records/18109172",
+    "doi": "https://doi.org/10.5281/zenodo.18109172",
+    "parent_doi": "https://doi.org/10.5281/zenodo.18109171",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18109172.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18109171.svg",
+    "files": "https://zenodo.org/api/records/18109172/files",
+    "thumb250": "https://zenodo.org/record/18109172/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/18109172/thumb10",
+      "50": "https://zenodo.org/record/18109172/thumb50",
+      "100": "https://zenodo.org/record/18109172/thumb100",
+      "250": "https://zenodo.org/record/18109172/thumb250",
+      "750": "https://zenodo.org/record/18109172/thumb750",
+      "1200": "https://zenodo.org/record/18109172/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/18109172",
+    "latest_draft_html": "https://zenodo.org/deposit/18109172",
+    "publish": "https://zenodo.org/api/deposit/depositions/18109172/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/18109172/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/18109172/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/18109172/actions/newversion",
+    "record": "https://zenodo.org/api/records/18109172",
+    "record_html": "https://zenodo.org/record/18109172",
+    "latest": "https://zenodo.org/api/records/18109172/versions/latest",
+    "latest_html": "https://zenodo.org/records/18109172/latest"
+  },
+  "record_id": 18109172,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "70dec0e6-e21c-4742-a9b3-0ca4e1c84164",
+      "filename": "SVE-10.pdf",
+      "filesize": 737274,
+      "checksum": "096165ef785b46e4113f5b64b8c06f25",
+      "links": {
+        "self": "https://zenodo.org/api/records/18109172/files/70dec0e6-e21c-4742-a9b3-0ca4e1c84164",
+        "download": "https://zenodo.org/api/records/18109172/draft/files/SVE-10.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
