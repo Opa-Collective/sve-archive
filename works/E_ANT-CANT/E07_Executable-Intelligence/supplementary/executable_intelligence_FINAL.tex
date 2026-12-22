@@ -1,0 +1,1273 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,tabularx,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,matrix,backgrounds}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{pdflscape}
+\usepackage{etoolbox}
+\usepackage{ragged2e}
+\usepackage{parskip}
+
+% Unicode compatibility for pdfLaTeX (source headings preserve some Unicode symbols)
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{0303}{}
+\DeclareUnicodeCharacter{0338}{}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03F5}{\ensuremath{\epsilon}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2019}{'}
+\DeclareUnicodeCharacter{2032}{\ensuremath{\prime}}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2206}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2225}{\ensuremath{\parallel}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\setlist{nosep,leftmargin=*}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!55!black,citecolor=blue!45!black,pdftitle={Executable Intelligence: From Living Information Colonies and Verified Meaning to Rotation-Native Hardware},pdfauthor={Dr. Artiom A. Kovnatsky}}
+\pagestyle{fancy}\fancyhf{}\lhead{Executable Intelligence}\rhead{S.V.E. Full Synthesis}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\newtcolorbox{contract}{colback=blue!3,colframe=blue!40!black,boxrule=.5pt,arc=2pt}
+\newtcolorbox{warningbox}{colback=red!2,colframe=red!40!black,boxrule=.5pt,arc=2pt}
+\newtcolorbox{proposal}{colback=green!2,colframe=green!35!black,boxrule=.5pt,arc=2pt}
+\newcommand{\A}{\textbf{[A]}}
+\newcommand{\M}{\textbf{[M]}}
+\newcommand{\Hh}{\textbf{[H]}}
+\newcommand{\Pp}{\textbf{[P]}}
+\newcommand{\Ss}{\textbf{[S]}}
+\newcommand{\Xx}{\textbf{[X]}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{12mm}
+{\Huge\bfseries Executable Intelligence\par}
+\vspace{3mm}
+{\Large From Living Information Colonies and Verified Meaning\\to Rotation-Native Hardware\par}
+\vspace{5mm}
+{\large A source-complete integration of ANT 4.5/5.0, \texttt{.antcolony}, ANT--ADAM, and ADAM--TPU\par}
+\vspace{3mm}
+{\normalsize with a cross-layer definition of intelligence, constitutional verification, semantic backtracking, and physical compilation\par}
+\vfill
+{\large Dr. Artiom A. Kovnatsky\par}
+Independent Researcher -- Systemic Verification Engineering (S.V.E.)\\
+\texttt{artiomkovnatsky@pm.me}\\
+ORCID: 0009-0002-1230-1639
+\vspace{8mm}
+
+\begin{contract}
+\textbf{Epistemic contract.} \A\ exact mathematics or standard result under declared assumptions; \M\ measured/prototype evidence reported by the supplied manuscripts; \Hh\ falsifiable architecture hypothesis; \Pp\ new synthesis proposal introduced here; \Ss\ bold speculation retained in a quarantine so that it can inspire without supporting core claims; \Xx\ interface to a separate S.V.E. programme. A result never moves right merely because its story is attractive. Hardware compilation does not certify truth. Compression does not certify meaning. Attestation certifies what configuration ran, not that the output was correct.
+\end{contract}
+\vspace{3mm}
+\textbf{Integrated work: S.V.E. Meta-License v5.0.} Source manuscripts retain their stated v4.0 lineage and attribution.\\
+\vspace{8mm}
+\textit{``Test everything; hold fast what is good.'' -- 1 Thessalonians 5:21}\\[2mm]
+\textit{Soli Deo Gloria.}
+\end{titlepage}
+
+\begin{abstract}
+This paper integrates four manuscripts into one verification-first cross-layer architecture. ANT 4.5/5.0 treats learning, routing, model digestion, persistent memory, constitutional audit, and semantic continuation as the movement of finite-lifetime provenance-carrying information agents. A structured route is retained not as a pile of visited states but, where possible, as a validated generator, ordered genome, shared chart, and explicit residual. The \texttt{.antcolony} contract turns that memory into a typed executable artifact. ANT--ADAM then asks whether the discovered law can execute more naturally on a substrate whose native operations are rotation and scaling. ADAM--TPU supplies the physical hypothesis: photonic unitary meshes for rotations, resistive/memristive crossbars for scaling and matrix-vector products, and an auditable digital control plane for exact logic, nonlinearities, provenance, rollback, and bounded attestation.
+
+The synthesis proposes a broader concept, \emph{executable intelligence}: not merely solving a problem, and not merely discovering a better representation, but discovering a reusable law in that representation, preserving what the law does not explain, proving its local worth under declared functional and safety tests, serializing it with provenance and rollback, and selecting an appropriate execution substrate without confusing physical efficiency with epistemic validity. A stronger form, \emph{living executable intelligence}, adds drift, protected dissent, consequence horizons, semantic backtracking, and the ability to abandon a once-useful law. The paper preserves the source programme's positive experiments, negative controls, failure registers, and bold hardware conjectures. The speculative ADAM extensions -- quantum/photonic tri-cores, Clifford compilation, Lyapunov/Kalman control, Galois/CRT co-processing, braid and HoTT filters, p-adic semantic memory, rare-event photonic sampling, and geometric wavefront transport -- are retained in an explicit quarantine and do not support the core performance claims.
+
+The resulting research programme is therefore neither ``ants on a photonic chip'' nor a claim of universal geometric AI. It is a falsifiable stack: \emph{measure one reality; let many agents divide, route, propose, and verify it; keep the shortest executable law only when it remains faithful under declared tests; compile it physically only when the native runtime wins after residuals, conversion, verification, and rare/OOD costs are counted.}
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{One integrated question: what should an intelligent machine retain?}
+The four sources begin at different scales. ANT asks what an information carrier should be. The route-memory programme asks what a learned trajectory should become after repeated use. Whole-object digestion asks what a model should become after its useful functional structure has been separated from the accidental tensor realization. ANT 5.0 asks how a sequential reasoner should remember where it has been, where it lost the thread, and how to rewind. ADAM asks what physical operations should be native when the reusable object is a rotation--scale program rather than a dense tensor table.
+
+The common question is therefore not ``how do we compress a model?'' It is:
+\begin{quote}\bfseries
+What is the shortest \emph{faithful, executable, auditable} object that preserves the named function, rare cases, path semantics, provenance, and consequence contract -- and what machine should execute that object?
+\end{quote}
+
+The answer is conditional. Sometimes it is a dense tensor. Sometimes INT8/INT4 remains best. Sometimes it is an SVD. Sometimes a route collapses to a Lie generator or ordered word. Sometimes no short law exists, as the random-walk controls demonstrate. The architecture is useful only if it can say ``no compression law found'' without silently discarding function.
+
+\section{Evidence taxonomy: exactness, experiments, architecture, quarantine}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=7mm, every node/.style={align=center,font=\small}, box/.style={draw,rounded corners,minimum width=3.2cm,minimum height=1cm}]
+\node[box,fill=blue!5] (a) {\A\\Exact / algebraic};
+\node[box,fill=green!5,right=of a] (m) {\M\\Prototype / measured};
+\node[box,fill=orange!7,right=of m] (h) {\Hh\\Architecture hypothesis};
+\node[box,fill=red!4,right=of h] (s) {\Ss\\Quarantined speculation};
+\draw[-{Latex}] (a)--(m); \draw[-{Latex}] (m)--(h); \draw[-{Latex}] (h)--(s);
+\node[below=8mm of $(m)!0.5!(h)$,text width=12cm] {Arrows mean \emph{increasing evidential burden}, not automatic promotion. A measured software result does not prove a chip KPI; a physical analogy does not prove a semantic theorem.};
+\end{tikzpicture}
+\caption{The evidence ladder. The synthesis keeps the sources' strongest discipline: a bold conjecture may be valuable while remaining non-load-bearing.}
+\end{figure}
+
+\section{ANT mathematics: information as a typed finite-lifetime transport object}
+\subsection{Natural coordinates}
+For a nonzero carrier $g\in\mathbb{R}^d$,
+\[
+ g=e^{\lambda}u,\qquad u\in S^{d-1},\qquad \lambda=\log\|g\|.
+\]
+\A\ This is an exact reparameterization. It neither creates a gradient nor cures analytic vanishing. Its architectural value is separation: direction and dynamic range can be transported, quantized, filtered, remembered, validated, or routed differently.
+
+The operational carrier is richer:
+\[
+ a=(x,u,\lambda,c,\chi,r,E,\tau,\mathcal G,\pi),
+\]
+where $x$ is location, $c$ cargo, $\chi$ estimator/source, $r$ reliability, $E$ budget, $\tau$ lifetime, $\mathcal G$ a declared metric/chart, and $\pi$ route/provenance state. The ontology deliberately separates \emph{food} (measured residual information), \emph{uncertainty} (a reason to search), \emph{pheromone} (validated persistent memory), and mere visitation frequency.
+
+\subsection{One reality, two timescales}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Latex,node distance=12mm, every node/.style={font=\small,align=center}]
+\node[draw,rounded corners,fill=blue!5] (world) {One expensive\\measurement / field $g$};
+\node[draw,rounded corners,fill=yellow!8,right=18mm of world] (scout) {Scouts / forward-backward\\measure once};
+\node[draw,rounded corners,fill=green!6,right=18mm of scout] (harv) {Many harvesters\\partition / route / propose};
+\node[draw,rounded corners,fill=orange!7,below=12mm of harv] (fast) {FAST: probes, waves, bites,\\temporary routes};
+\node[draw,rounded corners,fill=purple!6,left=18mm of fast] (slow) {SLOW: validated pheromone,\\charts, codebooks, journals};
+\draw[->] (world)--(scout); \draw[->] (scout)--(harv); \draw[->] (harv)--(fast); \draw[->] (fast)--(slow); \draw[->,dashed] (slow)--(scout);
+\end{tikzpicture}
+\caption{One reality, two timescales. More carriers need not imply more objective calls after the shared field is measured.}
+\end{figure}
+For non-overlapping assigned bites $b_m$, exact conservation requires $\sum_m b_m=g$. Standardized random carriers can reduce mean-square carrier error as $O(M^{-1})$ under the stated independence/variance assumptions. The point is not ``swarm magic'': it is amortized sensing plus explicit transport semantics.
+
+\subsection{Optimizer family, not optimizer religion}
+ANT-BP is an exact polar view of trustworthy reverse-mode information. ANT-Hybrid keeps the gradient by default and wakes scouts when reliability tests fail. ANT-SF uses a small number of scouts to measure an expensive field and many harvesters to divide it. ANT-ZO is reserved for black-box, non-differentiable, or broken-backward settings. A credible integrated system must be able to prefer ordinary backpropagation when ordinary backpropagation is the better tool.
+
+\section{The full ANT transport stack: from partial observation to program-carrying colonies}
+The route-memory and digestion layers make more sense when the intermediate transport mechanisms are kept visible. ANT is not a single trick but a sequence of increasingly structured hypotheses about what an update can carry, how it can be observed, and when it deserves to become memory.
+
+\subsection{Partial observability, endogenous food, and event packaging}
+An ant is not assumed to observe the whole objective or environment. The source separates \emph{observed territory} from the hidden environment and therefore separates terminal food from sensors. A large gradient norm, uncertainty score, topological anomaly, bottleneck score, or novelty signal may tell the colony \emph{where to investigate}; it is not automatically the residual information that should be committed. This distinction is a recurring Detection/Selection Firewall at the information-acquisition level.
+
+The useful operational unit is therefore an event packet: source/estimator identity, location, direction and scale, local chart, reliability, cargo, resource/lifetime, and enough provenance to reconstruct why the packet existed. \Pp\ A generalized packet can also carry a declared \emph{epistemic role}: measurement, hypothesis, counterexample, warning, or repair proposal. This creates a direct bridge to typed VKB/FSIM artifacts without declaring the two formalisms identical.
+
+\subsection{Mosaics, crumbs, and one measured reality}
+A shared residual can be divided into non-overlapping or standardized bites, transported by many workers, and reassembled as a mosaic. What is not covered remains an explicit crumb/residual rather than disappearing into the codec. The strong architectural point is not swarm parallelism by itself but \emph{measurement amortization}: many routes can reason over one measured reality, while persistent memory grows only where repeated structure survives validation.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Latex,node distance=6mm,every node/.style={font=\scriptsize,align=center},b/.style={draw,rounded corners,minimum width=2.7cm,minimum height=.8cm}]
+\node[b,fill=blue!5] (measure) {Measured field\\one reality};
+\node[b,fill=yellow!7,right=of measure] (partition) {Bites / packets\\partial views};
+\node[b,fill=green!6,right=of partition] (routes) {Routes / shortcuts\\local programs};
+\node[b,fill=orange!6,right=of routes] (mosaic) {Mosaic\\explained part};
+\node[b,fill=red!4,below=7mm of mosaic] (crumbs) {Crumbs / residual\\unexplained part};
+\draw[->](measure)--(partition);\draw[->](partition)--(routes);\draw[->](routes)--(mosaic);\draw[->](measure) |- (crumbs);\draw[->,dashed](crumbs)--(routes);
+\end{tikzpicture}
+\caption{Mosaic reconstruction. Unexplained residual is retained as an explicit object and may seed further search rather than being silently absorbed into the story.}
+\end{figure}
+
+\subsection{Program-carrying ants, dynamic shortcuts, and Taylor packets}
+A route can carry more than a vector. A shortcut may encode a local operator, a first- or second-order Taylor packet, a chart transition, a low-rank patch, or an ordered generator program. This turns graph rewiring into an \emph{effective geometry}: frequently validated transformations can shorten later routes, but a shortcut is accepted only when it preserves the task-relevant intermediate semantics, not merely the endpoint.
+
+Taylor packets are especially useful as a conceptual bridge between optimization and model digestion. A local packet can transport a function value, gradient-like information, and curvature/second-order correction into a region where recomputing the full teacher is costly. The proposal remains conditional: curvature helps only when the local approximation radius is monitored and when a Sentinel can detect breakdown.
+
+\subsection{Sparse trails, spectral/phasor codecs, and native geometry}
+The source deliberately compares several representation families rather than privileging one geometry. Sparse trails and quantized coefficients are generic; spectral codecs exploit low-rank structure; phasor codecs exploit independent planar rotations; hyperbolic radial--direction codes target Poincar\'e-like structure; Givens or SPD charts amortize only if many carriers share them. The correct question is always rate--distortion \emph{after} chart cost and task distortion are counted.
+
+This produces one of the most important negative lessons in the programme: a phase-only codec that is spectacular on independent planar rotations can fail on a generic orthogonal operator. Likewise, a chart learned from finite statistics can be wrong. Representation discovery and law discovery therefore require an explicit fallback to a less compressed representation.
+
+\subsection{Public-model digestion, multi-metric context, and frozen oracles}
+ANT extends from optimization into selective distillation. A model may be treated as a black-box oracle, a white-box parameter graph, or a hybrid source. Outputs, activations, weights, structural motifs, rare counterfactuals, and named functions are different evidence channels and must not be conflated. Context can activate different metrics or chart families, so a single global similarity measure is not assumed to be adequate.
+
+The public-model-zoo protocol is therefore naturally conservative: discover candidate organs; measure teacher behavior; allocate heterogeneous rank/residual budgets; replace only the modules that pass local and whole-organism tests; unload the teacher; replay quality, rare/OOD panels, serialization, and runtime. A failed replacement is journaled rather than rationalized.
+
+\subsection{Graph ANT, fast waves, slow pheromone, and return paths}
+For discrete graphs the ant becomes literal: finite-lifetime walkers traverse edges under a declared transition law, while graph-wave channels can broadcast fast alerts and slow pheromone retains validated directional memory. The source distinguishes these timescales because a fast warning should not instantly become a permanent belief. Likewise, an off-route or zeroth-order signal needs a provenance-aware return path to parameters and a descent/reliability gate before it can influence the optimizer.
+
+\subsection{Pheromone as directional statistical memory}
+Pheromone is not visit count. The retained design uses directional agreement, secant consistency, actual-to-predicted reduction, radial statistics, evaporation, and reliability gates to decide whether a route deserves reinforcement. Multiple colonies may therefore remember incompatible but locally valid directions instead of collapsing prematurely into one consensus.
+
+\begin{contract}
+\textbf{Transport doctrine.} Measure once where possible; distinguish sensor from food; preserve source and route; let temporary packets die; let persistent memory earn survival through repeated functional checks; and allow ordinary dense computation to win whenever no reusable transport law is demonstrated.
+\end{contract}
+
+\section{From trajectory to law: route memory, Queen codebooks, and \texttt{.antcolony}}
+\subsection{The generator principle}
+A route may be encoded as a rank-two Lie generator, block-phasor program, piecewise geodesic spline, harmonic controller, shared chart, or ordered sparse word over a colony-wide dictionary $Q=\{G_i\}\subset\mathfrak{so}(d)$. An ant genome may be written
+\[
+ P_a=((i_1,\alpha_1,t_1),\ldots,(i_s,\alpha_s,t_s)),\qquad s\ll |Q|.
+\]
+Chronology is semantic data: in general $\exp(\sum_i\alpha_iG_i)\neq\prod_k\exp(A_k)$. Endpoint similarity cannot certify path fidelity.
+
+A minimum-description objective therefore has to charge more than bits:
+\[
+J_{\rm MDL}=B_{\rm payload}+\alpha C_{\rm decode}+\beta C_{\rm transport}+\gamma D_{\rm task}+\delta D_{\rm sentinel}+\eta C_{\rm verify}.
+\]
+\Pp\ We add $C_{\rm verify}$ explicitly because an apparently tiny law that is expensive to prove each time may be a poor operational memory.
+
+\subsection{Negative controls are part of the theory}
+The route-compression experiments are especially valuable because they contain the failure case. Structured geodesic/phasor/controller families compress dramatically at near-machine precision; the random-walk control does not. A false constant generator is tiny but wrong. The lesson is stronger than ``compression works'': \emph{a short file is not a faithful route}.
+
+\subsection{The executable-memory contract}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=5mm, every node/.style={font=\scriptsize,align=center}, b/.style={draw,rounded corners,minimum width=2.35cm,minimum height=.8cm}]
+\node[b,fill=blue!5] (A) {Atlas / charts};
+\node[b,fill=green!5,right=of A] (Q) {Queen codebooks};
+\node[b,fill=green!5,right=of Q] (P) {Ordered genomes};
+\node[b,fill=orange!6,right=of P] (R) {Residuals};
+\node[b,fill=yellow!8,below=of A] (S) {Sentinels};
+\node[b,fill=yellow!8,right=of S] (Phi) {Reliability / pheromone};
+\node[b,fill=purple!6,right=of Phi] (J) {Mutation + provenance journal};
+\node[b,fill=red!4,right=of J] (ABI) {Runtime ABI / typed operators};
+\node[draw,thick,rounded corners,fit=(A)(Q)(P)(R)(S)(Phi)(J)(ABI),label=below:{\texttt{.antcolony}: declarative executable memory, not arbitrary embedded code}] {};
+\end{tikzpicture}
+\caption{An \texttt{.antcolony} artifact stores a restricted executable law, its residuals and evidence contract rather than only materialized tensors.}
+\end{figure}
+A useful container separates charts, codebooks, genomes, Sentinel state, reliability/pheromone, residuals, provenance/mutation history, typed runtime requirements, checksums, and replay probes. Teacher-unloaded replay is the decisive test: if the teacher is required to reconstruct the ``compressed'' model, the colony is not autonomous memory.
+
+\section{Verified digestion: from local salience to functional organisms}
+A neural network or graph is represented as a typed causal multigraph whose digestible units are functional organs rather than arbitrary tensor slices. Candidate structure can come from activation, attention, spectral, curvature, low-rank, phase, graph, or interpretability detectors. None of these detectors receives commit authority.
+
+\begin{figure}[H]\centering
+\resizebox{.97\textwidth}{!}{%
+\begin{tikzpicture}[>=Latex,node distance=9mm,every node/.style={font=\small,align=center},b/.style={draw,rounded corners,minimum width=2.7cm,minimum height=.9cm}]
+\node[b,fill=blue!5] (d) {Cheap detectors\\salience / spectrum / phase};
+\node[b,fill=yellow!7,right=of d] (c) {Candidate set\\+ recall budget};
+\node[b,fill=orange!7,right=of c] (i) {Intervention audit\\atomic bites / counterfactuals};
+\node[b,fill=red!4,right=of i] (s) {Rare/OOD / subgroup\\Sentinels};
+\node[b,fill=green!6,below=10mm of i] (commit) {COMMIT / QUARANTINE /\\ABSTAIN / ROLLBACK};
+\draw[->] (d)--(c);\draw[->](c)--(i);\draw[->](i)--(s);\draw[->](s)--(commit);\draw[->,dashed](commit.west) -| (d.south);
+\end{tikzpicture}%
+}
+\caption{Detection/Selection Firewall. Cheap geometry may propose; causal and held-out evidence decides.}
+\end{figure}
+
+The small Digits whole-organism experiment is important not because it proves universal model compression, but because it demonstrates a failure mode of local salience: an attention-only plan can destroy a rare subgroup that whole-organism verification preserves. Likewise, graph experiments show that maximizing a global connectivity statistic such as $\lambda_2$ need not repair a named rare function. Detection, selection, reconstruction, and repair are different tasks.
+
+\section{Living colonies: search, history, creation, and sealed evaluation}
+The retained living-colony layer treats risk profiles as policies, not castes. Squads, a decaying Historian, creator-rebels, a private validation budget, and a sealed final audit separate search diversity from commit authority. A creator may expand the proposal space but receives no exemption from verification. Negative memory decays unless it records an invariant violation, because yesterday's bad route can become useful after chart or distribution drift.
+
+\section{Constitutional verification and protected dissent}
+\subsection{Separation of powers}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Latex,node distance=10mm,every node/.style={font=\small,align=center},b/.style={draw,rounded corners,minimum width=2.4cm,minimum height=.85cm}]
+\node[b,fill=green!6] (q) {Queen\\optimize / stage};
+\node[b,fill=orange!7,right=14mm of q] (g) {Brother-Guardian\\pause / quarantine};
+\node[b,fill=blue!5,right=14mm of g] (w) {Witness\\append-only evidence};
+\node[b,fill=purple!6,below=12mm of q] (h) {Historian\\decaying memory};
+\node[b,fill=red!4,below=12mm of g] (a) {Invariant Auditors\\protected dissent};
+\node[b,fill=yellow!7,below=12mm of w] (e) {External sealed audit\\human-authorized finality};
+\draw[->](q)--(g);\draw[->](g)--(w);\draw[->](a)--(g);\draw[->](h)--(q);\draw[->](w)--(e);\draw[->,dashed](e)--(q);
+\end{tikzpicture}
+\caption{Constitutional colony. No single module should be both optimizer, prosecutor, evidence owner, judge, and permanent sovereign.}
+\end{figure}
+
+The v4.4--4.5 architecture gives the Guardian limited powers and gives protected auditors incentives orthogonal to compression, latency, Queen approval, popularity, and blocking volume. A credible signed auditor packet can pause a transaction, but irreversible prohibition requires a hard violation, independent reproduction, or quorum. Permanent constitutional precedent requires independently owned evidence and human-authorized adjudication.
+
+The ``Seventh Commandment'' -- do not treat living stakeholders as disposable optimization resources -- is operationalized through declared stakeholders, finite consequence horizons, uncertainty, reversibility, least-harm fallback, and human review. It is not an algorithmic proof of zero harm over an infinite future.
+
+\subsection{The safety--utility frontier}
+The planted protected-dissent experiments are useful because both under-protection and over-protection are visible. Queen-only commits accept many planted harmful proposals. Targeted invariant auditing sharply reduces them while retaining median good proposals. The over-absolute control rejects everything. Safety that accepts nothing is not intelligence; optimization that audits nothing is not safety.
+
+\section{ANT 5.0: meaning as a verified trajectory, not a local score}
+\subsection{Ariadne and the corrected Minotaur}
+ANT 5.0 treats autoregressive generation as navigation through a branching labyrinth. The Ariadne Thread braids surface outputs, selected hidden state, premise/evidence retention, causal state, branch history, Sentinel decisions, provenance, and rollback anchors. The Minotaur is not a mystical semantic attractor; it is the operational failure state of \emph{plausible nonsense}: fluency after semantic, evidential, causal, rare-function, provenance, or constitutional integrity has been lost.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Latex,every node/.style={font=\small,align=center}]
+\node[draw,rounded corners,fill=blue!5] (s) at (0,0) {Certified branch point};
+\node[draw,rounded corners,fill=green!6] (a) at (3,1.8) {evidence retained};
+\node[draw,rounded corners,fill=green!6] (b) at (6,2.4) {verified exit};
+\node[draw,rounded corners,fill=orange!7] (c) at (3,-1.5) {locally fluent};
+\node[draw,rounded corners,fill=red!5] (m) at (6,-2) {MINOTAUR\\plausible nonsense};
+\draw[->,thick] (s)--(a)--(b);
+\draw[->,thick] (s)--(c)--(m);
+\draw[->,dashed,bend right=30] (m) to node[below]{rollback / preserve failed suffix} (s);
+\end{tikzpicture}
+\caption{Ariadne backtracking. Local probability is allowed to propose a branch; verified trajectory integrity governs acceptance.}
+\end{figure}
+
+Synthetic controls show why the distinction matters: greedy and entropy-only policies can confidently enter the planted Minotaur. Ariadne succeeds far more often but still fails on camouflaged cases. The overcautious control avoids failure primarily by abstaining, exposing the familiar safety--utility frontier. The source explicitly does not claim a solved hallucination detector or real-model speedup.
+
+\subsection{Operational semantic atoms and incremental memory}
+A semantic atom is defined only relative to a verification contract: a finite equivalence class of trajectories whose differences are irrelevant under the declared task/integrity tests. \Hh\ This is useful precisely because it refuses to claim a universal atom of human meaning. Parent-bound deltas, route reconstruction, rare-route recall, and rollback can then be tested without pretending hidden-state geometry is itself semantics.
+
+\section{ADAM: rotation-native physical compilation}
+\subsection{One rotation, several roles}
+ADAM begins from a concrete physical alignment. RoPE is pairwise complex rotation; random rotation is useful for modern KV quantization; inner-product-preserving transforms can be implemented by unitary/random projections. A programmable unitary mesh is therefore a candidate shared primitive. The claim is not that ``all intelligence is rotation.'' It is that several expensive serving operations already contain rotations that coherent optics can apply naturally.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Latex,node distance=6mm,every node/.style={font=\scriptsize,align=center},b/.style={draw,rounded corners,minimum width=2.8cm,minimum height=.85cm}]
+\node[b,fill=blue!5] (mesh) {Programmable\\unitary mesh};
+\node[b,fill=green!5,right=of mesh] (rope) {Position\\RoPE phase};
+\node[b,fill=green!5,right=of rope] (sim) {Similarity\\projection/rotation};
+\node[b,fill=green!5,right=of sim] (kv) {KV memory\\rotation quantization};
+\node[b,fill=orange!7,below=8mm of sim] (scale) {Diagonal/radial scale\\crossbar / $\Sigma$};
+\draw[->](mesh)--(rope);\draw[->](mesh) to[bend left=15] (sim);\draw[->](mesh) to[bend left=22] (kv);\draw[->](scale)--(mesh);
+\end{tikzpicture}
+\caption{One physical rotation primitive, several logical roles. Sharing a primitive is an implementation opportunity, not evidence that the roles are semantically identical.}
+\end{figure}
+
+\subsection{Compiler as conductor: VLIW/EPIC rather than magical analog autonomy}
+The host compiler is part of the machine. A wide instruction word can schedule photonic phase settings, crossbar/rank configuration, conversion windows, exact digital operations, and synchronization. The analog substrate therefore behaves as a physical actuator under an explicit schedule rather than as an opaque autonomous oracle. The manuscript proposes timing bounds tied to settling and propagation delays; the important architectural invariant is simpler: \emph{the control plane must know when the physical state is valid before consuming it}.
+
+This also clarifies where determinism belongs. Bit-exact tokenization, nonlinear control, file I/O, permissions, provenance, checksums, rollback, and policy gates remain digital. Continuous wave transforms are used only where their physical geometry is useful.
+
+\subsection{Radial coalescence, CORDIC, recurrent state, and memory compression}
+Normalized embeddings already live near spherical geometry, while RoPE exposes a complex-polar coordinate structure. ADAM therefore proposes CORDIC-like radial/phase datapaths and describes similarity as phase alignment/radial coalescence where appropriate. This is a computational coordinate choice, not a theorem that semantic similarity is literally optical phase.
+
+For context, the source combines two different ideas that should remain distinct. A recurrent low-rank state attacks growth of the compute-side context representation; rotation-based KV quantization attacks storage precision. A photonic unitary mesh is attractive because the random rotation required by the latter is a native operation. Neither route removes the information-theoretic lossy floor for high-entropy sequences.
+
+\subsection{Hardware-aware distillation and adaptation}
+A useful hardware target is not obtained by compiling an arbitrary digital model after the fact. The proposal instead distills a student into the actual imperfect substrate: available rank, mesh basis, phase error, conductance noise/drift, quantization, and conversion cost. Dynamic rank can then become a policy learned under explicit quality constraints rather than a hand-tuned truncation knob.
+
+The same principle bounds on-device adaptation. Small adapters, residual corrections, codebook amplitudes, or calibration parameters are more plausible initial targets than full analog pretraining. The synthesis therefore keeps a hierarchy: standard digital training first; hardware-aware distillation next; constrained local adaptation only after stability and endurance are measured.
+
+\subsection{Execution integrity: identity and configuration, not truth}
+Measured boot, control-flow integrity, DICE-like roots, mutual host/accelerator attestation, and optical PUF identity form a bounded trust chain. They can answer ``which hardware/configuration executed?'' and help detect swaps or unauthorized control flow. They cannot answer ``was the model correct?'' A recoverable fail-stop and re-attestation path is preferable to destructive self-disable, which would itself create a denial-of-service primitive.
+
+The analog/photonic data plane also creates new leakage surfaces: power, electromagnetic emission, optical emission, calibration traffic, and the PUF probe itself. Physical side-channel resistance is therefore a separate benchmark, not a consequence of open hardware or optical execution.
+
+\subsection{Rotation--scale--residual contract}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Latex,node distance=8mm,every node/.style={font=\small,align=center},b/.style={draw,rounded corners,minimum width=3cm,minimum height=1cm}]
+\node[b,fill=blue!5] (r) {ROTATION\\unitary mesh / ordered generators};
+\node[b,fill=orange!7,right=of r] (s) {SCALE\\singular values / crossbar};
+\node[b,fill=green!6,right=of s] (res) {RESIDUAL\\explicit correction};
+\node[b,fill=purple!6,below=10mm of s] (dig) {DIGITAL CONTRACT\\provenance, exact logic, sentinels, rollback};
+\draw[->](r)--(s);\draw[->](s)--(res);\draw[->](dig)--(r);\draw[->](dig)--(s);\draw[->](dig)--(res);
+\end{tikzpicture}
+\caption{The rotation--scale--residual contract. Geometry can be physically cheap while residual truth and verification remain explicit.}
+\end{figure}
+
+For an arbitrary matrix $W$, the general form is $W=U\Sigma V^*$; photonic meshes are candidates for $U,V^*$, and a crossbar/scale engine for $\Sigma$ and matrix-vector operations. The architecture explicitly distinguishes \emph{applying} a known factorization from \emph{solving} the SVD physically. The latter remains an open large-scale problem.
+
+\subsection{Two planes and the boundary bottleneck}
+\begin{figure}[H]\centering
+\resizebox{.96\textwidth}{!}{%
+\begin{tikzpicture}[>=Latex,node distance=10mm,every node/.style={font=\small,align=center},b/.style={draw,rounded corners,minimum width=4.1cm,minimum height=1cm}]
+\node[b,fill=blue!5] (host) {ADAM control plane\\OS/CogOS, tokenization, exact logic, I/O, VLIW, attestation};
+\node[b,fill=orange!7,right=18mm of host] (data) {ADAM-TPU data plane\\MZI rotations, crossbar MVM/scale, recurrent state};
+\node[draw,diamond,aspect=2,fill=red!4,below=13mm of $(host)!0.5!(data)$] (boundary) {conversion / optical I/O seam};
+\draw[<->,thick] (host)--(data);\draw[->](host)--(boundary);\draw[->](data)--(boundary);
+\node[below=8mm of boundary,text width=12cm] {The dominant integration risk is the boundary: ADC/DAC energy, analog/optical die-to-die transport, calibration, and unavoidable readout around nonlinearities, normalization, sampling, and final logits.};
+\end{tikzpicture}%
+}
+\caption{ADAM is strongest when it treats the digital--analog boundary as a first-class bottleneck instead of claiming ``free analog compute.''}
+\end{figure}
+
+\subsection{Hardware-aware distillation, dynamic rank, and bounded integrity}
+The student should be trained into the substrate's imperfect basis, quantization, phase error, drift, and rank policy. Rank becomes a runtime knob: cheap low-rank execution is permissible only inside declared quality bounds, with escalation when a high-precision audit is needed. Measured boot, CFI, DICE-like roots and optical PUFs may attest the loaded configuration and identity. They cannot certify truth or correctness and add their own side-channel and calibration surfaces.
+
+\section{ANT--ADAM: the cross-layer contract}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Latex,node distance=7mm,every node/.style={font=\scriptsize,align=center},b/.style={draw,rounded corners,minimum width=2.55cm,minimum height=.8cm}]
+\node[b,fill=blue!5] (reality) {Reality / teacher / graph / data};
+\node[b,fill=blue!5,right=of reality] (measure) {Measure once\\shared field};
+\node[b,fill=green!5,right=of measure] (discover) {Discover chart /\\generator / organ};
+\node[b,fill=yellow!8,right=of discover] (verify) {Intervene / Sentinel /\\rare-OOD audit};
+\node[b,fill=purple!6,below=9mm of verify] (memory) {\texttt{.antcolony}\\law + residual + provenance};
+\node[b,fill=orange!7,left=of memory] (compile) {Compile to typed IR\\rotation / scale / residual};
+\node[b,fill=red!4,left=of compile] (adam) {ADAM runtime\\cheap / verified / fail-safe};
+\node[b,fill=green!5,left=of adam] (replay) {Teacher-unloaded\\replay + rollback};
+\draw[->](reality)--(measure)--(discover)--(verify)--(memory)--(compile)--(adam)--(replay);
+\draw[->,dashed] (replay.north) -- node[left,font=\scriptsize]{failure / drift} (reality.south);
+\end{tikzpicture}
+\caption{The integrated transaction. A law is discovered in software before it is trusted in hardware.}
+\end{figure}
+
+The strongest research target from ANT--ADAM is intentionally conditional:
+\begin{contract}
+Discover executable shared laws and explicit residuals that improve the quality--bytes--latency--energy frontier \emph{after} rare/OOD, interference, serialization, hardware, and teacher-unloaded checks.
+\end{contract}
+The architecture includes rather than rejects conventional tools. Direct INT8/INT4 can remain best. Exact SVD remains optimal for its norm. GPUs remain useful for teacher training, activation capture, dense baselines, differentiable codebook discovery and virtual-hardware distillation. CPU-first experiments remain valuable because they expose algorithmic overhead. A chip matters only if a native runtime can exploit the compact program without re-expanding it into dense work.
+
+\section{A continued definition of intelligence}
+\subsection{From representation intelligence to executable intelligence}
+The companion \emph{Geometry of Intelligence} programme defines intelligence around the ability to recognize that the present coordinate system is inadequate and to discover a better one. The present synthesis extends that idea by asking what happens \emph{after} a better coordinate system has been found.
+
+\begin{proposal}
+\textbf{Proposed definition -- Executable Intelligence.} An intelligent system is not merely able to solve inside a representation or to discover a better representation. It can discover or construct a reusable law in that representation; state what the law leaves unexplained; test the law against named functions, counterfactuals, rare cases, and consequence horizons; serialize the law with provenance, scope, residuals and rollback; select an execution substrate appropriate to the law; and abandon or revise the law when evidence or environment changes.
+\end{proposal}
+
+A stronger longitudinal concept is useful:
+\begin{proposal}
+\textbf{Living Executable Intelligence.} Executable intelligence operating under partial observation and drift, with protected dissent, expiring negative memory, semantic backtracking, bounded creative search, constitutional separation of powers, and the ability to escalate precision or abstain.
+\end{proposal}
+
+This definition is intentionally non-scalar. A useful \emph{Intelligence Passport} is a vector, not an IQ:
+\[
+\Pi_{\rm EI}=(R,D,V,M,T,C,B,E,A).
+\]
+\begin{center}\small
+\begin{tabularx}{.96\textwidth}{cXcXcX}
+\toprule
+$R$ & representation discovery & $D$ & law/generator discovery & $V$ & verification\\
+$M$ & memory and replay & $T$ & trajectory/semantic integrity & $C$ & constitutional/consequence discipline\\
+$B$ & embodiment/compilability & $E$ & efficiency after all counted costs & $A$ & abstention/adaptation\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\Pp\ No component is proposed as a moral score or person-ranking scalar. The vector is a research instrument for comparing system capabilities under declared tasks and costs.
+
+\subsection{Intelligence is compression only under verification}
+The sources invite an attractive but dangerous slogan: intelligence discovers shorter laws. The random-walk and false-generator controls show why that is incomplete. The corrected statement is:
+\begin{quote}\bfseries
+Intelligence may discover shorter laws, but knowledge is the law \emph{plus the evidence that the named function survived} and the residual that admits what the law did not explain.
+\end{quote}
+This links compression, scientific explanation, software abstraction, and hardware specialization without equating them.
+
+\section{Synergy with the broader S.V.E. world}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Latex,node distance=5mm,every node/.style={font=\scriptsize,align=center},b/.style={draw,rounded corners,minimum width=2.5cm,minimum height=.78cm}]
+\node[b,fill=blue!5] (fsim) {FSIM\\ontology CI / semantic diff};
+\node[b,fill=blue!5,right=of fsim] (goi) {Geometry of Intelligence\\representation discovery};
+\node[b,fill=green!5,right=of goi] (ant) {ANT\\transport / digestion / memory};
+\node[b,fill=green!5,right=of ant] (cant) {CANTGBoost\\evidence gate / control plane};
+\node[b,fill=purple!6,below=8mm of cant] (col) {\texttt{.antcolony} / CANTGit\\executable artifact / lineage};
+\node[b,fill=orange!7,left=of col] (phase) {Phase / Clifford\\rotation-native IR};
+\node[b,fill=orange!7,left=of phase] (adam) {ADAM\\physical execution};
+\node[b,fill=red!4,left=of adam] (stress) {Systemic Geometry\\stress / externalities};
+\node[b,fill=red!4,below=8mm of stress] (cg) {Consequence Gap\\authority vs exposure};
+\node[b,fill=yellow!8,right=of cg] (omega) {S.V.E. $\Omega$\\self-obsolescence};
+\node[b,fill=yellow!8,right=of omega] (academy) {Academy\\transfer competence to humans};
+\draw[->](fsim)--(goi)--(ant)--(cant)--(col)--(phase)--(adam)--(stress)--(cg)--(omega)--(academy);
+\draw[->,dashed,bend left=35] (stress) to (fsim);
+\end{tikzpicture}
+\caption{Cross-stack interface. The arrows show workflow, not evidence transfer. Each layer keeps its own falsifiers.}
+\end{figure}
+
+\subsection{FSIM: ontology and claim contracts}
+FSIM contributes claim typing, explicit bridge premises, semantic diff, conservative merge, anti-immunization, profiles, and the permission to return \texttt{FORK/INCOMPARABLE}. In this synthesis it provides a control on the words ``meaning'', ``safety'', ``intelligence'', and ``truth'': they must be operationalized before hardware or geometry is allowed to impersonate them.
+
+\subsection{Geometry of Intelligence: representation discovery}
+GoI asks whether a system can discover the language/coordinates in which a problem becomes simple. ANT then asks whether the discovered simplicity can be represented as a generator, route, organ, chart, or sparse law. The two stages are related but not identical: a coordinate change can reveal a false short law; a faithful law can exist in a mundane coordinate system.
+
+\subsection{CANTGBoost: evidence-gated control plane}
+CANTGBoost contributes Witnesses, conformal/EVT-style uncertainty, ShipMode hysteresis, ALLOW/ABSTAIN/QUARANTINE semantics, provenance-aware co-discovery and evidence gates. Its natural role is to decide when an ANT-discovered law may leave the proposal state. CANT is not replaced by the colony; it supplies the operational discipline that prevents proposal from becoming commitment by popularity.
+
+\subsection{Phase Algebra and Clifford geometry}
+Phase/Clifford work supplies candidate algebraic IRs, exact 2x2 phase microkernels, local-subspace rotations, joint diagonalization, temporal wedges, and hardware-friendly schedules. The important firewall survives: phase coherence is not semantic truth, bivector energy is not novelty, and an MZI schedule is not correctness. These structures are candidate executable laws whose functional meaning must be verified independently.
+
+\subsection{Systemic Geometry and the Consequence Gap}
+A law that survives a clean holdout may still fail under drift, shocks, topology changes, feedback or externalities. Systemic Geometry adds process-relative stress tests. The Consequence Gap adds a governance question: who has the authority to commit the law, and who bears the downside if it fails? Constitutional ANT provides machinery for answering, not a theorem that the answer is morally correct.
+
+\subsection{S.V.E. \texorpdfstring{$\Omega$}{Omega} and Academy}
+The mature stack should not create a permanent priesthood of verifiers. S.V.E. $\Omega$ contributes the self-obsolescence criterion: verification competence should migrate outward rather than concentrate indefinitely. Academy is the human-facing endpoint: teach people to perform the claim/evidence/counterargument/revision loop so the machine scaffold can be removed where appropriate.
+
+\section{Use and potential across domains}
+\begin{longtable}{p{.20\textwidth}p{.36\textwidth}p{.36\textwidth}}
+\toprule
+Domain & Near-term use & Longer-horizon potential \\\midrule
+Scientific ML & Discover reusable transforms with explicit residuals and held-out tests. & Machine scientific revolution benchmark: invent representation + law + falsifier + executable artifact.\\
+Model compression & Functional-organ digestion, rate--distortion accounting, rare/OOD sentinels. & Self-maintaining executable model memory that updates by deltas instead of full checkpoints.\\
+LLM inference & Ariadne provenance/rollback, typed semantic routes, quality-matched fast paths. & Hardware-native trajectory execution and verified sparse law routing.\\
+AI safety & Protected dissent, consequence horizons, isolated probes, sealed audit. & Constitutional runtime with independent evidence ownership and reversible actuation.\\
+Databases / retrieval & Multi-metric routing, typed provenance, shared charts. & Executable semantic indexes that expose residual uncertainty instead of flattening ontologies.\\
+Robotics & Route programs with path-semantic sentinels and rollback. & Geometric control laws compiled to mixed digital/analog hardware with safety gates.\\
+Edge / embedded AI & Low-rank/rotation programs, compact deltas, CPU-first runtime. & Open, attestable rotation-native chiplets for constrained local inference/adaptation.\\
+Photonics / analog & MZI rotation scheduling, hardware-aware distillation, conversion accounting. & Verified compiler/runtime co-design rather than analog acceleration of opaque tensors.\\
+Federated systems & Shared generators with local residuals; subspace-local contribution. & Federation of verified executable laws without forcing global coordinate identity.\\
+Cybersecurity & Measured boot, CFI, PUF identity, append-only provenance. & Supply-chain-attestable cognitive appliances with explicit limits on what attestation means.\\
+Education & Expose proposals, failures, rollback and evidence chains. & Teach executable scientific reasoning: discover a law, try to kill it, retain only what survives.\\
+Computational theology / philosophy & Declared metaphors and typed theological profiles without status laundering. & Study whether recurring structural motifs remain useful after explicit falsification rather than by analogy alone.\\
+\bottomrule
+\end{longtable}
+
+\section{Research roadmap: nearest falsifiers to the most ambitious programme}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Latex,node distance=5mm,every node/.style={font=\scriptsize,align=center},b/.style={draw,rounded corners,minimum width=2.15cm,minimum height=.9cm}]
+\node[b,fill=blue!5] (h0) {H0\\reproduce + profile};
+\node[b,fill=green!5,right=of h0] (h1) {H1\\real small models};
+\node[b,fill=green!5,right=of h1] (h2) {H2\\native fused runtime};
+\node[b,fill=yellow!8,right=of h2] (h3) {H3\\semantic real-model tests};
+\node[b,fill=orange!7,below=8mm of h3] (h4) {H4\\virtual ADAM};
+\node[b,fill=orange!7,left=of h4] (h5) {H5\\FPGA / mixed-signal};
+\node[b,fill=red!4,left=of h5] (h6) {H6\\rotation chiplet};
+\node[b,fill=purple!6,left=of h6] (h7) {H7\\integrated verified accelerator};
+\draw[->](h0)--(h1)--(h2)--(h3)--(h4)--(h5)--(h6)--(h7);
+\end{tikzpicture}
+\caption{A killable roadmap. Each horizon has a failure signal; no later horizon is justified by vocabulary alone.}
+\end{figure}
+
+\subsection*{Horizon 0 -- immediate, CPU-first, decisive}
+Reproduce route codecs, random-walk negative controls, Queen-codebook amortization, functional Digits digestion, protected-dissent controls and semantic labyrinth controls. Report wall time, query count, all metadata bytes, and sealed tests. Build a colony-native profiler that separates detector cost, audit cost, decode cost and replay cost.
+
+\subsection*{Horizon 1 -- real small models and strong baselines}
+Digest public MNIST/EMNIST/CIFAR teachers and small normalized/orthogonal networks. Compare against dense FP16, INT8, strong INT4, LoRA/low-rank and standard distillation. Require teacher-unloaded replay and rare-subgroup tests. Run the reserved Qwen/DeepSeek semantic study with independent hand labels and counterfactual premise/evidence interventions.
+
+\subsection*{Horizon 2 -- native software execution}
+Implement fused CPU/Metal/CUDA/Triton kernels for ordered Givens/phase programs, low-rank scale, sparse residual and Sentinel probes. The decisive test is whether a verified program is faster at matched quality without re-materializing dense tensors. Add transactional alias-aware rollback and CANTGit-style lineage.
+
+\subsection*{Horizon 3 -- semantic and constitutional scale}
+Stress Ariadne on real model continuations, multilingual evidence, retrieval drift and adversarial camouflage. Test protected dissent against adaptive optimizer pressure, correlated auditors and changing consequence horizons. Compare AI panels with independently owned evidence and human appeal.
+
+\subsection*{Horizon 4 -- virtual ADAM}
+Build a differentiable nonideal simulator with phase error, insertion loss, crossbar drift, ADC/DAC limits and calibration cost. Distill a small model into the virtual device. If the student fails under realistic perturbations, stop the hardware story there.
+
+\subsection*{Horizon 5 -- FPGA / mixed-signal control proof}
+Implement the typed compiler, VLIW schedule, runtime modes, checksums, PUF/measured-boot emulator and conversion accounting. Demonstrate that exact/digital and analog/wave domains can transact reproducibly.
+
+\subsection*{Horizon 6 -- rotation chiplet prototype}
+Only after H4--H5: MZI rotation plus scaling/residual path on a small prototype. Measure end-to-end latency, energy including conversion, calibration drift, and quality. A dense/low-bit baseline that wins ends the claim.
+
+\subsection*{Horizon 7 -- ambitious integrated verified accelerator}
+An open, attestable host plus rotation-native data plane executing verified laws, with three runtime modes (cheap, verified, fail-safe), teacher-unloaded replay, provenance, and rollback. Success is not TOPS; it is an improved Pareto frontier under declared quality and consequence constraints.
+
+\subsection*{Horizon $\Omega$ -- autonomous, self-correcting scientific instrument}
+The most ambitious programme is not ``general intelligence on optics.'' It is a system that discovers a representation, proposes an executable law, attacks it, preserves residuals, obtains independent evidence, compiles it to an efficient backend, monitors drift, and deletes or rolls back the law when it stops surviving. The hardware is replaceable; the verification contract is the persistent object.
+
+\section{Strong falsifiers for the integrated programme}
+\begin{enumerate}
+\item Strong INT8/INT4 or conventional low-rank baselines dominate bytes, latency, energy and quality after all colony metadata and verification costs are counted.
+\item Generator dictionaries are unstable or not identifiable on real trajectories; random-walk-like complexity is the norm.
+\item Semantic thread/backtracking signals do not generalize beyond planted labyrinths or can be matched by ordinary uncertainty/retrieval baselines.
+\item Rare/OOD Sentinels are adaptively overfit, leak the holdout, or systematically miss destructive digestion.
+\item Protected dissent is either captured/correlated with the Queen or produces unacceptable autoimmune paralysis.
+\item Teacher-unloaded replay fails: the compact artifact depends on the parent model or hidden runtime state.
+\item Native fused execution cannot overcome routing/decode overhead, so the dense tensor remains the faster deployment object.
+\item Hardware-aware distillation does not survive realistic fabricated phase error, crossbar drift, temperature and device variability.
+\item ADC/DAC and die-boundary costs erase the physical advantage of the rotation-native data plane.
+\item Attestation is confused with correctness or introduces unacceptable side channels; supply-chain identity fails under environmental drift.
+\item The proposed Intelligence Passport dimensions do not predict transfer, scientific discovery, robustness or graceful abstention beyond conventional metrics.
+\item Cross-stack complexity grows faster than the value it adds. If the verifier becomes the bottleneck, simplify or delete layers.
+\end{enumerate}
+
+\section{The ADAM moonshot quarantine: preserve audacity without laundering evidence}
+The ADAM archive contains a remarkable set of exploratory correspondences. They are preserved here because audacity can seed new work, but they are explicitly non-load-bearing. Each requires an isolated bridge experiment before it may enter the core architecture.
+
+\begin{longtable}{p{.08\textwidth}p{.39\textwidth}p{.43\textwidth}}
+\toprule ID & Quarantined idea & Required bridge before promotion \\\midrule
+S01 & Tri-Core Unidirectional Photonic Interconnect (TUPI) & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S02 & Interaction-free asynchronous handshake via photonic dark-port logic & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S03 & Unified Lindblad/state-space sampling using substrate noise & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S04 & Unified Clifford-algebra substrate compiler & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S05 & ADAM Tetrad: digital host + spectral core + quantum core + pixel engine & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S06 & Passive geometric wavefront rendering / ADAM-PIXEL & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S07 & ADAM-Nexus P2P distributed photonic extension & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S08 & Multi-node wavefront stochastic error cancellation & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S09 & Invariant physical computing quantum / tokenization of a wave-act & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S10 & Non-volatile memory-mapped state anchoring & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S11 & Global supply-chain immunization matrix & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S12 & Optical Lyapunov attractor for substrate stability & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S13 & Hybrid-domain photonic Kalman filtering & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S14 & Ergodic breaking and phase-space compression & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S15 & Physical Krylov subspaces via spatial wavefront cascades & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S16 & Lanczos sigma-smoothing for Gibbs attenuation & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S17 & Information dissipation as a thermodynamic computing primitive & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S18 & 12-bit boundary via Galois/CRT decomposition & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S19 & Galois-driven non-Abelian gauge transformations & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S20 & Tri-tier field decomposition for multi-scale error stratification & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S21 & Braid-group entanglement as a cognitive-integrity code & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S22 & HoTT as a syntactic wavefront/type filter & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S23 & Lambek–Clifford / linear-logic physical filter & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S24 & p-adic semantic memory / Ostrowski completion & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S25 & Chomsky parse trees as p-adic metric spaces mapped to PCM & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S26 & Witt-vector/Galois residue algebraic stack & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S27 & p-adic wavelets linked to Krylov–Lanczos cascades & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S28 & HoTT h-level ↔ p-adic valuation correspondence & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S29 & Rare-event semantics for ultra-long context & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S30 & Photonic Adaptive Multilevel Splitting / interacting particle system & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S31 & Lyapunov–committor identity as rare-event importance-sampling design & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S32 & Non-ergodic thermodynamic lens for semantic rare events & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S33 & Geometric deep learning on non-Euclidean photonic manifolds & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S34 & Passive Levi-Civita transport via photonic Berry phases & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+S35 & Grand heterogeneous architectural synthesis & Independent note: define physical object, baseline, measurable prediction, and killer. Structural resemblance or notation is insufficient. \\
+\bottomrule
+\end{longtable}
+
+\begin{warningbox}
+\textbf{Forbidden evidence transfer.} A Clifford representation does not make a compiler optimal. HoTT does not create a physical hallucination detector by type notation. A Lyapunov function is not automatically a committor. A braid is not automatically cybersecurity. A p-adic metric is not automatically semantic memory. Quantum/photonic language does not remove ADC/DAC, loss, drift, calibration or sample complexity. These ideas remain valuable precisely because the core programme does not need them to be true.
+\end{warningbox}
+
+\section{What was easy to miss}
+\begin{enumerate}
+\item \textbf{The sources are already anti-universalist.} Exact gradients, SVD, INT8/INT4, dense search and conventional graph methods are explicitly allowed to win. This is a strength, not a concession.
+\item \textbf{Residuals are epistemic objects.} A residual is not embarrassment left after compression; it is the part the current law admits it cannot explain. This links executable memory to scientific honesty.
+\item \textbf{Path semantics are first-class.} Endpoint fidelity is not enough for responsibility, causality, temporal order, safety or explanation. This makes route memory relevant far beyond compression.
+\item \textbf{Protected dissent is an optimization design problem.} Dissent needs reward orthogonality, evidence ownership, pause power without permanent sovereignty, and a route to appeal. ``Add a critic'' is insufficient.
+\item \textbf{Semantic backtracking and transactional rollback are the same architectural rhyme at different levels.} Both require certified checkpoints, preserved failed branches, explicit parent state and a bounded restart policy. This suggests a common transaction IR. \Pp
+\item \textbf{Hardware should execute epistemic modes, not only precisions.} Cheap/verified/fail-safe modes can couple quality budgets to Sentinel and consequence contracts instead of exposing a naked rank knob. \Pp
+\item \textbf{The best chip may be a consequence of discovering the right executable law, not the cause of it.} Hardware co-design should come late. Otherwise the programme risks designing physics for a law that does not exist in real models.
+\item \textbf{Self-obsolescence applies to hardware too.} If a future digital substrate executes the same verified IR better than photonics, the architecture should migrate. The invariant is the verification contract, not loyalty to a device technology. \Pp
+\end{enumerate}
+
+\section{Conclusion}
+The integrated programme can be reduced to four sentences.
+
+First, information should carry its source, direction, scale, reliability, route, lifetime, and validation state instead of being treated as an anonymous tensor increment. Second, persistent memory should retain reusable verified law plus explicit residuals, not simply every visited state. Third, semantic generation should preserve branch history, evidence, causal commitments, dissent and rollback rather than equating next-token confidence with meaning. Fourth, hardware should be asked to execute the resulting law natively only when doing so improves the real Pareto frontier after conversion, calibration, security, verification, residual and rare/OOD costs are counted.
+
+This gives a natural continuation of the representation-first definition of intelligence. Intelligence is not merely the ability to obtain an answer. Nor is it merely the ability to find a better coordinate system. \emph{Executable intelligence is the ability to discover a law worth keeping, know what the law leaves out, prove where it works, remember how it was obtained, run it efficiently, and stop trusting it when the world changes.}
+
+The most ambitious future is therefore not a mystical universal geometry and not a permanent Queen. It is a living scientific machine whose optimizers can be contradicted, whose memories can decay, whose auditors can be appealed, whose hardware can be replaced, and whose best laws remain only because independent tests continue to let them survive.
+
+\vspace{5mm}
+\begin{center}\textit{Test everything; hold fast what is good.}\\[2mm]\textit{Soli Deo Gloria.}\end{center}
+
+\appendix
+\section{Compact evidence and result ledger}
+\begin{longtable}{p{.12\textwidth}p{.55\textwidth}p{.25\textwidth}}
+\toprule Status & Object/result & Boundary \\\midrule
+\A & Polar/log-norm reparameterization; declared manifold transport; ordered generator composition; SVD scope. & Exact only under stated domains.\\
+\M & 512x planar phase codec; 476.75x geodesic and 765.02x phasor route examples; random-walk fallback around 4x. & Structured synthetic/native geometry.\\
+\M & Digits functional digestion: reported 3.45x metric-aware low-rank compression; whole-organism 7.83x storage and 1.86x measured speed. & Small models; not LLM evidence.\\
+\M & Shared-Queen planted runtime: 13.62x--13.68x measured speed when a rank-32 law is planted. & Positive control, not discovery guarantee.\\
+\M & Invariant-auditor planted stream: harmful commits 0.610 to 0.010 median; over-absolute control freezes adaptation. & Synthetic constitutional test.\\
+\M & Ariadne planted labyrinth: 91.25\% exits, 8.75\% Minotaur; overcautious control 95\% abstention. & Synthetic semantic benchmark, not hallucination solution.\\
+\Hh & ADAM rotation-native photonic/memristive backend. & No integrated chip fabricated/benchmarked.\\
+\Ss & ADAM tri-core/quantum/HoTT/p-adic/braid/rare-event extensions. & Inspiration only until isolated bridges are measured.\\
+\bottomrule
+\end{longtable}
+
+\section{Full source-completeness atlas}
+This appendix mirrors the external \texttt{SOURCE\_ATLAS\_executable\_intelligence.md}. The extracted source sections below are mapped to their integration destinations. Duplicate retained sections between ANT 4.5 and 5.0 are intentionally visible because v5.0 is an extension, not a replacement of evidence history.
+
+\scriptsize
+\begin{longtable}{p{.10\textwidth}p{.56\textwidth}p{.26\textwidth}}
+\toprule Source & Extracted section & Integrated as \\\midrule
+S1 & 1 Thesis: one rotation, three roles loaded configuration against the published digest; control-flow integrity & Integrated architecture / source atlas \\
+S1 & 3 Socratic Tail: open problems \& li- & Integrated architecture / source atlas \\
+S1 & 2 Substrate, compression, integrity alike); the limitations are part of the contribution, not footnotes to it. & Evidence boundary / falsification \\
+S1 & 1 Status and Scope & Evidence boundary / falsification \\
+S1 & 2 Introduction & Integrated architecture / source atlas \\
+S1 & 3 Related Work and Positioning & Integrated architecture / source atlas \\
+S1 & 4 Foundational Architecture: VLIW + Spectral & Physical compilation / moonshot quarantine \\
+S1 & 4.1 Compiler as Conductor (VLIW/EPIC) & Physical compilation / moonshot quarantine \\
+S1 & 4.2 Analog Substrate: Apply, then (perhaps) Solve & Integrated architecture / source atlas \\
+S1 & 4.3 Complex-Valued Core and the Hermitian Trick & Integrated architecture / source atlas \\
+S1 & 4.4 Dynamic Truncation and Scalable Precision & Integrated architecture / source atlas \\
+S1 & 5 System Architecture: Host Control-Plane and & Integrated architecture / source atlas \\
+S1 & 6 Two-Chip Co-Design: ADAM Control-Plane & Physical compilation / moonshot quarantine \\
+S1 & 6.1 The Boundary Is the Bottleneck & Integrated architecture / source atlas \\
+S1 & 6.2 Deferred Conversion, Stated Honestly & Integrated architecture / source atlas \\
+S1 & 6.3 Boot-Time Mutual Attestation & Integrated architecture / source atlas \\
+S1 & 6.4 Crossing Domains and Owning State & Integrated architecture / source atlas \\
+S1 & 7 Cognitive Geometry: Radial Coalescence & Integrated architecture / source atlas \\
+S1 & 7.1 Complex CORDIC and Spherical Processing & Integrated architecture / source atlas \\
+S1 & 7.2 Context: Recurrent State Meets Rotation-Based Quan- & Integrated architecture / source atlas \\
+S1 & 8 Hardware-Aware Distillation and Stochastic-Substrate & Physical compilation / moonshot quarantine \\
+S1 & 3.5 bit post-rotation regime [17, 29], and Rnoise is a noise-injection regularizer & Integrated architecture / source atlas \\
+S1 & 8.2 Distilling into the Spectral and Rotation Bases & Integrated architecture / source atlas \\
+S1 & 8.3 Adaptive Rank as a Distilled Policy & Integrated architecture / source atlas \\
+S1 & 8.4 Turning Substrate Limits into Primitives & Integrated architecture / source atlas \\
+S1 & 8.5 Lightweight On-Device Adaptation & Integrated architecture / source atlas \\
+S1 & 9 Execution Integrity and Attestation & Integrated architecture / source atlas \\
+S1 & 9.1 Tamper-Evident Asynchronous Topology & Integrated architecture / source atlas \\
+S1 & 9.2 Measured Boot, Attested Configuration, and CFI & Integrated architecture / source atlas \\
+S1 & 9.3 Optical PUF: Unclonable Identity from Disorder & Integrated architecture / source atlas \\
+S1 & 10 Open-Source Host Architecture and VLIW Control- & Physical compilation / moonshot quarantine \\
+S1 & 10.1 Co-Design of General-Purpose Host and Spectral Core & Integrated architecture / source atlas \\
+S1 & 10.2 Hardware-Level Security and Domain Isolation & Physical compilation / moonshot quarantine \\
+S1 & 10.3 Optimization and Open-Source Extension Invariants & Integrated architecture / source atlas \\
+S1 & 11 Conjectural Addendum: The Tri-Core Unidi- & Physical compilation / moonshot quarantine \\
+S1 & 11.1 Epistemic Framework: Speculative Operational Bound- & Integrated architecture / source atlas \\
+S1 & 11.2 Tri-Core Unidirectional Photonic Interconnect (TUPI) & Physical compilation / moonshot quarantine \\
+S1 & 11.3 Interaction-Free Asynchronous Handshake Formal- & Integrated architecture / source atlas \\
+S1 & 11.4 Unified State-Space Equation and Noise-Driven De- & Integrated architecture / source atlas \\
+S1 & 11.5 Clifford Algebra Cl(0, d) for Differentiable Substrate & Physical compilation / moonshot quarantine \\
+S1 & 11.6 The Tetrad Convergence: Integration of the Geomet- & Physical compilation / moonshot quarantine \\
+S1 & 11.7 Geometric Wavefront Rendering via Isomorphic Spa- & Integrated architecture / source atlas \\
+S1 & 11.8 The Pentad Extension: ADAM-Nexus for P2P Dis- & Physical compilation / moonshot quarantine \\
+S1 & 11.9 Stochastic Error Cancellation via Multi-Node Wave- & Integrated architecture / source atlas \\
+S1 & 11.10 Architectural Benchmark and Comparative Analy- & Empirical ledger \\
+S1 & 12 Socratic Tail: Limitations, Open Problems, & Evidence boundary / falsification \\
+S1 & 13 Conclusion & Integrated architecture / source atlas \\
+S1 & ADDON 1: Heterogeneous Triad Topologies and the ADAM-PIXEL Interface & Physical compilation / moonshot quarantine \\
+S1 & 11.1 The Triune Computational Core (The 3+1 Architecture) & Integrated architecture / source atlas \\
+S1 & 11.2 ADAM-PIXEL: The Passive Wavefront Manifestation Engine & Physical compilation / moonshot quarantine \\
+S1 & 11.3 Architectural Catalyst: Self-Calibrating Homodyne Telemetry & Integrated architecture / source atlas \\
+S1 & ADDON 2: Heterogeneous Triadic Coalescence and the ADAM-PIXEL (5th & Physical compilation / moonshot quarantine \\
+S1 & 11.1 The 3+1 Structural Synergy & Integrated architecture / source atlas \\
+S1 & 11.2 Passive Wave Rendering and Spatial-Phase Projection & Integrated architecture / source atlas \\
+S1 & 11.3 Hidden Architectural Catalyst: Self-Calibrating Homodyne Telemetry & Integrated architecture / source atlas \\
+S1 & ADDON 3: Algebraic Wavefront Acceleration, Polynomial Extrapolation, and & Integrated architecture / source atlas \\
+S1 & 11.4 Polynomial Matrix Acceleration and Vector Extrapolation & Integrated architecture / source atlas \\
+S1 & 11.5 Finite Field (Galois) Co-Processing and Group-Theoretic Dimensionality Reduction & Physical compilation / moonshot quarantine \\
+S1 & 11.6 Physical Realizability and Co-Design Constraints & Integrated architecture / source atlas \\
+S1 & ADDON 4: The Thermodynamic Cognitive Token, Macro-Financial Isomor- & Integrated architecture / source atlas \\
+S1 & 11.11 The Invariant Computing Quantum: Tokenization of the Physical Wave-Act & Physical compilation / moonshot quarantine \\
+S1 & 11.12 Hidden Architectural Catalyst: Non-Volatile Memory-Mapped State Anchoring and & Semantic trajectories / executable memory \\
+S1 & 11.13 Global Supply Chain Immunization Matrix & Integrated architecture / source atlas \\
+S1 & ADDON 5: Lyapunov Stability Landscapes, Photonic Kalman Filter- & Physical compilation / moonshot quarantine \\
+S1 & 11.14 The Optical Lyapunov Attractor: Axiomatic Proof of Global Asymptotic Sta- & Physical compilation / moonshot quarantine \\
+S1 & 11.15 Hybrid-Domain Photonic Kalman Filtering for Substrate Noise Evacuation & Physical compilation / moonshot quarantine \\
+S1 & 7 Inject bias correction into memristive gates via quasi-static current δI; & Physical compilation / moonshot quarantine \\
+S1 & 11.16 The Unexploited Catalyst: Ergodic Breaking and Phase-Space Compression & Integrated architecture / source atlas \\
+S1 & ADDON 6: Krylov Subspace Wavefront Topologies, Lanczos Spectral & Physical compilation / moonshot quarantine \\
+S1 & 11.17 Physical Realisation of Krylov Subspaces via Spatial Wavefront Cascades & Physical compilation / moonshot quarantine \\
+S1 & 11.18 Lanczos Sigma-Smoothing for Gibbs Phenomenon Attenuation & Physical compilation / moonshot quarantine \\
+S1 & 11.19 The Unexploited Catalyst: Information Dissipation as a Thermodynamic & Integrated architecture / source atlas \\
+S1 & ADDON 7: Spectral Decomposition of Galois Fields via Isomorphic & Physical compilation / moonshot quarantine \\
+S1 & 11.20 The 12-Bit Resolution Boundary and Isomorphic Galois Field Decomposition & Physical compilation / moonshot quarantine \\
+S1 & 28 nm/65 nm legacy nodes triggers a non-linear look-up-table (LUT) and standard-cell routing explosion, ex- & Integrated architecture / source atlas \\
+S1 & 5 and 7, respectively. The CRT computation ring of the discrete co-processor is & Integrated architecture / source atlas \\
+S1 & 11.21 Unified Triad Integration: CRT-Galois and Krylov Subspace Interconnect & Physical compilation / moonshot quarantine \\
+S1 & 11.22 The Unexploited Catalyst: Galois-Driven Non-Abelian Gauge Transforma- & Physical compilation / moonshot quarantine \\
+S1 & 11.23 Synthesis: Architectural Implications of CRT-Galois Integration & Physical compilation / moonshot quarantine \\
+S1 & ADDON 8: Tri-Tiered Galois Field Isomorphisms, Multi-Scale Kalman & Physical compilation / moonshot quarantine \\
+S1 & 11.23 Tri-Tiered Field Decomposition for Multi-Scale Error Stratification & Integrated architecture / source atlas \\
+S1 & 32 states, O(1) 128 states, O(1) 256 states, O(1) & Integrated architecture / source atlas \\
+S1 & 11.24 Topological Braid Group Entanglement for Cognitive Immunity & Physical compilation / moonshot quarantine \\
+S1 & 2 Route (s̃1 , s̃2 , s̃3 )k through noisy substrate; & Executable laws / route memory \\
+S1 & 3 Receive (s̃′1 , s̃′2 , s̃′3 )k ; & Integrated architecture / source atlas \\
+S1 & 6 if ∥ϵk ∥XOR > θ then & Integrated architecture / source atlas \\
+S1 & 8 else & Integrated architecture / source atlas \\
+S1 & ADDON 9: Homotopy Type Theory Invariants, Isomorphic Semantic & Semantic trajectories / executable memory \\
+S1 & 11.25 The 3+1 Convergence: Homotopy Type Theory (HoTT) as a Syntactic Wave- & Physical compilation / moonshot quarantine \\
+S1 & 11.26 Unexploited Catalyst: The Lambek–Clifford Bridge, Linear Logic, and the & Physical compilation / moonshot quarantine \\
+S1 & 3 if δk is derivable and vk ̸= 0 then & Integrated architecture / source atlas \\
+S1 & 7 else & Integrated architecture / source atlas \\
+S1 & ADDON 10: p-Adic Quantum-Linguistic Memory — Ultrametric Ad- & Semantic trajectories / executable memory \\
+S1 & 11.27 The Canonical Non-Archimedean Completion: p-Adic Numbers and Ostrowski’s & Physical compilation / moonshot quarantine \\
+S1 & 11.28 Chomsky Parse Trees as p-Adic Metric Spaces and the PCM Physical Isomor- & Physical compilation / moonshot quarantine \\
+S1 & 11.29 Witt Vectors, Galois Residue Fields, and the Complete Algebraic Stack & Physical compilation / moonshot quarantine \\
+S1 & 11.31 HoTT h-Level — p-Adic Valuation Correspondence & Physical compilation / moonshot quarantine \\
+S1 & 6 Apply Kalman correction from internal node (ADDON 5, Eqs. 5–9); & Physical compilation / moonshot quarantine \\
+S1 & ADDON 11: Rare-Event Photonic Sampling, Multilevel Splitting on & Physical compilation / moonshot quarantine \\
+S1 & 11.32 The Rare-Event Bottleneck in Ultra-Long Context Reasoners & Integrated architecture / source atlas \\
+S1 & 11.33 Photonic Adaptive Multilevel Splitting and the Interacting Particle System & Physical compilation / moonshot quarantine \\
+S1 & 11.34 The Lyapunov–Committor Identity: Hidden Structure of ADDON & Physical compilation / moonshot quarantine \\
+S1 & 11.35 The Non-Ergodic Thermodynamic Lens and Synthesis & Integrated architecture / source atlas \\
+S1 & 3 Apply HPKF correction (ADDON 5, Alg. 1); & Integrated architecture / source atlas \\
+S1 & 5 Apply B3 braid verification (ADDON 8, Alg. 2); & Physical compilation / moonshot quarantine \\
+S1 & 9 Kill zk+1 ; clone random survivor j with ξ (j) ≥ ℓk+1 ; & Integrated architecture / source atlas \\
+S1 & 10 Inject Galois importance current into cloned memristive gate; & Physical compilation / moonshot quarantine \\
+S1 & 11 if ∃ i : zk+1 ∈ A then & Integrated architecture / source atlas \\
+S1 & 14 else & Integrated architecture / source atlas \\
+S1 & ADDON 12: Geometric Deep Learning on Lie Manifolds, Riemannian & ANT mathematics / transport \\
+S1 & 11.36 Geometric Deep Learning on Non-Euclidean Photonic Manifolds & Physical compilation / moonshot quarantine \\
+S1 & 11.37 Passive Levi-Civita Parallel Transport via Photonic Berry Phases and the & Physical compilation / moonshot quarantine \\
+S1 & 11.38 The Architectural Grand Synthesis & Integrated architecture / source atlas \\
+S1 & 4 Physical substrate Cl(0, d), photonic Thermodynamic token Etoken & Physical compilation / moonshot quarantine \\
+S1 & 5 Stability + filter Lyapunov, Kalman Global asymptotic stability; HPKF & Physical compilation / moonshot quarantine \\
+S1 & 6 Entropy arrow Landauer, Krylov ∆S ≥ kB ln 2 · ∆D; spatial Krylov & Physical compilation / moonshot quarantine \\
+S1 & 7 CRT Galois R12 , ring iso CRT ring iso, Oja anchoring & Physical compilation / moonshot quarantine \\
+S1 & 8 Tri-tier + braid R20 , B3 Federated Kalman; B3 braid protection & Physical compilation / moonshot quarantine \\
+S1 & 9 Semantic filter HoTT, Lambek CHL iso; hallucination = empty type & Semantic trajectories / executable memory \\
+S1 & 11 Rare-event IPS AMS, Feynman-Kac V = − log h; zero-variance IS & Integrated architecture / source atlas \\
+S1 & 12 GDL manifold Spin(d), Berry Wilson loop = Clifford rotor; Bochner bound & Physical compilation / moonshot quarantine \\
+S2 & 1 Why a synthesis is needed & Integrated architecture / source atlas \\
+S2 & 2 Evidence taxonomy and scope & Evidence boundary / falsification \\
+S2 & 3 ANT: information as a finite-lifetime transport object & Integrated architecture / source atlas \\
+S2 & 3.1 Natural coordinates & Integrated architecture / source atlas \\
+S2 & 3.2 One reality, two timescales & Integrated architecture / source atlas \\
+S2 & 3.3 Optimizer family rather than one optimizer & ANT mathematics / transport \\
+S2 & 4 Executable memory: from trajectories to generators & Semantic trajectories / executable memory \\
+S2 & 4.1 Queen codebooks and ordered genomes & Executable laws / route memory \\
+S2 & 4.2 The .antcolony contract & Integrated architecture / source atlas \\
+S2 & 5 ADAM: a rotation-native physical substrate & Physical compilation / moonshot quarantine \\
+S2 & 5.1 One rotation, several roles & Integrated architecture / source atlas \\
+S2 & 5.2 Apply, do not pretend to solve & Integrated architecture / source atlas \\
+S2 & 5.3 Two-plane design & Integrated architecture / source atlas \\
+S2 & 5.4 Hardware-aware distillation & Physical compilation / moonshot quarantine \\
+S2 & 6 The rotation-scale-residual contract & Integrated architecture / source atlas \\
+S2 & 7 End-to-end pipeline & Integrated architecture / source atlas \\
+S2 & 7.1 Discovery and digestion & Integrated architecture / source atlas \\
+S2 & 7.2 Load and execution transaction & Integrated architecture / source atlas \\
+S2 & 7.3 Three runtime modes & Integrated architecture / source atlas \\
+S2 & 8 Performance model and KPI contract & Integrated architecture / source atlas \\
+S2 & 8.1 Memory & Semantic trajectories / executable memory \\
+S2 & 8.2 Latency and throughput & Integrated architecture / source atlas \\
+S2 & 8.3 Energy & Integrated architecture / source atlas \\
+S2 & 8.4 Quality-constrained objective & Integrated architecture / source atlas \\
+S2 & 8.5 Target envelope, not measured performance & Integrated architecture / source atlas \\
+S2 & 9 What the existing prototypes support & Integrated architecture / source atlas \\
+S2 & 10 CPU, GPU, and chip roles & Empirical ledger \\
+S2 & 10.1 CPU-first viability & Empirical ledger \\
+S2 & 10.2 Where GPUs remain useful & Integrated architecture / source atlas \\
+S2 & 10.3 Why a chip matters & Integrated architecture / source atlas \\
+S2 & 11 Staged implementation roadmap & Integrated architecture / source atlas \\
+S2 & 12 Failure modes and falsification criteria & Evidence boundary / falsification \\
+S2 & 13 Speculative quarantine & Integrated architecture / source atlas \\
+S2 & 14 Relationship to existing approaches & Integrated architecture / source atlas \\
+S2 & 14.1 Backpropagation and conventional optimizers & ANT mathematics / transport \\
+S2 & 14.2 Quantization and low-rank compression & Integrated architecture / source atlas \\
+S2 & 14.3 Mixture of experts and conditional computation & Integrated architecture / source atlas \\
+S2 & 14.4 Neuromorphic and analog computing & Integrated architecture / source atlas \\
+S2 & 14.5 Classical ant colony optimization & Integrated architecture / source atlas \\
+S2 & 15 Open theoretical problems & Integrated architecture / source atlas \\
+S2 & 16 Reproducibility and licensing & Integrated architecture / source atlas \\
+S2 & 17 Conclusion & Integrated architecture / source atlas \\
+S2 & 0 Open-model software Digest one public small model into Cannot beat strong INT8/INT4 & Integrated architecture / source atlas \\
+S2 & 1 Fused CPU/GPU ker- Givens, low-rank, sparse residual, Dispatch and routing overhead re- & Empirical ledger \\
+S2 & 2 Differentiable ADAM Distill through realistic mesh phase Student fails when nonidealities are & Physical compilation / moonshot quarantine \\
+S2 & 3 FPGA / mixed-signal Typed compiler, wide control word, Programming, calibration, or conver- & Integrated architecture / source atlas \\
+S2 & 4 Rotation chiplet proto- MZI rotation plus scaling/residual No end-to-end advantage over a & Integrated architecture / source atlas \\
+S2 & 5 Integrated verified ac- Attested host, streaming Security/lifecycle overhead or physi- & Integrated architecture / source atlas \\
+S3 & 1 The Paradigm Shift & Integrated architecture / source atlas \\
+S3 & 1.1 What ANT claims and does not claim & Evidence boundary / falsification \\
+S3 & 2 Natural Agent Coordinates & ANT mathematics / transport \\
+S3 & 2.1 The positive-scale bundle & Integrated architecture / source atlas \\
+S3 & 2.2 Blockwise rather than global ants & Integrated architecture / source atlas \\
+S3 & 2.3 Metric-aware ANT & Integrated architecture / source atlas \\
+S3 & 3 Exact Polar Reverse-Mode Differentiation & ANT mathematics / transport \\
+S3 & 3.1 Numerical range rather than mathematical magnitude & Integrated architecture / source atlas \\
+S3 & 3.2 Polar filtering changes the optimizer & ANT mathematics / transport \\
+S3 & 4 Representation-Space Ants & ANT mathematics / transport \\
+S3 & 4.1 The correct bundle & Integrated architecture / source atlas \\
+S3 & 4.2 Moving centers and transport & Integrated architecture / source atlas \\
+S3 & 4.3 What an ant can eat & Integrated architecture / source atlas \\
+S3 & 4.4 Returning information to parameters & Integrated architecture / source atlas \\
+S3 & 5 Two Literal Realizations of the Ant & Integrated architecture / source atlas \\
+S3 & 5.1 Provenance is part of the mathematics & Integrated architecture / source atlas \\
+S3 & 6 Endogenous Food, Holes, and Event Packaging & ANT mathematics / transport \\
+S3 & 6.1 Terminal food versus sensors & ANT mathematics / transport \\
+S3 & 6.2 Information cargo & Integrated architecture / source atlas \\
+S3 & 7 Distributed Residual Harvesting under Partial Observability & ANT mathematics / transport \\
+S3 & 7.1 Observed territory and hidden environment & Integrated architecture / source atlas \\
+S3 & 7.2 Scouts measure; harvesters carry & Integrated architecture / source atlas \\
+S3 & 7.3 Food is not conserved & ANT mathematics / transport \\
+S3 & 7.4 Overfitting as trail collapse & Executable laws / route memory \\
+S3 & 8 One Reality, Two Timescales, and Mosaic Reconstruction & Integrated architecture / source atlas \\
+S3 & 8.1 Mosaic, crumbs, and prediction & Integrated architecture / source atlas \\
+S3 & 9 Program-Carrying Ants, Dynamic Shortcuts, and Effective Geometry & Integrated architecture / source atlas \\
+S3 & 10 Taylor Food Packets and Curvature-Aware Functional Patching & ANT mathematics / transport \\
+S3 & 11 Sparse Trail Models and On-the-Fly Quantization & Executable laws / route memory \\
+S3 & 12 Spectral and Phasor Trail Codecs & Executable laws / route memory \\
+S3 & 13 Native Geometry, Shared Charts, and Program-Generated Trails & Executable laws / route memory \\
+S3 & 13.1 Metric-aware functional structure & Integrated architecture / source atlas \\
+S3 & 14 Tangent-Bundle Route Memory and Lie Generators & Semantic trajectories / executable memory \\
+S3 & 15 Queen Codebooks and Sparse Ordered Ant Genomes & Executable laws / route memory \\
+S3 & 16 Public Model-Zoo and Local LLM Digestion Protocol & Integrated architecture / source atlas \\
+S3 & 17 Context Programs and Multi-Metric ANT Attention & Integrated architecture / source atlas \\
+S3 & 18 ANT Digestion: Selective Distillation of a Frozen Oracle & Integrated architecture / source atlas \\
+S3 & 19 Functional, Structural, and Hybrid Digestion & Integrated architecture / source atlas \\
+S3 & 20 Discrete Graph ANT: Attention That Literally Walks & Integrated architecture / source atlas \\
+S3 & 20.1 Transition law & Integrated architecture / source atlas \\
+S3 & 20.2 Repeated finite-lifetime coverage & Integrated architecture / source atlas \\
+S3 & 20.3 Return from a non-backprop route & Executable laws / route memory \\
+S3 & 21 Fast Wave Alerts and Slow Pheromone Memory & Semantic trajectories / executable memory \\
+S3 & 21.1 Fast graph-wave channel & Integrated architecture / source atlas \\
+S3 & 21.2 Slow validated pheromone & ANT mathematics / transport \\
+S3 & 22 Coupled Optimization of Weights, Information, and Food & ANT mathematics / transport \\
+S3 & 22.1 ANT-GW algorithm & Integrated architecture / source atlas \\
+S3 & 23 Provenance and Descent Safety for Off-Route Signals & Executable laws / route memory \\
+S3 & 24 Pheromone as Directional Statistical Memory & Semantic trajectories / executable memory \\
+S3 & 24.1 von Mises-Fisher trace & Integrated architecture / source atlas \\
+S3 & 24.2 Radial memory & Semantic trajectories / executable memory \\
+S3 & 24.3 Multiple colonies & Integrated architecture / source atlas \\
+S3 & 25 When Should the Swarm Wake Up? & Integrated architecture / source atlas \\
+S3 & 25.1 Directional agreement & Integrated architecture / source atlas \\
+S3 & 25.2 Secant consistency & Integrated architecture / source atlas \\
+S3 & 25.3 Actual-to-predicted reduction & Integrated architecture / source atlas \\
+S3 & 25.4 Reliability and gate & Integrated architecture / source atlas \\
+S3 & 26 The ANT Optimizer Family & ANT mathematics / transport \\
+S3 & 26.1 ANT-BP: exact polar first-order optimization & Integrated architecture / source atlas \\
+S3 & 26.2 ANT-Hybrid: reliability-gated refinement & Integrated architecture / source atlas \\
+S3 & 26.3 ANT-SF: shared-field harvesting & ANT mathematics / transport \\
+S3 & 26.4 ANT-ZO: full gradient-free colony & ANT mathematics / transport \\
+S3 & 27 Finite-Lifetime Geodesic Colony & Integrated architecture / source atlas \\
+S3 & 27.1 Geodesic proposal & Integrated architecture / source atlas \\
+S3 & 27.2 Food, energy, and death & ANT mathematics / transport \\
+S3 & 27.3 Budget allocation as a bandit & Integrated architecture / source atlas \\
+S3 & 28 Descent Safeguard & Integrated architecture / source atlas \\
+S3 & 29 Natural Relations to Existing Optimizers & ANT mathematics / transport \\
+S3 & 29.1 Normalized and block-normalized gradients & ANT mathematics / transport \\
+S3 & 29.2 Riemannian optimization & Integrated architecture / source atlas \\
+S3 & 29.3 Directional statistics and hyperspherical embeddings & Integrated architecture / source atlas \\
+S3 & 29.4 Forward gradients and feedback alternatives & ANT mathematics / transport \\
+S3 & 29.5 Guided evolutionary and zeroth-order methods & Integrated architecture / source atlas \\
+S3 & 29.6 Synthetic gradients, feedback routes, and gradient routing & Executable laws / route memory \\
+S3 & 29.7 Graph message passing, wave dynamics, and bottlenecks & Integrated architecture / source atlas \\
+S3 & 29.8 Topological losses and structural sensing & Integrated architecture / source atlas \\
+S3 & 29.9 Classical ACO and particle swarms & Integrated architecture / source atlas \\
+S3 & 30 What Is Potentially New & Integrated architecture / source atlas \\
+S3 & 31 Computational and Hardware Considerations & Physical compilation / moonshot quarantine \\
+S3 & 31.1 Memory & Semantic trajectories / executable memory \\
+S3 & 31.2 Mixed precision and block floating point & Integrated architecture / source atlas \\
+S3 & 31.3 Event-driven and companion-chip mapping & Integrated architecture / source atlas \\
+S3 & 31.4 Communication & Integrated architecture / source atlas \\
+S3 & 31.5 Parallel colony execution & Integrated architecture / source atlas \\
+S3 & 32 Experimental Program and Falsification Criteria & Evidence boundary / falsification \\
+S3 & 32.1 Phase I: exactness and numerical audit & Integrated architecture / source atlas \\
+S3 & 32.2 Phase II: ANT-BP optimizer value & ANT mathematics / transport \\
+S3 & 32.3 Phase III: reliability gate & Integrated architecture / source atlas \\
+S3 & 32.4 Phase IV: ANT-Hybrid and ANT-ZO & Integrated architecture / source atlas \\
+S3 & 32.5 Minimal benchmark matrix & Empirical ledger \\
+S3 & 32.6 Phase V: discrete graph and wave communication & Integrated architecture / source atlas \\
+S3 & 32.7 Metrics unique to agentized transport & Integrated architecture / source atlas \\
+S3 & 32.8 Phase VI: one-reality conservation and reconstruction & Integrated architecture / source atlas \\
+S3 & 32.9 Phase VII: shortcut routes and Taylor packets & Executable laws / route memory \\
+S3 & 33 Preliminary CPU Experiments: Shared Fields and Partial Observability & Empirical ledger \\
+S3 & 33.1 Shared-field optimization benchmark & Empirical ledger \\
+S3 & 33.2 Standardized-bite convergence & Integrated architecture / source atlas \\
+S3 & 33.3 Partial-observability food-search benchmark & Empirical ledger \\
+S3 & 34 True Manifold Transport Experiments & Empirical ledger \\
+S3 & 35 Shared-Reality Fourier Reconstruction & Integrated architecture / source atlas \\
+S3 & 36 Dynamic Shortcut Mosaic Experiment & Empirical ledger \\
+S3 & 37 Taylor Shortcut and Curvature Experiments & Empirical ledger \\
+S3 & 38 Sparse Trail Model and Rate–Distortion & Executable laws / route memory \\
+S3 & 39 Integrated Nonlinear Colony Benchmark & Empirical ledger \\
+S3 & 40 Multi-Metric Context Routing Experiment & Empirical ledger \\
+S3 & 41 Oracle Digestion on Handwritten Digits & Empirical ledger \\
+S3 & 42 White-Box Structural Digestion of Trained Networks & Integrated architecture / source atlas \\
+S3 & 43 Spectral and Phasor Trail Compression & Executable laws / route memory \\
+S3 & 44 Native Geometry and Heterogeneous Representation Experiments & Empirical ledger \\
+S3 & 45 Shared-Chart and Metric-Aware Digestion Experiments & Executable laws / route memory \\
+S3 & 46 Tangent-Bundle Route Compression Experiment & Executable laws / route memory \\
+S3 & 47 Queen Codebook and Sparse Genome Experiment & Executable laws / route memory \\
+S3 & 48 From Tensor Compression to Whole-Object Digestion & Integrated architecture / source atlas \\
+S3 & 48.1 Transformer organs & Integrated architecture / source atlas \\
+S3 & 49 Detection/Selection Firewall and the Ariadne Protocol & Semantic trajectories / executable memory \\
+S3 & 49.1 Progressive verification ladder & Integrated architecture / source atlas \\
+S3 & 50 Model and Graph Digestion: Reconstruction and Named-Shock Repair & Integrated architecture / source atlas \\
+S3 & 51 Verified Smart Digestion and Quality-Matched Fast Inference & Integrated architecture / source atlas \\
+S3 & 52 The .antcolony Runtime Contract & Integrated architecture / source atlas \\
+S3 & 53 Stage III: Verified Qwen Digestion Runner & Empirical ledger \\
+S3 & 54 Retained v3.0 Living-Colony Layer & Integrated architecture / source atlas \\
+S3 & 54.1 Risk profiles are policies, not castes & Integrated architecture / source atlas \\
+S3 & 54.2 Squads of four and the Historian & Integrated architecture / source atlas \\
+S3 & 54.3 Creator-rebels and new worlds & Integrated architecture / source atlas \\
+S3 & 54.4 Queen validation, query budget, and the sealed audit & Executable laws / route memory \\
+S3 & 55 Living-Colony Experiment & Empirical ledger \\
+S3 & 56 ANT v4.4 Constitutional World Model and Immune Governance & Constitutional verification \\
+S3 & 56.1 The 0.4 typed hypotheses of the world & Integrated architecture / source atlas \\
+S3 & 56.2 Six operational commandments & Constitutional verification \\
+S3 & 57 Queen, Brother-Guardian, Witness, and the Sealed Wilderness & Executable laws / route memory \\
+S3 & 57.1 Separation of powers & Integrated architecture / source atlas \\
+S3 & 57.2 Temporary Queen-trust reduction & Executable laws / route memory \\
+S3 & 57.3 Four evidence levels & Evidence boundary / falsification \\
+S3 & 58 Dual Bottleneck Scanning: Scarcity, Convergence, and Causal Leverage & Integrated architecture / source atlas \\
+S3 & 58.1 Bottleneck species & Integrated architecture / source atlas \\
+S3 & 58.2 LP and admissible brackets & Integrated architecture / source atlas \\
+S3 & 59 ANT v4.4 Controlled Experiments & Empirical ledger \\
+S3 & 59.1 Dual bottleneck scanner and route-mass bracket & Executable laws / route memory \\
+S3 & 59.2 Brother-Guardian governance & Constitutional verification \\
+S3 & 60 ANT v4.5: Protected Dissent and Invariant Auditors & Constitutional verification \\
+S3 & 60.1 Reward orthogonality & Integrated architecture / source atlas \\
+S3 & 60.2 Protected direct signal without hidden sovereignty & Integrated architecture / source atlas \\
+S3 & 60.3 The Seventh Commandment and the consequence horizon & Constitutional verification \\
+S3 & 61 Disposable Sandbox Probes and Resurrection Packets & Constitutional verification \\
+S3 & 62 ANT v4.5 Controlled Experiments & Empirical ledger \\
+S3 & 62.1 Delayed harm and protected dissent & Constitutional verification \\
+S3 & 62.2 Testing in production versus disposable isolated probes & Integrated architecture / source atlas \\
+S3 & 62.3 Additional design consequences & Integrated architecture / source atlas \\
+S3 & 63 ANT v4.5 Runtime Canon & Integrated architecture / source atlas \\
+S3 & 63.1 Additional safeguards and rejected shortcuts & Integrated architecture / source atlas \\
+S3 & 64 What ANT v4.5 Is and Is Not & Integrated architecture / source atlas \\
+S3 & 65 Public Runner and Local DeepSeek Execution Status & Evidence boundary / falsification \\
+S3 & 66 Empirical Synthesis and Claims Matrix & Evidence boundary / falsification \\
+S3 & 67 Failure Modes and Open Problems & Evidence boundary / falsification \\
+S3 & 68 Discussion & Integrated architecture / source atlas \\
+S3 & 69 Conclusion & Integrated architecture / source atlas \\
+S3 & 9 Program-Carrying Ants, Dynamic Shortcuts, and Effective Geome- & Integrated architecture / source atlas \\
+S3 & 32.10 Phase VIII: sparse trail memory and continual birth/death & Semantic trajectories / executable memory \\
+S3 & 32.11 Phase IX: multi-metric context routing & Integrated architecture / source atlas \\
+S3 & 32.12 Phase X: oracle digestion & Integrated architecture / source atlas \\
+S3 & 32.13 Phase XI: white-box and hybrid structural digestion & Integrated architecture / source atlas \\
+S3 & 32.14 Phase XII: spectral and generated trail codecs & Executable laws / route memory \\
+S3 & 32.15 Phase XIII: native charts and metric-weighted digestion & Executable laws / route memory \\
+S3 & 32.16 Phase XIV: tangent-bundle route codecs & Executable laws / route memory \\
+S3 & 32.17 Phase XV: Queen codebooks and genome discovery & Executable laws / route memory \\
+S3 & 32.18 Phase XVI: public model zoo and local LLM ingestion & Empirical ledger \\
+S3 & 33 Preliminary CPU Experiments: Shared Fields and Partial Observ- & Empirical ledger \\
+S3 & 50 Model and Graph Digestion: Reconstruction and Named-Shock & Integrated architecture / source atlas \\
+S3 & 1 Benefit everyone Report aggregate and subgroup effects; do not hide a gain purchased by & Integrated architecture / source atlas \\
+S3 & 2 Do not kill The artifact may warn or recommend but may not autonomously execute & Integrated architecture / source atlas \\
+S3 & 3 Do not steal Require authorization, provenance, attribution, licensing, and faithful parent- & Integrated architecture / source atlas \\
+S3 & 4 Golden Rule Apply the same declared standard to symmetrically situated persons and & Integrated architecture / source atlas \\
+S3 & 5 Leave it at least as good Human, social, and ecological stewardship is part of the commit contract, & Integrated architecture / source atlas \\
+S3 & 6 No arbitrary closed doors Access is non-discriminatory under the same published safety, privacy, legal, & Integrated architecture / source atlas \\
+S3 & 58 Dual Bottleneck Scanning: Scarcity, Convergence, and Causal & Integrated architecture / source atlas \\
+S4 & 1 The Paradigm Shift & Integrated architecture / source atlas \\
+S4 & 1.1 What ANT claims and does not claim & Evidence boundary / falsification \\
+S4 & 2 Natural Agent Coordinates & ANT mathematics / transport \\
+S4 & 2.1 The positive-scale bundle & Integrated architecture / source atlas \\
+S4 & 2.2 Blockwise rather than global ants & Integrated architecture / source atlas \\
+S4 & 2.3 Metric-aware ANT & Integrated architecture / source atlas \\
+S4 & 3 Exact Polar Reverse-Mode Differentiation & ANT mathematics / transport \\
+S4 & 3.1 Numerical range rather than mathematical magnitude & Integrated architecture / source atlas \\
+S4 & 3.2 Polar filtering changes the optimizer & ANT mathematics / transport \\
+S4 & 4 Representation-Space Ants & ANT mathematics / transport \\
+S4 & 4.1 The correct bundle & Integrated architecture / source atlas \\
+S4 & 4.2 Moving centers and transport & Integrated architecture / source atlas \\
+S4 & 4.3 What an ant can eat & Integrated architecture / source atlas \\
+S4 & 4.4 Returning information to parameters & Integrated architecture / source atlas \\
+S4 & 5 Two Literal Realizations of the Ant & Integrated architecture / source atlas \\
+S4 & 5.1 Provenance is part of the mathematics & Integrated architecture / source atlas \\
+S4 & 6 Endogenous Food, Holes, and Event Packaging & ANT mathematics / transport \\
+S4 & 6.1 Terminal food versus sensors & ANT mathematics / transport \\
+S4 & 6.2 Information cargo & Integrated architecture / source atlas \\
+S4 & 7 Distributed Residual Harvesting under Partial Observability & ANT mathematics / transport \\
+S4 & 7.1 Observed territory and hidden environment & Integrated architecture / source atlas \\
+S4 & 7.2 Scouts measure; harvesters carry & Integrated architecture / source atlas \\
+S4 & 7.3 Food is not conserved & ANT mathematics / transport \\
+S4 & 7.4 Overfitting as trail collapse & Executable laws / route memory \\
+S4 & 8 One Reality, Two Timescales, and Mosaic Reconstruction & Integrated architecture / source atlas \\
+S4 & 8.1 Mosaic, crumbs, and prediction & Integrated architecture / source atlas \\
+S4 & 9 Program-Carrying Ants, Dynamic Shortcuts, and Effective Geometry & Integrated architecture / source atlas \\
+S4 & 10 Taylor Food Packets and Curvature-Aware Functional Patching & ANT mathematics / transport \\
+S4 & 11 Sparse Trail Models and On-the-Fly Quantization & Executable laws / route memory \\
+S4 & 12 Spectral and Phasor Trail Codecs & Executable laws / route memory \\
+S4 & 13 Native Geometry, Shared Charts, and Program-Generated Trails & Executable laws / route memory \\
+S4 & 13.1 Metric-aware functional structure & Integrated architecture / source atlas \\
+S4 & 14 Tangent-Bundle Route Memory and Lie Generators & Semantic trajectories / executable memory \\
+S4 & 15 Queen Codebooks and Sparse Ordered Ant Genomes & Executable laws / route memory \\
+S4 & 16 Public Model-Zoo and Local LLM Digestion Protocol & Integrated architecture / source atlas \\
+S4 & 17 Context Programs and Multi-Metric ANT Attention & Integrated architecture / source atlas \\
+S4 & 18 ANT Digestion: Selective Distillation of a Frozen Oracle & Integrated architecture / source atlas \\
+S4 & 19 Functional, Structural, and Hybrid Digestion & Integrated architecture / source atlas \\
+S4 & 20 Discrete Graph ANT: Attention That Literally Walks & Integrated architecture / source atlas \\
+S4 & 20.1 Transition law & Integrated architecture / source atlas \\
+S4 & 20.2 Repeated finite-lifetime coverage & Integrated architecture / source atlas \\
+S4 & 20.3 Return from a non-backprop route & Executable laws / route memory \\
+S4 & 21 Fast Wave Alerts and Slow Pheromone Memory & Semantic trajectories / executable memory \\
+S4 & 21.1 Fast graph-wave channel & Integrated architecture / source atlas \\
+S4 & 21.2 Slow validated pheromone & ANT mathematics / transport \\
+S4 & 22 Coupled Optimization of Weights, Information, and Food & ANT mathematics / transport \\
+S4 & 22.1 ANT-GW algorithm & Integrated architecture / source atlas \\
+S4 & 23 Provenance and Descent Safety for Off-Route Signals & Executable laws / route memory \\
+S4 & 24 Pheromone as Directional Statistical Memory & Semantic trajectories / executable memory \\
+S4 & 24.1 von Mises-Fisher trace & Integrated architecture / source atlas \\
+S4 & 24.2 Radial memory & Semantic trajectories / executable memory \\
+S4 & 24.3 Multiple colonies & Integrated architecture / source atlas \\
+S4 & 25 When Should the Swarm Wake Up? & Integrated architecture / source atlas \\
+S4 & 25.1 Directional agreement & Integrated architecture / source atlas \\
+S4 & 25.2 Secant consistency & Integrated architecture / source atlas \\
+S4 & 25.3 Actual-to-predicted reduction & Integrated architecture / source atlas \\
+S4 & 25.4 Reliability and gate & Integrated architecture / source atlas \\
+S4 & 26 The ANT Optimizer Family & ANT mathematics / transport \\
+S4 & 26.1 ANT-BP: exact polar first-order optimization & Integrated architecture / source atlas \\
+S4 & 26.2 ANT-Hybrid: reliability-gated refinement & Integrated architecture / source atlas \\
+S4 & 26.3 ANT-SF: shared-field harvesting & ANT mathematics / transport \\
+S4 & 26.4 ANT-ZO: full gradient-free colony & ANT mathematics / transport \\
+S4 & 27 Finite-Lifetime Geodesic Colony & Integrated architecture / source atlas \\
+S4 & 27.1 Geodesic proposal & Integrated architecture / source atlas \\
+S4 & 27.2 Food, energy, and death & ANT mathematics / transport \\
+S4 & 27.3 Budget allocation as a bandit & Integrated architecture / source atlas \\
+S4 & 28 Descent Safeguard & Integrated architecture / source atlas \\
+S4 & 29 Natural Relations to Existing Optimizers & ANT mathematics / transport \\
+S4 & 29.1 Normalized and block-normalized gradients & ANT mathematics / transport \\
+S4 & 29.2 Riemannian optimization & Integrated architecture / source atlas \\
+S4 & 29.3 Directional statistics and hyperspherical embeddings & Integrated architecture / source atlas \\
+S4 & 29.4 Forward gradients and feedback alternatives & ANT mathematics / transport \\
+S4 & 29.5 Guided evolutionary and zeroth-order methods & Integrated architecture / source atlas \\
+S4 & 29.6 Synthetic gradients, feedback routes, and gradient routing & Executable laws / route memory \\
+S4 & 29.7 Graph message passing, wave dynamics, and bottlenecks & Integrated architecture / source atlas \\
+S4 & 29.8 Topological losses and structural sensing & Integrated architecture / source atlas \\
+S4 & 29.9 Classical ACO and particle swarms & Integrated architecture / source atlas \\
+S4 & 30 What Is Potentially New & Integrated architecture / source atlas \\
+S4 & 31 Computational and Hardware Considerations & Physical compilation / moonshot quarantine \\
+S4 & 31.1 Memory & Semantic trajectories / executable memory \\
+S4 & 31.2 Mixed precision and block floating point & Integrated architecture / source atlas \\
+S4 & 31.3 Event-driven and companion-chip mapping & Integrated architecture / source atlas \\
+S4 & 31.4 Communication & Integrated architecture / source atlas \\
+S4 & 31.5 Parallel colony execution & Integrated architecture / source atlas \\
+S4 & 32 Experimental Program and Falsification Criteria & Evidence boundary / falsification \\
+S4 & 32.1 Phase I: exactness and numerical audit & Integrated architecture / source atlas \\
+S4 & 32.2 Phase II: ANT-BP optimizer value & ANT mathematics / transport \\
+S4 & 32.3 Phase III: reliability gate & Integrated architecture / source atlas \\
+S4 & 32.4 Phase IV: ANT-Hybrid and ANT-ZO & Integrated architecture / source atlas \\
+S4 & 32.5 Minimal benchmark matrix & Empirical ledger \\
+S4 & 32.6 Phase V: discrete graph and wave communication & Integrated architecture / source atlas \\
+S4 & 32.7 Metrics unique to agentized transport & Integrated architecture / source atlas \\
+S4 & 32.8 Phase VI: one-reality conservation and reconstruction & Integrated architecture / source atlas \\
+S4 & 32.9 Phase VII: shortcut routes and Taylor packets & Executable laws / route memory \\
+S4 & 33 Preliminary CPU Experiments: Shared Fields and Partial Observability & Empirical ledger \\
+S4 & 33.1 Shared-field optimization benchmark & Empirical ledger \\
+S4 & 33.2 Standardized-bite convergence & Integrated architecture / source atlas \\
+S4 & 33.3 Partial-observability food-search benchmark & Empirical ledger \\
+S4 & 34 True Manifold Transport Experiments & Empirical ledger \\
+S4 & 35 Shared-Reality Fourier Reconstruction & Integrated architecture / source atlas \\
+S4 & 36 Dynamic Shortcut Mosaic Experiment & Empirical ledger \\
+S4 & 37 Taylor Shortcut and Curvature Experiments & Empirical ledger \\
+S4 & 38 Sparse Trail Model and Rate–Distortion & Executable laws / route memory \\
+S4 & 39 Integrated Nonlinear Colony Benchmark & Empirical ledger \\
+S4 & 40 Multi-Metric Context Routing Experiment & Empirical ledger \\
+S4 & 41 Oracle Digestion on Handwritten Digits & Empirical ledger \\
+S4 & 42 White-Box Structural Digestion of Trained Networks & Integrated architecture / source atlas \\
+S4 & 43 Spectral and Phasor Trail Compression & Executable laws / route memory \\
+S4 & 44 Native Geometry and Heterogeneous Representation Experiments & Empirical ledger \\
+S4 & 45 Shared-Chart and Metric-Aware Digestion Experiments & Executable laws / route memory \\
+S4 & 46 Tangent-Bundle Route Compression Experiment & Executable laws / route memory \\
+S4 & 47 Queen Codebook and Sparse Genome Experiment & Executable laws / route memory \\
+S4 & 48 From Tensor Compression to Whole-Object Digestion & Integrated architecture / source atlas \\
+S4 & 48.1 Transformer organs & Integrated architecture / source atlas \\
+S4 & 49 Detection/Selection Firewall and the Ariadne Protocol & Semantic trajectories / executable memory \\
+S4 & 49.1 Progressive verification ladder & Integrated architecture / source atlas \\
+S4 & 50 Model and Graph Digestion: Reconstruction and Named-Shock Repair & Integrated architecture / source atlas \\
+S4 & 51 Verified Smart Digestion and Quality-Matched Fast Inference & Integrated architecture / source atlas \\
+S4 & 52 The .antcolony Runtime Contract & Integrated architecture / source atlas \\
+S4 & 53 Stage III: Verified Qwen Digestion Runner & Empirical ledger \\
+S4 & 54 Retained v3.0 Living-Colony Layer & Integrated architecture / source atlas \\
+S4 & 54.1 Risk profiles are policies, not castes & Integrated architecture / source atlas \\
+S4 & 54.2 Squads of four and the Historian & Integrated architecture / source atlas \\
+S4 & 54.3 Creator-rebels and new worlds & Integrated architecture / source atlas \\
+S4 & 54.4 Queen validation, query budget, and the sealed audit & Executable laws / route memory \\
+S4 & 55 Living-Colony Experiment & Empirical ledger \\
+S4 & 56 ANT v4.4 Constitutional World Model and Immune Governance & Constitutional verification \\
+S4 & 56.1 The 0.4 typed hypotheses of the world & Integrated architecture / source atlas \\
+S4 & 56.2 Six operational commandments & Constitutional verification \\
+S4 & 57 Queen, Brother-Guardian, Witness, and the Sealed Wilderness & Executable laws / route memory \\
+S4 & 57.1 Separation of powers & Integrated architecture / source atlas \\
+S4 & 57.2 Temporary Queen-trust reduction & Executable laws / route memory \\
+S4 & 57.3 Four evidence levels & Evidence boundary / falsification \\
+S4 & 58 Dual Bottleneck Scanning: Scarcity, Convergence, and Causal Leverage & Integrated architecture / source atlas \\
+S4 & 58.1 Bottleneck species & Integrated architecture / source atlas \\
+S4 & 58.2 LP and admissible brackets & Integrated architecture / source atlas \\
+S4 & 59 ANT v4.4 Controlled Experiments & Empirical ledger \\
+S4 & 59.1 Dual bottleneck scanner and route-mass bracket & Executable laws / route memory \\
+S4 & 59.2 Brother-Guardian governance & Constitutional verification \\
+S4 & 60 ANT v4.5: Protected Dissent and Invariant Auditors & Constitutional verification \\
+S4 & 60.1 Reward orthogonality & Integrated architecture / source atlas \\
+S4 & 60.2 Protected direct signal without hidden sovereignty & Integrated architecture / source atlas \\
+S4 & 60.3 The Seventh Commandment and the consequence horizon & Constitutional verification \\
+S4 & 61 Disposable Sandbox Probes and Resurrection Packets & Constitutional verification \\
+S4 & 62 ANT v4.5 Controlled Experiments & Empirical ledger \\
+S4 & 62.1 Delayed harm and protected dissent & Constitutional verification \\
+S4 & 62.2 Testing in production versus disposable isolated probes & Integrated architecture / source atlas \\
+S4 & 62.3 Additional design consequences & Integrated architecture / source atlas \\
+S4 & 63 ANT v4.5 Runtime Canon & Integrated architecture / source atlas \\
+S4 & 63.1 Additional safeguards and rejected shortcuts & Integrated architecture / source atlas \\
+S4 & 64 What ANT v4.5 Is and Is Not & Integrated architecture / source atlas \\
+S4 & 65 ANT v5.0: Operational Meaning-Trajectory Digestion & Semantic trajectories / executable memory \\
+S4 & 65.1 The corrected labyrinth metaphor & Integrated architecture / source atlas \\
+S4 & 66 Braided Ariadne Threads and Minotaur-Aware Backtracking & Semantic trajectories / executable memory \\
+S4 & 66.1 Candidate Minotaur risk & Semantic trajectories / executable memory \\
+S4 & 66.2 Bounded search & Integrated architecture / source atlas \\
+S4 & 67 ANT v5.0 Controlled Experiments & Empirical ledger \\
+S4 & 67.1 Experiment A: planted semantic labyrinth & Semantic trajectories / executable memory \\
+S4 & 67.2 Experiment B: incremental typed semantic memory & Semantic trajectories / executable memory \\
+S4 & 68 Incremental Semantic Memory and the ANT v5.5 Boundary & Semantic trajectories / executable memory \\
+S4 & 68.1 Real-model runner reserved for v5.5 & Integrated architecture / source atlas \\
+S4 & 69 ANT v5.0 Runtime Canon and Scope & Evidence boundary / falsification \\
+S4 & 70 Public Runner and Local DeepSeek Execution Status & Evidence boundary / falsification \\
+S4 & 71 Empirical Synthesis and Claims Matrix & Evidence boundary / falsification \\
+S4 & 72 Failure Modes and Open Problems & Evidence boundary / falsification \\
+S4 & 73 Discussion & Integrated architecture / source atlas \\
+S4 & 74 Conclusion & Integrated architecture / source atlas \\
+S4 & 9 Program-Carrying Ants, Dynamic Shortcuts, and Effective Geome- & Integrated architecture / source atlas \\
+S4 & 32.10 Phase VIII: sparse trail memory and continual birth/death & Semantic trajectories / executable memory \\
+S4 & 32.11 Phase IX: multi-metric context routing & Integrated architecture / source atlas \\
+S4 & 32.12 Phase X: oracle digestion & Integrated architecture / source atlas \\
+S4 & 32.13 Phase XI: white-box and hybrid structural digestion & Integrated architecture / source atlas \\
+S4 & 32.14 Phase XII: spectral and generated trail codecs & Executable laws / route memory \\
+S4 & 32.15 Phase XIII: native charts and metric-weighted digestion & Executable laws / route memory \\
+S4 & 32.16 Phase XIV: tangent-bundle route codecs & Executable laws / route memory \\
+S4 & 32.17 Phase XV: Queen codebooks and genome discovery & Executable laws / route memory \\
+S4 & 32.18 Phase XVI: public model zoo and local LLM ingestion & Empirical ledger \\
+S4 & 33 Preliminary CPU Experiments: Shared Fields and Partial Observ- & Empirical ledger \\
+S4 & 50 Model and Graph Digestion: Reconstruction and Named-Shock & Integrated architecture / source atlas \\
+S4 & 1 Benefit everyone Report aggregate and subgroup effects; do not hide a gain purchased by & Integrated architecture / source atlas \\
+S4 & 2 Do not kill The artifact may warn or recommend but may not autonomously execute & Integrated architecture / source atlas \\
+S4 & 3 Do not steal Require authorization, provenance, attribution, licensing, and faithful parent- & Integrated architecture / source atlas \\
+S4 & 4 Golden Rule Apply the same declared standard to symmetrically situated persons and & Integrated architecture / source atlas \\
+S4 & 5 Leave it at least as good Human, social, and ecological stewardship is part of the commit contract, & Integrated architecture / source atlas \\
+S4 & 6 No arbitrary closed doors Access is non-discriminatory under the same published safety, privacy, legal, & Integrated architecture / source atlas \\
+S4 & 58 Dual Bottleneck Scanning: Scarcity, Convergence, and Causal & Integrated architecture / source atlas \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Claim and hypothesis registry}
+The machine-readable companion \texttt{HYPOTHESIS\_REGISTRY\_executable\_intelligence.md} contains the complete registry. A compact rendering follows.
+\scriptsize
+\begin{longtable}{p{.07\textwidth}p{.10\textwidth}p{.45\textwidth}p{.28\textwidth}}
+\toprule ID & Status & Claim/object & Source \\\midrule
+E01 & [A] & Every nonzero carrier can be represented as direction plus log-scale, g=e\textasciicircum{}lambda u. & ANT 4.5/5.0 \\
+E02 & [A] & Exact reverse-mode signals can be re-expressed in angular/log-norm coordinates without removing analytic vanishing. & ANT 4.5/5.0 \\
+E03 & [A] & Non-overlapping bites of one measured residual can conserve the shared field exactly. & ANT 4.5/5.0; ANT–ADAM \\
+E04 & [A] & Ordered noncommuting generator composition cannot in general be replaced by an unordered active mask. & ANT 4.5/5.0; ANT–ADAM \\
+E05 & [A] & For general dense weights, SVD rather than Hermitian eigendecomposition is the honest universal factorization route. & ADAM \\
+E06 & [A] & Rank-K SVD is optimal for Frobenius/spectral low-rank approximation under the classical assumptions. & ADAM \\
+M01 & [M] & Independent planar rotations admit very compact native phase codecs while generic orthogonal operators fail the same codec. & ANT 4.5/5.0 \\
+M02 & [M] & Structured tangent routes show 476.75x–765.02x compression; a random walk falls back to roughly 4x. & ANT 4.5/5.0 \\
+M03 & [M] & Queen codebooks can strongly amortize repeated ordered generator routes and reject false sparse programs. & ANT 4.5/5.0 \\
+M04 & [M] & Activation-metric low-rank digestion can outperform Euclidean reconstruction on functional rate–distortion despite worse Frobenius error. & ANT 4.5/5.0 \\
+M05 & [M] & Whole-object Digits digestion reported 7.83x storage reduction and 1.86x measured speedup while preserving a rare subgroup. & ANT 4.5/5.0 \\
+M06 & [M] & A planted shared-Queen native runtime reported 13.62x–13.68x speedup when the rank-32 law truly exists. & ANT 4.5/5.0 \\
+M07 & [M] & Invariant-auditor controls reduced planted harmful commits from median 0.610 to 0.010 but over-absolute auditing froze all adaptation. & ANT 4.5/5.0 \\
+M08 & [M] & Isolated sandbox probes avoided active-state contamination while preserving most good accepts; over-quarantine reduced utility. & ANT 4.5/5.0 \\
+M09 & [M] & Ariadne backtracking reached a planted verified exit in median 91.25\% while still accepting 8.75\% camouflaged Minotaurs. & ANT 5.0 \\
+M10 & [M] & Incremental semantic-atom memory showed perfect route/rare-route reconstruction in its synthetic control and large physical reduction. & ANT 5.0 \\
+M11 & [M] & .antcolony native program storage can be much smaller, while a generic interpreter can be slower than dense BLAS. & ANT–ADAM \\
+H01 & [H] & One reality, two timescales: measure an expensive field once, then let many carriers divide, route, propose and verify it. & ANT 4.5/5.0 \\
+H02 & [H] & Persistent memory should store the shortest faithful generator plus explicit residual rather than every visited state. & ANT 4.5/5.0 \\
+H03 & [H] & A Detection/Selection Firewall can reduce harm from cheap salience proxies by requiring intervention before commit. & ANT 4.5/5.0 \\
+H04 & [H] & A bounded living colony benefits from differentiated fast proposal, slow memory, Historian state and sealed validation. & ANT 4.5/5.0 \\
+H05 & [H] & Protected dissent improves discovery of delayed, subgroup, ecological and provenance failures when its reward is orthogonal to the main optimizer. & ANT 4.5/5.0 \\
+H06 & [H] & A limited Brother-Guardian can pause/quarantine without becoming sovereign if evidence, quorum, appeal and sunset are explicit. & ANT 4.5/5.0 \\
+H07 & [H] & Dual bottleneck scanning should combine scarcity/cut and convergence/capacity candidate families before expensive causal audit. & ANT 4.4/5.0 \\
+H08 & [H] & Semantic continuation quality is trajectory-level, so local probability or entropy alone is insufficient for integrity. & ANT 5.0 \\
+H09 & [H] & Ariadne Threads can make branch history, premise retention, evidence retention and rollback first-class in generation. & ANT 5.0 \\
+H10 & [H] & Operational semantic atoms can be defined as finite equivalence classes of trajectories under a declared verification contract. & ANT 5.0 \\
+H11 & [H] & The .antcolony format can act as typed executable memory for charts, codebooks, genomes, residuals, sentinels and provenance. & ANT–ADAM/.antcolony \\
+H12 & [H] & ANT–ADAM can improve a quality–bytes–latency–energy frontier when native reusable geometric/algebraic law exists. & ANT–ADAM \\
+H13 & [H] & One programmable rotation primitive can be reused across positional encoding, similarity and rotation-based quantization. & ADAM \\
+H14 & [H] & Photonic unitary meshes plus crossbar scaling are a plausible physical backend for rotation-scale-residual programs. & ADAM; ANT–ADAM \\
+H15 & [H] & Hardware-aware distillation can train models into a known noisy, low-rank, rotated substrate rather than demand ideal hardware. & ADAM \\
+H16 & [H] & Dynamic rank/precision can provide cheap inference with escalation to high-precision audit. & ADAM \\
+H17 & [H] & A two-plane architecture should keep exact logic/security digital and wave transforms analog/photonic. & ADAM \\
+H18 & [H] & Measured boot, CFI and optical-PUF identity can attest what configuration ran, not whether its output was correct. & ADAM \\
+P01 & [P] & Executable intelligence is the capacity to discover a better representation or route, compress it into a reusable law plus explicit residuals, verify the law under declared tests, preserve provenance and rare functions, and execute or rollback it on an appropriate substrate. & This synthesis \\
+P02 & [P] & Living executable intelligence adds drift-aware memory, protected dissent, consequence horizons, backtracking and self-correction to executable intelligence. & This synthesis \\
+P03 & [P] & A complete intelligence test should separate representation discovery, law discovery, verification, memory, semantic backtracking, constitutional safety, embodiment and graceful abstention rather than collapse them to one scalar. & This synthesis / GoI interface \\
+P04 & [P] & The unit of mature machine knowledge can be a verified executable law with residuals and scope, not merely a weight tensor or natural-language proposition. & This synthesis / VEK interface \\
+P05 & [P] & Representation discovery (GoI) and generator discovery (ANT) are distinct: a new coordinate system may reveal a short law, but the law still requires causal/functional validation. & This synthesis \\
+P06 & [P] & Semantic ABI: ontology/representation changes should carry forward/reverse maps, invariants, residuals, sentinels and rollback, analogous to software migrations. & This synthesis \\
+P07 & [P] & Physical epistemic firewall: compilation success must never upgrade epistemic status; hardware attestation certifies execution identity only. & This synthesis \\
+P08 & [P] & Hardware-native abstention/escalation can be a first-class runtime mode: cheap path, verified path, and fail-safe rollback should be explicit rather than implicit precision settings. & This synthesis \\
+P09 & [P] & A cross-layer Intelligence Passport can report capability without a scalar IQ: representation, discovery, validation, memory, semantics, dissent, embodiment, efficiency, abstention. & This synthesis \\
+P10 & [P] & A future autonomous scientist should be evaluated by whether it discovers a representation and executable law, attacks it, serializes it, survives teacher-unloaded replay, and can delete it when falsified. & This synthesis \\
+S01 & [S] / QUARANTINED & Tri-Core Unidirectional Photonic Interconnect (TUPI) & ADAM 11.2 \\
+S02 & [S] / QUARANTINED & Interaction-free asynchronous handshake via photonic dark-port logic & ADAM 11.3 \\
+S03 & [S] / QUARANTINED & Unified Lindblad/state-space sampling using substrate noise & ADAM 11.4 \\
+S04 & [S] / QUARANTINED & Unified Clifford-algebra substrate compiler & ADAM 11.5 \\
+S05 & [S] / QUARANTINED & ADAM Tetrad: digital host + spectral core + quantum core + pixel engine & ADAM 11.6 / ADDON 1–2 \\
+S06 & [S] / QUARANTINED & Passive geometric wavefront rendering / ADAM-PIXEL & ADAM 11.7; ADDON 1–2 \\
+S07 & [S] / QUARANTINED & ADAM-Nexus P2P distributed photonic extension & ADAM 11.8 \\
+S08 & [S] / QUARANTINED & Multi-node wavefront stochastic error cancellation & ADAM 11.9 \\
+S09 & [S] / QUARANTINED & Invariant physical computing quantum / tokenization of a wave-act & ADAM 11.11 / ADDON 4 \\
+S10 & [S] / QUARANTINED & Non-volatile memory-mapped state anchoring & ADAM 11.12 \\
+S11 & [S] / QUARANTINED & Global supply-chain immunization matrix & ADAM 11.13 \\
+S12 & [S] / QUARANTINED & Optical Lyapunov attractor for substrate stability & ADAM 11.14 / ADDON 5 \\
+S13 & [S] / QUARANTINED & Hybrid-domain photonic Kalman filtering & ADAM 11.15 / ADDON 5 \\
+S14 & [S] / QUARANTINED & Ergodic breaking and phase-space compression & ADAM 11.16 \\
+S15 & [S] / QUARANTINED & Physical Krylov subspaces via spatial wavefront cascades & ADAM 11.17 \\
+S16 & [S] / QUARANTINED & Lanczos sigma-smoothing for Gibbs attenuation & ADAM 11.18 \\
+S17 & [S] / QUARANTINED & Information dissipation as a thermodynamic computing primitive & ADAM 11.19 \\
+S18 & [S] / QUARANTINED & 12-bit boundary via Galois/CRT decomposition & ADAM 11.20–11.23 \\
+S19 & [S] / QUARANTINED & Galois-driven non-Abelian gauge transformations & ADAM 11.22 \\
+S20 & [S] / QUARANTINED & Tri-tier field decomposition for multi-scale error stratification & ADAM 11.23 \\
+S21 & [S] / QUARANTINED & Braid-group entanglement as a cognitive-integrity code & ADAM 11.24 / ADDON 8 \\
+S22 & [S] / QUARANTINED & HoTT as a syntactic wavefront/type filter & ADAM 11.25 / ADDON 9 \\
+S23 & [S] / QUARANTINED & Lambek–Clifford / linear-logic physical filter & ADAM 11.26 \\
+S24 & [S] / QUARANTINED & p-adic semantic memory / Ostrowski completion & ADAM 11.27 \\
+S25 & [S] / QUARANTINED & Chomsky parse trees as p-adic metric spaces mapped to PCM & ADAM 11.28 \\
+S26 & [S] / QUARANTINED & Witt-vector/Galois residue algebraic stack & ADAM 11.29 \\
+S27 & [S] / QUARANTINED & p-adic wavelets linked to Krylov–Lanczos cascades & ADAM 11.30 \\
+S28 & [S] / QUARANTINED & HoTT h-level ↔ p-adic valuation correspondence & ADAM 11.31 \\
+S29 & [S] / QUARANTINED & Rare-event semantics for ultra-long context & ADAM 11.32 \\
+S30 & [S] / QUARANTINED & Photonic Adaptive Multilevel Splitting / interacting particle system & ADAM 11.33 \\
+S31 & [S] / QUARANTINED & Lyapunov–committor identity as rare-event importance-sampling design & ADAM 11.34 \\
+S32 & [S] / QUARANTINED & Non-ergodic thermodynamic lens for semantic rare events & ADAM 11.35 \\
+S33 & [S] / QUARANTINED & Geometric deep learning on non-Euclidean photonic manifolds & ADAM 11.36 \\
+S34 & [S] / QUARANTINED & Passive Levi-Civita transport via photonic Berry phases & ADAM 11.37 \\
+S35 & [S] / QUARANTINED & Grand heterogeneous architectural synthesis & ADAM 11.38 \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Minimum reproducibility package}
+A decisive next release should include: raw source hashes; exact code commit; environment lockfile; master and derived seeds; all detector candidates; all Sentinel panels and query budgets; negative results; codebook/chart/residual byte accounting; teacher-unloaded replay probes; dense and low-bit baselines; kernel and end-to-end time; energy where measurable; and an immutable mapping from each public claim to the artifact that supports it. For semantic experiments, deposit raw continuations, independent annotations, disagreement labels, retrieval/evidence snapshots, and counterfactual interventions. For virtual hardware, deposit nonideality parameters and calibration traces. For fabricated hardware, report yield and failed devices rather than only best chips.
+
+\begin{thebibliography}{99}
+\bibitem{S1} A. A. Kovnatsky, \emph{ADAM-TPU: Rotation as a Shared Hardware Primitive for Analog LLM Inference / Sovereign Complex-Spectral Lattice archive}, May 2026. Supplied source manuscript; architecture and conjectural addenda.
+\bibitem{S2} A. A. Kovnatsky, \emph{ANT-ADAM: Verified Angular-Norm Transport on a Rotation-Native Analog Substrate}, pre-art synthesis v1.0, July 2026.
+\bibitem{S3} A. A. Kovnatsky, \emph{ANT 4.5: Angular-Norm Transport, Protected Dissent, and Horizon-Aware Verified Digestion}, final candidate, July 2026.
+\bibitem{S4} A. A. Kovnatsky, \emph{ANT 5.0: A Living Colony for Turning Data, Graphs, Models, and Meaning Trajectories into Verified Executable Knowledge}, final candidate, July 2026.
+\bibitem{X1} A. A. Kovnatsky, \emph{The Geometry of Intelligence}, S.V.E. synthesis, 2026.
+\bibitem{X2} A. A. Kovnatsky, \emph{FSIM: The Open Door}, S.V.E. synthesis, 2026.
+\bibitem{X3} A. A. Kovnatsky, \emph{Clifford--Phase Verified Executable Knowledge}, S.V.E. synthesis, 2026.
+\bibitem{X4} A. A. Kovnatsky, \emph{Systemic Geometry Under Stress}, S.V.E. synthesis, 2026.
+\bibitem{X5} A. A. Kovnatsky, \emph{S.V.E. $\Omega$: The Self-Obsoleting Verification Stack}, 2026.
+\end{thebibliography}
+\end{document}
