@@ -1,0 +1,1176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,longtable,array,multirow}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds,matrix}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{ragged2e}
+\usepackage{url}
+\usepackage{footnote}
+\makesavenoteenv{tabular}
+\makesavenoteenv{table}
+
+\definecolor{ink}{HTML}{172033}
+\definecolor{muted}{HTML}{5B6578}
+\definecolor{accent}{HTML}{234E70}
+\definecolor{accent2}{HTML}{3B7A57}
+\definecolor{warn}{HTML}{9C5C19}
+\definecolor{danger}{HTML}{8E3B46}
+\definecolor{light}{HTML}{F4F6F8}
+\definecolor{grid}{HTML}{D7DDE5}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={Single-Live-Environment (SLE): A Stigmergic, Zero-Rollback Architectural Paradigm for Production-Only Continuous Systems},pdfauthor={Dr. Artiom A. Kovnatsky}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Single-Live-Environment (SLE)}
+\rhead{Preprint v1.1 --- 15 September 2026}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=2pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{accent}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}}{\thesubsubsection}{0.5em}{}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\sle}{\textsc{SLE}}
+\newcommand{\classI}{\textbf{Class I}}
+\newcommand{\classII}{\textbf{Class II}}
+\newcommand{\classIII}{\textbf{Class III}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,rulecolor=\color{grid},backgroundcolor=\color{light},xleftmargin=0.5em,xrightmargin=0.5em,aboveskip=0.6em,belowskip=0.6em,showstringspaces=false}
+
+\begin{document}
+\pagenumbering{gobble}
+
+\begin{titlepage}
+\centering
+\vspace*{1.1cm}
+{\Huge\bfseries\color{ink} Single-Live-Environment (SLE)\par}
+\vspace{0.45cm}
+{\LARGE\bfseries A Stigmergic, Zero-Rollback Architectural Paradigm for Production-Only Continuous Systems\par}
+\vspace{0.8cm}
+{\large Open-Access Prior-Art Preprint / Systems Architecture Specification\par}
+\vspace{1.0cm}
+{\large Dr. Artiom A. Kovnatsky\par}
+{\normalsize Independent Researcher --- Systemic Verification Engineering (S.V.E.)\par}
+{\normalsize \href{mailto:artiomkovnatsky@pm.me}{artiomkovnatsky@pm.me}\par}
+\vspace{0.35cm}
+{\normalsize 15 September 2026 \quad | \quad Version 1.1\par}
+\vspace{0.7cm}
+\begin{minipage}{0.90\textwidth}
+\small
+\textbf{Status.} This manuscript is an architectural research preprint and public disclosure. It formalizes a composition of known mechanisms---event sourcing, production traffic shadowing, capability isolation, durable messaging, compensation, and side-effect outboxes---into a production-only execution contract. It does \emph{not} claim that every component is novel, that all workloads can eliminate pre-production testing, or that ``zero rollback'' applies after an irreversible side effect has escaped the system boundary.
+\end{minipage}
+\vfill
+\begin{tikzpicture}[scale=0.94,transform shape,node distance=7mm, every node/.style={font=\small}, >={Latex[length=2mm]}]
+\node[draw,rounded corners,fill=light,minimum width=3.7cm,minimum height=1cm] (ing) {Live ingress};
+\node[draw,rounded corners,fill=light,right=8mm of ing,minimum width=3.7cm,minimum height=1cm] (fork) {Deterministic fork};
+\node[draw,rounded corners,fill=light,right=8mm of fork,minimum width=3.7cm,minimum height=1cm] (wasm) {Ephemeral isolate};
+\node[draw,rounded corners,fill=light,below=8mm of fork,minimum width=3.7cm,minimum height=1cm] (log) {Append-only ledger};
+\node[draw,rounded corners,fill=light,right=8mm of log,minimum width=3.7cm,minimum height=1cm] (gate) {Invariant / commit gate};
+\node[draw,rounded corners,fill=light,right=8mm of gate,minimum width=3.7cm,minimum height=1cm] (esc) {Effect escrow};
+\node[draw,rounded corners,fill=light,below=8mm of esc,minimum width=3.7cm,minimum height=1cm] (world) {External world};
+\draw[->,thick] (ing)--(fork);
+\draw[->,thick] (fork)--(wasm);
+\draw[->,thick] (fork)--(log);
+\draw[->,thick] (wasm)|-(gate);
+\draw[->,thick] (log)--(gate);
+\draw[->,thick] (gate)--(esc);
+\draw[->,thick] (esc)--(world);
+\draw[->,thick,dashed,color=danger] (gate) to[bend right=28] node[below,align=center]{reject:\ discard branch} (fork);
+\end{tikzpicture}
+\vfill
+{\small S.V.E. Meta-License v5.0 / open-science public disclosure.\par}
+\end{titlepage}
+\clearpage\pagenumbering{arabic}
+
+\begin{abstract}
+Conventional deployment pipelines attempt to reduce risk by promoting software through development, staging, and production environments. The model is useful when pre-production replicas are faithful enough to expose relevant faults; it is weak when correctness depends on live traffic, live state, current configuration, current dependency behavior, or rare combinations of those variables. Production canaries and traffic shadowing already acknowledge this gap, but usually remain layered on top of mutable state and direct side-effect authority.
+
+This paper proposes the \emph{Single-Live-Environment} (SLE) paradigm: no persistent fidelity-seeking staging or development deployment environment exists as a semantic validation target. New code executes directly against live production inputs, but only inside capability-bounded ephemeral branches. Canonical application state is an append-only event history; each candidate runs against an immutable snapshot and emits a proposed event batch into a non-canonical namespace. Irreversible external actions are forbidden from candidate code and must enter a time-delayed side-effect escrow. A commit certificate, issued only after invariant checks, differential checks, and policy gates succeed, authorizes promotion of the proposed state batch and eventual release of escrowed effects.
+
+We formalize three failure classes, a quarantine window $\tau$, a capability firewall, and a zero-rollback invariant. Under explicit assumptions, rejecting an uncommitted candidate requires no state rollback: the canonical pointer never moved, and no irreversible side effect was allowed to escape. Logical reversion is therefore $O(1)$ in the size of application state when represented as a branch/prefix reference; reconstruction of derived caches may remain non-constant. We map the runtime to stigmergic coordination: workers do not coordinate through direct orchestration messages but through immutable ledger traces and derived ``pheromone'' views. We define a necrophoresis protocol for immediate quarantine, evidence capture, capability revocation, and isolate teardown.
+
+SLE is not a claim that testing disappears. Unit, property, model-checking, fuzzing, and offline analysis remain useful; what is eliminated is the long-lived duplicate application environment whose fidelity is presumed to approximate production. Version 1.1 adds compare-and-swap promotion for concurrent candidates, authoritative-time escrow release, a capability-level Wasm host ABI, an append-only PostgreSQL reference schema, a TLA+ safety blueprint, and a human engineering-ledger model in which much routine team synchronization can occur through immutable traces rather than meetings. We compare SLE with traditional promotion pipelines, blue-green/canary delivery, feature flags, and durable-execution systems; provide a threat model; specify a minimal implementation using Envoy/Traefik, Wasmtime, PostgreSQL, NATS JetStream, and a durable outbox; and define experiments that could falsify the architecture's claimed advantages.
+\end{abstract}
+
+\textbf{Keywords:} testing in production; event sourcing; WebAssembly; side-effect isolation; shadow traffic; durable execution; fault containment; stigmergy; append-only systems; continuous delivery; deterministic replay; Sagas; outbox pattern.
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+Modern production systems exhibit a simple asymmetry: the environment that matters most is the one that cannot be faithfully copied. Real traffic contains organic correlations, long-tail requests, timing patterns, identity distributions, cache histories, partial failures, dependency drift, feature-flag combinations, data skew, and operator interventions that are expensive or impossible to reproduce exactly. Google SRE's canary guidance explicitly notes that test environments are not identical to production and that some defects become visible only under real production traffic \cite{googlecanary}. Traffic teeing/shadowing exists for the same reason: synthetic load may cover code while missing state coverage \cite{googlecanary,envoymirror}.
+
+The dominant response has been to keep the promotion pipeline and add progressively more production validation: canaries, blue-green deployment, percentage rollouts, guarded rollouts, shadow traffic, experiments, and kill switches \cite{argocanary,launchdarkly,metagatekeeper}. SLE asks a narrower but more structural question:
+
+\begin{quote}
+\textbf{If state is immutable, candidate execution is isolated, and every irreversible side effect is capability-gated, what safety property still requires a persistent staging environment?}
+\end{quote}
+
+The SLE answer is: for a class of continuous services, none. Build systems and offline tests remain, but application validation is performed against one live environment. The candidate is allowed to observe production reality but is initially denied authority to alter it.
+
+\subsection{The pathology of staging}
+
+Let an execution environment be $E=(P,S,C,D,T)$, where $P$ is input/traffic distribution, $S$ live state, $C$ configuration, $D$ dependency behavior, and $T$ timing/scheduling behavior. A simple fidelity-gap functional is
+\begin{equation}
+\Delta(E_a,E_b)=w_P d_P(P_a,P_b)+w_S d_S(S_a,S_b)+w_C d_C(C_a,C_b)+w_D d_D(D_a,D_b)+w_T d_T(T_a,T_b),
+\end{equation}
+with application-specific distances and weights. SLE does not claim $\Delta(E_{stage},E_{prod})>0$ by theorem; it observes that maintaining $\Delta\approx0$ is itself an operational system with cost and failure modes. Staging can be useful, but its confidence is conditional on fidelity.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=12mm, >={Latex[length=2mm]}, every node/.style={font=\small}]
+\node[draw,rounded corners,fill=light,minimum width=3.2cm,minimum height=1cm] (dev) {Development};
+\node[draw,rounded corners,fill=light,right=2.5cm of dev,minimum width=3.2cm,minimum height=1cm] (stage) {Staging};
+\node[draw,rounded corners,fill=light,right=2.5cm of stage,minimum width=3.2cm,minimum height=1cm] (prod) {Production};
+\draw[->,thick] (dev)--node[above]{promotion}(stage);
+\draw[->,thick] (stage)--node[above]{promotion}(prod);
+\draw[<->,thick,dashed,color=danger] (stage) to[bend right=25] node[below,align=center]{fidelity gap $\Delta$\\traffic/state/config/dependencies/time} (prod);
+\node[below=15mm of stage,align=center,text width=11.5cm] {A promotion pipeline reduces some classes of uncertainty before exposure, but it cannot create evidence about production-only entropy that is absent from the pre-production environment.};
+\end{tikzpicture}
+\caption{The staging fidelity gap. SLE treats the gap as a first-class source of residual risk rather than assuming environment promotion removes it.}
+\label{fig:staging-gap}
+\end{figure}
+
+\subsection{Scope of the proposal}
+
+SLE eliminates \emph{persistent deployment environments} as semantic validation targets. It does not prohibit:
+\begin{itemize}
+\item compilation, static analysis, unit tests, property tests, fuzzing, model checking, or local developer tooling;
+\item offline replay of production traces;
+\item hardware-in-the-loop laboratories where physical safety makes live actuation unacceptable;
+\item regulatory qualification environments required by external law or certification.
+\end{itemize}
+
+The strongest SLE claim is therefore intentionally scoped: \textbf{for software services whose externally visible effects can be escrowed, blocked, or compensated, correctness evidence can be collected directly from live inputs without granting candidate code direct mutation authority.}
+
+\section{Contributions and Prior-Art Boundary}
+
+The building blocks of SLE are established. Event sourcing stores state changes as an event sequence \cite{fowleres}; MVCC exposes snapshots \cite{postgresmvcc}; canaries and traffic mirroring exercise changes with live traffic \cite{googlecanary,envoymirror}; feature flags control production exposure \cite{launchdarkly,metagatekeeper}; Sagas model compensating actions for long-lived transactions \cite{sagas}; durable-execution platforms persist workflow history and resume execution \cite{temporal}; the transactional outbox pattern separates internal commit from external publication \cite{debezium}; WebAssembly provides a portable sandbox model \cite{wasmpaper,wasmtimesec}; and stigmergy is a known indirect-coordination mechanism in distributed control \cite{stigmergy2000,heylighen}.
+
+The novelty candidate is the \emph{composition and invariant contract}, not any isolated component:
+\begin{enumerate}
+\item one live application environment rather than environment promotion;
+\item deterministic shadow-forking of real requests into capability-restricted ephemeral isolates;
+\item append-only canonical state plus branch-local proposed events;
+\item mandatory side-effect escrow for irreversible effects;
+\item a commit certificate that simultaneously controls branch promotion and effect release;
+\item stigmergic worker coordination through immutable ledger traces;
+\item necrophoresis: local isolate quarantine and evidence preservation rather than service-wide rollback;
+\item deterministic replay capsules for external nondeterminism;
+\item explicit separation between \emph{candidate rejection} (zero rollback) and \emph{post-commit repair} (compensation or forward correction);
+\item optimistic compare-and-swap promotion that gives concurrent branches one explicit linearization point and forces stale candidates to replay rather than silently merge;
+\item human stigmergy through an append-only engineering ledger containing intent, evidence, ownership, incidents, questions, and certificates, making synchronous status reconstruction optional rather than authoritative.
+\end{enumerate}
+
+A recent event-sourced agent architecture similarly places an append-only log at the center and derives forkability and replay from it \cite{activegraph}. SLE differs in target and contract: production service deployment, explicit irreversible-effect escrow, live shadow forks, commit certificates, and failure-class-aware actuation.
+
+\section{Formal System Model}
+
+\subsection{Canonical state and event log}
+
+Let $L=(e_1,e_2,\ldots)$ be the canonical append-only event log. A state projection $\Pi$ maps a prefix or branch reference to an application state:
+\begin{equation}
+S_k = \Pi(L_{\le k}).
+\end{equation}
+An ingress event $x_t$ is processed by a stable function $f_0$ and one or more candidate functions $f_i$:
+\begin{equation}
+(\Delta_i, O_i, M_i)=f_i(S_k,x_t,\omega_t),
+\end{equation}
+where $\Delta_i$ is a proposed event batch, $O_i$ a set of proposed external effects, $M_i$ observability/invariant measurements, and $\omega_t$ a replay capsule containing explicitly captured nondeterministic observations.
+
+A candidate does not append $\Delta_i$ to canonical $L$. It appends to a candidate namespace $B_i$ whose parent reference is $k$:
+\begin{equation}
+B_i=(k,\Delta_i,\omega_t,M_i,O_i).
+\end{equation}
+
+\subsection{Commit certificate}
+
+A commit certificate $C_i$ is issued iff a declared predicate $V$ holds:
+\begin{equation}
+C_i=\operatorname{Sign}\big(H(B_i),\;V(B_i)=\mathrm{true},\;t_c,\;\tau,\;\mathcal P\big),
+\end{equation}
+where $H$ is a cryptographic digest, $t_c$ commit time, $\tau$ the quarantine window, and $\mathcal P$ the policy/invariant version. The certificate is a capability: it authorizes the canonical log writer to append/promote $\Delta_i$ and authorizes effect dispatchers to release only those escrow records whose effect policy matches the certificate.
+
+\subsection{Quarantine window and effect escrow}
+
+For an external effect proposal $o\in O_i$, define an escrow record
+\begin{equation}
+q(o)=\big(id,\;payload,\;branch,\;release\_at,\;idempotency\_key,\;policy,\;status\big)
+\end{equation}
+with
+\begin{equation}
+release\_at \ge t_{proposal}+\tau_o.
+\end{equation}
+$\tau_o$ is effect-specific; 30 seconds is an example, not a universal constant. Payment settlement, email, webhook, actuator, and cache invalidation may require different horizons.
+
+\textbf{Invariant E1 (No unescrowed Class-II capability).} Candidate code cannot directly invoke irreversible external actuators. All such actions are represented as escrow records.
+
+\textbf{Invariant E2 (Revocability before release).} For $t<release\_at$, branch rejection marks the escrow record as \code{REVOKED}; no dispatcher may emit $o$.
+
+\textbf{Invariant E3 (Release authorization).} An effect dispatcher releases $o$ only if it can validate an unrevoked commit certificate matching $branch$, $policy$, and $idempotency\_key$.
+
+\subsection{Conditional zero-rollback property}
+
+\textbf{Proposition 1 (Pre-escape zero rollback).} Assume: (a) candidate code cannot mutate canonical state; (b) candidate writes are confined to a branch namespace; (c) all irreversible external effects are intercepted by E1--E3; and (d) a candidate is rejected before any effect's release time. Then restoring the externally authoritative system to the stable path requires neither state rollback nor external compensation.
+
+\emph{Reason.} Canonical state never incorporated the branch, and irreversible effects never escaped. Rejection consists of invalidating the branch reference/certificate and reclaiming candidate resources. This is a safety property of the authority boundary, not of the candidate's correctness.
+
+\textbf{Proposition 2 (Logical reversion complexity).} If canonical visibility is represented by a constant-size branch/prefix reference $p$, then switching visibility from candidate $p_c$ to stable $p_0$ is $O(1)$ in application-state size. Rebuilding materialized projections, caches, indexes, or external read models may be non-constant and is excluded from this complexity claim.
+
+\section{Tripartite Ontology of Failure}
+
+SLE classifies mutations by where entropy can escape.
+
+\begin{table}[ht]
+\centering\small
+\caption{Failure classes and admissible handling.}
+\begin{tabularx}{\textwidth}{p{1.7cm}YY Y}
+\toprule
+\textbf{Class} & \textbf{Definition} & \textbf{Examples} & \textbf{SLE handling}\\
+\midrule
+\classI & Pure computational or logic error; no externally authoritative mutation has occurred. & Panic, wrong branch result, invariant violation, bad serialization, bounded CPU/memory fault. & Trap isolate; discard branch; append failure evidence; no rollback.\\
+\classII & Physical or organizational side effect not reliably reversible once emitted. & Payment capture, SMS/email, actuator command, irreversible third-party mutation. & Candidate has no direct capability. Create escrow record; release only after certificate and quarantine window.\\
+\classIII & Mutation with a defined compensating or reservation protocol. & Inventory hold, provisional booking, reversible quota reservation, Saga step. & Execute under explicit Saga/escrow policy; store compensation edge and deadline; treat compensation failure as first-class fault.\\
+\bottomrule
+\end{tabularx}
+\label{tab:failureclasses}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=7mm, every node/.style={font=\small}, >={Latex[length=2mm]}]
+\node[draw,rounded corners,minimum width=3.2cm,minimum height=0.9cm,fill=light] (req) {Candidate mutation};
+\node[draw,diamond,aspect=2,below=8mm of req,align=center] (kind) {effect class?};
+\node[draw,rounded corners,below left=10mm and 25mm of kind,align=center,fill=light] (c1) {Class I\\pure/local};
+\node[draw,rounded corners,below=10mm of kind,align=center,fill=light] (c3) {Class III\\conditional};
+\node[draw,rounded corners,below right=10mm and 25mm of kind,align=center,fill=light] (c2) {Class II\\irreversible};
+\node[draw,rounded corners,below=9mm of c1,align=center] (discard) {branch-only\\commit/reject};
+\node[draw,rounded corners,below=9mm of c3,align=center] (saga) {Saga / reservation\\compensation graph};
+\node[draw,rounded corners,below=9mm of c2,align=center] (esc) {mandatory escrow\\delayed dispatcher};
+\draw[->] (req)--(kind);
+\draw[->] (kind)--(c1); \draw[->] (kind)--(c3); \draw[->] (kind)--(c2);
+\draw[->] (c1)--(discard); \draw[->] (c3)--(saga); \draw[->] (c2)--(esc);
+\end{tikzpicture}
+\caption{Failure classification is an authority classification: which operations may be executed speculatively, which require compensation, and which must not leave quarantine before validation.}
+\label{fig:classes}
+\end{figure}
+
+The taxonomy is intentionally conservative. Some operations can move between classes if stronger primitives exist. A payment \emph{authorization hold} may be Class III while a settled transfer may be Class II. A supposedly read-only API call can have external side effects through metering, quotas, or logging and must be modeled accordingly.
+
+\section{The Stigmergic Runtime}
+
+\subsection{Stigmergy as systems coordination}
+
+Stigmergy is indirect coordination in which an action leaves a trace in a medium that shapes later actions \cite{stigmergy2000,heylighen}. SLE uses the concept operationally rather than biologically. The shared medium is the immutable ledger plus derived views. Workers do not need a central orchestrator to carry high-level conversation state; they react to typed traces such as:
+\begin{itemize}
+\item \code{request.received};
+\item \code{branch.started};
+\item \code{invariant.failed};
+\item \code{evidence.attached};
+\item \code{branch.quarantined};
+\item \code{commit.certified};
+\item \code{effect.released};
+\item \code{projection.lagged}.
+\end{itemize}
+A ``pheromone'' in SLE is a \emph{derived, expiring preference or confidence view over immutable traces}; it is not mutable hidden coordination state. Decay is represented by time-weighted interpretation of immutable records, not by deleting the audit trail.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=8mm, every node/.style={font=\small}, >={Latex[length=2mm]}]
+\node[draw,rounded corners,fill=light,minimum width=3.3cm] (ledger) {Immutable event medium};
+\node[draw,rounded corners,above left=10mm and 22mm of ledger] (w1) {Scout / shadow worker};
+\node[draw,rounded corners,above right=10mm and 22mm of ledger] (w2) {Invariant worker};
+\node[draw,rounded corners,below left=10mm and 22mm of ledger] (w3) {Projection worker};
+\node[draw,rounded corners,below right=10mm and 22mm of ledger] (w4) {Effect dispatcher};
+\draw[<->] (w1)--node[sloped,above]{append / observe}(ledger);
+\draw[<->] (w2)--node[sloped,above]{append / observe}(ledger);
+\draw[<->] (w3)--node[sloped,below]{append / observe}(ledger);
+\draw[<->] (w4)--node[sloped,below]{append / observe}(ledger);
+\node[below=20mm of ledger,align=center,text width=10.5cm] {No worker must know every other worker. Coordination is mediated by durable traces, explicit leases/cursors, and signed certificates.};
+\end{tikzpicture}
+\caption{Stigmergic coordination: state in the shared medium replaces hidden inter-worker choreography wherever possible.}
+\label{fig:stigmergy}
+\end{figure}
+
+\subsection{Ingress and deterministic shadow-forking}
+
+At ingress, a stable path serves the user. A mirrored copy, with the same normalized input and snapshot reference, is delivered to one or more candidate isolates. Envoy supports fire-and-forget request mirroring, illustrating the production shadowing primitive \cite{envoymirror}. For stateful requests, SLE requires stronger semantics than ordinary mirroring: both paths must be tagged with the same correlation ID, snapshot/prefix, schema version, and replay capsule.
+
+\begin{lstlisting}[caption={ASCII view of the Single Live Loop.}]
+[Client request]
+      |
+      v
+[Ingress / correlation ID]
+      |------------------------ shadow copy ----------------------.
+      |                                                          |
+      v                                                          v
+[Stable worker]                                         [Candidate Wasm]
+      |                                                          |
+      v                                                          v
+[Canonical proposed events]                         [Branch proposed events]
+      |                                                          |
+      '-----------------------> [Invariant Gate] <----------------'
+                                   |       |
+                              reject       certify
+                                   |       |
+                              [Drop]       v
+                                      [Commit Certificate]
+                                             |
+                          .------------------+------------------.
+                          v                                     v
+                 [Canonical append]                    [Escrow release]
+                                                               |
+                                                               v
+                                                        [External world]
+\end{lstlisting}
+
+\subsection{Ephemeral isolation}
+
+WebAssembly is a natural execution substrate because it is designed for safe, portable low-level execution with explicit imports \cite{wasmpaper}; Wasmtime documents sandboxing strategies and fast-instantiation tuning using ahead-of-time compilation and pooling \cite{wasmtimesec,wasmtimefast}. SLE does not assume a universal sub-millisecond cold-start guarantee. Instead, it requires a measured per-module startup budget and supports alternatives such as processes, microVMs, or language isolates when their containment/performance trade-off is superior.
+
+Candidate capabilities are deny-by-default. A minimal import surface exposes:
+\begin{itemize}
+\item read-only state snapshot access;
+\item branch-local append API;
+\item deterministic clock/randomness from $\omega_t$;
+\item explicitly metered network read adapters;
+\item side-effect proposal API that writes escrow records but cannot dispatch them;
+\item observability APIs.
+\end{itemize}
+
+
+\subsection{Human stigmergy: development is a branch, not an environment}
+
+The same coordination principle can be applied to the engineering team without pretending that people are insects. The biological metaphor stops at the systems property: participants coordinate by changing a shared, durable medium instead of depending on hidden conversational state. In SLE, the human-facing medium is an append-only \emph{engineering ledger} $L^{eng}$ whose typed traces include
+\begin{equation}
+\mathcal T_{eng}=\left\{\begin{gathered}
+\texttt{intent},\texttt{branch},\texttt{evidence},\texttt{question},\texttt{ownership},\\
+\texttt{certificate},\texttt{rejection},\texttt{incident},\texttt{decision}
+\end{gathered}\right\}.
+\end{equation}
+A derived team state $H_t=\Phi(L^{eng}_{\le t})$ contains the current candidate graph, owners, blocked questions, verifier results, risk class, and outstanding human decisions. A developer should be able to continue work from $H_t$ without reconstructing undocumented context from a stand-up meeting or private chat.
+
+SLE treats familiar job labels as \emph{protocol capabilities}, not as a rigid organization chart:
+\begin{table}[ht]
+\centering\small
+\caption{Human roles as SLE protocol capabilities. One person may hold several roles in a small team; high-risk policies may require separation of duties.}
+\begin{tabularx}{\textwidth}{p{2.4cm}p{2.9cm}Yp{3.15cm}}
+\toprule
+\textbf{Protocol role} & \textbf{Typical mapping} & \textbf{Primary authority} & \textbf{Explicit non-authority}\\
+\midrule
+Scout & Developer / product engineer & Open a candidate branch; attach a hypothesis, intended invariant changes, and live-shadow observations & Cannot promote its own branch merely because it looks good\\
+Builder & Developer / platform engineer & Implement candidate code, schema adapters, projections, and replay hooks & No direct Class-II actuator credentials\\
+Verifier & QA / SRE / security / domain reviewer & Produce invariant, differential, replay, load, and policy evidence & Does not rewrite candidate evidence after the fact\\
+Warden & SRE / security / risk owner & Define effect classes, escrow policy, quorum, and emergency revocation & Cannot fabricate positive evidence to force promotion\\
+Historian & Tooling / platform / rotating duty & Maintain provenance, decision records, replay capsules, incident packets, compatibility maps & Does not become a centralized command queue\\
+Operator & Platform / infrastructure & Operate the trusted host, ledger, dispatcher, and keys & Must not bypass branch/effect policy for ordinary delivery\\
+\bottomrule
+\end{tabularx}
+\label{tab:humanroles}
+\end{table}
+
+\textbf{Meetingless by default, not meetingless by dogma.} Routine synchronization is replaced by machine-readable traces only when the next action can be derived from the ledger. Synchronous discussion remains justified for ambiguous product intent, conflicting safety requirements, security incidents, governance questions, or irreversible high-value actions. The target is to remove \emph{status reconstruction meetings}, not human judgment.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=8mm, every node/.style={font=\small}, >={Latex[length=2mm]}]
+\node[draw,rounded corners,fill=light,minimum width=3.5cm] (ledgerh) {Engineering ledger $L^{eng}$};
+\node[draw,rounded corners,above left=10mm and 24mm of ledgerh] (scout) {Scout / Builder};
+\node[draw,rounded corners,above right=10mm and 24mm of ledgerh] (verify) {Verifier / Warden};
+\node[draw,rounded corners,below left=10mm and 24mm of ledgerh] (hist) {Historian / Tooling};
+\node[draw,rounded corners,below right=10mm and 24mm of ledgerh] (ops) {Operator / SRE};
+\draw[<->,thick] (scout)--node[sloped,above]{intent, branch, evidence}(ledgerh);
+\draw[<->,thick] (verify)--node[sloped,above]{findings, certificate}(ledgerh);
+\draw[<->,thick] (hist)--node[sloped,below]{provenance, incidents}(ledgerh);
+\draw[<->,thick] (ops)--node[sloped,below]{runtime facts, policy}(ledgerh);
+\node[below=20mm of ledgerh,align=center,text width=11.2cm] {A meeting is required when the ledger contains an explicit unresolved human-decision trace; otherwise coordination proceeds by reading and extending shared state.};
+\end{tikzpicture}
+\caption{Human stigmergy: shared engineering state reduces dependence on synchronous status meetings while retaining explicit escalation to human judgment.}
+\label{fig:humanstigmergy}
+\end{figure}
+
+This form of decentralization is compatible with an authoritative serialization point. SLE decentralizes \emph{work discovery and coordination}; it does not pretend conflicting writes need no ordering. Canonical promotion still has one well-defined linearization point.
+
+\section{Immutable State, MVCC, and Branch Promotion}
+
+Event sourcing records changes as events and reconstructs state from history \cite{fowleres}. PostgreSQL's MVCC supplies snapshot semantics for concurrent reads/writes \cite{postgresmvcc}. SLE combines these ideas but does not conflate them: PostgreSQL is not inherently append-only, so the append-only contract must be enforced in schema, permissions, and application APIs.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}, >={Latex[length=2mm]}]
+\draw[thick] (0,0)--(12,0);
+\foreach \x/\lab in {0.7/e1,2/e2,3.3/e3,4.6/e4,5.9/e5,7.2/e6,8.5/e7,9.8/e8,11.1/e9}{\filldraw (\x,0) circle (2pt);\node[below=2mm] at (\x,0){\lab};}
+\node[above=3mm] at (5.9,0){canonical log $L$};
+\draw[very thick,color=accent] (7.2,0)--(7.2,1.0);\node[above] at (7.2,1.0){stable pointer $p_0$};
+\draw[->,thick,color=accent2] (7.2,0.15) .. controls (8,1.2) and (9,1.5) .. (10.4,1.4);
+\node[draw,rounded corners,fill=light,minimum width=2.4cm] at (10.4,1.4){candidate branch $B_c$};
+\draw[->,thick,dashed,color=danger] (10.4,1.0) .. controls (9.5,0.4) and (8.3,0.2) .. (7.2,0.05);
+\node[below=10mm,align=center,text width=11cm] at (6,-0.6){Reject: discard branch reference. Commit: append/merge a certified event batch and advance a constant-size canonical reference. Historical events are not rewritten.};
+\end{tikzpicture}
+\caption{Logical reversibility by branch visibility, not destructive database rollback.}
+\label{fig:branching}
+\end{figure}
+
+\subsection{Concurrent promotion: optimistic concurrency and one linearization point}
+
+Let the canonical head be a constant-size descriptor
+\begin{equation}
+h=(v,k,d),
+\end{equation}
+where $v$ is a monotonically increasing canonical version, $k$ is the current event-prefix reference, and $d=H(L_{\le k})$ is a digest. Every candidate branch records \code{base\_version} $v_i$ and \code{base\_digest} $d_i$ at fork time. Promotion is permitted only through an atomic compare-and-swap (CAS):
+\begin{equation}
+\operatorname{Promote}(B_i)\iff C_i\ \text{valid}\ \land\ \operatorname{CAS}(h=(v_i,k_i,d_i),h'=\operatorname{Commit}(B_i)).
+\end{equation}
+If two independently certified branches $B_1$ and $B_2$ were forked from the same $h$, at most one can win the CAS. The loser is marked \code{STALE}; it must replay/rebase on the new canonical head and be reverified. SLE never silently merges concurrently certified branches merely because each was valid against an earlier snapshot.
+
+Automatic merge is an optional stronger path and requires a proof or machine-checkable contract that the event batches commute and preserve relevant invariants. Even then, the merged branch receives a new digest and certificate.
+
+\begin{lstlisting}[language=SQL,caption={Canonical-head CAS. A zero-row result means the candidate is stale and must replay.}]
+UPDATE sle.canonical_head
+SET version = version + 1,
+    event_seq = :new_event_seq,
+    digest = :new_digest,
+    branch_id = :branch_id
+WHERE singleton = TRUE
+  AND version = :base_version
+  AND digest = :base_digest
+RETURNING version, event_seq, digest;
+\end{lstlisting}
+The certified event append and head advance must be one database transaction. The monotone version plus digest also prevents an ABA-style same-looking pointer from making an old certificate current again.
+
+\subsection{Schema evolution without a staging database}
+
+Schema evolution remains a hard problem. Destructive DDL can invalidate historical projections even when request code is perfectly sandboxed. The safe default is \emph{expand--verify--contract}:
+\begin{enumerate}
+\item append a new event/schema version rather than rewriting historical events;
+\item run candidate projections against both old and new versions on live snapshots;
+\item require compatibility/replay evidence before canonical readers depend on the new representation;
+\item retain upcasters/downcasters or dual readers while old events/clients remain in scope;
+\item treat destructive contraction (drop, irreversible rewrite, key rotation without recovery, lossy compaction) as a separately certified structural effect with its own quiescence horizon and recovery evidence.
+\end{enumerate}
+Thus ``single live environment'' does not mean ``single mutable schema.'' It means one authoritative history with multiple explicitly versioned interpretations during migration.
+
+\section{Side-Effect Escrow and the Effect Firewall}
+
+The transactional outbox pattern addresses inconsistency between internal state and emitted events \cite{debezium}. SLE extends the pattern into an \emph{effect firewall}: candidate code may describe an effect but cannot possess the actuator capability needed to perform it.
+
+\subsection{Effect lifecycle}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=8mm, every node/.style={font=\small}, >={Latex[length=2mm]}]
+\node[draw,rounded corners,fill=light] (p) {PROPOSED};
+\node[draw,rounded corners,right=11mm of p] (q) {QUARANTINED};
+\node[draw,rounded corners,right=11mm of q] (c) {CERTIFIED};
+\node[draw,rounded corners,right=11mm of c] (r) {RELEASED};
+\node[draw,rounded corners,below=12mm of q,color=danger] (x) {REVOKED};
+\draw[->] (p)--node[above]{$\tau$ window}(q);
+\draw[->] (q)--node[above]{certificate}(c);
+\draw[->] (c)--node[above]{dispatcher}(r);
+\draw[->,color=danger] (p)--(x);
+\draw[->,color=danger] (q)--(x);
+\draw[->,color=danger] (c) to[bend left=20] node[below]{before release only}(x);
+\end{tikzpicture}
+\caption{External-effect state machine. The architectural guarantee ends at RELEASED; after release, compensation may be possible but zero rollback is no longer claimed.}
+\label{fig:effectsm}
+\end{figure}
+
+A durable database/outbox should be authoritative for high-value effects. Redis or Dragonfly can be useful as a timer wheel or low-latency index, but an in-memory TTL store alone is a weak system of record for payments or irreversible actions because eviction, persistence modes, and failover semantics become part of the safety proof.
+
+\subsection{Clock discipline, partitions, and release authority}
+
+The quarantine window is a \emph{minimum hold-off}, not a guarantee that every defect will be discovered within $\tau_o$. Candidate clocks never decide release. The authoritative dispatcher evaluates
+\begin{equation}
+\operatorname{Releaseable}(o)=\operatorname{CertValid}(o)\land\neg\operatorname{Revoked}(o)\land T_{auth}\ge release\_at(o),
+\end{equation}
+where $T_{auth}$ is supplied by the release authority, not by guest wall clocks. On one node this can be a monotonic elapsed timer cross-checked against durable database state. In a replicated deployment, high-risk release should be serialized by a consensus-backed log/lease authority or another explicitly trusted time/ordering service; local worker clocks are advisory only.
+
+Network partitions default to \emph{fail closed} for high-risk Class-II effects: inability to prove certificate freshness, revocation visibility, or release authority delays the effect rather than releasing it. Ambiguous delivery acknowledgements are handled with stable idempotency keys and an effect ledger. SLE can provide exactly-once \emph{intent} inside its boundary; external transports may still require at-least-once delivery plus receiver-side deduplication.
+
+
+\subsection{Escrow capacity}
+
+If Class-II effect proposals arrive at rate $\lambda_e$, average encoded effect size is $\bar s_e$, and mean quarantine delay is $\bar\tau$, the steady-state raw escrow footprint is approximately
+\begin{equation}
+M_e \approx \lambda_e\,\bar s_e\,\bar\tau,
+\end{equation}
+before indexes, replication, and metadata. Thus ``delay everything by 30 seconds'' is an engineering budget, not a free primitive. High-rate systems may need risk-tiered $\tau_o$, aggregation, or immediate stable-path dispatch for already-certified versions.
+
+\section{Necrophoresis: Local Failure Removal Without Cascading Rollback}
+
+We use \emph{necrophoresis} as biomimetic nomenclature for a concrete failure transaction. It is not a biological guarantee.
+
+On trap, invariant failure, timeout, memory ceiling breach, or verifier rejection:
+\begin{enumerate}
+\item revoke the candidate's leases/capabilities;
+\item atomically mark its branch \code{QUARANTINED};
+\item freeze the replay capsule, module digest, logs, and proposed events;
+\item revoke all unreleased escrow entries tied to the branch;
+\item terminate/recycle the isolate;
+\item append a typed failure record to the shared ledger;
+\item optionally decrease the derived route/pheromone score for the exact module-policy pair.
+\end{enumerate}
+
+This makes failure evidence durable while execution context is disposable. The fast path does not perform a global rollback because the failed branch never became canonical.
+
+\section{Quorum Sensing Without Misusing Consensus}
+
+SLE may use multiple validators---schema check, differential oracle, invariant checker, security policy, latency budget, business rule---before issuing a certificate. A threshold such as $m$-of-$n$ is analogous to quorum sensing, but it is \emph{not automatically distributed consensus}. If all validators execute on one host or share one software defect, they are correlated. A true replicated commit protocol still requires a consensus/fault model appropriate to the deployment.
+
+The certificate predicate can be written
+\begin{equation}
+V(B)=V_{hard}(B)\land\left(\sum_{j=1}^{n} w_j\mathbf{1}[V_j(B)] \ge \theta\right),
+\end{equation}
+where $V_{hard}$ contains non-negotiable safety invariants. Weighting cannot override a hard effect-firewall violation.
+
+\section{Poisoned Event Cascades and Causal Containment}
+
+An immutable log can preserve bad data perfectly. Therefore append-only storage is not itself safety. SLE attaches parent/correlation edges to emitted events and maintains a causal dependency graph $G=(V,E)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}, >={Latex[length=2mm]},node distance=10mm]
+\node[draw,circle] (a) {$e_a$};
+\node[draw,circle,right=16mm of a] (b) {$e_b$};
+\node[draw,circle,above right=10mm and 16mm of b] (c) {$e_c$};
+\node[draw,circle,below right=10mm and 16mm of b] (d) {$e_d$};
+\node[draw,circle,right=16mm of c] (e) {$e_e$};
+\node[draw,circle,right=16mm of d] (f) {$e_f$};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (b)--(d);\draw[->] (c)--(e);\draw[->] (d)--(f);
+\node[draw,rounded corners,color=danger,fit=(b)(c)(d)(e)(f),inner sep=5mm,label={[color=danger]above:quarantine cone after poisoned $e_b$}] {};
+\end{tikzpicture}
+\caption{Causal containment for a poisoned event. SLE does not delete history; it can mark a causal cone non-authoritative, fork a corrected branch from the last certified ancestor, and rebuild affected projections.}
+\label{fig:causal}
+\end{figure}
+
+For a late-discovered committed fault, SLE cannot honestly claim zero rollback. Options are: (1) forward corrective events; (2) compensation; (3) a new canonical projection/fork from a certified ancestor; or (4) quarantine of dependent outputs. The immutable history remains available for audit.
+
+\section{Nondeterminism and Replay Capsules}
+
+Deterministic replay is conditional. Time, randomness, external APIs, LLM calls, filesystem state, rate limits, and concurrency can change between executions. SLE therefore externalizes nondeterminism into an observation capsule $\omega_t$:
+\begin{equation}
+\begin{aligned}
+\omega_t=(\,&time,\ random\_seed,\ dependency\_responses,\ model\_digest,\\
+          &model\_output,\ config\_version,\ secret\_version,\ scheduler\_hints,\ldots\,).
+\end{aligned}
+\end{equation}
+
+Given the same module digest, input, parent snapshot, and complete capsule, a pure candidate is expected to reproduce its outputs. Missing observations produce a \code{NONDETERMINISTIC} replay status rather than silently pretending equivalence.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=8mm, every node/.style={font=\small}, >={Latex[length=2mm]}]
+\node[draw,rounded corners,fill=light] (in) {input + snapshot};
+\node[draw,rounded corners,right=12mm of in] (cap) {replay capsule $\omega$};
+\node[draw,rounded corners,right=12mm of cap] (mod) {module digest};
+\node[draw,rounded corners,below=12mm of cap,minimum width=4cm] (run) {isolated deterministic core};
+\node[draw,rounded corners,below=10mm of run] (out) {events + effects + metrics};
+\draw[->] (in)--(run);\draw[->] (cap)--(run);\draw[->] (mod)--(run);\draw[->] (run)--(out);
+\end{tikzpicture}
+\caption{Replay contract: nondeterministic observations become explicit inputs. LLM output should be captured as an observation unless the exact model/runtime is itself deterministic and version-pinned.}
+\label{fig:replay}
+\end{figure}
+
+\section{Comparative Analysis}
+
+\begin{table}[p]
+\centering\scriptsize
+\caption{Architectural comparison. Entries are design-level tendencies; real systems can hybridize these patterns.}
+\begin{tabularx}{\textwidth}{p{2.5cm}YYYYY}
+\toprule
+\textbf{Criterion} & \textbf{Traditional Dev/Stage/Prod} & \textbf{GitOps / Blue-Green / Canary} & \textbf{Feature Flags} & \textbf{Durable Execution / Temporal-like} & \textbf{SLE}\\
+\midrule
+Environment footprint & Multiple long-lived environment copies & Usually multiple deployable revisions; can share prod cluster & One or more environments; code paths coexist & Workflow service + workers; environment strategy orthogonal & One live semantic environment; candidate branches are ephemeral\\
+\addlinespace
+Blast-radius containment & Primarily before prod; production deploy can still be broad & Traffic percentage / replica subset limits exposure & Context or percentage targeting limits feature exposure & Workflow retry/history isolates orchestration failure, not arbitrary request-side effects & Candidate has no canonical write or irreversible actuator authority before certificate\\
+\addlinespace
+State desynchronization risk & High if staging data/config drift from prod & Lower during prod canary, but old/new revisions may mutate shared state & Flags reduce deploy coupling but not state-model drift & Durable history is authoritative for workflow state & Candidate shares live snapshot but writes only branch-local proposed events\\
+\addlinespace
+Rollback latency & Build, deploy, and database dependent & Traffic switch may be fast; data rollback may not be & Flag disable can be fast; already-applied state/effects remain & Replay, retry, and compensation semantics depend on workflow & Pre-commit reject is branch discard; $O(1)$ logical pointer operation under stated assumptions\\
+\addlinespace
+Time-to-signal & Includes staging dwell + promotion + prod observation & Real-traffic signal after canary starts & Real-traffic signal once flag exposure starts & Signal follows workflow execution & Real-traffic shadow signal immediately after candidate activation\\
+\addlinespace
+Irreversible effect control & Usually application-specific & Usually application-specific & Usually application-specific & Activities may call external systems; compensation is application-specific & Mandatory effect firewall + escrow for candidate Class-II operations\\
+\addlinespace
+Replay fidelity & Depends on logs and test data & Usually observability-driven, not full replay contract & Not inherent & Core design feature for workflow history & Explicit replay capsule for request branch + observations\\
+\addlinespace
+Human coordination model & Often synchronized around environment handoffs, release windows, and deployment status & Release coordination remains around rollout state & Flag ownership/lifecycle requires cross-team coordination & Workflow ownership and runbooks remain explicit & Intent, evidence, and status are ledger traces; synchronous status meetings are optional\\
+\addlinespace
+Concurrent change conflict & Usually resolved before/during promotion; state conflicts may surface late & Multiple live revisions can race on shared state & Concurrent flag combinations may interact & Workflow-level concurrency is explicit; application state remains workload-specific & CAS on canonical head; stale certified branch replays and re-verifies; auto-merge only with an explicit compatibility contract\\
+\addlinespace
+Primary cost & Environment duplication and promotion machinery & Progressive-delivery control and observability & Flag lifecycle/debt and targeting complexity & Workflow history, determinism constraints, service operation & Shadow compute, append-only storage growth, escrow delay, verifier complexity, engineering-ledger discipline\\
+\bottomrule
+\end{tabularx}
+\label{tab:comparison}
+\end{table}
+
+Canary delivery already moves the feedback loop toward production because pre-production cannot reproduce every defect \cite{googlecanary,argocanary}. Feature-flag platforms expose percentage and guarded rollouts directly in production \cite{launchdarkly}; Meta has long described randomized production tests controlled by Gatekeeper \cite{metagatekeeper}. SLE's difference is not ``testing in production'' alone; it is denying candidate code mutation authority by construction and making side-effect release a separate certified phase.
+
+Durable execution solves a different problem: preserving long-running control flow through failures \cite{temporal}. SLE can use a durable engine internally, but does not require one. Conversely, a Temporal workflow can still directly invoke irreversible activities; SLE would place such activities behind the effect firewall.
+
+\section{Performance Model and Concrete Implications}
+
+SLE removes environment-promotion latency but adds shadow compute, validation, logging, and escrow. Let $\lambda$ be production request rate, $p_s$ the fraction shadowed, $C_w$ average candidate compute cost, and $C_v$ average validation cost. Additional compute demand is approximately
+\begin{equation}
+\Delta C \approx \lambda p_s(C_w+C_v).
+\end{equation}
+Therefore SLE does not make experimentation free; it makes its cost proportional to live shadowing rather than duplicated environment capacity.
+
+If a traditional pipeline has staging dwell $T_s$, promotion latency $T_p$, and production observation time $T_o$, then a simplified time-to-signal is
+\begin{equation}
+T_{signal}^{pipeline}\approx T_s+T_p+T_o.
+\end{equation}
+For an SLE shadow candidate,
+\begin{equation}
+T_{signal}^{SLE}\approx T_{activate}+T_o,
+\end{equation}
+where $T_{activate}$ is module load/routing activation. The architecture's expected advantage is the removal of $T_s+T_p$, not the elimination of the observation horizon $T_o$.
+
+The event log incurs write amplification. Snapshots, compaction of derived projections, and tiered archival are operational necessities even when the authoritative event history remains immutable.
+
+\section{Threat Model and Invariant Enforcement}
+
+\subsection{Threats}
+
+SLE assumes candidate code may be buggy or adversarial. Relevant threats include:
+\begin{itemize}
+\item sandbox escape or host-call confusion;
+\item bypass of the effect firewall through hidden network/OS capabilities;
+\item poisoned events that induce downstream failures;
+\item denial of service via CPU, memory, log, or escrow exhaustion;
+\item replay incompleteness caused by unrecorded nondeterminism;
+\item clock skew or timer manipulation affecting $\tau$;
+\item schema-version confusion and projection lag;
+\item privacy leakage when production traffic is mirrored to candidate code;
+\item verifier monoculture: stable and candidate paths share the same wrong assumption;
+\item malicious module substitution or supply-chain compromise;
+\item incorrect idempotency semantics causing duplicate external actions;
+\item stale or forged commit certificates;
+\item effect dispatcher compromise;
+\item late discovery after effect release.
+\end{itemize}
+
+\subsection{Enforced invariants}
+
+A production SLE implementation should make the following mechanically testable:
+\begin{enumerate}[label=I\arabic*.]
+\item Canonical event tables deny UPDATE/DELETE to application roles.
+\item Candidate isolates receive no direct Class-II actuator credentials.
+\item Candidate writes are namespace/branch constrained.
+\item Every external effect has a globally unique idempotency key and branch provenance.
+\item Effect release requires a valid, non-revoked certificate and monotonic-time deadline.
+\item Module artifact, config, schema, and policy versions are content-addressed.
+\item Nondeterministic observations required for replay are recorded or replay is explicitly marked incomplete.
+\item Resource ceilings are enforced outside candidate control.
+\item Shadowed personal data is subject to the same authorization/minimization rules as stable processing.
+\item A host-level failure mode is distinguished from worker-level fault containment.
+\end{enumerate}
+
+The last invariant matters: a single-node SLE prototype can isolate worker faults but is not highly available against host loss. Replicated logs and databases are required for host-level fault tolerance.
+
+\section{Reference Implementation Blueprint}
+
+\subsection{Minimal production-viable single-node stack}
+
+A low-cost deployment can be built as a compact orchestrated monolith rather than a microservice zoo:
+
+\begin{table}[ht]
+\centering\small
+\caption{Reference stack for a single-node or edge SLE prototype.}
+\begin{tabularx}{\textwidth}{p{3.0cm}p{3.4cm}Y}
+\toprule
+\textbf{Layer} & \textbf{Candidate technology} & \textbf{Role / constraints}\\
+\midrule
+Ingress / mirror & Envoy or Traefik & Stable routing, correlation IDs, shadow mirror, request normalization; stable response remains authoritative.\\
+Event medium & NATS JetStream & Durable event dissemination, replay, worker cursors. JetStream stores and replays messages but has nonzero storage/compute cost \cite{natsjetstream}.\\
+Authoritative state & PostgreSQL & Append-only event table, branch metadata, MVCC snapshots, durable outbox, projection offsets. Enforce immutability with roles/triggers/policies.\\
+Ephemeral compute & Wasmtime / Extism & AOT-compiled Wasm modules, pooling allocator, memory/fuel/time ceilings, deny-by-default imports. Benchmark instantiation rather than assuming a fixed latency \cite{wasmtimefast}.\\
+Escrow scheduler & PostgreSQL + optional Redis/Dragonfly & PostgreSQL is authoritative; Redis/Dragonfly may accelerate timers. Do not make volatile TTL state the sole authority for high-value effects.\\
+Effect dispatcher & Small Rust/Go service & Holds actuator credentials. Validates commit certificate, release time, idempotency key, and policy before any Class-II call.\\
+Observability & OpenTelemetry + local metrics/logs & Correlation, branch comparison, verifier evidence, replay diagnostics.\\
+Artifact integrity & Content-addressed module store + signatures & Module/config/policy digests are part of certificate and replay capsule.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=7mm, every node/.style={font=\small}, >={Latex[length=2mm]}]
+\node[draw,rounded corners,fill=light,minimum width=3cm] (proxy) {Envoy / Traefik};
+\node[draw,rounded corners,below left=10mm and 18mm of proxy,minimum width=3cm] (stable) {Stable worker};
+\node[draw,rounded corners,below right=10mm and 18mm of proxy,minimum width=3cm] (candidate) {Wasm candidate pool};
+\node[draw,rounded corners,below=13mm of proxy,minimum width=3cm] (nats) {NATS JetStream};
+\node[draw,rounded corners,below=12mm of nats,minimum width=3cm] (pg) {PostgreSQL event store};
+\node[draw,rounded corners,right=18mm of pg,minimum width=3cm] (verify) {SLE verifier};
+\node[draw,rounded corners,below=12mm of verify,minimum width=3cm] (outbox) {Durable escrow / outbox};
+\node[draw,rounded corners,below=12mm of outbox,minimum width=3cm] (disp) {Effect dispatcher};
+\node[draw,rounded corners,left=18mm of disp,minimum width=3cm] (world) {External systems};
+\draw[->] (proxy)--(stable);\draw[->] (proxy)--(candidate);\draw[->] (stable)--(nats);\draw[->] (candidate)--(nats);\draw[->] (nats)--(pg);\draw[->] (candidate)|-(verify);\draw[->] (pg)--(verify);\draw[->] (verify)--(outbox);\draw[->] (outbox)--(disp);\draw[->] (disp)--(world);
+\end{tikzpicture}
+\caption{Reference single-node topology. For high availability, replicate the authoritative state and message log; do not confuse worker isolation with host fault tolerance.}
+\label{fig:stack}
+\end{figure}
+
+\subsection{Why NATS JetStream is plausible, but not magical}
+
+JetStream persists messages, supports replay, durable consumers, and original-timing replay \cite{natsjetstream}. These properties fit the stigmergic medium well. However, durable streaming is one of the more storage/compute intensive messaging modes and must be capacity-planned; it is not ``zero overhead.'' PostgreSQL can be the sole log for small deployments, with NATS introduced only when temporal decoupling and fan-out justify it.
+
+\subsection{Deployment sequence}
+
+A production candidate activation becomes:
+\begin{enumerate}
+\item build module; run offline fast tests and static policy checks;
+\item sign/content-address module;
+\item register module as shadow-only;
+\item mirror a controlled fraction of live requests;
+\item compare outputs, event proposals, invariants, resource use, and replay completeness;
+\item if evidence satisfies policy, issue commit certificate;
+\item optionally increase authoritative routing percentage;
+\item only certified branches may cause durable canonical events/effect release;
+\item retire or quarantine the candidate with all evidence retained.
+\end{enumerate}
+
+The sequence has no stage-to-prod state migration. It has a \emph{capability promotion}: shadow-only $\rightarrow$ eligible-to-commit $\rightarrow$ eligible-to-receive authoritative traffic.
+
+\section{Evaluation Methodology and Falsifiers}
+
+SLE is useful only if its invariants hold under failure injection and its costs remain acceptable.
+
+\subsection{Reference benchmark}
+
+Implement the same small order-processing system under four strategies: traditional promotion pipeline, canary/feature-flag delivery, a Temporal-like durable workflow, and SLE. Inject:
+\begin{itemize}
+\item process panic and memory exhaustion;
+\item wrong business calculation;
+\item duplicate event emission;
+\item stale schema reader;
+\item delayed dependency response;
+\item external API nondeterminism;
+\item LLM nondeterminism;
+\item poisoned event that fans out to multiple projections;
+\item clock skew near escrow release;
+\item deliberate effect-firewall bypass attempt;
+\item dispatcher restart between certification and release.
+\end{itemize}
+
+Measure: escaped irreversible effects, canonical state divergence, p50/p99 request overhead, candidate teardown latency, time-to-signal, replay equivalence rate, storage amplification, projection recovery time, operator interventions, false promotion/rejection, CAS-stale promotion rate, revalidation cost, and effect-release delay. For the human-stigmergy claim, additionally measure synchronous meeting hours per engineer-week, median handoff latency, blocked work attributable to missing context, stale-decision rate, and the fraction of routine changes completed using ledger artifacts alone. Reduced meetings count as a benefit only if incidents, misunderstanding, and rework do not increase.
+
+\subsection{Decisive falsifiers}
+
+The strongest SLE claims should be weakened or rejected if any of the following holds under the declared threat model:
+\begin{enumerate}
+\item a candidate can reach an irreversible actuator without a certified escrow path;
+\item branch rejection requires application-state-proportional destructive rollback in the common path;
+\item replay capsules routinely fail to capture dependencies needed to reproduce candidate decisions;
+\item shadow compute/validation overhead destroys the latency or cost envelope at useful coverage;
+\item escrow latency is incompatible with dominant business operations and cannot be risk-tiered;
+\item append-only growth/projection recovery produces worse operational risk than the environments it replaces;
+\item staging catches important faults that SLE's live-but-capability-restricted shadow path systematically cannot catch;
+\item verifier correlation causes unsafe candidates to be promoted at an unacceptable rate;
+\item concurrent certified branches can both become authoritative without a single observable linearization point, or stale certificates can become valid after the canonical head changes;
+\item clock skew or a partition can cause an effect to leave escrow before the authoritative deadline/certificate state;
+\item replacing routine synchronization with ledger artifacts increases rework, decision ambiguity, incident frequency, or mean time to recovery enough to erase the coordination benefit.
+\end{enumerate}
+
+\section{Limitations and Non-Claims}
+
+\begin{enumerate}
+\item \textbf{SLE does not abolish testing.} It abolishes the requirement that a persistent staging copy be the authoritative rehearsal surface.
+\item \textbf{Zero rollback is conditional.} It applies to rejected pre-commit branches whose effects have not escaped. After Class-II release, only compensation or forward correction may remain.
+\item \textbf{$O(1)$ is a metadata claim.} Moving a branch/prefix pointer can be constant-time; rebuilding materialized state is not necessarily constant-time.
+\item \textbf{Wasm is not a proof of perfect isolation.} Runtime, host APIs, JIT/AOT toolchains, and side channels remain part of the trusted computing base.
+\item \textbf{Single-node is not high availability.} The reference MVP contains worker faults; it does not survive host/disk loss without replication.
+\item \textbf{Not all effects are escrowable.} Hard real-time physical control, interactive latency constraints, or external protocols may make delay impossible. Such operations may be shadow-only or outside SLE's strongest guarantee.
+\item \textbf{Live traffic introduces governance obligations.} Privacy, consent, purpose limitation, secret handling, and data minimization must apply equally to shadow execution.
+\item \textbf{Stigmergy is a coordination abstraction, not evidence of biological optimality.}
+\item \textbf{One environment does not mean one-times infrastructure cost.} Shadow branches, replicas, logs, escrow, verification, and observability consume real resources. SLE removes duplicate \emph{semantic environments}; it does not promise a universal $1.0\times$ footprint.
+\item \textbf{Live traffic is higher-fidelity evidence, not absolute truth.} Rare future conditions, unavailable third-party failures, destructive physical faults, and regulatory scenarios may still require simulation, fault injection, or laboratories.
+\item \textbf{Human stigmergy does not eliminate all meetings.} It aims to make routine status synchronization reconstructible from durable artifacts; design disputes and high-consequence judgments remain human work.
+\item \textbf{Public disclosure is not a legal patent guarantee.} A timestamped preprint can document what was publicly disclosed and when; patentability, inventorship, priority, and anticipation remain jurisdiction-specific legal questions.
+\end{enumerate}
+
+\section{Use Cases, Potential, and Research Directions}
+
+\subsection{Near-term application domains}
+
+\textbf{API backends and SaaS.} Request/response services with event-sourced business state are the most direct target. New versions can be shadowed against live inputs without direct write authority.
+
+\textbf{Fintech and commerce.} SLE is potentially valuable where payment and notification side effects can be separated into authorization, reservation, and settlement phases. The effect firewall must be stricter, and ``instant'' user-facing effects may constrain $\tau$.
+
+\textbf{Data pipelines.} Candidate transformations can process live event copies and propose branch-local derived events. Promotion becomes a pointer/projection choice rather than a database rewrite.
+
+\textbf{LLM/agent systems.} Model calls are explicit nondeterministic observations. Tool calls that mutate the world are Class II/III and must be escrowed or compensated. This makes the architecture particularly suitable for evaluating new prompts/models against live context without granting autonomous actuation.
+
+\textbf{Edge/plugin runtimes.} Wasm-style isolates, bounded resources, and a local append-only ledger fit edge nodes. Host failure, intermittent connectivity, and effect release during partitions require explicit policies.
+
+\textbf{Security-sensitive extensibility.} Third-party plugins can be live-shadowed with no actuator credentials and promoted by capability rather than environment.
+
+
+\subsection{Developer-organization implications}
+
+The organizational hypothesis of SLE is narrower than ``meetings are unnecessary.'' It is that a large fraction of coordination meetings exist to reconstruct state that software could already make explicit. If branch intent, risk class, current head, evidence, replay status, ownership, open questions, and release authority are durable queryable objects, engineers can coordinate asynchronously by extending the same medium the runtime uses.
+
+Three practical consequences follow. First, feature development is decoupled from release-train ceremony: a developer creates a branch/hypothesis and earns authority through evidence rather than waiting for an environment slot. Second, handoff becomes an artifact transfer rather than a verbal context transfer. Third, incident learning becomes part of the future verifier because rejected branches, causal cones, and postmortem evidence remain addressable traces.
+
+This yields a measurable systems/organization question: \emph{how much synchronous coordination can be removed before information loss and social ambiguity outweigh the benefit?} The answer should vary by team size, safety domain, and task novelty; SLE treats it as an empirical boundary, not an ideological target.
+
+\subsection{Research roadmap}
+
+\textbf{H0 --- Minimal falsifiable prototype.} Build one-node Rust/Go + PostgreSQL + Wasmtime implementation. Demonstrate branch rejection, effect revocation, and replay on a toy payment/order system.
+
+\textbf{H1 --- Fault-injection benchmark.} Compare SLE with canary/feature flags and durable execution under identical injected faults and measure escaped effects, signal time, and cost.
+
+\textbf{H2 --- Formal specification.} Extend the included TLA+ safety blueprint to model I1--I10 and E1--E3, CAS promotion, clock skew, dispatcher crash/restart, revocation races, stale certificates, and concurrent candidates. Verify that no modeled trace reaches \code{RELEASED} from an uncertified branch and generate implementation-conformance traces where practical.
+
+\textbf{H3 --- Causal repair graph.} Develop efficient dependency-cone computation, projection quarantine, and post-commit forward repair for late-discovered poisoned events.
+
+\textbf{H4 --- Adaptive quarantine.} Replace fixed $\tau$ with risk-tiered windows informed by effect type, historical failure rates, anomaly evidence, and explicit maximum-latency contracts. Safety claims must remain interpretable and hard caps must dominate learned policies.
+
+\textbf{H5 --- Replicated SLE.} Separate worker-level isolation from host fault tolerance using replicated JetStream/PostgreSQL or another consensus-backed log. Study certificate revocation and monotonic clocks across partitions.
+
+\textbf{H6 --- Privacy-preserving shadowing.} Minimize or tokenize fields before candidate execution, enforce policy-derived views, and measure whether redaction changes bug-detection power.
+
+\textbf{H7 --- Fleet/edge SLE.} Treat edge nodes as autonomous live environments with signed event trails and delayed effect release, then study intermittent connectivity and cross-node reconciliation.
+
+\textbf{H8 --- Production study.} Run a real service for months without a persistent staging deployment environment, publish failure taxonomy, operator effort, escaped-effect count, and counterexamples where staging would have helped. Include a human-coordination arm measuring meeting time, artifact-only handoffs, rework, and incident outcomes.
+
+\textbf{H9 --- Stigmergic engineering organization.} Compare conventional stand-up/release-train coordination with ledger-first teams. Test whether role-as-capability, machine-readable intent, and explicit unresolved-question traces reduce synchronization cost without creating social isolation, hidden disagreement, or slower architectural decisions.
+
+\textbf{H$\Omega$ --- Continuous live verification substrate.} Explore an operating substrate in which every untrusted software mutation starts as a live, branch-isolated, no-actuator execution and earns authority only through explicit evidence. The ambition is not ``bugs become impossible''; it is that authority is granted incrementally and can remain strictly less than observation capability.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=7mm, every node/.style={font=\small}, >={Latex[length=2mm]}]
+\node[draw,rounded corners,fill=light] (h0) {H0 prototype};
+\node[draw,rounded corners,right=7mm of h0] (h1) {H1 benchmark};
+\node[draw,rounded corners,right=7mm of h1] (h2) {H2 formal model};
+\node[draw,rounded corners,right=7mm of h2] (h3) {H3 causal repair};
+\node[draw,rounded corners,below=9mm of h3] (h4) {H4 adaptive $\tau$};
+\node[draw,rounded corners,left=7mm of h4] (h5) {H5 replication};
+\node[draw,rounded corners,left=7mm of h5] (h6) {H6 privacy};
+\node[draw,rounded corners,left=7mm of h6] (h7) {H7 edge fleet};
+\node[draw,rounded corners,below=9mm of h7] (h8) {H8 production study};
+\node[draw,rounded corners,right=7mm of h8] (h9) {H9 team protocol};
+\node[draw,rounded corners,right=7mm of h9,minimum width=3.8cm] (ho) {H$\Omega$ live verification};
+\draw[->] (h0)--(h1);\draw[->] (h1)--(h2);\draw[->] (h2)--(h3);\draw[->] (h3)--(h4);\draw[->] (h4)--(h5);\draw[->] (h5)--(h6);\draw[->] (h6)--(h7);\draw[->] (h7)--(h8);\draw[->] (h8)--(h9);\draw[->] (h9)--(ho);
+\end{tikzpicture}
+\caption{Research path from a falsifiable single-node prototype to a replicated live-verification substrate.}
+\label{fig:roadmap}
+\end{figure}
+
+\section{Conclusion}
+
+SLE replaces environment promotion with capability promotion. Candidate code is exposed early to the only environment that contains real production entropy, but observation authority is deliberately separated from mutation authority. Event-sourced state, branch-local writes, ephemeral isolates, explicit replay capsules, and a side-effect firewall make it possible to reject many faulty executions without rolling back anything: the candidate never became canonical and its irreversible effects never escaped.
+
+The architecture is intentionally narrower than the slogan ``test everything in production.'' It requires a specific state model, an explicit taxonomy of effects, durable provenance, capability separation, and a verifier whose own failure modes are visible. Where those requirements cannot be satisfied, staging, hardware laboratories, or other qualification environments remain justified.
+
+The strongest research question is therefore empirical: \emph{does replacing pre-production environment fidelity with live branch isolation reduce time-to-signal and operational complexity at an acceptable shadow-compute, storage, and escrow cost, while keeping escaped irreversible effects at or below existing deployment strategies?} The proposed benchmark and falsifiers make that question testable. A second empirical question is organizational: whether shared immutable engineering traces can reduce synchronization overhead without reducing human understanding or accountability.
+
+\section*{Prior-Art Declaration}
+
+This manuscript is intentionally released as a timestamped, open-access technical disclosure. It publicly describes the specific architectural composition defined herein: a single live semantic environment; live deterministic shadow forks; branch-local append-only mutation proposals; candidate capability isolation; failure-class-aware side-effect escrow; commit certificates jointly controlling state promotion and effect release; compare-and-swap canonical-head promotion for concurrent candidates; stigmergic runtime coordination through immutable traces; a human engineering ledger for artifact-first synchronization; necrophoresis-style quarantine; and explicit replay capsules for nondeterminism.
+
+The author does not claim that individual ingredients are new, and the manuscript cites representative pre-existing systems and literature. The purpose of publication is to establish a citable public description of the combination and its formal invariants. Whether any claim is patentable, anticipatory, or legally prior art in a particular jurisdiction is a legal determination outside the scope of this paper.
+
+\appendix
+\section{ASCII Architecture Reference}
+\begin{lstlisting}
+                               SINGLE LIVE ENVIRONMENT
+
+  REAL TRAFFIC
+      |
+      v
++-------------+        mirror/snapshot        +----------------------+
+| Ingress     |------------------------------>| Candidate Wasm       |
+| Envoy/etc.  |                               | no actuator creds    |
++------+------+                               +----------+-----------+
+       |                                                 |
+       | authoritative                                   | proposed events
+       v                                                 v
++-------------+                                  +---------------+
+| Stable      |                                  | Branch B_i    |
+| worker      |                                  | parent = p_0  |
++------+------+                                  +-------+-------+
+       |                                                 |
+       +--------------------.        .-------------------+
+                            v        v
+                         +-------------+
+                         | Verifier    |
+                         | invariants  |
+                         +------+------+ 
+                                |
+                     reject     |     certify
+                        .-------+--------.
+                        v                v
+                +---------------+   +------------------+
+                | Necrophoresis |   | Commit cert C_i  |
+                | freeze/drop   |   +--------+---------+
+                +---------------+            |
+                                    .--------+--------.
+                                    v                 v
+                              +-----------+      +-----------+
+                              | Event log |      | Escrow    |
+                              | promotion |      | outbox    |
+                              +-----------+      +-----+-----+
+                                                       |
+                                                release after tau
+                                                       |
+                                                       v
+                                                 EXTERNAL WORLD
+\end{lstlisting}
+
+\section{Invariant Checklist for Implementers}
+\small
+\begin{longtable}{p{1.1cm}p{12.8cm}}
+\toprule
+\textbf{ID} & \textbf{Machine-checkable requirement}\\
+\midrule
+I1 & Candidate runtime principal cannot UPDATE/DELETE canonical event records.\\
+I2 & Candidate principal cannot obtain Class-II actuator credentials.\\
+I3 & Candidate state writes include branch ID and parent canonical reference.\\
+I4 & Every effect proposal has branch provenance and idempotency key.\\
+I5 & Release dispatcher validates certificate, policy version, branch hash, deadline, and revocation status.\\
+I6 & Monotonic time is used for quarantine deadlines where available; wall-clock jumps are not trusted blindly.\\
+I7 & Module, schema, config, verifier policy, and dependency adapters are versioned/content-addressed.\\
+I8 & Incomplete nondeterminism capture is surfaced as replay incompleteness, not hidden.\\
+I9 & Resource quotas are enforced outside the candidate guest.\\
+I10 & Shadow data access obeys the same or stricter authorization/privacy policy as stable code.\\
+E1 & No irreversible effect leaves a candidate directly.\\
+E2 & Unreleased effects are revocable until release time.\\
+E3 & Release requires a valid commit certificate tied to the exact effect/branch/policy.\\
+\bottomrule
+\end{longtable}
+
+
+\section{Normative Wasm Host ABI Sketch}
+
+The safest candidate runtime exposes a narrow capability interface instead of linking a general-purpose WASI environment. Wasmtime's Component Model uses WIT to define guest/host interfaces and a linker to supply only imports chosen by the host \cite{wasmtimecomponent,wasmtimeapi}. The following WIT world is a compact normative sketch; production implementations should version it and content-address generated bindings.
+
+\begin{lstlisting}[caption={SLE candidate WIT world. No filesystem, socket, HTTP, or ambient clock import is present.}]
+package sle:runtime@0.1.0;
+
+interface host {
+  enum effect-class { class-i, class-ii, class-iii }
+  record effect-proposal {
+    class: effect-class,
+    kind: string,
+    payload: list<u8>,
+    idempotency-key: string,
+  }
+  read-snapshot: func(key: string) -> option<list<u8>>;
+  propose-event: func(kind: string, payload: list<u8>)
+      -> result<u64, string>;
+  propose-effect: func(effect: effect-proposal)
+      -> result<string, string>;
+  logical-time: func() -> u64;
+  random-bytes: func(n: u32) -> list<u8>;
+}
+
+world candidate {
+  import host;
+  export handle: func(request: list<u8>)
+      -> result<list<u8>, string>;
+}
+\end{lstlisting}
+
+The security property is negative capability: the host does \emph{not} link \code{wasi:sockets}, unrestricted \code{wasi:http}, writable filesystem interfaces, ambient secrets, or actuator credentials. Direct network I/O is unavailable unless the embedder deliberately adds it. Required external reads pass through metered, recordable adapters so responses can enter the replay capsule. Resource ceilings remain host-enforced.
+
+\section{TLA+ Safety Blueprint}
+
+TLA+ is designed for precise concurrent/distributed-system models and TLC model checks finite instances \cite{tlaplus}. Listing~\ref{lst:tla} captures the safety kernel: a Class-II effect cannot be released unless its branch has been certified and promoted, and an effect cannot be both revoked and released. The companion \code{SLE.tla} file is the authoritative copy for extension.
+
+\begin{lstlisting}[caption={TLA+ safety kernel for branch promotion and effect release.},label={lst:tla}]
+---- MODULE SLE ----
+EXTENDS Naturals, FiniteSets
+
+CONSTANTS Branches, Effects, Root, MaxVersion
+VARIABLES version, canonical, certified, promoted,
+          pending, revoked, released, releaseProof,
+          effectBranch, baseVersion
+
+vars == <<version, canonical, certified, promoted,
+          pending, revoked, released, releaseProof,
+          effectBranch, baseVersion>>
+
+Init == /\ Root \in Branches
+        /\ version = 0
+        /\ canonical = Root
+        /\ certified = {}
+        /\ promoted = {Root}
+        /\ pending = Effects
+        /\ revoked = {}
+        /\ released = {}
+        /\ releaseProof = {}
+        /\ effectBranch \in [Effects -> Branches]
+        /\ baseVersion \in [Branches -> 0..MaxVersion]
+
+Certify(b) == /\ b \in Branches
+              /\ certified' = certified \cup {b}
+              /\ UNCHANGED <<version, canonical, promoted,
+                               pending, revoked, released, releaseProof,
+                               effectBranch, baseVersion>>
+
+Promote(b) == /\ b \in certified
+              /\ baseVersion[b] = version
+              /\ version < MaxVersion
+              /\ version' = version + 1
+              /\ canonical' = b
+              /\ promoted' = promoted \cup {b}
+              /\ UNCHANGED <<certified, pending, revoked, released,
+                               releaseProof, effectBranch, baseVersion>>
+
+Revoke(e) == /\ e \in pending
+             /\ revoked' = revoked \cup {e}
+             /\ pending' = pending \ {e}
+             /\ UNCHANGED <<version, canonical, certified, promoted,
+                              released, releaseProof, effectBranch, baseVersion>>
+
+Release(e) == /\ e \in pending
+              /\ e \notin revoked
+              /\ effectBranch[e] = canonical
+              /\ canonical \in certified
+              /\ canonical \in promoted
+              /\ released' = released \cup {e}
+              /\ pending' = pending \ {e}
+              /\ releaseProof' = releaseProof \cup {<<canonical,e>>}
+              /\ UNCHANGED <<version, canonical, certified, promoted,
+                               revoked, effectBranch, baseVersion>>
+
+Next == (\E b \in Branches : Certify(b) \/ Promote(b))
+        \/ (\E e \in Effects : Revoke(e) \/ Release(e))
+
+Spec == Init /\ [][Next]_vars
+
+TypeOK == /\ version \in 0..MaxVersion
+          /\ canonical \in Branches
+          /\ certified \subseteq Branches
+          /\ promoted \subseteq Branches
+          /\ pending \subseteq Effects
+          /\ revoked \subseteq Effects
+          /\ released \subseteq Effects
+          /\ effectBranch \in [Effects -> Branches]
+          /\ baseVersion \in [Branches -> 0..MaxVersion]
+
+NoReleasedRevoked == released \cap revoked = {}
+
+ReleasedHasProof ==
+  \A e \in released :
+    \E b \in Branches :
+      <<b,e>> \in releaseProof
+      /\ b \in certified
+      /\ b \in promoted
+      /\ effectBranch[e] = b
+
+====
+\end{lstlisting}
+
+This is a blueprint, not a proof of the entire implementation. A production model must add certificate expiry/revocation, dispatcher crashes, partitions, duplicate delivery, schema versions, and the exact database transaction used for promotion.
+
+\section{PostgreSQL Append-Only and Escrow DDL Reference}
+
+PostgreSQL supports independent table privileges, row-level security, and triggers that may abort \code{UPDATE}, \code{DELETE}, or \code{TRUNCATE} operations \cite{postgresrls,postgrestrigger,postgresraise}. SLE should use these defensively and keep the application role distinct from owner/superuser roles, because privileged roles can bypass ordinary policy.
+
+\begin{lstlisting}[language=SQL,caption={Defense-in-depth append-only ledger and durable effect escrow.}]
+CREATE SCHEMA IF NOT EXISTS sle;
+CREATE TABLE sle.event_log (
+    seq bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    branch_id uuid NOT NULL,
+    parent_seq bigint,
+    event_type text NOT NULL,
+    payload jsonb NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+    digest bytea NOT NULL
+);
+CREATE TABLE sle.canonical_head (
+    singleton boolean PRIMARY KEY DEFAULT TRUE CHECK (singleton),
+    version bigint NOT NULL,
+    event_seq bigint,
+    digest bytea NOT NULL,
+    branch_id uuid
+);
+CREATE TABLE sle.effect_outbox (
+    effect_id uuid PRIMARY KEY,
+    branch_id uuid NOT NULL,
+    effect_class smallint NOT NULL CHECK (effect_class IN (1,2,3)),
+    kind text NOT NULL,
+    payload jsonb NOT NULL,
+    idempotency_key text NOT NULL UNIQUE,
+    release_at timestamptz NOT NULL,
+    policy_version text NOT NULL,
+    certificate_hash bytea,
+    status text NOT NULL CHECK
+      (status IN ('PROPOSED','QUARANTINED','CERTIFIED','RELEASED','REVOKED')),
+    created_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE OR REPLACE FUNCTION sle.reject_mutation()
+RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  RAISE EXCEPTION 'SLE append-only relation: % is forbidden', TG_OP;
+END $$;
+CREATE TRIGGER event_log_no_update_delete
+BEFORE UPDATE OR DELETE OR TRUNCATE ON sle.event_log
+FOR EACH STATEMENT EXECUTE FUNCTION sle.reject_mutation();
+ALTER TABLE sle.event_log ENABLE ROW LEVEL SECURITY;
+ALTER TABLE sle.event_log FORCE ROW LEVEL SECURITY;
+CREATE POLICY event_log_read ON sle.event_log
+  FOR SELECT TO sle_app USING (true);
+CREATE POLICY event_log_insert ON sle.event_log
+  FOR INSERT TO sle_app WITH CHECK (true);
+REVOKE UPDATE, DELETE, TRUNCATE ON sle.event_log FROM PUBLIC;
+REVOKE UPDATE, DELETE, TRUNCATE ON sle.event_log FROM sle_app;
+GRANT SELECT, INSERT ON sle.event_log TO sle_app;
+\end{lstlisting}
+
+The outbox necessarily changes lifecycle status. Those mutations belong to a narrowly privileged dispatcher role, not candidate code. For stronger auditability, status changes can be a separate append-only \code{effect\_status\_log}. The canonical-head row is intentionally mutable metadata: SLE's append-only claim applies to business/event history; promotion is a constant-size CAS over authoritative metadata.
+
+\begin{thebibliography}{99}
+\bibitem{googlecanary} Google, \emph{Site Reliability Engineering Workbook: Canarying Releases}, 2018. \url{https://sre.google/workbook/canarying-releases/}.
+\bibitem{fowleres} M. Fowler, ``Event Sourcing,'' 2005. \url{https://martinfowler.com/eaaDev/EventSourcing.html}.
+\bibitem{sagas} H. Garcia-Molina and K. Salem, ``Sagas,'' \emph{Proc. ACM SIGMOD}, pp. 249--259, 1987. doi:10.1145/38713.38742.
+\bibitem{postgresmvcc} PostgreSQL Global Development Group, ``Multiversion Concurrency Control,'' PostgreSQL 17 documentation, accessed 2026-09-15. \url{https://www.postgresql.org/docs/17/mvcc-intro.html}.
+\bibitem{wasmpaper} A. Haas et al., ``Bringing the Web up to Speed with WebAssembly,'' \emph{PLDI 2017}, pp. 185--200. doi:10.1145/3062341.3062363.
+\bibitem{wasmtimesec} Bytecode Alliance, ``Wasmtime Security,'' accessed 2026-09-15. \url{https://docs.wasmtime.dev/security.html}.
+\bibitem{wasmtimefast} Bytecode Alliance, ``Tuning Wasmtime for Fast Instantiation,'' accessed 2026-09-15. \url{https://docs.wasmtime.dev/examples-fast-instantiation.html}.
+\bibitem{natsjetstream} NATS Authors, ``JetStream,'' NATS documentation, accessed 2026-09-15. \url{https://github.com/nats-io/nats.docs/blob/master/nats-concepts/jetstream/README.md}.
+\bibitem{envoymirror} Envoy Project, ``RequestMirrorPolicy,'' Envoy documentation, accessed 2026-09-15. \url{https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/route/v3/route_components.proto.html}.
+\bibitem{launchdarkly} LaunchDarkly, ``Releasing features / Progressive rollouts,'' accessed 2026-09-15. \url{https://launchdarkly.com/docs/home/releases/releasing}.
+\bibitem{metagatekeeper} Meta Engineering, ``Building and testing at Facebook,'' 2012. \url{https://engineering.fb.com/2012/08/08/uncategorized/building-and-testing-at-facebook/}.
+\bibitem{temporal} Temporal Technologies, ``Temporal Platform Documentation,'' accessed 2026-09-15. \url{https://docs.temporal.io/}.
+\bibitem{debezium} Debezium Project, ``Outbox Event Router,'' accessed 2026-09-15. \url{https://debezium.io/documentation/reference/transformations/outbox-event-router.html}.
+\bibitem{argocanary} Argo Project, ``Argo Rollouts: Canary Deployment Strategy,'' accessed 2026-09-15. \url{https://argo-rollouts.readthedocs.io/en/stable/features/canary/}.
+\bibitem{stigmergy2000} M. Dorigo, E. Bonabeau, and G. Theraulaz, ``Ant algorithms and stigmergy,'' \emph{Future Generation Computer Systems}, vol.16, no.8, pp.851--871, 2000. doi:10.1016/S0167-739X(00)00042-X.
+\bibitem{heylighen} F. Heylighen, ``Stigmergy as a universal coordination mechanism I: Definition and components,'' \emph{Cognitive Systems Research}, vol.38, pp.4--13, 2016. doi:10.1016/j.cogsys.2015.12.002.
+\bibitem{activegraph} Y. Nakajima, ``The Log is the Agent: Event-Sourced Reactive Graphs for Auditable, Forkable Agentic Systems,'' arXiv:2605.21997, 2026.
+\bibitem{wasmtimeapi} Bytecode Alliance, ``Wasmtime Rust Embedding API,'' accessed 2026-09-15. \url{https://docs.wasmtime.dev/api/wasmtime/}.
+\bibitem{wasmtimecomponent} Bytecode Alliance, ``Wasmtime Component Model and WIT bindings,'' accessed 2026-09-15. \url{https://docs.wasmtime.dev/wasip2-plugins.html}.
+\bibitem{postgresrls} PostgreSQL Global Development Group, ``Row Security Policies,'' PostgreSQL 17 documentation, accessed 2026-09-15. \url{https://www.postgresql.org/docs/17/ddl-rowsecurity.html}.
+\bibitem{postgrestrigger} PostgreSQL Global Development Group, ``CREATE TRIGGER,'' PostgreSQL 17 documentation, accessed 2026-09-15. \url{https://www.postgresql.org/docs/17/sql-createtrigger.html}.
+\bibitem{postgresraise} PostgreSQL Global Development Group, ``PL/pgSQL Errors and Messages,'' PostgreSQL 17 documentation, accessed 2026-09-15. \url{https://www.postgresql.org/docs/17/plpgsql-errors-and-messages.html}.
+\bibitem{tlaplus} TLA+ Foundation, ``TLA+ and TLC,'' accessed 2026-09-15. \url{https://docs.tlapl.us/}.
+
+\end{thebibliography}
+
+\end{document}
