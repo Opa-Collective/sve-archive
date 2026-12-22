@@ -1,0 +1,82 @@
+{
+  "created": "2026-05-04T09:37:51.070733+00:00",
+  "modified": "2026-05-04T09:37:51.566152+00:00",
+  "id": 20021845,
+  "conceptrecid": "19502808",
+  "doi": "10.5281/zenodo.20021845",
+  "conceptdoi": "10.5281/zenodo.19502808",
+  "doi_url": "https://doi.org/10.5281/zenodo.20021845",
+  "metadata": {
+    "title": "Opa-Collective/SVE-Systemic-Verification-Engineering: POZOR-arxiv.org-Plusik-prhps-POZOR-init-POZOR-UND-POZOR",
+    "doi": "10.5281/zenodo.20021845",
+    "publication_date": "2026-05-04",
+    "description": "<p><strong>Full Changelog</strong>: https://github.com/Opa-Collective/SVE-Systemic-Verification-Engineering/compare/HoneyBadger-Gusarstv0-Plusik-v.%D0%AB.0...POZOR-arxiv.org-Plusik-prhps-POZOR-init-POZOR-UND-POZOR</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Artiom Kovnatsky",
+        "affiliation": null
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/Opa-Collective/SVE-Systemic-Verification-Engineering/tree/POZOR-arxiv.org-Plusik-prhps-POZOR-init-POZOR-UND-POZOR",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "version": "POZOR-arxiv.org-Plusik-prhps-POZOR-init-POZOR-UND-POZOR",
+    "custom": {
+      "code:codeRepository": "https://github.com/Opa-Collective/SVE-Systemic-Verification-Engineering"
+    },
+    "license": "cc-by-4.0",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "software",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.20021845",
+      "recid": 20021845
+    }
+  },
+  "title": "Opa-Collective/SVE-Systemic-Verification-Engineering: POZOR-arxiv.org-Plusik-prhps-POZOR-init-POZOR-UND-POZOR",
+  "links": {
+    "self": "https://zenodo.org/api/records/20021845",
+    "html": "https://zenodo.org/records/20021845",
+    "doi": "https://doi.org/10.5281/zenodo.20021845",
+    "parent_doi": "https://doi.org/10.5281/zenodo.19502808",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.20021845.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.19502808.svg",
+    "files": "https://zenodo.org/api/records/20021845/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/20021845",
+    "latest_draft_html": "https://zenodo.org/deposit/20021845",
+    "publish": "https://zenodo.org/api/deposit/depositions/20021845/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/20021845/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/20021845/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/20021845/actions/newversion",
+    "record": "https://zenodo.org/api/records/20021845",
+    "record_html": "https://zenodo.org/record/20021845",
+    "latest": "https://zenodo.org/api/records/20021845/versions/latest",
+    "latest_html": "https://zenodo.org/records/20021845/latest"
+  },
+  "record_id": 20021845,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "911674fc-84d7-424d-a97c-4e7c2e965c7c",
+      "filename": "Opa-Collective/SVE-Systemic-Verification-Engineering-POZOR-arxiv.org-Plusik-prhps-POZOR-init-POZOR-UND-POZOR.zip",
+      "filesize": 1844912448,
+      "checksum": "12ae0a8786d4784496b7a6e5c51fb700",
+      "links": {
+        "self": "https://zenodo.org/api/records/20021845/files/911674fc-84d7-424d-a97c-4e7c2e965c7c",
+        "download": "https://zenodo.org/api/records/20021845/draft/files/Opa-Collective/SVE-Systemic-Verification-Engineering-POZOR-arxiv.org-Plusik-prhps-POZOR-init-POZOR-UND-POZOR.zip/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
