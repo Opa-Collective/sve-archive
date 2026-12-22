@@ -1,0 +1,1916 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\makeatletter
+\renewcommand{\theALG@line}{\arabic{algorithm}.\arabic{ALG@line}}
+\providecommand{\theHALG@line}{}
+\renewcommand{\theHALG@line}{\arabic{algorithm}.\arabic{ALG@line}}
+\makeatother
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{authblk}
+\usepackage{fancyhdr}
+
+\definecolor{antblue}{RGB}{35,91,145}
+\definecolor{antred}{RGB}{155,52,52}
+\definecolor{antgreen}{RGB}{45,120,80}
+\definecolor{antgray}{RGB}{90,90,90}
+\definecolor{antgold}{RGB}{160,115,20}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=antblue,
+  citecolor=antgreen,
+  urlcolor=antred,
+  pdftitle={ANT: Angular-Norm and Graph-Wave Transport for Neural Optimization},
+  pdfauthor={Artiom A. Kovnatsky}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{ANT: Angular-Norm Transport}
+\rhead{ANT v1.2 Preprint, July 2026}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{designprinciple}[theorem]{Design Principle}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{limitation}[theorem]{Limitation}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\PT}{\operatorname{PT}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\vMF}{\operatorname{vMF}}
+\newcommand{\softplus}{\operatorname{softplus}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,#2 \right\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm{d}}
+
+\title{\textbf{ANT: Angular-Norm Transport for Neural Optimization}\\
+\large Natural Information-Carrying Agents, Exact Polar Backpropagation,\\
+Shared Food-Field Harvesting, Continuous-Ray and Discrete-Graph Search,\\
+Pheromone--Wave Communication, and Reliability-Gated Credit Transport}
+
+\author{Dr. Artiom A. Kovnatsky}
+\affil{Independent Researcher\\\texttt{artiomkovnatsky@pm.me}}
+\date{Preprint candidate v1.2 -- July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We propose \textbf{ANT (Angular-Norm Transport)}, a neural-optimization framework built around a different ontology of credit assignment. An ``ant'' is neither a neuron, a parameter, nor a classical ant-colony-optimization particle. It is a finite-lifetime, provenance-carrying packet of optimization information. Its irreducible numerical state separates direction from scale,
+\[
+\R^d\setminus\{0\}\cong \Sph^{d-1}\times\R,
+\qquad g=e^{\lambda}u,
+\]
+while its operational state additionally records location, cargo, estimator type, reliability, energy, and lifetime. The coordinate split does not magically remove analytic vanishing: it exposes the radial log-gain channel, protects the directional channel from inheriting its dynamic range, and makes exact, surrogate, forward-mode, structural, and zeroth-order signals interoperable without pretending they have equal epistemic status.
+
+We derive exact layerwise polar reverse mode, metric-aware transport compatible with preconditioners, and two literal realizations of the ant. In the \emph{continuous realization}, an agent is a unit tangent direction attached to a moving representation anchor; geodesic rays scan residual structure and return validated information through a Jacobian pullback. In the \emph{discrete realization}, an agent walks on an augmented routing graph containing exact reverse edges, learned feedback edges, lateral semantic links, memory links, and probe links. Off-graph freedom never implies mathematical freedom: every packet carries provenance and may re-enter the parameter update only through an estimator-specific return operator and a reliability gate.
+
+Version 1.2 resolves a query-complexity and semantics gap by interpreting learning as \emph{distributed residual harvesting under partial observability}. The observed dataset is only the visible part of an unknown environment. Verified residual reduction is visible food; uncertainty, novelty, poor coverage, and structural anomalies define a bounded potential field for food that has not yet been observed. A small scout set measures a common low-dimensional secant field. A large population of approximately identical harvesters then transports standardized signed unit ``bites'' from that field without individually re-evaluating the objective. We prove that the scaled aggregate of these bites is unbiased for the shared projected field and that its mean-square error decreases as $O(M^{-1})$ with the number of harvesters $M$. Thus objective-query complexity is controlled by the number of scouts, not by the colony size.
+
+The framework further distinguishes a fast graph-wave alert from slow reward-validated pheromone, and represents the nest as parameters plus validated memory and a map of unexplored potential. Food is not a conserved static pie: parameter interference, forgetting, new observations, and distribution shift can create or relocate residual mass. Overfitting is therefore interpreted as trail collapse---high exploitation of familiar residuals while unvisited potential remains large---rather than merely as low training loss.
+
+We give ANT-BP, ANT-Hybrid, ANT-ZO, ANT-SF (shared-field harvesting), and ANT-GW; prove exactness of polar backpropagation, boundedness of evaporating pheromone, dissipation of homogeneous graph-wave energy, descent conditions for bounded exploratory error, and standardized-bite consistency; and specify computational costs, packet schemas, ablations, and falsification criteria. In CPU-only controlled experiments, ANT-SF retains 12/12 success on both zero-gradient and sign-reversed objectives while reducing median extra objective evaluations relative to the v1.1 per-direction prototype from $1464$ to $941$ and from $1456.5$ to $837.5$, respectively. On a smooth objective it follows the exact gradient and reduces audit cost from $576$ to $64$ evaluations. A separate 20-seed partial-observability experiment shows that a shared uncertainty--coverage potential locates all three hidden target pockets with 24 label queries and achieves lower median full-domain and hidden-region RMSE than trail-following, random acquisition, or uncertainty alone. These toy results establish mechanism and query sharing only, not large-model or universal hardware superiority.
+\end{abstract}
+
+\noindent\textbf{Keywords:} neural-network optimization; agentized credit assignment; distributed residual harvesting; partial observability; shared food field; standardized bites; polar gradient representation; graph-wave transport; event-driven message passing; directional statistics; active learning; zeroth-order optimization; mixed precision; representation geometry; hybrid first/zeroth order methods.
+
+\section{The Paradigm Shift}
+
+The phrase ``ant optimization'' normally triggers an association with classical ant colony optimization (ACO): agents construct discrete paths and reinforce edges by pheromone deposition \cite{dorigo1996}. That is not the object studied here. ANT begins from a different question:
+
+\begin{quote}
+\emph{What is the smallest natural state carried by an optimization signal as it moves through a neural system?}
+\end{quote}
+
+A nonzero vector contains two qualitatively different kinds of information: an orientation and a scale. Standard tensor arithmetic stores them in one array, so numerical underflow, clipping, normalization, momentum, and uncertainty estimation act on the coupled object. ANT makes the separation explicit and treats the carrier itself as an agent.
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{
+\textbf{ANT ontology.}
+\begin{itemize}[leftmargin=1.4em,nosep]
+\item \textbf{Infrastructure:} neurons, layers, parameters, operators, and communication links.
+\item \textbf{Agent (ant):} a transient carrier $(x,u,\lambda,c,\chi,E,\tau)$ of location, direction or routing state, log-amplitude, cargo, provenance, energy, and remaining lifetime.
+\item \textbf{Cargo:} a structured packet describing what was detected, where, by which estimator, with what reliability, novelty, and responsibility map.
+\item \textbf{Trace (pheromone):} slow persistent sufficient statistics left on an infrastructure block or graph edge after reward validation.
+\item \textbf{Impulse (wave):} a fast, damped, finite-time warning sent to neighboring agents before long-term validation.
+\item \textbf{Food field:} task-relative objective information. Actual loss decrease is terminal food; residual, uncertainty, curvature, bottlenecks, and topological discrepancy are bounded sensors or ``scents.''
+\item \textbf{Colony:} a distribution of carriers whose consensus, disagreement, coverage, and communication are summarized by directional and graph statistics.
+\end{itemize}
+}}
+\end{center}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small,align=center}]
+  \node[draw,rounded corners,very thick,fill=blue!6,minimum width=3.2cm,minimum height=1.15cm] (infra) at (0,0) {\textbf{Infrastructure}\\layers, tensors, operators};
+  \node[draw,rounded corners,very thick,fill=orange!9,minimum width=3.2cm,minimum height=1.15cm] (agent) at (5.1,0) {\textbf{Agent} $a=(u,\lambda,\xi,\tau)$\\finite-lifetime carrier};
+  \node[draw,rounded corners,very thick,fill=green!8,minimum width=3.2cm,minimum height=1.15cm] (trace) at (10.2,0) {\textbf{Trace} $h,m^\lambda,s^\lambda$\\persistent statistics};
+  \draw[-{Latex[length=3mm]},thick,antblue] (infra.east) -- (agent.west);
+  \draw[-{Latex[length=3mm]},thick,antgreen] (agent.east) -- (trace.west);
+  \draw[-{Latex[length=3mm]},thick,antgold,bend left=35] (trace.north west) to (agent.north east);
+  \draw[-{Latex[length=3mm]},thick,antred,bend right=35] (agent.south west) to (infra.south east);
+\end{tikzpicture}
+\caption{ANT separates the stationary neural infrastructure, the finite-lifetime carrier, and the persistent directional/radial trace. Blue denotes signal transport, green deposition, gold memory reuse, and red an update or intervention.}
+\label{fig:ontology}
+\end{figure}
+
+This separation corrects a common but consequential category error. Compactness of a parameter manifold bounds parameter iterates; it cannot bound gradients away from zero. Constraining every weight matrix to a unit sphere can therefore worsen backward conditioning rather than repair it. ANT applies compactness only to the \emph{directional coordinate} of a signal, for which unit norm is an identity rather than a constraint.
+
+\subsection{What ANT claims and does not claim}
+
+\begin{itemize}[leftmargin=1.5em]
+\item ANT \textbf{does claim} that exact backpropagation can be written as a direction/log-magnitude transport law, that this representation admits stable numerical implementations, and that it naturally interfaces with directional statistical aggregation.
+\item ANT \textbf{does claim} that exact, surrogate, forward-mode, and zeroth-order directions can be represented and fused in the same blockwise state space.
+\item ANT \textbf{does not claim} that a coordinate change removes vanishing gradients in real arithmetic. If the true gradient norm is exponentially small, $\lambda$ becomes very negative; the problem is exposed, not magically erased.
+\item ANT \textbf{does not claim} that blind swarms scale to raw parameter dimension. The gradient-free branch is restricted to low-dimensional, structured, or representation-level subspaces.
+\item ANT \textbf{does not claim} empirical superiority before the experiments in \cref{sec:experiments} are run.
+\end{itemize}
+
+\section{Natural Agent Coordinates}
+\label{sec:coordinates}
+
+\subsection{The positive-scale bundle}
+
+\begin{definition}[Euclidean ANT state]
+For $g\in\R^d\setminus\{0\}$, define
+\begin{equation}
+ u(g)=\frac{g}{\norm{g}_2}\in\Sph^{d-1},\qquad
+ \lambda(g)=\log\norm{g}_2\in\R.
+ \label{eq:polar}
+\end{equation}
+The inverse is $g=e^{\lambda}u$. The zero vector is represented by a distinguished null state $\bot$, equivalently $\lambda=-\infty$ with undefined orientation.
+\end{definition}
+
+\begin{proposition}[Exact trivialization]
+The map $g\mapsto(u,\lambda)$ is a smooth bijection with smooth inverse between $\R^d\setminus\{0\}$ and $\Sph^{d-1}\times\R$.
+\end{proposition}
+
+\begin{proof}
+Every nonzero vector has a unique positive norm and a unique unit direction. Smoothness follows from smoothness of normalization away from the origin and of the exponential map on $\R$.
+\end{proof}
+
+The construction can be viewed as the trivialization of the principal positive-scale bundle: quotienting by multiplication with $a>0$ leaves a point on $\Sph^{d-1}$, while $\lambda$ is the logarithmic fiber coordinate. The sign of a direction is retained: $u$ and $-u$ are distinct, so the relevant space is the sphere rather than real projective space.
+
+\begin{remark}[Gauge interpretation]
+A change of gradient units $g\mapsto ag$ with $a>0$ leaves $u$ invariant and shifts $\lambda\mapsto\lambda+\log a$. Thus orientation is scale-gauge invariant, while the radial channel records the gauge.
+\end{remark}
+
+\subsection{Blockwise rather than global ants}
+
+A single direction in the full parameter space of a modern network is too coarse and too high-dimensional. Let $\theta=(\theta_1,\dots,\theta_B)$ be a partition into blocks such as tensors, rows, attention heads, convolutional filters, low-rank factors, or hardware tiles. For each block,
+\begin{equation}
+ g_b=e^{\lambda_b}u_b,
+ \qquad u_b\in\Sph^{d_b-1}.
+ \label{eq:blockpolar}
+\end{equation}
+The partition determines what an ant can locally observe and update. This is not merely an implementation detail: it defines the colony's spatial granularity and controls the dimension of every directional inference problem.
+
+\begin{designprinciple}[Small natural neighborhoods]
+Choose blocks so that (i) each block has a coherent functional role, (ii) local gradient directions are statistically reusable across nearby steps, and (iii) exploratory subspaces have dimension $k_b\ll d_b$.
+\end{designprinciple}
+
+\subsection{Metric-aware ANT}
+
+The Euclidean norm is not always the natural geometry. Let $M_b\succ0$ be a block metric or preconditioner. A gradient is a covector, and the corresponding preconditioned descent vector is $M_b^{-1}g_b$. Define
+\begin{equation}
+ \widetilde g_b=M_b^{-1/2}g_b,
+ \qquad
+ u_b^{(M)}=\frac{\widetilde g_b}{\norm{\widetilde g_b}_2},
+ \qquad
+ \lambda_b^{(M)}=\log\norm{\widetilde g_b}_2.
+ \label{eq:metricpolar}
+\end{equation}
+Then
+\begin{equation}
+ M_b^{-1}g_b=e^{\lambda_b^{(M)}}M_b^{-1/2}u_b^{(M)}.
+ \label{eq:metricstep}
+\end{equation}
+This makes ANT compatible with diagonal adaptive metrics, Kronecker-factored approximations, matrix preconditioners, and natural-gradient geometry \cite{amari1998,martens2015,gupta2018}. ANT is not itself a new preconditioner; it is a carrier representation that can sit above one.
+
+\section{Exact Polar Reverse-Mode Differentiation}
+\label{sec:polarbackprop}
+
+Consider a chain $h_{l+1}=f_l(h_l;\theta_l)$ with reverse-mode recurrence
+\begin{equation}
+ g_l=J_l^{\top}g_{l+1},
+ \qquad J_l=\frac{\partial h_{l+1}}{\partial h_l}.
+ \label{eq:backprop}
+\end{equation}
+Write $g_{l+1}=e^{\lambda_{l+1}}u_{l+1}$ and define
+\begin{equation}
+ a_l=J_l^{\top}u_{l+1}.
+ \label{eq:localvjp}
+\end{equation}
+If $a_l\neq0$, set
+\begin{equation}
+ u_l=\frac{a_l}{\norm{a_l}},
+ \qquad
+ \lambda_l=\lambda_{l+1}+\log\norm{a_l}.
+ \label{eq:polarrecurrence}
+\end{equation}
+
+\begin{theorem}[Exact polar backpropagation]
+In exact arithmetic, \cref{eq:polarrecurrence} reconstructs the same reverse-mode signal as \cref{eq:backprop}: $g_l=e^{\lambda_l}u_l=J_l^{\top}g_{l+1}$.
+\end{theorem}
+
+\begin{proof}
+Substituting \cref{eq:localvjp} and \cref{eq:polarrecurrence},
+$e^{\lambda_l}u_l=e^{\lambda_{l+1}}\norm{a_l}\,a_l/\norm{a_l}=e^{\lambda_{l+1}}J_l^{\top}u_{l+1}=J_l^{\top}g_{l+1}$.
+\end{proof}
+
+\begin{corollary}[Location of analytic vanishing and explosion]
+Direction remains on $\Sph^{d_l-1}$ whenever the local VJP is nonzero, while the full gain accumulates additively:
+\begin{equation}
+ \lambda_l=\lambda_L+\sum_{j=l}^{L-1}\log\norm{J_j^{\top}u_{j+1}}.
+ \label{eq:loggain}
+\end{equation}
+Vanishing and exploding gradients are therefore radial phenomena in these coordinates, caused by the product of directional Jacobian gains.
+\end{corollary}
+
+This is a diagnosis, not a cure. Dynamical isometry and spectral control remain the appropriate mechanisms for keeping the sum in \cref{eq:loggain} near zero \cite{saxe2014,pennington2017,xiao2018,miyato2018}.
+
+\subsection{Numerical range rather than mathematical magnitude}
+
+A direct implementation repeatedly multiplies a vector whose norm may leave the representable range. Polar reverse mode repeatedly multiplies a unit vector and accumulates log-gains in a scalar format with wider exponent range. It can therefore preserve the \emph{observability} of a tiny or huge gradient even when reconstructing the full vector would underflow or overflow.
+
+\begin{proposition}[Finite-range advantage, informal]
+Suppose each normalized local product $a_l=J_l^\top u_{l+1}$ can be evaluated with finite nonzero norm using scaled norm accumulation, and suppose $\lambda$ is stored in a format covering the sum in \cref{eq:loggain}. Then the polar recurrence can represent a gradient whose final magnitude lies outside the normal range of the vector format, without representing that magnitude in any intermediate vector.
+\end{proposition}
+
+\begin{limitation}
+If $J_l^\top u_{l+1}$ itself is numerically zero because all local products underflow, polar storage cannot recover information that was never computed. Scaled dot products, block floating point, higher-precision accumulators, or operator rescaling are still required.
+\end{limitation}
+
+\subsection{Polar filtering changes the optimizer}
+
+The exact decomposition is lossless. ANT becomes an optimizer only when the two channels are filtered differently. Let $\widehat u_{t,b}$ be a directional estimate and $\widehat\lambda_{t,b}$ a radial estimate. The generic update is
+\begin{equation}
+ \theta_{t+1,b}=\theta_{t,b}-\eta_{t,b}
+ e^{\widehat\lambda_{t,b}}P_{t,b}\widehat u_{t,b},
+ \label{eq:genericupdate}
+\end{equation}
+where $P_{t,b}=I$ in Euclidean coordinates or $P_{t,b}=M_{t,b}^{-1/2}$ in metric-aware coordinates. Direction can be averaged geodesically or probabilistically, while magnitude can be clipped, median-filtered, calibrated, or represented in log-domain arithmetic. This explicit decoupling distinguishes ANT from merely printing a gradient in polar coordinates.
+
+\section{Representation-Space Ants}
+\label{sec:representation}
+
+\subsection{The correct bundle}
+
+Let $\mathcal H_l$ be the representation manifold at layer $l$, with anchor $o_l\in\mathcal H_l$. The natural state space of directions is the unit tangent sphere bundle
+\begin{equation}
+ U\mathcal H_l=\{(o,u):o\in\mathcal H_l,\ u\in T_o\mathcal H_l,\ \norm{u}_o=1\}.
+\end{equation}
+In Euclidean embedding space this reduces to the trivial bundle $\mathcal H_l\times\Sph^{d_l-1}$. An ant at $(o,u)$ emits the geodesic ray
+\begin{equation}
+ \gamma_{o,u}(r)=\Exp_o(ru),\qquad r\ge0,
+ \label{eq:geodesicray}
+\end{equation}
+which becomes $o+ru$ in $\R^{d_l}$.
+
+This corrects an imprecise statement sometimes made in informal descriptions: the data manifold is not the base while a sphere ``through one fixed origin'' is automatically its fiber. The bundle becomes meaningful when the base point $o$ is allowed to vary, or when each layer, prototype, token, or spatial location supplies its own tangent sphere.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.92, every node/.style={font=\small,align=center}]
+  \draw[thick,antgray] (0,0) ellipse (2.0 and 1.25);
+  \draw[dashed,antgray] (0,0) ellipse (2.0 and 0.38);
+  \filldraw[black] (0,0) circle (2pt) node[below left]{$o_t$};
+  \draw[-{Latex[length=3mm]},very thick,antblue] (0,0) -- (1.35,0.82) node[above left]{$u$};
+  \draw[very thick,dashed,antblue] (1.35,0.82) -- (4.75,2.30);
+  \draw[-{Latex[length=3mm]},thick,antred] (0,0) -- (-1.25,0.98) node[above right]{$u'$};
+  \draw[dashed,antred] (-1.25,0.98) -- (-2.75,2.16);
+  \foreach \x/\y in {4.10/2.02,4.42/2.42,4.72/1.88,5.02/2.58,5.28/2.12} {\filldraw[antgray] (\x,\y) circle (2pt);}
+  \node[antgray] at (4.70,3.00) {residual-weighted\\embedding cloud};
+  \node[draw,rounded corners,fill=green!8,minimum width=3.2cm,minimum height=0.95cm] (pull) at (5.15,-1.25) {Jacobian pullback\\$g_{b\leftarrow l}=J_{l,b}^{\top}v_l$};
+  \draw[-{Latex[length=3mm]},thick,antgreen] (4.75,1.72) -- node[right,fill=white,inner sep=1pt]{objective food} (pull.north);
+  \draw[-{Latex[length=3mm]},thick,antgold,bend left=18] (pull.west) to (0.35,-0.22);
+  \node[font=\footnotesize] at (0,-1.72) {$u,u^\prime\in S(T_{o_t}\mathcal H_l)$};
+\end{tikzpicture}
+\caption{Representation-space interpretation. An ant is a unit tangent direction attached to an anchor $o_t$. Geodesic rays scan residual structure; objective information returns through a Jacobian pullback.}
+\label{fig:bundle}
+\end{figure}
+
+\subsection{Moving centers and transport}
+
+A representation origin should not be treated as a fixed metaphysical zero. It may be a batch centroid, class prototype, learned codebook vector, token state, or robust Fr\'echet mean. In Euclidean space, one possible update is
+\begin{equation}
+ o_{t+1}=(1-\gamma_o)o_t+\gamma_o\,\operatorname{RobustMean}\{z_i\}_{i\in\mathcal B_t}.
+ \label{eq:anchorupdate}
+\end{equation}
+On a manifold, replace the linear average by a Fr\'echet-mean step. When the anchor moves, stored directions and momentum must be transported from $T_{o_t}\mathcal H$ to $T_{o_{t+1}}\mathcal H$.
+
+\begin{definition}[Transported trace]
+For a curve from $o_t$ to $o_{t+1}$, a directional trace $v_t\in T_{o_t}\mathcal H$ is updated by
+\begin{equation}
+ v_{t\to t+1}=\PT_{o_t\to o_{t+1}}(v_t),
+ \end{equation}
+using Levi-Civita parallel transport or a computationally cheaper vector transport \cite{absil2008,boumal2023}.
+\end{definition}
+
+\subsection{What an ant can eat}
+
+For embeddings $z_i\in\mathcal H_l$, residual weights $r_i\ge0$, and a kernel $K$, define an auxiliary ray saliency
+\begin{equation}
+ S_l(o,u)=\sum_{i\in\mathcal B} r_i\,
+ K\!\left(d\big(z_i,\gamma_{o,u}\big)\right),
+ \label{eq:raysaliency}
+\end{equation}
+where $d(z,\gamma)=\inf_{r\ge0}d(z,\gamma(r))$. This quantity says where residual-bearing data lie relative to an attention ray. It does \emph{not} by itself say whether changing parameters along that ray reduces the objective.
+
+The primary food must be one of the following:
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{Exact food:} a sample or microbatch loss gradient projected onto $u$.
+\item \textbf{Directional food:} a JVP-computed directional derivative.
+\item \textbf{Measured food:} an actual two-sided loss difference.
+\item \textbf{Composite food:} objective decrease plus a bounded auxiliary saliency term.
+\end{enumerate}
+
+For a parameter-space probe $d_i$ and radius $\sigma$, define
+\begin{equation}
+ y_i=\frac{\mathcal L(\theta+\sigma d_i)-\mathcal L(\theta-\sigma d_i)}{2\sigma},
+ \qquad
+ q_i=-y_i.
+ \label{eq:twopointfood}
+\end{equation}
+Positive $q_i$ means that moving along $d_i$ is locally descending. A robust rank transform of $q_i$ is often preferable to raw exponential weighting.
+
+\subsection{Returning information to parameters}
+
+Let $z_l(\theta)$ be a representation and let $v_l\in T_{z_l}\mathcal H_l$ be an error or attention covector represented by an ant. Its return to parameter block $b$ is the Jacobian pullback
+\begin{equation}
+ g_{b\leftarrow l}=J_{l,b}^{\top}v_l,
+ \qquad
+ J_{l,b}=\frac{\partial z_l}{\partial\theta_b}.
+ \label{eq:pullback}
+\end{equation}
+The polar recurrence in \cref{sec:polarbackprop} then transports the returned signal without coupling its direction to its global magnitude. This equation is the precise version of ``information flows from the ant back to the center and updates the roads.''
+
+\begin{remark}[Forward and reverse interpretations]
+A representation ant may be pushed forward by a JVP to ask how an intervention moves through the network, or pulled backward by a VJP to assign parameter responsibility. ANT treats these as two directions of transport on the same infrastructure rather than unrelated procedures.
+\end{remark}
+
+
+\section{Two Literal Realizations of the Ant}
+\label{sec:two-realizations}
+
+The same carrier ontology admits two mathematically different but interoperable realizations. The first is continuous and geometric; the second is discrete and graph-theoretic. Neither is merely an illustration of the other.
+
+\begin{definition}[Full carrier state]
+At optimization time $t$, ant $i$ has state
+\begin{equation}
+ a_i(t)=\bigl(x_i,u_i,\lambda_i,c_i,\chi_i,E_i,\tau_i\bigr).
+ \label{eq:full-ant-state}
+\end{equation}
+Here $x_i$ is its current location; $u_i$ is a unit tangent direction or a probability distribution over outgoing graph edges; $\lambda_i$ is log-amplitude; $c_i$ is information cargo; $\chi_i$ is provenance; $E_i$ is energy or accumulated utility; and $\tau_i$ is time-to-live.
+\end{definition}
+
+The minimal polar pair $(u,\lambda)$ answers \emph{how strongly and in which direction}. The remaining fields answer \emph{where the information came from, what it means, how certain it is, where it may travel, and when it must disappear}. This distinction is essential: autonomous routing without provenance would turn a precise optimization method into unaccountable message mixing.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.23\textwidth}p{0.33\textwidth}p{0.34\textwidth}}
+\toprule
+ & \textbf{Continuous-ray ANT} & \textbf{Discrete-graph ANT}\\
+\midrule
+Location $x$ & anchor $o\in\mathcal H$ or point on a representation manifold & node $v\in V$ of an augmented routing graph\\
+Orientation $u$ & unit tangent vector $u\in S(T_o\mathcal H)$ & categorical edge policy $\pi(\cdot\mid v,c)$ or local unit message vector\\
+Motion & geodesic / retraction / vector transport & literal edge traversal and message passing\\
+Food sensing & ray residual, JVP/VJP, two-sided probe & node/edge residual, bottleneck, counterfactual, local probe\\
+Return & Jacobian pullback or accepted tangent intervention & provenance-specific return operator on reached blocks\\
+Natural use & embeddings, continuous controls, low-rank tangent search & discrete modules, conditional computation, memory graphs, asynchronous hardware\\
+\bottomrule
+\end{tabular}
+\caption{The continuous and discrete realizations share the carrier semantics but not the state space or motion law.}
+\label{tab:two-realizations}
+\end{table}
+
+\subsection{Provenance is part of the mathematics}
+
+Let
+\begin{equation}
+ \chi_i\in\{\mathsf{exact},\mathsf{surrogate},\mathsf{forward},\mathsf{zeroth},\mathsf{structural}\}.
+\end{equation}
+An exact reverse-mode packet may be composed by VJPs. A forward packet is induced by a JVP or directional derivative. A zeroth-order packet is induced by measured loss differences. A structural packet may report a bottleneck or hole but is not itself a descent direction. Each class has a return map $\mathcal R_{\chi,b}$ into parameter block $b$ and a calibration rule $r_{\chi}\in[0,1]$.
+
+\begin{designprinciple}[Route freedom, semantic discipline]
+An ant may travel outside the exact reverse computational graph, but its cargo may affect parameters only through a declared estimator, return operator, reliability score, and acceptance test. Changing the route does not convert a heuristic observation into an exact gradient.
+\end{designprinciple}
+
+\section{Endogenous Food, Holes, and Event Packaging}
+\label{sec:food-holes}
+
+The model, the data, and the optimizer jointly determine what counts as food. As parameters change, residuals move, uncertainty contracts or expands, previously inaccessible regions become reachable, and old pheromone becomes obsolete. The data need not be rewritten; the \emph{food field induced by the current model} changes.
+
+\subsection{Terminal food versus sensors}
+
+For a candidate intervention $d$ at scale $\sigma$, terminal food is measured improvement,
+\begin{equation}
+ F_{\mathrm{term}}(d)
+ =\frac{\mathcal L(\theta)-\mathcal L(\theta+\sigma d)}{\sigma},
+ \label{eq:terminal-food}
+\end{equation}
+or its symmetric analogue from \cref{eq:twopointfood}. All other quantities are sensors that prioritize where to look:
+\begin{align}
+ R_v &:\ \text{residual or reconstruction mismatch},\\
+ U_v &:\ \text{predictive or estimator uncertainty},\\
+ C_v &:\ \text{curvature, discontinuity, or gradient inconsistency},\\
+ A_v &:\ \text{accessibility deficit / low visitation},\\
+ B_v &:\ \text{graph bottleneck or high commute barrier},\\
+ T_v &:\ \text{persistent topological discrepancy}.
+\end{align}
+After robust normalization to $[0,1]$, define a hole score
+\begin{equation}
+ H_v=\alpha_RR_v+\alpha_UU_v+\alpha_CC_v+\alpha_AA_v+\alpha_BB_v+\alpha_TT_v,
+ \qquad \alpha_j\ge0,\quad \sum_j\alpha_j=1.
+ \label{eq:hole-score}
+\end{equation}
+A high $H_v$ means ``investigate here,'' not ``update in this direction.'' Persistent homology can contribute to $T_v$ when topology is task-relevant, but Betti numbers are never treated as universal nutritional value.
+
+\begin{remark}[Biases are anchors and sensors, not magical food]
+Bias parameters set local activation baselines and therefore deserve their own ANT blocks. A large mismatch between a local baseline and residual-bearing data can raise $R_v$ or $U_v$, but a bias value alone is not objective food. It becomes useful only after attribution and validation.
+\end{remark}
+
+\subsection{Information cargo}
+
+When an ant detects an event, it creates
+\begin{equation}
+ c_i=\operatorname{Pack}\!\left(
+ z_i,\mathsf{kind}_i,\mathsf{src}_i,
+ \widehat q_i,r_i,\nu_i,\Sigma_i,t_i,\tau_i
+ \right),
+ \label{eq:cargo}
+\end{equation}
+where $z_i$ is a compressed event embedding, $\mathsf{kind}_i$ identifies food, hole, conflict, discontinuity, or success, $\widehat q_i$ is predicted utility, $r_i$ is reliability, $\nu_i$ is novelty, and $\Sigma_i$ is an uncertainty or low-rank responsibility descriptor. A practical packet should be bounded, quantized, and checksumed; it should not carry an unrestricted hidden state.
+
+The packet amplitude is separated as
+\begin{equation}
+ m_i=e^{\lambda_i}\,\bar c_i,
+ \qquad \norm{\bar c_i}=1,
+ \label{eq:packet-polar}
+\end{equation}
+so the same angular/log-norm discipline applies to communication as to gradients.
+
+
+\section{Distributed Residual Harvesting under Partial Observability}
+\label{sec:shared-food}
+
+The preceding food semantics still leave a systems question: why should every ant independently evaluate the full objective? That implementation confuses a \emph{carrier} with a \emph{sensor}. A mature colony should measure a field with a small scouting budget and let many carriers share the resulting inventory.
+
+\subsection{Observed territory and hidden environment}
+
+Let $P^\star(x,y)$ denote the unknown environment and let
+\begin{equation}
+ \mathcal D_t=\{(x_i,y_i)\}_{i=1}^{n_t}\sim P^\star
+ \label{eq:observed-data}
+\end{equation}
+be the information currently visible to the learner. The dataset is not the environment itself; it is the explored territory. Define visible residual food
+\begin{equation}
+ \mathcal F_t^{\mathrm{vis}}
+ =\sum_{(x,y)\in\mathcal D_t}w_t(x)\,\ell(f_{\theta_t}(x),y).
+ \label{eq:visible-food}
+\end{equation}
+For an unlabeled or weakly observed location $x$, the true residual is unavailable. ANT therefore maintains a \emph{potential food field}
+\begin{equation}
+ \Pi_t(x)=
+ \alpha_U\widetilde U_t(x)
+ +\alpha_C\widetilde C_t(x)
+ +\alpha_N\widetilde N_t(x)
+ +\alpha_S\widetilde S_t(x)
+ -\alpha_V\widetilde V_t(x),
+ \label{eq:potential-food}
+\end{equation}
+where $U$ is epistemic or estimator uncertainty, $C$ is coverage deficit, $N$ is representation novelty, $S$ is a bounded structural scent, and $V$ is visitation or trail concentration. Tildes denote robust normalization. The field $\Pi_t$ is an acquisition priority, not a label and not a gradient. This distinction connects ANT to active-learning and experimental-design ideas while retaining its carrier ontology \cite{mackay1992,settles2009,gal2017,sener2018}.
+
+The nest is consequently not only the parameter vector. Its minimal state is
+\begin{equation}
+ \mathcal H_t=(\theta_t,\mathcal M_t,\Pi_t,\mathcal C_t),
+ \label{eq:nest-state}
+\end{equation}
+where $\mathcal M_t$ stores validated deposits, $\Pi_t$ maps unresolved potential, and $\mathcal C_t$ records coverage and visitation. Agents bring home compressed information extracted from observations, not raw reality itself.
+
+\subsection{Scouts measure; harvesters carry}
+
+Let $B=[b_1,\ldots,b_k]\in\R^{d\times k}$ have unit, preferably orthogonal, scout directions with $k\ll d$. Scouts measure shared central secants
+\begin{equation}
+ q_j=\frac{\mathcal L(\theta+\sigma b_j)-\mathcal L(\theta-\sigma b_j)}{2\sigma},
+ \qquad j=1,\ldots,k,
+ \label{eq:shared-secants}
+\end{equation}
+and construct the projected field
+\begin{equation}
+ \widehat g_B=Bq
+ \quad\text{for orthonormal }B,
+ \label{eq:shared-field}
+\end{equation}
+or the corresponding ridge reconstruction for a nonorthogonal basis. This costs $2k$ objective evaluations per scale. It does not cost $2M$ evaluations for $M$ ants.
+
+Now define
+\begin{equation}
+ Z=\sum_{j=1}^k|q_j|,
+ \qquad p_j=\frac{|q_j|}{Z}.
+ \label{eq:bite-probability}
+\end{equation}
+A standardized harvester samples $J\sim p$ and carries one signed unit bite
+\begin{equation}
+ \beta=\sgn(q_J)b_J.
+ \label{eq:standard-bite}
+\end{equation}
+The common caloric scale $Z$ is stored once in the nest rather than redundantly inside every ant. For $M$ independent harvesters, the returned field is
+\begin{equation}
+ \widetilde g_M=\frac{Z}{M}\sum_{i=1}^M\beta_i.
+ \label{eq:bite-aggregate}
+\end{equation}
+
+\begin{theorem}[Unbiased standardized-bite aggregation]
+Assume $\norm{b_j}=1$ and $Z>0$. Then
+\begin{equation}
+ \E[\widetilde g_M]=\widehat g_B,
+ \qquad
+ \E\norm{\widetilde g_M-\widehat g_B}^2
+ =\frac{Z^2-\norm{\widehat g_B}^2}{M}
+ \le\frac{Z^2}{M}.
+ \label{eq:bite-variance}
+\end{equation}
+Thus carrier error decreases as $O(M^{-1/2})$ in root mean square while objective-query cost remains $O(k)$.
+\end{theorem}
+
+\begin{proof}
+For one bite, $\E[Z\beta]=\sum_j|q_j|\sgn(q_j)b_j=Bq=\widehat g_B$. Independence gives unbiasedness of the mean. Moreover $\E\norm{Z\beta}^2=Z^2$ because every bite has unit norm; the variance identity for an average yields \cref{eq:bite-variance}.
+\end{proof}
+
+This formalizes ``each ant takes an approximately equal bite from a common pie.'' The heterogeneity lies in which direction is sampled, not in the physical size or computational cost of an individual carrier. Deterministic balanced allocation, stratified sampling, or low-discrepancy schedules may replace independent sampling when lower variance is needed.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small,align=center}]
+ \node[draw,rounded corners,fill=orange!10,minimum width=2.8cm,minimum height=0.85cm] (env) at (0,3.4) {partially observed\\environment $P^\star$};
+ \node[draw,rounded corners,fill=blue!8,minimum width=2.6cm,minimum height=0.85cm] (scouts) at (-3.2,1.8) {$k$ scouts\\measure $q_1,\ldots,q_k$};
+ \node[draw,rounded corners,fill=green!8,minimum width=2.7cm,minimum height=0.85cm] (map) at (3.2,1.8) {coverage and potential\\map $\Pi_t$};
+ \node[draw,rounded corners,fill=yellow!12,minimum width=3.0cm,minimum height=0.85cm] (field) at (0,0.7) {shared field $\widehat g_B$\\common scale $Z$};
+ \node[draw,rounded corners,fill=purple!8,minimum width=3.8cm,minimum height=0.85cm] (ants) at (0,-0.8) {$M\gg k$ standardized harvesters\\carry signed unit bites};
+ \node[draw,rounded corners,fill=red!7,minimum width=3.0cm,minimum height=0.85cm] (home) at (0,-2.35) {nest $\mathcal H_t$\\validate, update, remember};
+ \draw[-{Latex[length=2.5mm]},thick] (env.south west)--(scouts.north);
+ \draw[-{Latex[length=2.5mm]},thick] (env.south east)--(map.north);
+ \draw[-{Latex[length=2.5mm]},thick] (scouts.east)--(field.west);
+ \draw[-{Latex[length=2.5mm]},thick] (map.west)--(field.east);
+ \draw[-{Latex[length=2.5mm]},thick] (field)--(ants);
+ \draw[-{Latex[length=2.5mm]},thick] (ants)--(home);
+\end{tikzpicture}
+\caption{Shared-field ANT. Expensive sensing is performed by a small scout set. A much larger carrier population transports standardized bites and votes without re-evaluating the objective.}
+\label{fig:shared-field}
+\end{figure}
+
+\subsection{Food is not conserved}
+
+A fixed-pie interpretation is useful for one local episode but false over training. Let $R_t$ denote remaining residual mass on a declared evaluation distribution. Its bookkeeping has the form
+\begin{equation}
+ R_{t+1}=R_t-Y_t+I_t+G_t+D_t,
+ \label{eq:food-balance}
+\end{equation}
+where $Y_t$ is validated harvested reduction, $I_t$ is error created by parameter interference elsewhere, $G_t$ is regenerated error from forgetting or drift, and $D_t$ is newly revealed data or environmental change. Consequently, an ant may remove local residual while another update creates new food in a previously solved region. Pheromone must evaporate and sentinels must revisit old territory.
+
+\subsection{Overfitting as trail collapse}
+
+Training-only exploitation can drive $\mathcal F_t^{\mathrm{vis}}$ down while leaving $\Pi_t$ large. ANT calls this \emph{trail collapse}: visitation entropy falls, familiar routes receive self-confirming evidence, and scouts stop entering uncertain regions. A search controller may therefore allocate a bounded fraction of budget using
+\begin{equation}
+ a_t(x)=(1-\epsilon_t)\,\widehat R_t(x)+\epsilon_t\,\Pi_t(x)
+ +\gamma\,\operatorname{Diversity}(x;Q_t),
+ \label{eq:harvest-explore}
+\end{equation}
+where $\widehat R_t$ is visible or predicted residual and $Q_t$ is the current acquisition batch. The exploration term is not used as a direct parameter gradient; selected points must reveal labels, measurements, or counterfactual outcomes before they can deposit reward.
+
+The colony roles are now explicit:
+\begin{itemize}[leftmargin=1.6em,nosep]
+\item \textbf{scouts} spend queries to measure local fields or reveal labels;
+\item \textbf{harvesters} transport standardized validated bites;
+\item \textbf{cartographers} maintain uncertainty, coverage, novelty, and visitation;
+\item \textbf{sentinels} test accepted trails on held-out or delayed evidence;
+\item \textbf{repair ants} revisit locations where forgetting or interference regenerates residual.
+\end{itemize}
+No exploration score guarantees that all real-world food will be found. It only makes the ignorance explicit and testable.
+
+\begin{algorithm}[t]
+\caption{ANT-SF: shared food-field harvesting episode}
+\label{alg:ant-sf}
+\begin{algorithmic}[1]
+\Require parameters $\theta$, scout basis $B\in\R^{d\times k}$, harvester count $M$, nest state $\mathcal H$
+\State Use exact gradients where reliable; otherwise allocate a scout episode
+\State Measure shared secants $q_j$ by \cref{eq:shared-secants}; update reliability and provenance
+\State Construct $\widehat g_B$ and common scale $Z=\norm{q}_1$
+\State Draw or balance $M$ standardized bites using \cref{eq:bite-probability,eq:standard-bite}
+\State Aggregate $\widetilde g_M$ without additional objective evaluations
+\State Blend with exact information and slow pheromone under the descent/trust-region gate
+\State Sentinel-evaluate the aggregate proposal, not every bite
+\State Update $\theta$, validated memory $\mathcal M$, coverage $\mathcal C$, and potential map $\Pi$
+\end{algorithmic}
+\end{algorithm}
+
+\section{Discrete Graph ANT: Attention That Literally Walks}
+\label{sec:graph-ant}
+
+Let $G_t=(V_t,E_t)$ be an \emph{augmented optimization routing graph}. Its nodes may represent layers, parameter blocks, attention heads, tokens, experts, memory slots, residual clusters, hardware tiles, or external measurements. Its edges are typed:
+\begin{equation}
+ E_t=E_t^{\mathrm{bp}}\cup E_t^{\mathrm{fb}}\cup E_t^{\mathrm{lat}}
+ \cup E_t^{\mathrm{mem}}\cup E_t^{\mathrm{probe}}.
+ \label{eq:augmented-edges}
+\end{equation}
+Exact backpropagation uses $E^{\mathrm{bp}}$. Learned or fixed feedback uses $E^{\mathrm{fb}}$. Lateral semantic communication uses $E^{\mathrm{lat}}$. Retrieval and recurrent state use $E^{\mathrm{mem}}$. Counterfactual or hardware queries use $E^{\mathrm{probe}}$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small,align=center},scale=0.95]
+  \node[draw,circle,fill=blue!7,minimum size=9mm] (s) at (0,0) {$s$};
+  \node[draw,circle,fill=green!8,minimum size=9mm] (a) at (2.2,1.25) {$v_1$};
+  \node[draw,circle,fill=green!8,minimum size=9mm] (b) at (2.2,-1.25) {$v_2$};
+  \node[draw,circle,fill=orange!10,minimum size=9mm] (c) at (4.5,1.25) {$v_3$};
+  \node[draw,circle,fill=orange!10,minimum size=9mm] (d) at (4.5,-1.25) {$v_4$};
+  \node[draw,circle,fill=red!8,minimum size=9mm] (t) at (6.8,0) {$b$};
+  \draw[-{Latex[length=2.5mm]},thick,antblue] (s)--(a);
+  \draw[-{Latex[length=2.5mm]},thick,antblue] (s)--(b);
+  \draw[-{Latex[length=2.5mm]},very thick,antgreen] (a)--node[above]{validated trail}(c);
+  \draw[-{Latex[length=2.5mm]},thick,dashed,antred] (b)--node[below]{probe}(d);
+  \draw[-{Latex[length=2.5mm]},thick,antblue] (c)--(t);
+  \draw[-{Latex[length=2.5mm]},thick,antblue] (d)--(t);
+  \draw[-{Latex[length=2.5mm]},thick,dotted,antgold,bend left=25] (a) to node[above]{lateral alert}(d);
+  \draw[antred,thick] (4.5,-1.25) circle (0.58);
+  \draw[antred,dashed] (4.5,-1.25) circle (0.88);
+  \node[antred] at (4.5,-2.35) {fast wave};
+  \node[antgreen] at (3.35,1.75) {slow pheromone};
+\end{tikzpicture}
+\caption{Discrete ANT. An ant literally traverses typed edges. A discovery at $v_4$ emits a fast local wave; only validated utility reinforces a slow pheromone trail.}
+\label{fig:graph-ant}
+\end{figure}
+
+\subsection{Transition law}
+
+At node $v$, an ant with cargo $c_i$ selects neighbor $w\in\mathcal N(v)$ according to
+\begin{equation}
+ \pi_i(w\mid v,c_i)
+ \propto \exp\!\left[
+ \beta_\phi\Phi_{vw}^{(\mathsf{kind}_i)}
+ +\beta_F\widehat F_w
+ +\beta_H H_w
+ +\beta_K K(c_i,e_{vw})
+ -\beta_D D_{vw}
+ \right],
+ \label{eq:graph-policy}
+\end{equation}
+where $\Phi$ is pheromone, $\widehat F$ predicted food, $H$ hole score, $K$ cargo-edge compatibility, and $D$ traversal or communication cost. The policy is not a shortest-path heuristic: it routes typed optimization information under a budget.
+
+A literal ant can also fork. If an event has high novelty and reliability, it may spawn children along the top-$k$ outgoing edges, splitting log-amplitude by
+\begin{equation}
+ \lambda_{i\to w}=\lambda_i+\log p_{iw},
+ \qquad \sum_wp_{iw}=1.
+ \label{eq:amplitude-split}
+\end{equation}
+Merging packets uses log-sum-exp for radial mass and a weighted directional resultant for orientation. Thus branching and aggregation preserve the direction/scale semantics.
+
+\subsection{Repeated finite-lifetime coverage}
+
+\begin{proposition}[Coverage under persistent exploration]
+Suppose the finite augmented graph is strongly connected and repeated colonies are launched indefinitely. If every feasible outgoing edge has probability at least $\epsilon>0$ whenever its source is visited, then every node is visited infinitely often with probability one. This is a coverage statement, not an optimization-convergence theorem.
+\end{proposition}
+
+\begin{proof}
+Persistent exploration makes the induced Markov chain irreducible and recurrent on the finite state space. Repeated finite-lifetime episodes with nonzero reseeding probability preserve positive probability of every finite path; standard recurrence then implies infinitely many visits almost surely.
+\end{proof}
+
+\subsection{Return from a non-backprop route}
+
+If packet $i$ reaches parameter block $b$, its candidate contribution is
+\begin{equation}
+ \widetilde g_{i,b}=\mathcal R_{\chi_i,b}(c_i).
+ \label{eq:return-operator}
+\end{equation}
+Examples include an exact VJP, a synthetic-gradient predictor, a fixed feedback projection, a JVP-derived estimator, or a two-point ZO estimate. Structural alerts have $\mathcal R_{\mathsf{structural},b}=0$ until they trigger a valid probe. The aggregated exploratory correction is
+\begin{equation}
+ e_b=\sum_i \alpha_i r_i\widetilde g_{i,b},
+ \qquad \alpha_i\ge0,
+ \label{eq:exploratory-error}
+\end{equation}
+followed by cross-fitting, clipping, and the descent safeguards in \cref{sec:provenance-safety}.
+
+\section{Fast Wave Alerts and Slow Pheromone Memory}
+\label{sec:wave-pheromone}
+
+A single memory mechanism cannot simultaneously provide immediate warning and long-term selectivity. ANT therefore uses two coupled channels.
+
+\subsection{Fast graph-wave channel}
+
+Let $\psi(t)\in\R^{|V|\times p}$ be a $p$-dimensional packet field and let $L_{\Phi}$ be a pheromone-weighted graph Laplacian. Fast alerts obey the damped graph telegraph equation
+\begin{equation}
+ \ddot\psi(t)+\gamma\dot\psi(t)+c^2L_{\Phi}\psi(t)=S(t),
+ \qquad \gamma>0,
+ \label{eq:graph-wave}
+\end{equation}
+where $S(t)$ injects newly packaged events. Unlike heat diffusion, the second-order dynamics preserve a notion of propagation front and directional impulse before damping erases it.
+
+\begin{theorem}[Homogeneous wave-energy dissipation]
+For $S=0$ and symmetric positive-semidefinite $L_{\Phi}$, define
+\begin{equation}
+ \mathcal E_{\mathrm{wave}}(t)
+ =\frac12\norm{\dot\psi(t)}_F^2
+ +\frac{c^2}{2}\operatorname{tr}\!\left(\psi(t)^\top L_{\Phi}\psi(t)\right).
+\end{equation}
+Then
+\begin{equation}
+ \frac{\dd}{\dd t}\mathcal E_{\mathrm{wave}}(t)
+ =-\gamma\norm{\dot\psi(t)}_F^2\le0.
+ \label{eq:wave-dissipation}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take the Frobenius inner product of \cref{eq:graph-wave} with $\dot\psi$, use symmetry of $L_{\Phi}$, and identify the derivatives of the kinetic and graph-potential terms.
+\end{proof}
+
+The wave is an alert, not a parameter update. A receiving node may redirect an ant, lower a gate threshold, allocate probes, or temporarily freeze a risky update. The packet disappears unless subsequent measurement validates it.
+
+\subsection{Slow validated pheromone}
+
+For each typed edge $e$ and event class $k$, maintain
+\begin{equation}
+ \Phi_{e,t+1}^{(k)}
+ =\rho_\Phi\Phi_{e,t}^{(k)}
+ +\sum_{i\in\mathcal V_t(e,k)}w_i z_i,
+ \qquad 0\le\rho_\Phi<1,
+ \label{eq:typed-pheromone}
+\end{equation}
+where $\mathcal V_t(e,k)$ contains only packets whose utility was validated on an acceptance batch or counterfactual measurement.
+
+\begin{proposition}[Bounded pheromone]
+If $\norm{\sum_{i\in\mathcal V_t(e,k)}w_i z_i}\le D$ for all $t$, then
+\begin{equation}
+ \norm{\Phi_{e,t}^{(k)}}
+ \le \rho_\Phi^t\norm{\Phi_{e,0}^{(k)}}+\frac{D}{1-\rho_\Phi}.
+ \label{eq:pheromone-bound}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Unroll the affine recurrence and bound the resulting geometric series.
+\end{proof}
+
+Fast waves communicate \emph{what may matter now}; slow pheromone records \emph{what repeatedly proved useful}. This dual timescale is the precise version of ``pack the discovery into pheromone plus a wave impulse and warn the neighbors.''
+
+\section{Coupled Optimization of Weights, Information, and Food}
+\label{sec:coupled-system}
+
+ANT is not only an update rule for $\theta$. It is a coupled dynamical system:
+\begin{align}
+ A_{t+1}&=\mathcal T(A_t;G_t,\Phi_t,\psi_t,F_t,\theta_t),\\
+ \psi_{t+1}&=\mathcal W(\psi_t,S(A_t,F_t),L_{\Phi_t}),\\
+ \Phi_{t+1}&=\rho_\Phi\Phi_t+\operatorname{Deposit}(A_t,\Delta\mathcal L_t),\\
+ \theta_{t+1}&=\theta_t-\eta_t\operatorname{Update}(A_t,\Phi_t,r_t),\\
+ F_{t+1}&=\operatorname{Sense}(\theta_{t+1},\mathcal D,G_{t+1}),\\
+ G_{t+1}&=\operatorname{Refresh}(G_t,\theta_{t+1},F_{t+1}).
+ \label{eq:coupled-ant-system}
+\end{align}
+Here $A_t$ is the carrier population; $F_t$ contains terminal food estimates and bounded sensor fields; and $G_t$ may be fixed, slowly rewired, or induced from current representations. The equations make precise the intuition that learning changes the weights, the information flow, the available trails, and the locations of future food.
+
+\begin{designprinciple}[Three learning rates]
+Use separate timescales: fast carrier/wave dynamics, medium parameter updates, and slow pheromone/graph adaptation. Updating all states at one aggressive rate invites positive feedback, stale trails, and self-confirming routing loops.
+\end{designprinciple}
+
+\subsection{ANT-GW algorithm}
+
+\begin{algorithm}[t]
+\caption{ANT-GW: one graph-wave optimization episode}
+\label{alg:ant-gw}
+\begin{algorithmic}[1]
+\Require parameters $\theta$, routing graph $G$, pheromone $\Phi$, wave state $(\psi,\dot\psi)$, budget $M$
+\State Compute exact or surrogate local signals where available; assign provenance $\chi$
+\State Build sensor fields $(R,U,C,A,B,T)$ and hole score $H$ from \cref{eq:hole-score}
+\State Seed ants at loss sources, high-residual nodes, and budgeted high-hole nodes
+\For{$s=1$ to maximum lifetime}
+  \For{each live ant $i$ in parallel}
+    \State Sense local event; create or update cargo $c_i$ and reliability $r_i$
+    \If{novel event exceeds alert threshold}
+      \State Inject bounded source packet into $S$ and advance damped wave \cref{eq:graph-wave}
+    \EndIf
+    \State Select or fork over outgoing typed edges using \cref{eq:graph-policy}
+    \State If required, execute JVP, VJP, synthetic-gradient, or two-sided probe
+    \State Update energy $E_i$, log-amplitude $\lambda_i$, and lifetime $\tau_i$
+  \EndFor
+  \State Receive wave alerts; redirect ants or allocate additional probes under the global budget
+\EndFor
+\State Map validated packets to blocks with $\mathcal R_{\chi,b}$; reject structural-only packets
+\State Cross-fit rewards and apply reliability/provenance descent safeguard
+\State Update $\theta$; deposit only accepted directions into directional and typed-edge pheromone
+\State Refresh food sensors, moving anchors, and optionally the routing graph
+\end{algorithmic}
+\end{algorithm}
+
+\section{Provenance and Descent Safety for Off-Route Signals}
+\label{sec:provenance-safety}
+
+An exact gradient should not be overturned by an attractive story carried through an alternate route. Let $g_b$ be the exact block gradient and $e_b$ the total accepted exploratory correction from \cref{eq:exploratory-error}. Define $d_b=g_b+e_b$.
+
+\begin{theorem}[Descent under bounded exploratory error]
+If
+\begin{equation}
+ \norm{e_b}\le\alpha\norm{g_b},\qquad 0\le\alpha<1,
+ \label{eq:error-bound}
+\end{equation}
+then
+\begin{equation}
+ g_b^\top d_b\ge(1-\alpha)\norm{g_b}^2>0.
+ \label{eq:bounded-error-descent}
+\end{equation}
+Consequently, a sufficiently small step along $-d_b$ decreases any objective with locally Lipschitz gradient.
+\end{theorem}
+
+\begin{proof}
+By Cauchy--Schwarz,
+$g_b^\top e_b\ge-\norm{g_b}\norm{e_b}\ge-\alpha\norm{g_b}^2$.
+Therefore $g_b^\top(g_b+e_b)\ge(1-\alpha)\norm{g_b}^2$.
+\end{proof}
+
+When $g_b$ is unavailable, ANT-GW uses a trust region, acceptance batch, or paired counterfactual. Reliability is calibrated separately by provenance class; agreement among structural packets cannot certify descent. The system logs the entire causal chain
+\[
+\mathsf{source}\to\mathsf{route}\to\mathsf{estimator}\to\mathsf{return}\to\mathsf{acceptance}\to\mathsf{deposit},
+\]
+which makes an agentized optimizer auditable in a way that a single opaque momentum vector is not.
+
+
+\section{Pheromone as Directional Statistical Memory}
+\label{sec:pheromone}
+
+A literal pheromone scalar on every edge is neither necessary nor scalable. For a block of dimension $d$, ANT stores the sufficient statistics of a directional distribution.
+
+\subsection{von Mises-Fisher trace}
+
+The von Mises-Fisher distribution on $\Sph^{d-1}$ is
+\begin{equation}
+ p(u\mid\mu,\kappa)=C_d(\kappa)\exp(\kappa\mu^\top u),
+ \qquad \norm{\mu}=1,\ \kappa\ge0,
+ \label{eq:vmf}
+\end{equation}
+with natural parameter $h=\kappa\mu$. Given rewarded ant directions $u_i$ and nonnegative weights $w_i$, define the evaporating trace
+\begin{equation}
+ h_t=\rho h_{t-1}+\sum_i w_i u_i,
+ \qquad
+ \mu_t=\frac{h_t}{\norm{h_t}},
+ \qquad
+ \kappa_t\approx A_d^{-1}\!\left(\frac{\norm{h_t}}{n_{\mathrm{eff},t}}\right),
+ \label{eq:pheromone}
+\end{equation}
+where $0\le\rho<1$ is evaporation and $A_d$ is the standard mean-resultant function \cite{banerjee2005,sra2012}. For gating, the normalized resultant length is often sufficient, so the expensive inversion may be skipped.
+
+\begin{proposition}[Weighted consensus direction]
+If $w_i\ge0$ and $\sum_i w_i u_i\neq0$, the maximizer over $\norm{\mu}=1$ of $\sum_i w_i\mu^\top u_i$ is
+\begin{equation}
+ \mu^*=\frac{\sum_i w_i u_i}{\norm{\sum_i w_i u_i}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Cauchy-Schwarz, $\mu^\top R\le\norm{R}$ for $R=\sum_iw_i u_i$, with equality at $\mu=R/\norm{R}$.
+\end{proof}
+
+Thus the ``pheromone field'' is a directional posterior or memory vector, not an unexplained metaphor.
+
+\subsection{Radial memory}
+
+Direction and magnitude need separate statistics. Let $\ell_i=\log(\norm{g_i}+\eps_\lambda)$. Maintain robust exponentially weighted estimates
+\begin{align}
+ m^{\lambda}_t&=\beta_\lambda m^{\lambda}_{t-1}+(1-\beta_\lambda)\operatorname{HuberMean}\{\ell_i\},\\
+ s^{\lambda}_t&=\beta_s s^{\lambda}_{t-1}+(1-\beta_s)\operatorname{HuberVar}\{\ell_i\}.
+ \label{eq:radialstats}
+\end{align}
+The effective magnitude may be
+\begin{equation}
+ \widehat\lambda_t=\clip\!\left(m^{\lambda}_t-c\sqrt{s^{\lambda}_t},\lambda_{\min},\lambda_{\max}\right),
+ \label{eq:radialcontrol}
+\end{equation}
+which discounts uncertain spikes without rotating the update. A log-normal model is convenient but not mandatory; quantiles or a Kalman filter can be substituted.
+
+\subsection{Multiple colonies}
+
+A single vMF mode is inadequate when valid descent directions are multimodal. ANT may maintain a mixture
+\begin{equation}
+ p(u)=\sum_{k=1}^K\pi_k\vMF(u\mid\mu_k,\kappa_k),
+ \label{eq:mixturevmf}
+\end{equation}
+corresponding to multiple prototypes, tasks, data regimes, or competing curvature valleys. Colony birth, merge, and death can be controlled by directional clustering and minimum effective mass. This is especially relevant in continual learning and multi-task optimization, where averaging opposing directions can create a false zero.
+
+\section{When Should the Swarm Wake Up?}
+\label{sec:gate}
+
+A hybrid method needs an explicit gate. ANT uses observable reliability rather than an informal statement that the landscape ``looks difficult.''
+
+\subsection{Directional agreement}
+
+Split a minibatch into $m$ microbatches and compute block directions $u_j$. Define
+\begin{equation}
+ A=\frac{1}{m}\norm{\sum_{j=1}^m u_j}\in[0,1].
+ \label{eq:agreement}
+\end{equation}
+$A=1$ means perfect alignment; $A\approx0$ means cancellation or high directional noise. Weighted variants account for unequal microbatch magnitude.
+
+\subsection{Secant consistency}
+
+For a unit probe $v$, compare the exact or surrogate directional derivative with a two-sided secant:
+\begin{equation}
+ D_{\mathrm{sec}}(v)=\frac{\mathcal L(\theta+\sigma v)-\mathcal L(\theta-\sigma v)}{2\sigma},
+\end{equation}
+\begin{equation}
+ E_{\mathrm{sec}}=
+\frac{|D_{\mathrm{sec}}(v)-g^\top v|}
+{|D_{\mathrm{sec}}(v)|+|g^\top v|+\eps}.
+\label{eq:secerr}
+\end{equation}
+Large $E_{\mathrm{sec}}$ indicates non-smoothness, numerical inconsistency, biased surrogate gradients, stale gradients, or an inappropriate probe radius.
+
+\subsection{Actual-to-predicted reduction}
+
+For a trial update $d$, define
+\begin{equation}
+ R_{\mathrm{dec}}=
+\clip\!\left(
+\frac{\mathcal L(\theta)-\mathcal L(\theta-\eta d)}
+{\eta g^\top d+\eps},0,1
+\right).
+\label{eq:reductionratio}
+\end{equation}
+This is a trust-region-style check of whether the local model predicted the observed decrease.
+
+\subsection{Reliability and gate}
+
+Let $Q\in\{0,1\}$ flag a known non-differentiable, quantized, saturated, remote, or hardware-in-the-loop block. Define
+\begin{equation}
+ r=(1-Q)\,A^{\alpha_A}\exp(-\alpha_E E_{\mathrm{sec}})R_{\mathrm{dec}}^{\alpha_R}\in[0,1].
+ \label{eq:reliability}
+\end{equation}
+The swarm weight is $\omega=1-r$, optionally smoothed over time. The policy is:
+\begin{itemize}[leftmargin=1.5em,nosep]
+\item $r\ge r_{\mathrm{high}}$: use ANT-BP only;
+\item $r_{\mathrm{low}}<r<r_{\mathrm{high}}$: blend exact and colony directions;
+\item $r\le r_{\mathrm{low}}$: allocate a finite swarm budget;
+\item no gradient available: use ANT-ZO in a guided subspace.
+\end{itemize}
+
+The gate can be made cheaper by evaluating the secant and reduction terms only periodically or only when agreement drops.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=0.75cm and 1.05cm, every node/.style={font=\small,align=center}]
+  \node[draw,rounded corners,fill=blue!6,minimum width=2.3cm] (obs) {agreement $A$\\secant error $E$\\decrease ratio $R$};
+  \node[draw,diamond,aspect=2.2,fill=yellow!10,right=of obs] (gate) {reliability $r$};
+  \node[draw,rounded corners,fill=green!8,above right=0.45cm and 1.0cm of gate] (bp) {ANT-BP\\exact polar update};
+  \node[draw,rounded corners,fill=orange!10,right=1.1cm of gate] (hy) {ANT-Hybrid\\safe blend};
+  \node[draw,rounded corners,fill=red!7,below right=0.45cm and 1.0cm of gate] (zo) {ANT-ZO\\guided colony};
+  \draw[-{Latex[length=3mm]},thick] (obs) -- (gate);
+  \draw[-{Latex[length=3mm]},thick,antgreen] (gate) -- node[above left]{$r\ge r_H$} (bp);
+  \draw[-{Latex[length=3mm]},thick,antgold] (gate) -- node[above]{$r_L<r<r_H$} (hy);
+  \draw[-{Latex[length=3mm]},thick,antred] (gate) -- node[below left]{$r\le r_L$} (zo);
+  \node[draw,rounded corners,fill=gray!8,right=1.0cm of hy,minimum width=2.2cm] (update) {block update\\and trace deposit};
+  \draw[-{Latex[length=3mm]},thick] (bp.east) -- (update.north west);
+  \draw[-{Latex[length=3mm]},thick] (hy) -- (update);
+  \draw[-{Latex[length=3mm]},thick] (zo.east) -- (update.south west);
+\end{tikzpicture}
+\caption{The swarm is activated by measured unreliability, not by default. All branches return the same angular/log-norm carrier format.}
+\label{fig:gate}
+\end{figure}
+
+\section{The ANT Optimizer Family}
+\label{sec:algorithms}
+
+ANT is a family with a common state representation, not one monolithic algorithm.
+
+\subsection{ANT-BP: exact polar first-order optimization}
+
+ANT-BP computes exact gradients, decomposes them blockwise, updates directional and radial traces separately, and reconstructs a step. It has no function-query overhead beyond ordinary training.
+
+For a block $b$, let $u_g$ be the current exact direction, $h$ the transported directional trace, and $\lambda_g$ the current log-norm. A simple update is
+\begin{align}
+ h_t&=\rho h_{t-1}+w_g u_g,\\
+ \widehat u_t&=h_t/\norm{h_t},\\
+ \widehat\lambda_t&=\beta_\lambda\widehat\lambda_{t-1}+(1-\beta_\lambda)\lambda_g,\\
+ \theta_{t+1,b}&=\theta_{t,b}-\eta_b e^{\widehat\lambda_t}P_b\widehat u_t.
+ \label{eq:antbp}
+\end{align}
+Unlike ordinary momentum, the trace can be normalized and concentration-aware without allowing a magnitude spike to dominate its orientation indefinitely.
+
+\subsection{ANT-Hybrid: reliability-gated refinement}
+
+When $r$ is intermediate or low, a colony proposes a consensus direction $u_s$. The raw blend is
+\begin{equation}
+ d_{\mathrm{raw}}=(1-\omega)u_g+\omega u_s.
+ \label{eq:blend}
+\end{equation}
+The final direction is normalized after a descent safeguard described in \cref{sec:safeguard}.
+
+
+\subsection{ANT-SF: shared-field harvesting}
+
+ANT-SF separates sensing from transport. A scout basis of size $k$ estimates a common field using $O(k)$ probes; $M$ standardized harvesters then aggregate it according to \cref{eq:bite-aggregate} with no new objective calls. The gate audits the shared field, while one sentinel acceptance test validates the aggregate proposal. This branch is especially relevant when $M\gg k$, probes are expensive, or local blocks admit reusable field coordinates.
+
+\subsection{ANT-ZO: full gradient-free colony}
+
+When gradients are unavailable, ants operate in a $k$-dimensional guided subspace. Let $B\in\R^{d\times k}$ have orthonormal columns and let $s_i\in\Sph^{k-1}$. The parameter-space probe is $d_i=Bs_i$. A standard two-point spherical estimator is
+\begin{equation}
+ \widehat g_{\mathrm{ZO}}
+ =\frac{k}{2\sigma M}\sum_{i=1}^M
+ \left[\mathcal L(\theta+\sigma Bs_i)-\mathcal L(\theta-\sigma Bs_i)\right]Bs_i.
+ \label{eq:zoestimator}
+\end{equation}
+It estimates the gradient of a smoothed objective in the subspace \cite{liu2020zo,sharma2020hge}. ANT represents each signed probe contribution as an ant, aggregates its direction using vMF statistics, and stores its scale in the radial channel.
+
+The subspace $B$ may contain recent exact or surrogate gradients, low-rank activation factors, principal residual directions, random orthogonal exploration vectors, or hardware control modes. This is essential: unguided search in $d$ dimensions inherits variance proportional to dimension, while prior-guided and subspace zeroth-order methods can exploit low effective dimension \cite{maheswaranathan2019,cheng2021,qiu2024}.
+
+\begin{algorithm}[t]
+\caption{ANT-Hybrid, one training iteration}
+\label{alg:anthybrid}
+\begin{algorithmic}[1]
+\Require parameters $\theta$, blocks $b=1{:}B$, loss $\mathcal L$, traces $(h_b,m_b^\lambda,s_b^\lambda)$
+\State Compute ordinary forward pass and exact block gradients $g_b$ where available
+\For{each block $b$}
+  \State Polarize: $(u_{g,b},\lambda_{g,b})\gets\operatorname{Polar}_{M_b}(g_b)$, or mark unavailable
+  \State Estimate agreement $A_b$ from microbatches or replicas
+  \State Periodically estimate secant error $E_{\mathrm{sec},b}$ and reduction ratio $R_{\mathrm{dec},b}$
+  \State $r_b\gets\operatorname{Reliability}(A_b,E_{\mathrm{sec},b},R_{\mathrm{dec},b},Q_b)$
+  \State Transport and evaporate old trace $h_b$
+  \If{$r_b<r_{\mathrm{high}}$}
+    \State Build guided subspace $B_b$ and allocate $M_b^{\mathrm{ants}}\propto(1-r_b)$
+    \State Run finite-lifetime geodesic colony; obtain consensus $u_{s,b}$ and colony confidence
+  \Else
+    \State $u_{s,b}\gets u_{g,b}$
+  \EndIf
+  \State Blend and safeguard direction $\widehat u_b$
+  \State Update log-magnitude statistics and obtain $\widehat\lambda_b$
+  \State $\theta_b\gets\theta_b-\eta_b e^{\widehat\lambda_b}M_b^{-1/2}\widehat u_b$
+  \State Deposit rewarded exact and exploratory directions into $h_b$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\section{Finite-Lifetime Geodesic Colony}
+\label{sec:swarm}
+
+A colony should be a process, not a poetic label for independent random samples. Each ant $i$ carries
+\begin{equation}
+ a_i=(u_i,\lambda_i,v_i,E_i,\tau_i),
+\end{equation}
+where $u_i$ is direction, $v_i\in T_{u_i}\Sph^{k-1}$ is tangent momentum, $E_i$ is accumulated food, and $\tau_i$ is remaining lifetime.
+
+\subsection{Geodesic proposal}
+
+At colony step $s$, form a tangent proposal
+\begin{equation}
+ \widetilde v_i=
+ \beta_v\PT(v_i)
+ +\gamma_h\Proj_{u_i^\perp}(\mu_h)
+ +\gamma_q\Proj_{u_i^\perp}(\widehat q_i)
+ +\sigma_u\xi_i,
+ \label{eq:tangentproposal}
+\end{equation}
+where $\mu_h$ is the pheromone direction, $\widehat q_i$ is a local reward-gradient estimate on the sphere, and $\xi_i$ is tangent noise. Move by the spherical exponential map
+\begin{equation}
+ u_i^+=\Exp_{u_i}(\delta\widetilde v_i).
+ \label{eq:geodesicmove}
+\end{equation}
+The closed-form expression is given in \cref{app:sphere}.
+
+\subsection{Food, energy, and death}
+
+Evaluate a robust reward $q_i$ from \cref{eq:twopointfood}, optionally augmented by bounded representation saliency:
+\begin{equation}
+ \widetilde q_i=q_i+\alpha_S\tanh(S_l(o,u_i)/c_S).
+ \label{eq:compositereward}
+\end{equation}
+Update energy and lifetime,
+\begin{equation}
+ E_i\leftarrow\rho_E E_i+\widetilde q_i-c_{\mathrm{eval}},
+ \qquad \tau_i\leftarrow\tau_i-1.
+\end{equation}
+An ant dies when $\tau_i=0$, when energy falls below a threshold, or when its direction duplicates an existing high-confidence ant. Successful ants return a weighted directional sufficient statistic. The finite lifetime prevents an old exploratory hypothesis from becoming permanent optimizer state.
+
+\subsection{Budget allocation as a bandit}
+
+Let $V_b$ be the recent value of swarm queries in block $b$, measured by improvement beyond the exact baseline per evaluation. Allocate the global ant budget $M_{\mathrm{tot}}$ by
+\begin{equation}
+ M_b\propto (1-r_b)\sqrt{V_b+\eps},
+ \qquad \sum_bM_b\le M_{\mathrm{tot}}.
+ \label{eq:budget}
+\end{equation}
+This turns ``more ants where the food is'' into an explicit resource-allocation rule. More sophisticated contextual-bandit policies can replace \cref{eq:budget}.
+
+\section{Descent Safeguard}
+\label{sec:safeguard}
+
+A swarm refinement should not be allowed to overturn a reliable exact gradient without evidence.
+
+Let $u_g=g/\norm g$, let $u_s$ be a unit swarm direction, and define
+\begin{equation}
+ d(\omega)=(1-\omega)u_g+\omega u_s,
+ \qquad \omega\in[0,1].
+\end{equation}
+Let $c=u_g^\top u_s$.
+
+\begin{proposition}[Positive alignment condition]
+The blended direction satisfies $g^\top d(\omega)>0$ whenever
+\begin{equation}
+ (1-\omega)+\omega c>0.
+ \label{eq:alignmentcondition}
+\end{equation}
+If $c<1$, a sufficient cap is
+\begin{equation}
+ \omega\le \omega_{\max}(c,\delta)
+ =\min\left\{1,\frac{1-\delta}{1-c}\right\},
+ \qquad \delta\in(0,1).
+ \label{eq:omegacap}
+\end{equation}
+Then $g^\top d(\omega)\ge\delta\norm g$.
+\end{proposition}
+
+\begin{proof}
+Since $g=\norm g\,u_g$,
+$g^\top d=\norm g[(1-\omega)+\omega c]$. Substituting \cref{eq:omegacap} gives the margin $\delta$.
+\end{proof}
+
+\begin{theorem}[Local decrease under smoothness]
+If $\mathcal L$ has $L$-Lipschitz gradient, $d$ satisfies $g^\top d>0$, and
+\begin{equation}
+ 0<\eta<\frac{2g^\top d}{L\norm d^2},
+\end{equation}
+then $\mathcal L(\theta-\eta d)<\mathcal L(\theta)$.
+\end{theorem}
+
+\begin{proof}
+The descent lemma gives
+$\mathcal L(\theta-\eta d)\le\mathcal L(\theta)-\eta g^\top d+(L\eta^2/2)\norm d^2$, which is strictly smaller under the stated bound.
+\end{proof}
+
+This safeguard gives the hybrid branch a conservative default: the swarm may rotate and denoise the exact direction, but it cannot create a first-order ascent direction. In fully gradient-free mode, the condition cannot be checked and must be replaced by acceptance tests or trust-region logic.
+
+\section{Natural Relations to Existing Optimizers}
+\label{sec:relations}
+
+ANT is best understood as a synthesis that connects several mature lines of work.
+
+\subsection{Normalized and block-normalized gradients}
+
+Normalized gradient methods separate step length from gradient norm, and block-normalized methods apply this layerwise \cite{yu2018block,mei2021,mishkin2024}. LARS and LAMB scale layerwise updates using parameter and update norms \cite{you2017lars,you2020lamb}. Recent stateless optimizers normalize and whiten gradient matrices \cite{ma2025swan}. ANT differs by making direction and log-magnitude persistent first-class states, by treating directional uncertainty probabilistically, and by using the same state for first- and zeroth-order signals. These are extensions and recombinations, not evidence that normalization itself is novel.
+
+\subsection{Riemannian optimization}
+
+Riemannian optimizers update parameters constrained to manifolds and use exponential maps, retractions, and vector transport \cite{absil2008,bonnabel2013,boumal2023}. ANT normally leaves network parameters unconstrained; the compact manifold belongs to the carrier direction or to a structured search subspace. Metric-aware ANT can nevertheless use Riemannian tools when representations or parameter blocks genuinely live on manifolds.
+
+\subsection{Directional statistics and hyperspherical embeddings}
+
+vMF distributions are standard models for directional data \cite{banerjee2005,sra2012}. Hyperspherical embeddings and angular-margin losses demonstrate that orientation can carry discriminative information independently of radius \cite{wang2018cosface,deng2019arcface}. ANT does not derive its optimizer validity from ArcFace or CosFace; those works simply support the broader claim that angular variables are meaningful neural representations.
+
+\subsection{Forward gradients and feedback alternatives}
+
+Forward gradients estimate gradients from directional derivatives without reverse-mode storage \cite{baydin2022,fournier2023}. Feedback alignment replaces exact backward weights with fixed random feedback pathways \cite{lillicrap2016}. ANT can encode their outputs as agents, but does not subsume their biological or computational claims.
+
+\subsection{Guided evolutionary and zeroth-order methods}
+
+Guided evolutionary strategies bias random search toward surrogate-gradient subspaces and analyze the resulting bias-variance tradeoff \cite{maheswaranathan2019}. Prior-guided ZO, hybrid ZO estimators, compressed-sensing estimators, and adaptive ZO methods address the curse of dimensionality in complementary ways \cite{cheng2021,sharma2020hge,qiu2024,shu2025}. ANT-ZO must be compared directly against these methods. Its distinctive hypothesis is that blockwise spherical agents, vMF memory, moving representation anchors, and the reliability gate provide a useful control architecture around such estimators.
+
+\subsection{Synthetic gradients, feedback routes, and gradient routing}
+
+Synthetic gradients decouple modules by predicting downstream error from local information \cite{jaderberg2016}. Feedback alignment and direct feedback methods replace exact transposed-weight transport with alternate feedback pathways \cite{lillicrap2016}. Gradient routing masks ordinary backpropagation to localize which parameters receive which data-dependent updates \cite{cloud2024}. ANT differs in scope: it does not identify any one alternative route as the ant. It supplies a common packet state, provenance discipline, reliability gate, return operator, and communication memory across exact and non-exact routes.
+
+\subsection{Graph message passing, wave dynamics, and bottlenecks}
+
+Message-passing neural networks transport finite-dimensional messages over graph edges \cite{gilmer2017}. Their propagation can suffer over-squashing and topology-induced access barriers \cite{digiovanni2023}. Recent graph-wave formulations model signals by second-order graph dynamics rather than pure diffusion \cite{yue2025}. ANT-GW uses these ideas at the \emph{optimizer-control} level: the wave warns neighboring credit agents, whereas validated packets alone may alter parameters or pheromone.
+
+\subsection{Topological losses and structural sensing}
+
+Persistent-homology losses can penalize task-specific topological errors such as spurious components, holes, or voids \cite{byrne2021}. ANT permits such quantities as bounded structural sensors in $T_v$, but does not assume that every representation should have a prescribed topology or that topology by itself supplies a descent direction.
+
+\subsection{Classical ACO and particle swarms}
+
+Classical ACO reinforces discrete components of constructed solutions; particle swarm optimization evolves positions and velocities in a search space \cite{dorigo1996,kennedy1995}. ANT's ant is a signal carrier on a direction sphere, and its ``pheromone'' is a directional sufficient statistic. The name is an ontological mnemonic, not a claim of algorithmic descent from ACO.
+
+\section{What Is Potentially New}
+\label{sec:novelty}
+
+The components of ANT have close relatives. The research claim must therefore concern the architecture of their composition.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.27\textwidth}p{0.32\textwidth}p{0.33\textwidth}}
+\toprule
+\textbf{Component} & \textbf{Established relatives} & \textbf{ANT-specific synthesis to test}\\
+\midrule
+Direction/magnitude split & normalized gradients, weight normalization, layerwise scaling & exact layerwise log-gain transport plus separately persistent directional and radial states\\
+\addlinespace
+Spherical colony & directional statistics, vMF models & pheromone as evaporating vMF natural parameter shared by exact, surrogate, and ZO agents\\
+\addlinespace
+Representation rays & hyperspherical embeddings, tangent-space methods & moving-anchor unit tangent sphere bundle with objective food and Jacobian return map\\
+\addlinespace
+Hybrid search & guided ES, prior-guided ZO, surrogate gradients & observable reliability gate plus descent-safe blending at block level\\
+\addlinespace
+Finite lifetime & population methods, particle filtering & temporary exploratory hypotheses that deposit sufficient statistics but do not become permanent parameters\\
+\addlinespace
+Metric awareness & natural gradient, K-FAC, Shampoo, Adam-like metrics & common angular/log-norm carrier in whitened dual coordinates\\
+\addlinespace
+Discrete carrier routing & message passing, synthetic gradients, feedback alignment, gradient masks & typed augmented graph with estimator provenance, packet return maps, and finite-lifetime literal ant traversal\\
+\addlinespace
+Pheromone--wave duality & momentum/statistical traces, graph diffusion or wave propagation & fast unvalidated neighbor warning separated from slow reward-validated directional and typed-edge memory\\
+\addlinespace
+Food and holes & residual sampling, active learning, uncertainty, topological losses & visible residual versus hidden potential, shared scout field, standardized bites, and blind-spot discovery\\
+\bottomrule
+\end{tabular}
+\caption{Novelty should be claimed at the level of the integrated control architecture, not at the level of any isolated mathematical ingredient.}
+\label{tab:novelty}
+\end{table}
+
+The strongest defensible candidate contribution is:
+
+\begin{quote}
+\textbf{A unified carrier architecture in which exact reverse-mode gradients, approximate gradients, representation interventions, structural discoveries, and zeroth-order probes become provenance-tagged angular/log-norm agents; agents move either on tangent bundles or on typed routing graphs, communicate discoveries through a fast graph-wave channel and a slow validated pheromone channel, and influence parameters only through estimator-specific return maps, reliability gates, and descent or trust-region safeguards.}
+\end{quote}
+
+This is a substantial paradigm proposal, but it becomes a breakthrough only if the experiments show a meaningful region of superiority.
+
+\section{Computational and Hardware Considerations}
+\label{sec:hardware}
+
+\subsection{Memory}
+
+For each parameter block, ANT-BP can store one direction-sized trace and a few scalars, comparable to momentum SGD and less than Adam's two full moment tensors. Metric-aware variants may require additional preconditioner state. A low-memory implementation can quantize the unit direction and store $\lambda$ in FP32 or fixed point.
+
+\subsection{Mixed precision and block floating point}
+
+The decomposition resembles block floating-point arithmetic: many components share one exponent-like scalar. Because $u$ has controlled norm, it is a natural target for low-precision quantization, while $\lambda$ carries dynamic range. This suggests tests in FP8, integer accelerators, analog crossbars, optical systems, and CPU vector pipelines. No hardware advantage should be claimed before kernel-level benchmarks measure normalization, VJP, communication, and reconstruction costs.
+
+\subsection{Event-driven and companion-chip mapping}
+
+ANT-GW exposes an event-driven hardware decomposition: local sensing produces a compact packet; a neighborhood fabric propagates fast impulses; edge-local or block-local memory stores evaporating pheromone; and parameter engines execute only validated return operators. Direction vectors can be quantized separately from log-amplitudes, while packet provenance and time-to-live fit naturally into headers. A separate author-proposed \emph{ADAM single-file chip} concept may be treated as a companion hardware direction, but ANT does not depend on that design and makes no chip-specific performance claim here.
+
+\subsection{Communication}
+
+In distributed training, a worker can transmit a quantized direction plus a scalar log-norm. Directional aggregation is robust to positive rescaling differences between workers. However, a dense unit direction still costs $O(d)$ bits unless compressed; top-$k$, random projections, product quantization, or low-rank bases remain necessary.
+
+\subsection{Parallel colony execution}
+
+Two-sided probes are parallel but query-expensive if every ant is also a sensor. ANT-SF instead batches only $2k$ scout perturbations, reconstructs one shared field, and lets $M\gg k$ standardized harvesters vote or transport without new loss calls. The most direct CPU realization is one batched matrix or operator call for the scouts followed by integer sampling, sparse accumulation, or message passing for the carriers. This exposes SIMD, BLAS, thread-level parallelism, and asynchronous local execution. Hardware-in-the-loop systems may benefit when objective evaluations are parallel and gradients are inaccessible. Sequential simulators may not. ANT's budget gate must include wall-clock value, energy, labels, communication, and sentinel checks. The experiments in \cref{sec:cpu-poc} support shared-query CPU feasibility at toy scale but do not establish that large GPUs are generally unnecessary.
+
+\section{Experimental Program and Falsification Criteria}
+\label{sec:experiments}
+
+A convincing paper requires experiments designed to disprove the method, not only demonstrate a favorable toy case.
+
+\subsection{Phase I: exactness and numerical audit}
+
+\begin{enumerate}[leftmargin=1.6em]
+\item Verify that reconstructed polar gradients match ordinary backpropagation in FP64 to numerical tolerance across MLPs, CNNs, transformers, RNNs, residual networks, normalization layers, and tied parameters.
+\item Stress depth and gain using controlled linear networks with known singular spectra. Compare raw FP16/BF16/FP8 backprop, loss scaling, and polar reverse mode with scaled local norms.
+\item Record per-layer $\lambda$, directional error, underflow count, overflow count, reconstruction error, runtime, and memory.
+\end{enumerate}
+
+\textbf{Falsification criterion:} if polar reverse mode gives no meaningful dynamic-range or diagnostic gain beyond standard loss scaling while adding material runtime, its numerical motivation fails.
+
+\subsection{Phase II: ANT-BP optimizer value}
+
+Compare against SGD-momentum, AdamW, LARS/LAMB, normalized/block-normalized gradient methods, and a modern stateless normalization baseline. Tasks should include CIFAR-scale vision, language-model pretraining at small and medium scale, and deep sequence models. Ablate:
+\begin{itemize}[leftmargin=1.5em,nosep]
+\item no directional trace;
+\item no radial trace;
+\item Euclidean versus metric-aware coordinates;
+\item vMF resultant versus ordinary momentum;
+\item block choices: tensor, row, head, filter, low-rank factor;
+\item robust versus ordinary log-magnitude averaging.
+\end{itemize}
+
+\textbf{Falsification criterion:} if the angular/radial separation does not improve stability, memory, or sample efficiency over a matched normalization optimizer, ANT-BP has no standalone optimizer advantage.
+
+\subsection{Phase III: reliability gate}
+
+Construct controlled gradient corruption:
+\begin{itemize}[leftmargin=1.5em,nosep]
+\item stale gradients and delayed workers;
+\item straight-through estimators for discrete bottlenecks;
+\item low-bit quantization and saturated activations;
+\item biased surrogate gradients;
+\item adversarial minibatch disagreement;
+\item non-differentiable simulators with a differentiable proxy.
+\end{itemize}
+Measure how well $r$ predicts directional cosine with a high-quality reference gradient and whether budget allocation improves objective decrease per query.
+
+\textbf{Falsification criterion:} if the gate cannot distinguish trustworthy from misleading gradients better than simple norm or variance thresholds, the hybrid controller is unjustified.
+
+\subsection{Phase IV: ANT-Hybrid and ANT-ZO}
+
+Benchmarks must include Guided ES, prior-guided ZO, SPSA-like estimators, adaptive ZO, and local surrogate optimization. Compare:
+\begin{itemize}[leftmargin=1.5em,nosep]
+\item objective versus function evaluations;
+\item wall-clock and parallel efficiency;
+\item dimension and effective subspace dimension;
+\item robustness to surrogate-gradient angle;
+\item representation-space versus parameter-space probing;
+\item one-step samples versus finite-lifetime geodesic ants;
+\item uniform, vMF, and mixture-vMF colonies.
+\end{itemize}
+
+\textbf{Falsification criterion:} if the finite-lifetime/vMF machinery does not beat a matched guided subspace estimator at equal queries, the swarm metaphor adds complexity without value.
+
+\subsection{Minimal benchmark matrix}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.22\textwidth}p{0.30\textwidth}p{0.36\textwidth}}
+\toprule
+\textbf{Regime} & \textbf{Task} & \textbf{Primary question}\\
+\midrule
+Smooth, exact & deep linear / CIFAR / small LM & Does polar channel separation improve numerical stability or optimization?\\
+Quantized & binary/ternary networks, FP8 & Does the gate identify unreliable STE gradients and improve training?\\
+Discrete & categorical bottleneck, architecture choices & Can swarm refinement outperform direct surrogate following?\\
+Hardware black box & analog or simulator-in-loop model & Does guided ANT-ZO reduce queries or wall-clock?\\
+Representation intervention & latent control / prompt or feature tuning & Are low-dimensional representation ants more efficient than raw parameter probes?\\
+Continual or multi-task & conflicting gradient tasks & Do mixture colonies preserve useful modes better than vector averaging?\\
+\bottomrule
+\end{tabular}
+\caption{Recommended experimental regimes.}
+\end{table}
+
+
+\subsection{Phase V: discrete graph and wave communication}
+
+Evaluate ANT-GW on tasks where alternate routes are meaningful:
+\begin{itemize}[leftmargin=1.5em,nosep]
+\item mixture-of-experts with discrete router failures and expert starvation;
+\item graph neural networks with controlled bottlenecks, heterophily, and over-squashing;
+\item recurrent memory graphs and retrieval-augmented modules with delayed credit;
+\item conditional computation and early-exit networks;
+\item asynchronous or event-driven accelerator simulation;
+\item multi-agent or federated systems with partial, delayed, or non-differentiable local objectives.
+\end{itemize}
+Ablate the exact reverse edges, lateral edges, wave channel, typed pheromone, packet provenance, hole sensors, structural-only rejection, graph rewiring, and finite lifetime. Compare graph heat diffusion, ordinary message passing, direct synthetic gradients, feedback alignment, and equal-budget random probes.
+
+\textbf{Falsification criterion:} if fast waves do not improve time-to-discovery or resource allocation, if typed pheromone does not improve repeated routing decisions, or if provenance safeguards erase all benefit of alternate routes, ANT-GW should be rejected or reduced to a diagnostic layer.
+
+\subsection{Metrics unique to agentized transport}
+
+In addition to loss and wall-clock, report packet precision/recall for useful events, route entropy, false-alert rate, pheromone half-life, wave radius and latency, accepted exploratory mass $\norm{e}/\norm{g}$, provenance calibration, path diversity, node/edge coverage, function queries per accepted deposit, and the fraction of improvement attributable to extra compute. These metrics test the mechanism rather than only the final score.
+
+\section{Preliminary CPU Experiments: Shared Fields and Partial Observability}
+\label{sec:cpu-poc}
+
+The reproducible artifact \texttt{ant\_shared\_food\_v1\_2.py} contains two experiment families. Both are deliberately small, CPU-only, and falsifiable.
+
+\subsection{Shared-field optimization benchmark}
+
+The first family retains the 24-parameter, 192-sample controlled neural objective from v1.1. It compares SGD, Adam, the v1.1 per-direction ANT prototype (\textsc{Legacy}), and ANT-SF (\textsc{Shared}) over 60 steps and 12 seeds in three regimes: smooth exact gradients, zero gradients through a quantizer, and a deliberately sign-reversed backward rule. Legacy ANT uses 48 coordinate/sparse directions and two secant radii. ANT-SF uses only eight cyclic orthogonal scouts, the same two radii, 512 standardized harvesters, adaptive smooth-region audits, and one aggregate acceptance controller.
+
+Reliability in ANT-SF compares the measured field with the exact gradient projected into the current scout subspace. This avoids declaring a correct low-dimensional field unreliable merely because it does not cover the full parameter space. In unreliable regimes, scout blocks cycle through all 24 coordinates; the pheromone trace transfers useful orientation between episodes.
+
+\begin{table}[H]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+\textbf{Regime} & \textbf{Method} & \textbf{Median final/initial loss} & \textbf{Success} & \textbf{Median extra evals} & \textbf{Field refreshes} & \textbf{Mean bite cosine}\\
+\midrule
+Smooth & SGD & $6.29\times10^{-16}$ & 100\% & 0 & 0 & --\\
+Smooth & Adam & $7.16\times10^{-4}$ & 100\% & 0 & 0 & --\\
+Smooth & Legacy ANT & $4.61\times10^{-16}$ & 100\% & 576 & 3 & --\\
+Smooth & ANT-SF & $4.61\times10^{-16}$ & 100\% & $64$ & 2 & --\\
+\midrule
+Dead & SGD & $1.00$ & 0\% & 0 & 0 & --\\
+Dead & Adam & $1.00$ & 0\% & 0 & 0 & --\\
+Dead & Legacy ANT & $3.58\times10^{-2}$ & 100\% & $1464$ & 6 & --\\
+Dead & ANT-SF & $3.65\times10^{-2}$ & 100\% & $941$ & 20 & $0.9981$\\
+\midrule
+Deceptive & SGD & non-finite & 0\% & 0 & 0 & --\\
+Deceptive & Adam & $2.66\times10^{2}$ & 0\% & 0 & 0 & --\\
+Deceptive & Legacy ANT & $8.83\times10^{-6}$ & 100\% & $1456.5$ & 6 & --\\
+Deceptive & ANT-SF & $2.69\times10^{-8}$ & 100\% & $837.5$ & 20 & $0.9963$\\
+\bottomrule
+\end{tabular}}
+\caption{Shared-field optimization over 12 seeds. Success means final loss below one quarter of initial loss. Extra evaluations include scout probes and aggregate acceptance checks. Harvesters never evaluate the objective individually.}
+\label{tab:shared-poc}
+\end{table}
+
+ANT-SF reduces median extra evaluations relative to Legacy ANT by $88.9\%$ in the smooth case, $35.7\%$ in the dead-gradient case, and $42.5\%$ in the sign-reversed case. The smooth colony remains asleep with mean reliability $0.9999995$. In the two unreliable regimes, all 512 harvesters share eight scout measurements per field episode; their mean aggregate cosine with the measured shared field is $0.9981$ and $0.9963$, respectively. The dead-gradient wall-clock is not lower despite fewer queries because the Python proof of concept performs more frequent small field refreshes and sampling operations. This is an implementation result, not a contradiction: query efficiency and kernel efficiency are different quantities.
+
+\subsection{Standardized-bite convergence}
+
+A separate synthetic field experiment fixes 12 orthogonal scout components in 64 dimensions and varies only the number of harvesters. No objective is evaluated after the field is constructed.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{rrrr}
+\toprule
+\textbf{Harvesters $M$} & \textbf{Extra objective evals} & \textbf{Mean cosine} & \textbf{Mean relative error}\\
+\midrule
+8 & 0 & $0.6976$ & $1.0219$\\
+32 & 0 & $0.8926$ & $0.4985$\\
+128 & 0 & $0.9692$ & $0.2497$\\
+512 & 0 & $0.9921$ & $0.1238$\\
+\bottomrule
+\end{tabular}
+\caption{Monte Carlo standardized-bite aggregation over 200 repetitions. More carriers improve representation of the already measured field without consuming new objective evaluations.}
+\label{tab:bite-convergence}
+\end{table}
+
+The empirical error is consistent with the $M^{-1/2}$ root-mean-square prediction of \cref{eq:bite-variance}. Colony size can therefore increase communication resolution or robustness without linearly increasing query count, provided the shared field remains valid.
+
+\subsection{Partial-observability food-search benchmark}
+
+The second family uses a one-dimensional hidden environment with a smooth background and three localized target pockets outside the initially visible central interval. A fixed random-feature neural regressor with a Bayesian linear output head begins with ten central labels. Each method receives the same budget of 24 additional label queries over 12 rounds. The methods are:
+\begin{enumerate}[leftmargin=1.6em,nosep]
+\item \textbf{Trail}: acquire nearest to already labeled territory, intentionally modeling trail collapse;
+\item \textbf{Random}: uniform acquisition from the unseen pool;
+\item \textbf{Uncertainty}: acquire maximum posterior variance with batch separation;
+\item \textbf{ANT potential}: 512 virtual ants vote from the shared field in \cref{eq:potential-food}, using uncertainty, coverage deficit, and bounded curvature novelty; only two winning locations per round reveal labels.
+\end{enumerate}
+The 512 votes are routing computations, not label queries.
+
+\begin{table}[H]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Method} & \textbf{Median full RMSE} & \textbf{Median hidden RMSE} & \textbf{Residual food fraction} & \textbf{Max coverage gap} & \textbf{Pocket recall}\\
+\midrule
+Trail & $0.6834$ & $0.8092$ & $1.6634$ & $3.30$ & $0.000$\\
+Random & $0.3786$ & $0.4398$ & $0.4348$ & $0.59$ & $0.883$\\
+Uncertainty & $0.2181$ & $0.2483$ & $0.1732$ & $0.32$ & $1.000$\\
+ANT potential & $0.2021$ & $0.2321$ & $0.1531$ & $0.27$ & $1.000$\\
+\bottomrule
+\end{tabular}}
+\caption{Partial-observability results over 20 seeds with 24 labels queried by every method. Residual food fraction is final mean squared error divided by its initial value. Pocket recall is the fraction of three hidden target regions reached by at least one query.}
+\label{tab:partial-observability}
+\end{table}
+
+The trail-following policy never reaches a hidden pocket and increases full-domain error despite acquiring the same number of labels. Random search sometimes misses pockets. Both uncertainty and ANT potential reach all pockets; the ANT composite has lower median full-domain RMSE, hidden-region RMSE, residual fraction, and maximum coverage gap in this constructed environment. The comparison does not establish that the composite dominates established active-learning criteria. It demonstrates the intended semantics: true residual outside the observed set is invisible, while a bounded potential field can allocate scouts without pretending that uncertainty is already food.
+
+\paragraph{Reproduction.}
+Run
+\begin{verbatim}
+python ant_shared_food_v1_2.py \
+  --optimization-seeds 12 --search-seeds 20 \
+  --steps 60 --output-dir ant_v1_2_results
+\end{verbatim}
+The artifact writes per-run CSV files, aggregate CSV files, standardized-bite convergence results, strict JSON metadata, and the complete configuration.
+
+\section{Failure Modes and Open Problems}
+
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{Zero-gradient singularity.} Direction is undefined at $g=0$. Implementations need a null state, inherited trace, or exploratory reset; silently dividing by $\eps$ creates an arbitrary direction.
+\item \textbf{False confidence.} A concentrated colony may agree on a wrong biased direction. Concentration is agreement, not truth; secant or acceptance checks are essential.
+\item \textbf{Multimodality.} A single resultant can cancel two good modes. Mixture colonies or clustering are required when the directional posterior is not unimodal.
+\item \textbf{Anchor drift.} Representation centers move during training. Failing to transport traces makes old directions geometrically inconsistent.
+\item \textbf{Metric drift.} When $M_t$ changes, a direction in whitened coordinates changes meaning. Trace transport must account for the change of metric, not only movement on a fixed sphere.
+\item \textbf{Dimension.} vMF concentration estimation and random probing behave differently as $d$ grows. Block and subspace design are central, not optional.
+\item \textbf{Reward leakage.} If the same minibatch chooses and evaluates probes, the swarm may overfit query noise. Use held-out microbatches, cross-fitting, or acceptance batches.
+\item \textbf{Cost accounting.} Parallel queries are not free. Report energy, communication, and wall-clock cost in addition to loss evaluations.
+\item \textbf{Implicit bias.} Separately filtering direction and magnitude changes the optimization path and potentially generalization. This must be measured, not assumed beneficial.
+\item \textbf{Non-stationarity.} Pheromone persistence can be harmful after distribution shift. Evaporation and colony reset need adaptive control.
+\item \textbf{Wave storms.} Correlated alerts can create repeated packet amplification. Sources, amplitudes, fan-out, and time-to-live must be bounded, and refractory periods may be required.
+\item \textbf{Self-confirming trails.} A route that receives more traffic collects more evidence and may monopolize future traffic. Maintain exploration floors, held-out validation, periodic pheromone nulling, and a coverage ledger.
+\item \textbf{Potential miscalibration.} Uncertainty or novelty may collapse while hidden error remains. Treat $\Pi_t$ as a model-dependent acquisition score, calibrate it against delayed discoveries, and retain random or coverage floors.
+\item \textbf{Shared-field staleness.} Many cheap harvesters can faithfully reproduce an obsolete scout field. Limit field lifetime, sentinel-test aggregate proposals, and refresh after rejected steps or representation drift.
+\item \textbf{Carrier monoculture.} Standardized bites reduce hardware heterogeneity but can suppress rare high-value modes. Use stratification, mixture colonies, or reserved specialist packets when the field is multimodal.
+\item \textbf{Semantic packet collision.} Two messages with similar vectors may encode different event kinds. Typed channels and provenance must not be discarded during compression.
+\item \textbf{Structural-food confusion.} A hole, uncertainty spike, or topological discrepancy is a search target, not proof of useful update. Structural packets must trigger measurement before deposition.
+\item \textbf{Graph leakage.} Learned lateral edges may transmit label or future information unavailable at deployment. Routing graphs require causal and data-access audits.
+\item \textbf{Routing overhead.} An elegant message fabric may cost more than the optimization gain. Equalize wall-clock, communication, memory bandwidth, and energy, not only iterations.
+\end{enumerate}
+
+\section{Discussion}
+
+The ant metaphor becomes scientifically useful only when its nouns correspond to different state variables and its verbs correspond to operators. Version 1.2 adds a crucial separation: scouts sense, harvesters carry, cartographers represent ignorance, and sentinels validate. The ant is not the weight, neuron, gradient tensor, or graph edge. It is a finite hypothesis-bearing carrier. The road is infrastructure. The directional coordinate says where a proposed influence points; the radial coordinate says how much signal it carries. Food is verified task improvement, while residuals, uncertainty, bottlenecks, and topology are scents. A pheromone is a slow sufficient statistic. A wave is a fast expiring alert. Returning to the nest is a declared pullback, feedback map, synthetic estimator, or counterfactual measurement. Death is compulsory garbage collection for hypotheses.
+
+This yields a genuinely different systems view of neural optimization. Conventional optimizers ask for a global tensor update. ANT asks: Which information carrier produced this update? Which route did it take? Was the route exact, approximate, or exploratory? What event did it discover? Did neighbors need immediate warning? Was the discovery replicated on an acceptance batch? Should it become long-term memory? Which parameter block is causally responsible? How much exploratory mass is safe relative to the exact gradient? These questions turn optimization into accountable information transport.
+
+The continuous and discrete realizations are complementary. Continuous rays are appropriate when the relevant local geometry is a tangent space, embedding manifold, or low-dimensional control subspace. Discrete ants are appropriate when the system already contains modules, tokens, experts, graph nodes, memory slots, conditional branches, hardware tiles, or explicit communication links. The graph is not required to mirror the forward computation. It may contain alternative feedback and semantic routes, provided provenance survives and the return map is explicit.
+
+The shared-field construction also changes the computational interpretation. A colony need not ask the objective the same question hundreds of times: a small set of scouts can measure a reusable local field, while many standardized carriers improve aggregation, redundancy, and routing without new loss calls. The conservative interpretation of ANT is a diagnostic and control layer around autodiff, adaptive preconditioning, active acquisition, and guided zeroth-order search. The ambitious interpretation is a general substrate for systems whose components have heterogeneous access to credit, operate asynchronously, or must detect and communicate blind spots rather than merely follow one gradient. The latter interpretation is plausible enough to deserve implementation, but not established without the falsification program.
+
+\section{Conclusion}
+
+ANT formalizes neural optimization as the transport of finite-lifetime, provenance-carrying information agents. Exact reverse-mode differentiation is recovered as an exact polar transport law. Continuous agents live on unit tangent sphere bundles and scan representation space through rays or geodesics. Discrete agents literally walk on typed augmented graphs, may branch and merge, and can travel beyond exact reverse edges without erasing the distinction between gradients, surrogates, probes, and structural alerts.
+
+The strongest extensions introduced here are the dual communication mechanism and the shared-field harvesting mechanism. Discoveries are packed into bounded angular/log-amplitude messages. A fast damped graph wave warns nearby agents and reallocates attention; a slow evaporating pheromone stores only validated recurrence. Food is endogenous and only partially observed: the current model reshapes visible residuals, uncertainty, accessibility, bottlenecks, and topology, while the environment may contain unseen target structure. Learning therefore changes weights, routes, memories, coverage, and the future search landscape. Structural holes are searched, not worshipped; only measurement converts a scent into reward.
+
+No isolated component proves novelty or superiority. The defensible research contribution is the integrated carrier ontology and control architecture, including two realizations, provenance-aware return maps, two-timescale communication, explicit food/hole semantics, and safety gates. Its strongest potential lies in mixed precision, quantized or discrete modules, unreliable surrogate gradients, conditional computation, graph bottlenecks, asynchronous systems, and hardware-in-the-loop training. The included CPU experiments show that a small scout set can share its field with hundreds of standardized harvesters, materially reducing objective-query cost while preserving the constructed failure recovery, and that a coverage-aware potential can counter trail collapse in one controlled partially observed environment. Whether this is a new optimizer family, a powerful diagnostic layer, or an over-engineered metaphor remains an empirical question with clear failure criteria.
+
+\vspace{2mm}
+\begin{center}
+\fbox{\parbox{0.91\textwidth}{\centering\small
+\emph{Licensed under SVE Meta-License v4.0 (Share-Alike, Attribution Required).\\
+Soli Deo Gloria.}}}
+\end{center}
+
+\appendix
+
+\section{Closed-Form Sphere Geometry}
+\label{app:sphere}
+
+For $x\in\Sph^{d-1}$ and $v\in T_x\Sph^{d-1}$,
+\begin{equation}
+ \Exp_x(v)=
+ \begin{cases}
+ \cos(\norm v)x+\sin(\norm v)\dfrac{v}{\norm v},&v\neq0,\\
+ x,&v=0.
+ \end{cases}
+\end{equation}
+For non-antipodal $x,y\in\Sph^{d-1}$, with $\vartheta=\arccos(x^\top y)$,
+\begin{equation}
+ \Log_x(y)=\frac{\vartheta}{\sin\vartheta}\left(y-(x^\top y)x\right).
+\end{equation}
+Parallel transport of $v\in T_x\Sph^{d-1}$ along the shortest geodesic to $y\neq -x$ is
+\begin{equation}
+ \PT_{x\to y}(v)=v-\frac{v^\top y}{1+x^\top y}(x+y).
+\end{equation}
+For very small angles, normalized linear interpolation and projection are adequate approximations; near antipodes, the geodesic is non-unique and a reset or intermediate waypoint is required.
+
+\section{Detailed ANT-ZO Colony Pseudocode}
+
+\begin{algorithm}[H]
+\caption{Finite-lifetime ANT-ZO colony in a guided subspace}
+\begin{algorithmic}[1]
+\Require objective $f$, current $\theta$, orthonormal basis $B\in\R^{d\times k}$, trace $h$, radius $\sigma$, ants $M$, lifetime $N$
+\State Initialize $\mu_h=h/\norm h$ if $h\neq0$, else arbitrary
+\For{$i=1{:}M$}
+  \State Sample $u_i\sim\vMF(\mu_h,\kappa_0)$ or uniformly if no trace
+  \State $v_i\gets0$, $E_i\gets0$
+\EndFor
+\For{$s=1{:}N$}
+  \ForAll{living ants $i$ in parallel}
+    \State $d_i\gets Bu_i$
+    \State $q_i\gets-[f(\theta+\sigma d_i)-f(\theta-\sigma d_i)]/(2\sigma)$
+    \State Update $E_i$ and compute rank weight $w_i\ge0$
+  \EndFor
+  \State $R\gets\rho h+\sum_i w_i u_i$; $\mu\gets R/\norm R$
+  \ForAll{living ants $i$ in parallel}
+    \State Build tangent proposal toward $\mu$, local winners, and exploration noise
+    \State $u_i\gets\Exp_{u_i}(\delta v_i)$; transport $v_i$
+    \State Decrease lifetime; kill low-energy or duplicate ants
+  \EndFor
+\EndFor
+\State Return $u_s=R/\norm R$, $\widehat\lambda=\log\norm R+\lambda_{\mathrm{probe}}$, updated trace $h\gets R$
+\end{algorithmic}
+\end{algorithm}
+
+
+\section{Reference Packet Schema for ANT-GW}
+
+A minimal implementation can use the following fixed-size logical schema:
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.21\textwidth}p{0.20\textwidth}p{0.48\textwidth}}
+\toprule
+Field & Example type & Meaning\\
+\midrule
+source / destination & integer IDs & origin node, current node, optional target block\\
+kind & small enum & reward, residual, uncertainty, discontinuity, bottleneck, topology, conflict\\
+provenance $\chi$ & small enum & exact, surrogate, forward, zeroth, structural\\
+direction header & quantized vector / codebook ID & angular content in a block or message subspace\\
+$\lambda$ & FP16/FP32 or fixed point & log-amplitude / dynamic range\\
+$r,\nu$ & quantized scalars & calibrated reliability and novelty\\
+responsibility & sparse IDs / low-rank factors & candidate blocks or nodes affected by the event\\
+time / TTL & integers & staleness control and compulsory death\\
+checksum / lineage & compact hash & audit of forks, merges, and estimator chain\\
+\bottomrule
+\end{tabular}
+\caption{Logical packet fields. Exact bit widths are hardware- and task-dependent.}
+\end{table}
+
+\section{Detailed ANT-GW Pseudocode}
+
+\begin{algorithm}[h]
+\caption{Finite-lifetime discrete ant with wave alert}
+\begin{algorithmic}[1]
+\Require node $v$, packet $(c,\chi,\lambda,r,\nu,E,\tau)$, graph $G$, fields $(F,H,\Phi,\psi)$
+\While{$\tau>0$ and $E>E_{\min}$}
+  \State Read local residual, uncertainty, discontinuity, accessibility, bottleneck, and topology sensors
+  \State $h_v\gets\operatorname{HoleScore}(v)$; $q_v\gets\operatorname{PredictedFood}(v,c)$
+  \If{$h_v$ or novelty exceeds threshold}
+    \State $c\gets\operatorname{PackEvent}(v,c,h_v,q_v,r,\nu,\chi)$
+    \State inject $e^\lambda\bar c$ into the local wave source with bounded amplitude
+  \EndIf
+  \If{$\chi=\mathsf{structural}$ and measurement budget is available}
+    \State run a valid probe; replace provenance by $\mathsf{forward}$ or $\mathsf{zeroth}$ if successful
+  \EndIf
+  \State sample $w\sim\pi(\cdot\mid v,c)$ from \cref{eq:graph-policy}
+  \State update $\lambda\gets\lambda+\log p(v\to w)-\operatorname{cost}(v,w)$
+  \State move $v\gets w$; update $E$ from measured or predicted utility; $\tau\gets\tau-1$
+\EndWhile
+\State return packet only if provenance-specific validation succeeds
+\State deposit into $\Phi$ only after held-out or counterfactual acceptance
+\end{algorithmic}
+\end{algorithm}
+
+\section{Suggested Initial Hyperparameters}
+
+These are starting points for experiments, not validated defaults.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Symbol & Meaning & Initial range\\
+\midrule
+$\rho$ & directional trace retention & $0.9$--$0.999$\\
+$\beta_\lambda$ & log-magnitude retention & $0.9$--$0.999$\\
+$r_{\mathrm{high}}$ & first-order-only threshold & $0.8$--$0.95$\\
+$r_{\mathrm{low}}$ & full-swarm threshold & $0.2$--$0.5$\\
+$k$ & guided subspace dimension & $4$--$64$\\
+$M$ & ants per activated block & $4$--$64$\\
+$N$ & finite lifetime steps & $1$--$8$\\
+$\sigma$ & probe radius & relative to block norm / trust radius\\
+$\delta$ & descent alignment margin & $0.05$--$0.25$\\
+$\gamma_o$ & anchor adaptation & $10^{-3}$--$10^{-1}$\\
+$\rho_\Phi$ & typed edge pheromone retention & $0.8$--$0.999$\\
+$\gamma$ & graph-wave damping & tune to one--few hop alert radius\\
+$c$ & graph-wave speed & spectral-step stable range\\
+$\epsilon_{\mathrm{route}}$ & exploration floor per feasible edge & $10^{-3}$--$10^{-1}$\\
+$\alpha$ & exploratory-error cap & $0$--$0.5$ with exact gradient\\
+$\tau_{\mathrm{msg}}$ & packet time-to-live & $1$--$16$ hops\\
+\bottomrule
+\end{tabular}
+\caption{Unvalidated starting ranges. Tune by query-normalized validation performance.}
+\end{table}
+
+\section{Implementation Notes}
+
+\begin{enumerate}[leftmargin=1.6em]
+\item Use a scaled $\ell_2$ norm (max-absolute rescaling followed by sum of squares) to avoid local overflow and underflow.
+\item Never create a direction by dividing a near-zero vector by a fixed $\eps$ without recording a null-state decision.
+\item Keep $\lambda$ in FP32 or FP64 even when $u$ is low precision.
+\item Compute vMF consensus extrinsically by a weighted resultant; invoke exact $\kappa$ estimation only when needed.
+\item In matrix blocks, compare whole-tensor, rowwise, columnwise, headwise, and low-rank factored ants.
+\item Cross-fit probe rewards: select directions on one microbatch and accept on another.
+\item Log every gate decision and query budget so that improvements cannot be attributed to hidden extra evaluations.
+\item Include a ``swarm disabled'' mode with identical polar and metric machinery for a clean ablation.
+\item Keep packet provenance, event kind, and reliability outside compressed direction codes; semantic headers must survive quantization.
+\item Bound wave-source amplitude, fan-out, and TTL; record false-alert and duplicate-packet rates.
+\item Never deposit structural-hole messages directly. Require a valid derivative estimator or measured counterfactual first.
+\item Use a separate acceptance microbatch or delayed validation window before edge pheromone reinforcement.
+\item Audit augmented routing edges for causal leakage and deployment-time availability.
+\item Report the exact extra compute spent on sensors, routing, waves, probes, and graph refresh.
+\item Preserve the benchmark configuration, per-seed outputs, aggregate results, environment metadata, and the exact source file; the included v1.2 experiment artifact writes these outputs automatically.
+\end{enumerate}
+
+\section*{Acknowledgment of Prior Audit}
+
+This manuscript intentionally preserves the negative conclusion of the preceding compactness audit \cite{kovnatsky2026audit}: normalizing weight matrices onto unit spheres is not a structural cure for vanishing gradients, and blind finite-lifetime swarms are not competitive with exact gradients on ordinary smooth high-dimensional objectives under equal evaluation budgets. The current proposal relocates compactness from infrastructure to signal orientation and restricts swarm search to regimes where measured reliability justifies its cost.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{absil2008}
+P.-A. Absil, R. Mahony, and R. Sepulchre.
+\newblock \emph{Optimization Algorithms on Matrix Manifolds}.
+\newblock Princeton University Press, 2008.
+
+\bibitem{amari1998}
+S. Amari.
+\newblock Natural gradient works efficiently in learning.
+\newblock \emph{Neural Computation}, 10(2):251--276, 1998.
+
+\bibitem{banerjee2005}
+A. Banerjee, I. S. Dhillon, J. Ghosh, and S. Sra.
+\newblock Clustering on the unit hypersphere using von Mises-Fisher distributions.
+\newblock \emph{Journal of Machine Learning Research}, 6:1345--1382, 2005.
+
+\bibitem{baydin2022}
+A. G. Baydin, B. A. Pearlmutter, D. Syme, F. Wood, and P. H. S. Torr.
+\newblock Gradients without backpropagation.
+\newblock arXiv:2202.08587, 2022.
+
+\bibitem{bonnabel2013}
+S. Bonnabel.
+\newblock Stochastic gradient descent on Riemannian manifolds.
+\newblock \emph{IEEE Transactions on Automatic Control}, 58(9):2217--2229, 2013.
+
+\bibitem{boumal2023}
+N. Boumal.
+\newblock \emph{An Introduction to Optimization on Smooth Manifolds}.
+\newblock Cambridge University Press, 2023.
+
+\bibitem{cheng2021}
+S. Cheng, G. Wu, and J. Zhu.
+\newblock On the convergence of prior-guided zeroth-order optimization algorithms.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2021.
+
+\bibitem{deng2019arcface}
+J. Deng, J. Guo, N. Xue, and S. Zafeiriou.
+\newblock ArcFace: Additive angular margin loss for deep face recognition.
+\newblock In \emph{CVPR}, 2019.
+
+\bibitem{dorigo1996}
+M. Dorigo, V. Maniezzo, and A. Colorni.
+\newblock Ant system: Optimization by a colony of cooperating agents.
+\newblock \emph{IEEE Transactions on Systems, Man, and Cybernetics Part B}, 26(1):29--41, 1996.
+
+\bibitem{fournier2023}
+L. Fournier, S. Rivaud, E. Belilovsky, M. Eickenberg, and E. Oyallon.
+\newblock Can forward gradient match backpropagation?
+\newblock In \emph{Proceedings of the 40th ICML}, 2023.
+
+\bibitem{gupta2018}
+V. Gupta, T. Koren, and Y. Singer.
+\newblock Shampoo: Preconditioned stochastic tensor optimization.
+\newblock In \emph{Proceedings of the 35th ICML}, 2018.
+
+\bibitem{kingma2015}
+D. P. Kingma and J. Ba.
+\newblock Adam: A method for stochastic optimization.
+\newblock In \emph{ICLR}, 2015.
+
+\bibitem{kovnatsky2026audit}
+A. A. Kovnatsky.
+\newblock Compactness is not a cure for vanishing gradients: numerical audit of hyperspherical weight constraints and finite-lifetime swarms.
+\newblock Independent technical note, 2026.
+
+\bibitem{kennedy1995}
+J. Kennedy and R. Eberhart.
+\newblock Particle swarm optimization.
+\newblock In \emph{Proceedings of ICNN}, pages 1942--1948, 1995.
+
+\bibitem{lillicrap2016}
+T. P. Lillicrap et al.
+\newblock Random synaptic feedback weights support error backpropagation for deep learning.
+\newblock \emph{Nature Communications}, 7:13276, 2016.
+
+\bibitem{liu2020zo}
+S. Liu, P.-Y. Chen, B. Kailkhura, G. Zhang, A. O. Hero, and P. K. Varshney.
+\newblock A primer on zeroth-order optimization in signal processing and machine learning.
+\newblock arXiv:2006.06224, 2020.
+
+\bibitem{ma2025swan}
+C. Ma, W. Gong, M. Scetbon, and E. Meeds.
+\newblock SWAN: SGD with normalization and whitening enables stateless LLM training.
+\newblock In \emph{Proceedings of the 42nd ICML}, 2025.
+
+\bibitem{maheswaranathan2019}
+N. Maheswaranathan, L. Metz, G. Tucker, D. Choi, and J. Sohl-Dickstein.
+\newblock Guided evolutionary strategies: Escaping the curse of dimensionality in random search.
+\newblock In \emph{ICLR}, 2019.
+
+\bibitem{martens2015}
+J. Martens and R. Grosse.
+\newblock Optimizing neural networks with Kronecker-factored approximate curvature.
+\newblock In \emph{Proceedings of the 32nd ICML}, 2015.
+
+\bibitem{mei2021}
+J. Mei, Y. Gao, B. Dai, C. Szepesv\'ari, and D. Schuurmans.
+\newblock Leveraging non-uniformity in first-order non-convex optimization.
+\newblock In \emph{Proceedings of the 38th ICML}, 2021.
+
+\bibitem{mishkin2024}
+A. Mishkin, A. Khaled, Y. Wang, A. Defazio, and R. M. Gower.
+\newblock Directional smoothness and gradient methods: Convergence and adaptivity.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
+
+\bibitem{miyato2018}
+T. Miyato, T. Kataoka, M. Koyama, and Y. Yoshida.
+\newblock Spectral normalization for generative adversarial networks.
+\newblock In \emph{ICLR}, 2018.
+
+\bibitem{pennington2017}
+J. Pennington, S. S. Schoenholz, and S. Ganguli.
+\newblock Resurrecting the sigmoid in deep learning through dynamical isometry.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2017.
+
+\bibitem{qiu2024}
+R. Qiu and H. Tong.
+\newblock Gradient compressed sensing: A query-efficient gradient estimator for high-dimensional zeroth-order optimization.
+\newblock In \emph{Proceedings of the 41st ICML}, 2024.
+
+\bibitem{saxe2014}
+A. M. Saxe, J. L. McClelland, and S. Ganguli.
+\newblock Exact solutions to the nonlinear dynamics of learning in deep linear neural networks.
+\newblock In \emph{ICLR}, 2014.
+
+\bibitem{sharma2020hge}
+P. Sharma, K. Xu, S. Liu, P.-Y. Chen, X. Lin, and P. K. Varshney.
+\newblock Zeroth-order hybrid gradient descent: Towards a principled black-box optimization framework.
+\newblock arXiv:2012.11518, 2020.
+
+\bibitem{shu2025}
+Y. Shu, Q. Zhang, K. He, and Z. Dai.
+\newblock Refining adaptive zeroth-order optimization at ease.
+\newblock In \emph{Proceedings of the 42nd ICML}, 2025.
+
+\bibitem{sra2012}
+S. Sra.
+\newblock A short note on parameter approximation for von Mises-Fisher distributions: and a fast implementation of $I_s(x)$.
+\newblock \emph{Computational Statistics}, 27:177--190, 2012.
+
+\bibitem{wang2018cosface}
+H. Wang et al.
+\newblock CosFace: Large margin cosine loss for deep face recognition.
+\newblock In \emph{CVPR}, 2018.
+
+\bibitem{xiao2018}
+L. Xiao, Y. Bahri, J. Sohl-Dickstein, S. Schoenholz, and J. Pennington.
+\newblock Dynamical isometry and a mean field theory of CNNs: How to train 10,000-layer vanilla convolutional neural networks.
+\newblock In \emph{Proceedings of the 35th ICML}, 2018.
+
+\bibitem{you2017lars}
+Y. You, I. Gitman, and B. Ginsburg.
+\newblock Large batch training of convolutional networks.
+\newblock arXiv:1708.03888, 2017.
+
+\bibitem{you2020lamb}
+Y. You et al.
+\newblock Large batch optimization for deep learning: Training BERT in 76 minutes.
+\newblock In \emph{ICLR}, 2020.
+
+\bibitem{yu2018block}
+A. W. Yu, L. Huang, Q. Lin, R. Salakhutdinov, and J. Carbonell.
+\newblock Block-normalized gradient method: An empirical study for training deep neural networks.
+\newblock OpenReview preprint, 2018.
+
+
+\bibitem{jaderberg2016}
+M. Jaderberg, W. M. Czarnecki, S. Osindero, O. Vinyals, A. Graves, D. Silver, and K. Kavukcuoglu.
+\newblock Decoupled neural interfaces using synthetic gradients.
+\newblock arXiv:1608.05343, 2016.
+
+\bibitem{cloud2024}
+A. Cloud, J. Goldman-Wetzler, E. Wybitul, J. Miller, and A. M. Turner.
+\newblock Gradient routing: Masking gradients to localize computation in neural networks.
+\newblock arXiv:2410.04332, 2024.
+
+\bibitem{gilmer2017}
+J. Gilmer, S. S. Schoenholz, P. F. Riley, O. Vinyals, and G. E. Dahl.
+\newblock Neural message passing for quantum chemistry.
+\newblock In \emph{Proceedings of the 34th ICML}, 2017.
+
+\bibitem{digiovanni2023}
+F. Di Giovanni, L. Giusti, F. Barbero, G. Luise, P. Li\`o, and M. Bronstein.
+\newblock On over-squashing in message passing neural networks: The impact of width, depth, and topology.
+\newblock arXiv:2302.02941, 2023.
+
+\bibitem{yue2025}
+J. Yue, H. Li, J. Sheng, Y. Guo, X. Zhang, C. Zhou, T. Liu, and L. Guo.
+\newblock Graph Wave Networks.
+\newblock arXiv:2505.20034, 2025.
+
+\bibitem{byrne2021}
+N. Byrne, J. R. Clough, I. Valverde, G. Montana, and A. P. King.
+\newblock A persistent homology-based topological loss for CNN-based multi-class segmentation of CMR.
+\newblock arXiv:2107.12689, 2021.
+
+
+\bibitem{mackay1992}
+D. J. C. MacKay.
+\newblock Information-based objective functions for active data selection.
+\newblock \emph{Neural Computation}, 4(4):590--604, 1992.
+
+\bibitem{settles2009}
+B. Settles.
+\newblock Active learning literature survey.
+\newblock Computer Sciences Technical Report 1648, University of Wisconsin--Madison, 2009.
+
+\bibitem{gal2017}
+Y. Gal, R. Islam, and Z. Ghahramani.
+\newblock Deep Bayesian active learning with image data.
+\newblock In \emph{Proceedings of the 34th ICML}, 2017.
+
+\bibitem{sener2018}
+O. Sener and S. Savarese.
+\newblock Active learning for convolutional neural networks: A core-set approach.
+\newblock In \emph{ICLR}, 2018.
+
+\end{thebibliography}
+
+\end{document}
