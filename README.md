@@ -1,0 +1,150 @@
+# S.V.E. — Systemic Verification Engineering
+## Complete Research Archive 2025–2026: 68 works, 175 versions, papers + code + data
+
+**Author:** Artiom Kovnatsky · ORCID [0009-0002-1230-1639](https://orcid.org/0009-0002-1230-1639)  · [OpenAlex](https://openalex.org/authors/A5038602183) · Independent Researcher  
+**Archive edition:** 1.0 · 2026-12-21 · source: Zenodo backup of **26 November 2026**
+
+> **Why this archive exists.** All works below were published on Zenodo (community `zenodo.org/communities/sve`) between **31 Dec 2025 and 27 Nov 2026**. On **19 Dec 2026** the author's Zenodo account was suspended and nearly all records became inaccessible. An appeal has been filed with Zenodo support; the correspondence will be published openly at: [zenodo-case](https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/Community/zenodo/zenodo-case).
+> This archive republishes these 68 works as **one publication**, from the backup of 26 Nov 2026, with every **original DOI**, date and description preserved. Three records published after the backup are not included. Details: [NOTICE_ZENODO.md](NOTICE_ZENODO.md).
+
+> **Status of the programme.** The theoretical phase is complete. No further theoretical preprints are planned; the focus is now **practice and implementation**. See [AUTHOR_STATEMENT.md](AUTHOR_STATEMENT.md).
+
+### At a glance
+
+| | |
+|---|---|
+| Works (concepts) | **68**, in 10 thematic tracks |
+| Published versions | **175**, each with its original Zenodo DOI |
+| Period | 2025-12-31 → 2026-11-27 |
+| Files | 825: 249 PDFs, 42 LaTeX sources, 58 code/data packages, Python and Rust code, figures, prompts |
+| Zenodo usage (2026-12-18) | 67 public records · **8,446 views · 9,365 downloads** |
+| Most downloaded | CogOS (1,472) · Ultimate Trolley Problem (1,204) · ADAM-PentaD (715) · Architecture Register (335) · CGS Method (275 / 491 views) |
+
+### Zenodo statistics (final snapshot before removal, 18 Dec 2026)
+
+| Publications | Views | Unique views | Downloads | Unique downloads |
+|---:|---:|---:|---:|---:|
+| 67 | 8,446 | 7,312 | 9,365 | 8,573 |
+
+![Cumulative Zenodo views and downloads, June to December 2026](./kpi_trend.png)
+
+<details>
+<summary>Top-10 papers by downloads; views vs downloads</summary>
+
+![Top-10 papers by downloads, and views vs downloads per paper](./dashboard.png)
+
+</details>
+
+Raw data: [`zenodo-stats-18-12-2026.zip`](./zenodo-stats-18-12-2026.zip)
+
+### Ten tracks
+
+| Track | Theme | Start here |
+|---|---|---|
+| **A** | SVE Core: verification protocols, institutions, governance (S.V.E. 0–XII, Ω) | A14 S.V.E. Ω |
+| **B** | AI alignment, LLM auditing, Cognitive Operating Systems (CogOS) | B01 CogOS · B03 CGS Method |
+| **C** | Ethics, ontology and open systems (Utilitarismus 404, FSIM) | C07 Sealed Room · C02 FSIM |
+| **D** | Graph geometry, systemic risk, antifragility, measured, with Python code | D05 Systemic Geometry |
+| **E** | ANT / CANTGBoost: executable knowledge, CPU-first learning | E07 Executable Intelligence · E09 Atlas |
+| **F** | Phase Algebra and certified numerics, with a Rust toolkit | F05 Phase Algebra V · F06 sve toolkit |
+| **G** | Rotation-native hardware (ADAM-TPU) | G01 ADAM-PentaD |
+| **H** | Theology, meaning and the Logos | H02 High Priests' Axiom 2.2 |
+| **I** | Education, science policy, applied system design | I01 Academy v5 |
+| **L** | Licensing, master roadmap, repository releases | L02 Register & Roadmap · L01 Meta-License |
+
+**Find by need** ("I need X → read these → code is here"): see the table at the top of [CATALOG.md](CATALOG.md).
+
+### How the archive is organised
+
+```
+README.md                 this page
+CATALOG.md / .csv         all 68 works: summary, original DOIs, dates, versions, usage, keywords, code
+AUTHOR_STATEMENT.md       end of the theoretical phase; what comes next
+NOTICE_ZENODO.md          suspension, backup, appeal, how to cite and verify
+UPLOAD_METADATA.md        ready-to-paste metadata for repositories (OSF, Figshare, Internet Archive, Git)
+RELATED_IDENTIFIERS.csv   the 68 original concept DOIs (relation: HasPart)
+CITATION.cff, LICENSE.md
+FILE_INDEX.csv            every file: new path ↔ original filename, Zenodo record, version, MD5, SHA-256
+SHA256SUMS.txt            checksums of this whole archive
+works/<track>/<code>_<title>/
+    <code>_<title>_<version>.pdf   main paper (renamed)
+    supplementary/                 other files of the latest version (PDFs prefixed with the code)
+    earlier-versions/              files of earlier versions that differ from the latest
+    zenodo-original/               original Zenodo description + full metadata of every version, unchanged
+    README.md                      summary, DOIs, versions, usage, original description
+prior-art/                Zenodo prior-art manifest (original files and dates) as a zip
+```
+
+Every file can be traced to its Zenodo origin: `FILE_INDEX.csv` gives the original filename and record ID, and the MD5 matches the checksum Zenodo itself reported (see `prior-art/`).
+
+### How to cite
+
+Cite the **original Zenodo DOI** of the work (listed in each work's README and in CATALOG). Cite this archive as the access copy:
+
+> Kovnatsky, A. (2026). *S.V.E. — Systemic Verification Engineering: Complete Research Archive 2025–2026* (Edition 1.0) [Data set]. https://doi.org/10.17605/OSF.IO/9U7S2
+
+### License
+
+From **22 Dec 2026, 21:22 CET** the **SVE Meta-License v6.0** (with all addenda) applies to the whole corpus; until then v5.5. Rights already granted under earlier licenses (including CC-BY 4.0) are unaffected. See [LICENSE.md](LICENSE.md).
+
+### Note on method
+
+Many works are marked `[wAI ~ wErrors]`: written with AI assistance and openly expected to contain errors. Claims are stated with falsifiers; corrections and refutations are invited.
+
+## Links & Mirrors
+
+**S.V.E. — Systemic Verification Engineering: Complete Research Archive 2025–2026**  
+68 works, papers, code & data; restored from Zenodo backup of 26 Nov 2026.
+
+### DOI
+
+[![DOI OSF](https://img.shields.io/badge/DOI_(OSF)-10.17605%2FOSF.IO%2F9U7S2-blue?style=flat-square)](https://doi.org/10.17605/OSF.IO/9U7S2)
+[![DOI Hugging Face](https://img.shields.io/badge/DOI_(Hugging_Face)-10.57967%2Fhf%2F12658-FFD21E?style=flat-square)](https://doi.org/10.57967/hf/12658)
+[![DOI Zenodo](https://img.shields.io/badge/DOI_(Zenodo)-10.5281%2Fzenodo.25495780-1682D4?style=flat-square)](https://doi.org/10.5281/zenodo.25495780)
+
+### Git repositories
+
+[![Codeberg](https://img.shields.io/badge/Codeberg-sve--archive-2185D0?style=flat-square&logo=codeberg&logoColor=white)](https://codeberg.org/skovnats/sve-archive)
+[![GitLab](https://img.shields.io/badge/GitLab-sve--archive-FC6D26?style=flat-square&logo=gitlab&logoColor=white)](https://gitlab.com/opa-collective/sve-archive)
+[![GitFlic](https://img.shields.io/badge/GitFlic-sve--archive-blue?style=flat-square)](https://gitflic.ru/project/skovnats/sve-archive)
+[![SourceForge](https://img.shields.io/badge/SourceForge-sve--archive-darkblue?style=flat-square&logo=sourceforge&logoColor=white)](https://sourceforge.net/p/sve-archive/code/)
+[![Gitea](https://img.shields.io/badge/Gitea-sve--archive-609926?style=flat-square&logo=gitea&logoColor=white)](https://gitea.com/skovnats/sve-archive)
+[![GitHub](https://img.shields.io/badge/GitHub-sve--archive-24292e?style=flat-square&logo=github&logoColor=white)](https://github.com/skovnats/sve-archive)
+[![GitHub Opa-Org](https://img.shields.io/badge/GitHub_Org-sve--archive-24292e?style=flat-square&logo=github&logoColor=white)](https://github.com/Opa-Collective/sve-archive)
+
+### Data & cloud mirrors
+
+[![Zenodo](https://img.shields.io/badge/Zenodo-25495780-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://zenodo.org/records/25495780)
+[![Hugging Face](https://img.shields.io/badge/Hugging_Face-sve--archive-FFD21E?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/datasets/skovnats/sve-archive)
+[![Mega](https://img.shields.io/badge/Mega-sve--archive-D9272E?style=flat-square&logo=mega&logoColor=white)](https://mega.nz/folder/w9ZEmKSD#hewvRkjIH3mfF1_efyqgUw)
+[![Proton Drive](https://img.shields.io/badge/Proton_Drive-sve--archive-8B8FFF?style=flat-square&logo=proton&logoColor=white)](https://drive.proton.me/urls/HYVY56MB6G#fKEz9CEps3tR)
+[![Google Drive 1](https://img.shields.io/badge/Google_Drive-Mirror_1-4285F4?style=flat-square&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1Kf7Wu1NSSY--TkCOX7TVYiP40SCUw9xP?usp=sharing)
+[![Google Drive 2](https://img.shields.io/badge/Google_Drive-Mirror_2-4285F4?style=flat-square&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1KUqQj8IHfkOQivNOKM8eL6ACAWCPjT3n?usp=sharing)
+
+### IPFS
+
+[![IPFS](https://img.shields.io/badge/IPFS-Public_Gateway-65C2CB?style=flat-square&logo=ipfs&logoColor=white)](https://ipfs.io/ipfs/bafybeigdwezjj3rhyqjhia2x4e4ag7lemgwas4re2ro7lrwfgrtntc7xri/)
+[![Pinata](https://img.shields.io/badge/IPFS-Pinata-6D57FF?style=flat-square&logo=ipfs&logoColor=white)](https://crimson-advanced-rook-443.mypinata.cloud/ipfs/bafybeigdwezjj3rhyqjhia2x4e4ag7lemgwas4re2ro7lrwfgrtntc7xri/)
+
+Root CID: `bafybeigdwezjj3rhyqjhia2x4e4ag7lemgwas4re2ro7lrwfgrtntc7xri`  
+Pinata file ID: `01a29a22-96c4-7445-a46d-06616e778a4a`
+
+| File | CID |
+|---|---|
+| LICENSE | [`QmUmU2NDnYYpvJBU3FdTtNAYjbPQB7yqe4wZdXqUy1gk98`](https://ipfs.io/ipfs/QmUmU2NDnYYpvJBU3FdTtNAYjbPQB7yqe4wZdXqUy1gk98) |
+| README.md | [`Qmbxtwt96vdEi6WCUxEmvNVsCUBJSrQJidhYLQgVnZ2eHv`](https://ipfs.io/ipfs/Qmbxtwt96vdEi6WCUxEmvNVsCUBJSrQJidhYLQgVnZ2eHv) |
+| SHA256SUMS.asice | [`Qmcmv9oniutFmYmLa3XjgFf5JEQCr9JFCg5k51s9RHXSqp`](https://ipfs.io/ipfs/Qmcmv9oniutFmYmLa3XjgFf5JEQCr9JFCg5k51s9RHXSqp) |
+| SHA256SUMS.txt | [`QmddYJoHsu3m76gu315gG2iggAd6Qb3royySHNUQnemcoX`](https://ipfs.io/ipfs/QmddYJoHsu3m76gu315gG2iggAd6Qb3royySHNUQnemcoX) |
+| SHA256SUMS.txt.ots | [`QmQJQSFaHywrZnFZ6N4VeHYFfEyoXfLYWWDtJJcXUDKZgW`](https://ipfs.io/ipfs/QmQJQSFaHywrZnFZ6N4VeHYFfEyoXfLYWWDtJJcXUDKZgW) |
+| SVE-Research-Archive-2025... | [`QmeQagPEy3LyNpjAebHvnfGERVQwZUi61m52KGUkYLa6ea`](https://ipfs.io/ipfs/QmeQagPEy3LyNpjAebHvnfGERVQwZUi61m52KGUkYLa6ea) |
+| SVE-Research-Archive-2025...zip | [`QmRmwSgy1RekEjaaef9HkCDW1KsNdB7SJwSmcfReLR1moC`](https://ipfs.io/ipfs/QmRmwSgy1RekEjaaef9HkCDW1KsNdB7SJwSmcfReLR1moC) |
+| UPLOAD_METADATA.md | [`QmQVrcbxEC8FCpEnEHmCnzxQ3GL5bpmVzfW42VhwjKor7H`](https://ipfs.io/ipfs/QmQVrcbxEC8FCpEnEHmCnzxQ3GL5bpmVzfW42VhwjKor7H) |
+| dashboard.png | [`QmYzhmC7hMYdRbS4yyJBVuG7TkAFnAY6n6os8zmEG7a85s`](https://ipfs.io/ipfs/QmYzhmC7hMYdRbS4yyJBVuG7TkAFnAY6n6os8zmEG7a85s) |
+| kpi_trend.png | [`QmVb7wnpXRAHEQPELRCae3CFmCCvEyGytzpjGJeodAYgQn`](https://ipfs.io/ipfs/QmVb7wnpXRAHEQPELRCae3CFmCCvEyGytzpjGJeodAYgQn) |
+| zenodo-stats-18-12-2026.zip | [`QmW2jMja1gucZVd2ZRFo5dVFgkBtaK9YsnEuGM6z39o2pc`](https://ipfs.io/ipfs/QmW2jMja1gucZVd2ZRFo5dVFgkBtaK9YsnEuGM6z39o2pc) |
+
+### Unpacking the split archive
+
+```bash
+zip -s 0 SVE-Research-Archive-2025-2026---26-11-2026.zip --out full.zip && unzip full.zip
+```
