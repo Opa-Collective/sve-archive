@@ -1,0 +1,304 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Phase Algebra: Applications, Open Problems, and Claims That Must Not Be Made},
+  pdfauthor={Artiom A. Kovnatsky},
+  pdfsubject={Research agenda; numerical linear algebra; Clifford algebra; photonic computing},
+  pdfkeywords={research agenda, open problems, singular value decomposition, Clifford algebra, photonic computing, reproducibility, diagnostics, negative results}
+}
+
+\newcommand{\crate}{\texttt{lie\_cliffalg\_analog\_svd}}
+\newcommand{\T}{\mathsf{T}}
+
+\title{\vspace{-1.3cm}\textbf{Phase Algebra: Applications, Open Problems,\\
+and Claims That Must Not Be Made}\\[3pt]
+\normalsize (Companion to Parts I--IV)}
+\author{Dr.\ Artiom A. Kovnatsky\\
+Independent Researcher\thanks{Licensed under SVE Meta-License v5.0 (Share-Alike, Attribution Required).}\\
+\texttt{artiomkovnatsky@pm.me}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\emph{Soli Deo Gloria}
+\end{center}
+
+\begin{abstract}
+\noindent
+Parts~I--IV produced a working prototype, a set of measured results, a set of
+measured failures, and a design that is not yet implemented. This companion
+sorts everything that has accumulated into three lists and keeps them apart:
+what is usable today, what is one experiment away, and what must not be claimed
+at all. Every open problem carries the experiment that would decide it, because
+an agenda without decisive tests is a wish list. The last section is the one we
+consider most useful: eight statements that circulate around this work, are
+attractive, and are false --- each with the specific reason it fails. The
+intended reader is someone deciding where to spend a weekend.
+\end{abstract}
+
+\section{One rule}
+
+Each entry below carries a status and, where it is not already settled, a
+single decisive experiment. Nothing moves rightward on
+Figure~\ref{fig:maturity} by being described more confidently: the horizontal
+axis records what has been \emph{run}, not what seems likely.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_maturity.pdf}
+  \caption{The whole programme on one map. Green: measured and in the code.
+  Blue: a single experiment would settle it. Orange: designed, not
+  implemented. Grey: speculative --- interesting, and currently supported by
+  nothing.}
+  \label{fig:maturity}
+\end{figure}
+
+\section{Usable today}
+
+\begin{table}[h]
+\centering\small
+\caption{What the existing prototype already does that a faster solver does
+not. None of these requires the Part~IV pipeline to exist.}
+\label{tab:apps}
+\begin{tabular}{@{}p{4.0cm}p{6.2cm}p{5.3cm}@{}}
+\toprule
+Capability & Why it works & Who needs it \\
+\midrule
+\textbf{Diagnosis before trust} &
+A small reconstruction error can hide a broken singular-vector basis; the
+passport, orthogonality residual and spectral tail are reported separately &
+anyone whose downstream step assumes an orthogonal basis \\
+\addlinespace[2pt]
+\textbf{Spectrum without bases} &
+$\sigma$ is read from $\rho_\pm$; skipping materialization saves the $O(n^3)$ &
+rank, conditioning, effective dimension, regularization \\
+\addlinespace[2pt]
+\textbf{Invariant integrity check} &
+$\|A\|_F^2$ is conserved by every rotor, so drift means \emph{corruption}, not
+convergence; $\operatorname{tr}(H^2),\operatorname{tr}(H^3)$ give two more
+witnesses &
+long runs, unreliable hardware, silent-error detection \\
+\addlinespace[2pt]
+\textbf{Bitwise reproducibility} &
+deterministic golden layer, fixed schedule, disjoint pairs commute: reduction
+order is independent of thread count &
+regulated pipelines, audit trails, differential testing \\
+\addlinespace[2pt]
+\textbf{Rotor stream as hardware format} &
+accepted rotors \emph{are} the schedule; the boost extends it to the scaling
+stage &
+photonic and analog mesh targets \\
+\addlinespace[2pt]
+\textbf{Heterogeneous joint diagonalization} &
+shared axes get one angle from the members observing both; a member lacking an
+axis is not called at all &
+sensor fusion, multi-table analysis, partially overlapping families \\
+\addlinespace[2pt]
+\textbf{Missing data as amplitude} &
+a pair observed in few rows sounds quieter; no imputation, no special branch &
+survey data, sensor dropout, sparse joins \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first row is the honest product of the whole series, and it inverts the
+usual pitch: this is a solver that is slower, and that tells you when the fast
+one is wrong.
+
+\section{Open problems, each with its decisive test}
+
+An agenda without decisive tests is a wish list. Table~\ref{tab:open} therefore
+pairs every entry with the one experiment that would settle it, ordered so that
+the cheapest comes first --- which happens also to be the one aimed at the
+profile where the method currently fails outright.
+
+\begin{table}[h]
+\centering\small
+\caption{Ordered by cost of the deciding experiment, cheapest first.}
+\label{tab:open}
+\begin{tabular}{@{}p{3.6cm}p{5.6cm}p{6.3cm}@{}}
+\toprule
+Problem & Status & Decisive experiment \\
+\midrule
+\textbf{Wilkinson shift} &
+absent from the code; the Jordan profile takes $152$ passes without converging
+and the golden mechanisms do not help there &
+add the shift ($\mu=\rho_+\pm\rho_-$ of the trailing pair, free), run $n=64$,
+report passes and residual; accumulated shifts must be summed back \\
+\addlinespace[2pt]
+\textbf{Layer as one \textsc{gemm}} &
+pairwise application is BLAS-1; the layer product is a matrix &
+materialize per layer, $n=1024$, compare time, \texttt{cache-misses}, and
+spectrum agreement to $10^{-14}$ \\
+\addlinespace[2pt]
+\textbf{Relative accuracy of the tail} &
+no Gram, no bidiagonalization --- an architectural reason to win where the
+bidiagonal route loses structurally &
+against \texttt{dgesdd} on graded matrices, with double-double in the three
+named places; report relative error of the smallest $\sigma$ \\
+\addlinespace[2pt]
+\textbf{Block size and padding} &
+round block sizes collide in cache sets &
+$b\in\{56,64,72\}$, leading dimension padded to an odd multiple of the line;
+expect $64$ to be the worst \\
+\addlinespace[2pt]
+\textbf{Structure detector} &
+circulant, Kronecker, low effective rank, hierarchical --- each changes the
+asymptotics; only the Kronecker check exists &
+four $O(n^2)$ tests in the passport; measure how often each fires on real
+inputs before optimizing any solver \\
+\addlinespace[2pt]
+\textbf{Why the golden layer works} &
+measured: plateau $2.27\to2.77\times10^{-11}$ on clustered spectra, nothing on
+Jordan; the standing-wave reading is interpretation &
+sweep the rotation number through rational and irrational values; if the
+effect tracks continued-fraction quality, the mechanism is resonance \\
+\addlinespace[2pt]
+\textbf{Energy-ratio damping} &
+proposed as a ``Kalman'' gain; it is not one unless a covariance is propagated
+&
+A/B on $\beta\in\{0,0.3,0.6,0.9\}$ with the existing monotone guard; disable
+near the null cone, where direction is undefined \\
+\addlinespace[2pt]
+\textbf{Block-aggregated phase field} &
+for $n\gtrsim10^5$, per-pair state is unaffordable; aggregate per block pair &
+memory and convergence at $n=10^5$ against a sketch-then-solve baseline \\
+\addlinespace[2pt]
+\textbf{Four-beat pipeline} &
+design only; nothing implemented &
+$500$ lines for $n\le128$; compare \emph{passes}, not seconds, against the
+current route \\
+\addlinespace[2pt]
+\textbf{PGA motors ($e_0^2=0$)} &
+legitimate algebra: translations become rotors in a degenerate signature; its
+utility for data is unproven &
+implement offset joins on one dataset; compare against an index --- the burden
+is to beat a B-tree, not to be expressible \\
+\addlinespace[2pt]
+\textbf{Photonic closed loop} &
+a mesh settling into its dominant mode by physical relaxation; needs hardware &
+a device model first: re-derive the monotone acceptance law under phase-setting
+noise and finite extinction ratio \\
+\addlinespace[2pt]
+\textbf{Signed orientation} &
+every diagnostic except temporal circulation is a wedge \emph{norm}, hence a
+function of the Gram matrix &
+find one task where the signed Pl\"ucker coordinates beat their norms; until
+then the bivector adds a reparametrization, not information \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Claims that must not be made}
+
+This section exists because each statement below is attractive, has been
+suggested in good faith around this work, and is false. Keeping them written
+down is cheaper than re-deriving why.
+
+\begin{enumerate}\itemsep3pt
+\item \textbf{``$O(1)$ photonic \texttt{JOIN} through interference.''}
+A join decides equality of key values and produces the correct multiplicity of
+output rows. That is discrete matching over a set, and no contraction over a
+shared generator locates matching rows without an index. Separately: a mesh is
+unitary because photons are conserved, so any non-unitary stage needs
+attenuation or gain.
+
+\item \textbf{``Unitary accuracy $10^{-14}$ at any dimension.''}
+Measured to $n=64$. Rotor drift over $10^7$ sequential updates is
+$1.4\times10^{-11}$; the complex branch reaches
+$\|U^{H}U-I\|\sim10^{-8}$, not machine tightness.
+
+\item \textbf{``Invulnerable to spectral pathologies.''}
+The Jordan-defective profile exhausts the pass budget without converging, and
+the golden mechanisms make it slightly \emph{worse}. That is measured and
+reported.
+
+\item \textbf{``Store $U$ compressed via its own SVD.''}
+An orthogonal matrix has all singular values equal to one. There is nothing to
+truncate.
+
+\item \textbf{``Kalman-adaptive viscosity.''}
+Without propagating a state covariance it is an exponential moving average.
+Call it an energy-ratio gain; the name matters because it sets what a reviewer
+expects to be proved.
+
+\item \textbf{``Apply a $\det=\pm1$ operator, then undo it, keeping the
+gain.''}
+$S^{-1}(\cdot)S$ is conjugation and preserves the spectrum exactly. The undo
+cancels precisely what it was meant to buy. Non-orthogonal maps must be
+\emph{accounted for} (balancing, the final boost), never reversed.
+
+\item \textbf{``The Absolute absorbs the off-diagonal energy.''}
+If $ax=a$ for all $x$ then $a=0$ and the algebra collapses. Carrying
+(conjugation, norm-preserving) and embedding are admissible; erasure is not.
+This is also why $\|A\|_F$ can serve as an integrity check at all.
+
+\item \textbf{``Equivalent query plans are gauges of one 2-vector, so the
+optimizer becomes trivial.''}
+An analogy, not a result. Its falsifiable form: exhibit two syntactically
+different queries, a canonical form computed in $O(\text{query size})$, and a
+measured planning-time win against an existing optimizer. Until then it is a
+metaphor.
+\end{enumerate}
+
+\section{Where the effort belongs}
+
+Three observations, in the order we would act on them.
+
+The cheapest unrun experiment is the shift, and it targets the one profile
+where the method currently fails outright. It is a few lines, the eigenvectors
+do not change, and the only trap is forgetting to sum the accumulated shifts
+back.
+
+The largest structural win is not speed but \emph{scope}: a structure detector
+in the passport changes asymptotics rather than constants, and it fits the
+programme's own philosophy --- decide by measuring the field, not by assuming
+the input. Four $O(n^2)$ tests are cheaper than one pass of any solver.
+
+And the only result that classical methods cannot reach in principle is
+relative accuracy of the spectral tail. Speed is a race against thirty years of
+tuned BLAS and will not be won on dense inputs. Accuracy on graded matrices is
+a different question, the architecture is already on the right side of it
+(no Gram, no bidiagonalization), and one experiment would settle whether the
+advantage is real.
+
+\begin{center}
+\emph{Soli Deo Gloria}
+\end{center}
+
+\section*{Software}
+
+\crate{} (Rust, Linux/CPU) is available at \texttt{[insert repository URL]}
+under the SVE Meta-License v5.0 as distributed with the repository. The figure
+is regenerated by the Python script deposited with this note. Parts~I--IV are
+archived separately on Zenodo and are the source of every measured number
+quoted here.
+
+\begin{thebibliography}{9}\small
+\bibitem{part1} A.~A. Kovnatsky, \emph{Matrices as Clifford Multivector
+Networks}, Zenodo, 2026. DOI \texttt{10.5281/zenodo.XXXXXXX}.
+\bibitem{part2} A.~A. Kovnatsky, \emph{Clifford Tabular Algebra}, Zenodo, 2026.
+DOI \texttt{10.5281/zenodo.XXXXXXX}.
+\bibitem{part3} A.~A. Kovnatsky, \emph{Validation and Robustness Program},
+Zenodo, 2026. DOI \texttt{10.5281/zenodo.XXXXXXX}.
+\bibitem{part4} A.~A. Kovnatsky, \emph{Phase Algebra IV: Kernel}, Zenodo, 2026.
+DOI \texttt{10.5281/zenodo.XXXXXXX}.
+\bibitem{demmel} J.~Demmel and K.~Veseli\'c, Jacobi's method is more accurate
+than QR, \emph{SIAM J. Matrix Anal. Appl.} 13 (1992) 1204--1245.
+\bibitem{golub} G.~H. Golub and C.~F. Van Loan, \emph{Matrix Computations},
+4th ed., Johns Hopkins University Press, 2013.
+\bibitem{dorst} L.~Dorst, D.~Fontijne, and S.~Mann, \emph{Geometric Algebra for
+Computer Science}, Morgan Kaufmann, 2007.
+\bibitem{clements} W.~R. Clements et al., Optimal design for universal
+multiport interferometers, \emph{Optica} 3 (2016) 1460--1465.
+\end{thebibliography}
+
+\end{document}
