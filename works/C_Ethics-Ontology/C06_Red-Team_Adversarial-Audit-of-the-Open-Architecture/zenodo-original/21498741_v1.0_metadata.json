@@ -1,0 +1,142 @@
+{
+  "created": "2026-07-22T18:56:44.888948+00:00",
+  "modified": "2026-09-06T19:15:43.276068+00:00",
+  "id": 21498741,
+  "conceptrecid": "21498740",
+  "doi": "10.5281/zenodo.21498741",
+  "conceptdoi": "10.5281/zenodo.21498740",
+  "doi_url": "https://doi.org/10.5281/zenodo.21498741",
+  "metadata": {
+    "title": "Red Team v1.0: An Adversarial Audit of the Open Architecture — Sixteen Attacks, the Extension Algorithm, and the Fiducial Axioms of Materialism | Utilitarismus 404, Part IV/IV",
+    "doi": "10.5281/zenodo.21498741",
+    "publication_date": "2026-07-22",
+    "description": "<p><strong>Position preprint. Audit paper of the SVE series (Watchmen &rarr; Bankruptcy &rarr; Good Bye, Lenin v3.0 &rarr; Hello, World v1.0). Adds no new normative axiom; executes the audit branch of the series' termination protocol | [wAI ~ (prhps) wErrors]</strong></p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">A constructive system that forbids self-certification owes the world one further document: its own strongest refutation attempt. We first prove the <strong>Asymmetry Lemma</strong>: by G&ouml;del II a consistent system cannot certify its own consistency, yet any inconsistency, being witnessed by a finite derivation, <em>is</em> demonstrable from inside &mdash; hence adversarial self-audit is the unique logically legitimate form of self-examination, and red teaming is not a courtesy but a theorem.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">We then mount sixteen attacks on the SVE architecture &mdash; from the engineering gap and the kernel regress (\"who watches &Phi;?\") to G&ouml;del-abuse, superadditive evil, cherry-picked history, and the completeness hypothesis hidden in the Bonnet&ndash;Myers reunion theorem &mdash; each in its strongest form, each with a graded verdict; two are conceded as open wounds.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">Second, because the architecture is <strong><em>open</em></strong> (A2), we give the extension algorithm <strong>EXTEND</strong>: a five-gate procedure (subject, floor, kernel, model, openness) under which any candidate axiom or domain may be merged, with a Monotone Safety proposition: every finite chain of gated extensions preserves consistency and non-totalization; the kernel &Phi; is read-only from inside, extension is version-controlled, and repentance is <code>revert</code>.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">Third, we prove the <strong>Fiducial Symmetry proposition</strong>: by the <strong>M&uuml;nchhausen trilemma</strong> every justificatory system &mdash; materialist or theist &mdash; terminates in undemonstrated commitments; metaphysical materialism is therefore a faith in the exact structural sense, and we list its credo M1&ndash;M8 (causal closure, ontological exhaustiveness, induction, intelligibility, cognitive reliability, emergence, value reduction, progress soteriology), each <strong>unprovable from within science</strong>. The operative demand on every side is thus not \"no faith\" but \"<strong>declared axioms</strong>.\" The watchmen have now been watched from inside as far as logic permits; the remainder is the reader's office.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">Design principle: one figure and one table carry the argument; every bridge premise is numbered and criticisable.&nbsp;</p>\n<p><strong>S.V.E. Meta-License v4.0 </strong><em>(share-alike)</em><br>[CC BY-NC-SA 4.0 + Symmetric Addendum]</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Red Teaming",
+      "Adversarial Audit",
+      "Self-Reference",
+      "Gödel's Second Theorem",
+      "Münchhausen Trilemma",
+      "Metaphysical Naturalism",
+      "Fiducial Commitments",
+      "Extension Algorithm",
+      "Constrained MDPs",
+      "Open Systems",
+      "SVE",
+      "AI Safety"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21498664",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21498557",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21498357",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.18882036",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v1.0",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<p>Audit paper of the SVE series; executes the audit branch of the termination protocol of &laquo;Hello, World v1.0&raquo; and adds no new normative axioms. External attacks on axioms A1&ndash;A5, premises T1&ndash;T2, and the credo M1&ndash;M8 are invited and are the only certification this series can receive.&nbsp;<br>Soli Deo Gloria.</p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21498741",
+      "recid": 21498741
+    }
+  },
+  "title": "Red Team v1.0: An Adversarial Audit of the Open Architecture — Sixteen Attacks, the Extension Algorithm, and the Fiducial Axioms of Materialism | Utilitarismus 404, Part IV/IV",
+  "links": {
+    "self": "https://zenodo.org/api/records/21498741",
+    "html": "https://zenodo.org/records/21498741",
+    "doi": "https://doi.org/10.5281/zenodo.21498741",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21498740",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21498741.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21498740.svg",
+    "files": "https://zenodo.org/api/records/21498741/files",
+    "thumb250": "https://zenodo.org/record/21498741/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/21498741/thumb10",
+      "50": "https://zenodo.org/record/21498741/thumb50",
+      "100": "https://zenodo.org/record/21498741/thumb100",
+      "250": "https://zenodo.org/record/21498741/thumb250",
+      "750": "https://zenodo.org/record/21498741/thumb750",
+      "1200": "https://zenodo.org/record/21498741/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21498741",
+    "latest_draft_html": "https://zenodo.org/deposit/21498741",
+    "publish": "https://zenodo.org/api/deposit/depositions/21498741/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21498741/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21498741/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21498741/actions/newversion",
+    "record": "https://zenodo.org/api/records/21498741",
+    "record_html": "https://zenodo.org/record/21498741",
+    "latest": "https://zenodo.org/api/records/21498741/versions/latest",
+    "latest_html": "https://zenodo.org/records/21498741/latest"
+  },
+  "record_id": 21498741,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "db49db29-fc88-4271-9fae-2fda37cf1fb1",
+      "filename": "4-red-team-v1.pdf",
+      "filesize": 305358,
+      "checksum": "dbca5a9bf10568133a1bec7818e5f015",
+      "links": {
+        "self": "https://zenodo.org/api/records/21498741/files/db49db29-fc88-4271-9fae-2fda37cf1fb1",
+        "download": "https://zenodo.org/api/records/21498741/draft/files/4-red-team-v1.pdf/content"
+      }
+    },
+    {
+      "id": "1d3786bb-0539-4d9e-a990-cc56badfafaa",
+      "filename": "4-PROMPTS.md",
+      "filesize": 9892,
+      "checksum": "bb6b0e7f77d5dc7bd0a732b83b5fe277",
+      "links": {
+        "self": "https://zenodo.org/api/records/21498741/files/1d3786bb-0539-4d9e-a990-cc56badfafaa",
+        "download": "https://zenodo.org/api/records/21498741/draft/files/4-PROMPTS.md/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
