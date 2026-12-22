@@ -116,7 +116,7 @@ Many works are marked `[wAI ~ wErrors]`: written with AI assistance and openly e
 
 [![Zenodo](https://img.shields.io/badge/Zenodo-25495780-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://zenodo.org/records/25495780)
 [![Hugging Face](https://img.shields.io/badge/Hugging_Face-sve--archive-FFD21E?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/datasets/skovnats/sve-archive)
-[![Internet Archive](https://img.shields.io/badge/Internet_Archive-sve--archive-222222?style=flat-square&logo=internetarchive&logoColor=white)](https://archive.org/details/sve-research-archive-2025-2026_202612)
+[![Internet Archive](https://img.shields.io/badge/Internet_Archive-sve--archive-222222?style=flat-square&logo=internetarchive&logoColor=white)](https://archive.org/download/sve-research-archive-2025-2026_202612/)
 [![Mega](https://img.shields.io/badge/Mega-sve--archive-D9272E?style=flat-square&logo=mega&logoColor=white)](https://mega.nz/folder/w9ZEmKSD#hewvRkjIH3mfF1_efyqgUw)
 [![Proton Drive](https://img.shields.io/badge/Proton_Drive-sve--archive-8B8FFF?style=flat-square&logo=proton&logoColor=white)](https://drive.proton.me/urls/HYVY56MB6G#fKEz9CEps3tR)
 [![Google Drive 1](https://img.shields.io/badge/Google_Drive-Mirror_1-4285F4?style=flat-square&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1Kf7Wu1NSSY--TkCOX7TVYiP40SCUw9xP?usp=sharing)
