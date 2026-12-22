@@ -1,0 +1,120 @@
+{
+  "created": "2026-07-27T10:01:20.806253+00:00",
+  "modified": "2026-09-06T19:18:36.533878+00:00",
+  "id": 21622504,
+  "conceptrecid": "21622503",
+  "doi": "10.5281/zenodo.21622504",
+  "conceptdoi": "10.5281/zenodo.21622503",
+  "doi_url": "https://doi.org/10.5281/zenodo.21622504",
+  "metadata": {
+    "title": "The Academy as a Lighthouse for Humanity",
+    "doi": "10.5281/zenodo.21622504",
+    "publication_date": "2026-07-27",
+    "description": "<p>Modern academic and corporate science has fallen into a trap of institutional conformism, the grant-bureaucratic pipeline, and sealed corporate rooms.</p>\n<p>This manifesto outlines the structural break of this template and demonstrates true scientific sovereignty.</p>\n<p>It defines the Solo R&amp;D Paradigm and the three pillars of sovereignty &mdash; <strong>Method</strong>, <strong>Verification</strong>, and <strong>Legal/Ethical Protection</strong> &mdash; acting as a lighthouse for independent researchers and industry in the age of complex systems.</p>\n<p>&nbsp;</p>\n<p><strong>A New Standard for 21st-Century Science:</strong>&nbsp;<br>This archive is not merely a collection of papers; it establishes an unprecedented precedent demonstrating how a solo researcher, unhindered by institutional bureaucracy and armed with rigorous logic and transparent AI co-authorship under strict human curation, can produce foundational R&amp;D on a scale previously reserved for entire institutes.&nbsp;</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Manifesto",
+      "#AcademyAsLighthouse4Humanity",
+      "Systemic Verification Engineering",
+      "SVE",
+      "Scientific Sovereignty",
+      "Open Science",
+      "AI Ethics"
+    ],
+    "version": "v1.0",
+    "language": "eng",
+    "custom": {
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.0</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.0, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>",
+    "upload_type": "publication",
+    "publication_type": "proposal",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21622504",
+      "recid": 21622504
+    }
+  },
+  "title": "The Academy as a Lighthouse for Humanity",
+  "links": {
+    "self": "https://zenodo.org/api/records/21622504",
+    "html": "https://zenodo.org/records/21622504",
+    "doi": "https://doi.org/10.5281/zenodo.21622504",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21622503",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21622504.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21622503.svg",
+    "files": "https://zenodo.org/api/records/21622504/files",
+    "thumb250": "https://zenodo.org/record/21622504/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/21622504/thumb10",
+      "50": "https://zenodo.org/record/21622504/thumb50",
+      "100": "https://zenodo.org/record/21622504/thumb100",
+      "250": "https://zenodo.org/record/21622504/thumb250",
+      "750": "https://zenodo.org/record/21622504/thumb750",
+      "1200": "https://zenodo.org/record/21622504/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21622504",
+    "latest_draft_html": "https://zenodo.org/deposit/21622504",
+    "publish": "https://zenodo.org/api/deposit/depositions/21622504/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21622504/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21622504/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21622504/actions/newversion",
+    "record": "https://zenodo.org/api/records/21622504",
+    "record_html": "https://zenodo.org/record/21622504",
+    "latest": "https://zenodo.org/api/records/21622504/versions/latest",
+    "latest_html": "https://zenodo.org/records/21622504/latest"
+  },
+  "record_id": 21622504,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "25785a09-fb4c-46de-9963-1cd295188be6",
+      "filename": "AcademyAsLighthouse_RU.pdf",
+      "filesize": 53369,
+      "checksum": "20c510a2cdcf7f675091c958dc95d3e4",
+      "links": {
+        "self": "https://zenodo.org/api/records/21622504/files/25785a09-fb4c-46de-9963-1cd295188be6",
+        "download": "https://zenodo.org/api/records/21622504/draft/files/AcademyAsLighthouse_RU.pdf/content"
+      }
+    },
+    {
+      "id": "841b0540-15e4-4acf-b7a2-583b98ed75c6",
+      "filename": "AcademyAsLighthouse_DE.pdf",
+      "filesize": 47955,
+      "checksum": "8eb021fa9bb766202ffe4f4dc715f6d6",
+      "links": {
+        "self": "https://zenodo.org/api/records/21622504/files/841b0540-15e4-4acf-b7a2-583b98ed75c6",
+        "download": "https://zenodo.org/api/records/21622504/draft/files/AcademyAsLighthouse_DE.pdf/content"
+      }
+    },
+    {
+      "id": "aecd0640-f580-48dd-81da-a0f69d57a312",
+      "filename": "AcademyAsLighthouse_EN.pdf",
+      "filesize": 46823,
+      "checksum": "db5e5a3c631fedcddb97895fe10769a7",
+      "links": {
+        "self": "https://zenodo.org/api/records/21622504/files/aecd0640-f580-48dd-81da-a0f69d57a312",
+        "download": "https://zenodo.org/api/records/21622504/draft/files/AcademyAsLighthouse_EN.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
