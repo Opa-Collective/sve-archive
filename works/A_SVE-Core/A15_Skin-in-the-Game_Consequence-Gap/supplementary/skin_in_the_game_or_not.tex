@@ -1,0 +1,277 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}[Scale=.92,ItalicFont={DejaVu Serif},ItalicFeatures={FakeSlant=.16},BoldItalicFont={DejaVu Serif Bold},BoldItalicFeatures={FakeSlant=.16}]
+\setsansfont{DejaVu Sans}[Scale=.90]
+\setmonofont{DejaVu Sans Mono}[Scale=.78]
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,array,enumitem}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{microtype,fancyhdr,hyperref,xurl,caption,float}
+\usepackage{cleveref}
+
+\definecolor{ink}{HTML}{17324D}
+\definecolor{teal}{HTML}{087F8C}
+\definecolor{gold}{HTML}{AC7515}
+\definecolor{rust}{HTML}{B84B37}
+\definecolor{pale}{HTML}{F0F5F8}
+\definecolor{softgold}{HTML}{FAF5E8}
+
+\hypersetup{
+ colorlinks=true,linkcolor=ink,urlcolor=teal,citecolor=teal,
+ pdftitle={Skin in the Game... or Not? The Consequence Gap as a Verifiable System-Design Primitive},
+ pdfauthor={Dr. Artiom A. Kovnatsky}
+}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small Skin in the Game... or Not?}
+\fancyhead[R]{\sffamily\small S.V.E. Research Note}
+\fancyfoot[C]{\thepage}
+\setlength{\tabcolsep}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{1.5em}
+\setlist{nosep,leftmargin=*,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}
+\newcommand{\tagx}[1]{\textcolor{teal}{\textsf{[#1]}}}
+\newtcolorbox{keybox}[1][]{colback=pale,colframe=ink,boxrule=.55pt,arc=1mm,left=3mm,right=3mm,top=2.4mm,bottom=2.4mm,#1}
+\newtcolorbox{researchbox}[1][]{colback=softgold,colframe=gold,boxrule=.55pt,arc=1mm,left=3mm,right=3mm,top=2.4mm,bottom=2.4mm,#1}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\tikzset{
+ box/.style={draw=ink,rounded corners=2pt,fill=pale,align=center,font=\sffamily\small,inner sep=6pt},
+ goldbox/.style={draw=gold,rounded corners=2pt,fill=softgold,align=center,font=\sffamily\small,inner sep=6pt},
+ arr/.style={-{Stealth[length=2mm]},thick,ink},
+ gate/.style={-{Stealth[length=2mm]},thick,teal}
+}
+
+\begin{document}
+
+\begin{titlepage}
+\vspace*{7mm}
+{\sffamily\color{teal}\large RESEARCH NOTE \hfill S.V.E. --- SYSTEMIC VERIFICATION ENGINEERING}\par
+\vspace{12mm}
+{\sffamily\bfseries\color{ink}\Huge Skin in the Game...\\[2pt]or Not?}\par
+\vspace{5mm}
+{\sffamily\LARGE The Consequence Gap as a Verifiable\\System-Design Primitive}\par
+\vspace{3mm}
+{\sffamily\large From multi-AI heuristics to falsifiable institutional audits}\par
+\vspace{9mm}
+{\large Dr. Artiom A. Kovnatsky}\par
+Independent Researcher --- Systemic Verification Engineering (S.V.E.)\\
+\href{mailto:artiomkovnatsky@pm.me}{artiomkovnatsky@pm.me}\\
+ORCID: \href{https://orcid.org/0009-0002-1230-1639}{0009-0002-1230-1639}\par
+11 September 2026
+
+\vspace{7mm}
+\begin{keybox}
+\textbf{One methodological claim.} ``Skin in the game'' becomes scientifically useful only when we separate three layers: \textbf{(i)} an observable gap between decision radius and consequence exposure, \textbf{(ii)} the incentive geometry that can exploit that gap, and \textbf{(iii)} the evidence needed to verify both. Multi-AI panels can help discover hypotheses and ambiguity; they are not, by themselves, measurement instruments.
+\end{keybox}
+
+\vspace{6mm}
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 9mm]
+\node[box,text width=3.05cm] (r) {\textbf{Authority}\\responsibility radius $R$};
+\node[box,text width=3.05cm,right=of r] (e) {\textbf{Exposure}\\personally borne stake $E$};
+\node[goldbox,text width=3.2cm,below=of $(r)!0.5!(e)$] (g) {\textbf{Consequence Gap}\\$G=R-E$};
+\node[box,text width=2.65cm,left=14mm of g] (x) {feedback delay $\tau$\\irreversibility $I$};
+\node[box,text width=2.65cm,right=14mm of g] (k) {payoff curvature $\kappa$\\downside floor};
+\node[goldbox,text width=5.0cm,below=11mm of g] (h) {\textbf{Audit vector}\\$\mathbf H=(A,\tau,I,\kappa)$};
+\draw[arr] (r) -- (g);\draw[arr] (e)--(g);\draw[arr](x)--(h);\draw[arr](k)--(h);\draw[arr](g)--node[right,font=\scriptsize]{normalize}(h);
+\node[font=\sffamily\scriptsize,text=teal,below=4mm of h] {AI proposes where to look; independent evidence decides what survives.};
+\end{tikzpicture}
+\end{center}
+
+\vfill
+\textit{``The goal is not equality of suffering, but integrity of consequence.''}\par
+\small S.V.E. Meta-License v5.0.\\
+\textbf{Soli Deo Gloria}
+\end{titlepage}
+
+\section*{Abstract}
+The original S.V.E. ``SKIG'' field notes asked a provocative question: how far can decision authority become decoupled from personally borne consequence? A multi-model AI panel generated heuristic exposure scores, composite rankings, and several strong-looking statistical patterns. This note keeps the useful question but tightens the method. We define the \textbf{Consequence Gap} $G=R-E$ between responsibility radius $R$ and personal exposure $E$, distinguish it from the \emph{incentive curvature} that turns insulation into risk-taking pressure, and replace a single opaque score with a four-dimensional research vector $\mathbf H=(A,\tau,I,\kappa)$: normalized asymmetry, feedback latency, irreversibility, and private-payoff convexity. The multi-AI panel is reinterpreted as a \textbf{hypothesis generator and disagreement map}, not as an independent expert sample. A verification pipeline then separates model consensus from world evidence, requires source-level checks, counterexamples, rater calibration, and robustness tests, and treats disagreement as uncertainty unless externally explained. The result is a compact S.V.E. methodology that can be tested in governance, corporate incentives, AI safety, medicine, climate policy, and other systems where those who decide and those who absorb consequences are not the same set.
+
+\begin{keybox}
+\textbf{Evidence key.} \tagx{H} exploratory hypothesis or legacy field-note signal; \tagx{A} analytic / established methodological result; \tagx{V} externally verifiable public fact; \tagx{R} research proposal or interpretation. The labels are deliberately asymmetric: agreement among AI models never upgrades \tagx{H} to \tagx{V}.
+\end{keybox}
+
+\section{The object: consequence, not character}
+The core object should describe a \emph{position in a system}, not a moral verdict about the person occupying it.
+
+\begin{definition}[Consequence Gap]\label{def:gap}
+For a decision-maker $i$ and a declared consequence domain, let $R_i\ge0$ denote the \emph{responsibility radius}: the amount of human, financial, operational, or ecological value materially affected by the available actions. Let $E_i\ge0$ denote the portion of that same consequence domain borne by the decision-maker or by a predeclared exposure set. When $R_i$ and $E_i$ are commensurable,
+\[
+G_i = R_i-E_i.
+\]
+A dimensionless asymmetry measure is
+\[
+A_i=1-\min\!\left(1,\frac{E_i}{R_i+\varepsilon}\right),\qquad A_i\in[0,1],
+\]
+with $\varepsilon>0$ used only to handle the degenerate $R_i=0$ case.
+\end{definition}
+
+\tagx{A} $G_i$ and $A_i$ are structural, not psychological. A high value says ``large consequence radius, small co-exposure''; it does \emph{not} say why a person acts, whether a policy is right, or whether the person is benevolent.
+
+\textbf{Vector before scalar.} Real consequences are usually multidimensional. In a serious audit, use $\mathbf R,\mathbf E\in\R^d_{\ge0}$ and retain $\mathbf G=\mathbf R-\mathbf E$. Any scalar reduction must disclose and preferably pre-register its weights. This is the first correction to the original RAI-style composite: a one-number index is convenient, but hidden weights can manufacture certainty.
+
+\begin{researchbox}
+\textbf{Second correction: gap $\neq$ incentive.} The gap answers \emph{whether consequences can be externalized}. The payoff function answers \emph{which behavior is privately rewarded}. A system can have a large gap without rewarding escalation, and a small gap can still generate extreme survival logic. The two objects must not be conflated.
+\end{researchbox}
+
+\section{Why the gap can matter: incentive geometry}
+The relevant mechanism is standard agency theory, not a new moral theorem~\cite{jensenmeckling,colesdanielnaveen}.
+
+\begin{proposition}[Convex private payoff rewards dispersion]\label{prop:convex}
+Let two actions $a_1,a_2$ produce outcome severities $S_1,S_2$ with the same mean and suppose $S_2$ is a mean-preserving spread of $S_1$. If the decision-maker's private payoff $\pi(s)$ is convex over the relevant range, then
+\[
+\E[\pi(S_2)]\ge \E[\pi(S_1)],
+\]
+with strict inequality when $\pi$ is strictly convex on a region receiving positive probability mass. A downside floor strengthens the practical asymmetry by truncating part of the decision-maker's losses.
+\end{proposition}
+
+\textit{Proof sketch.} This is the convex-order form of Jensen's inequality. A mean-preserving spread raises expected value under a convex utility/payoff transformation even though a social objective that dislikes severity or variance need not improve. \tagx{A}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.0cm,height=5.6cm,xlabel={outcome severity $s$},ylabel={private payoff $\pi(s)$},xmin=0,xmax=10,ymin=-3,ymax=8,axis lines=left,tick style={draw=none},xtick=\empty,ytick=\empty,font=\scriptsize]
+\addplot[domain=0:10,samples=100,thick,rust] {max(-0.8, 0.07*x^2 - 0.5)};
+\addplot[domain=0:10,samples=100,thick,teal,dashed] {-0.3*x};
+\end{axis}
+\node[font=\scriptsize,text=rust] at (6.2,3.6) {convex upside + bounded downside};
+\node[font=\scriptsize,text=teal] at (2.8,0.0) {consequence-linked loss};
+\end{tikzpicture}
+\caption{The gap creates room for externalization; payoff curvature determines the direction of private incentives. Conflating the two turns a structural audit into a moral story.}
+\end{figure}
+
+The proposed S.V.E. audit therefore keeps four coordinates separate:
+\[
+\boxed{\mathbf H_i=(A_i,\,\tau_i,\,I_i,\,\kappa_i)}.
+\]
+Here $\tau$ is feedback latency, $I\in[0,1]$ is irreversibility of the decision path, and $\kappa$ describes positive private-payoff curvature (with the downside floor documented separately). \tagx{R} This is a \emph{research vector}, not yet a validated index. High values along several axes define testable ``catastrophe signatures'' without pretending that one arbitrary scalar contains the truth.
+
+\section{What the original multi-AI experiment actually teaches}
+The SKIG field notes used several AI systems as parallel raters and explicitly described the 0--100 values as heuristic rather than actuarial. They also recorded large cross-model disagreements on what counted as present exposure versus biographical or institutional exposure. \tagx{H} Those are useful observations, but they change the correct interpretation of the experiment.
+
+\begin{table}[ht]
+\centering\small
+\caption{Legacy SKIG signals: useful for hypothesis generation, not confirmatory inference.}
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}p{3.0cm}Y@{}}
+\toprule
+Legacy output & Reported value & How this note treats it \\
+\midrule
+Power vs. risk correlation & $r=-0.04$ (ns) & Exploratory pattern only; the inputs are heuristic and actor selection was not probabilistic.\\
+Tier separation & $F=19.3$, $p<0.001$; $d=3.2$--$4.6$ & Descriptive of the generated scoring system, not evidence that the world contains four natural populations.\\
+Defense-profit fit & quadratic $R^2\approx0.82$ vs. linear $\approx0.55$ & A hypothesis about curvature that requires event-level controls, more firms, and leave-one-shock-out validation.\\
+``Zero downside'' & revised to a positive compensation floor & A productive falsification: the stronger slogan was wrong; the weaker asymmetric-downside claim is testable.\\
+Model disagreement & sometimes 20--40 score points & An uncertainty / rubric signal until external calibration identifies the cause.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+This reframing matters because LLM evaluators are known to exhibit evaluator-specific biases, including position, verbosity, and self-enhancement effects~\cite{zheng2023}; later work also documents self-preference related to self-recognition~\cite{panickssery2024}. Therefore, five models are not five statistically independent experts merely because their brand names differ. Their common training data, shared web sources, prompt sensitivity, and correlated failure modes must be treated as part of the measurement system.
+
+\textbf{The strongest retained insight is methodological:} disagreement can reveal unstable definitions, missing facts, and hidden weighting choices. It becomes evidence about the \emph{world} only after an external test explains why the models diverged.
+
+\section{The S.V.E. verification pipeline}
+The upgraded workflow turns AI output into a queue of claims that can fail.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=8mm]
+\node[box,text width=2.55cm] (q) {1. \textbf{Question}\\define domain and unit};
+\node[box,text width=2.55cm,right=of q] (r) {2. \textbf{Rubric}\\anchors, exclusions, weights};
+\node[box,text width=2.55cm,right=of r] (m) {3. \textbf{Models}\\independent prompts + versions};
+\node[goldbox,text width=2.55cm,right=of m] (d) {4. \textbf{Disagreement map}\\claims, not averaged truth};
+\node[box,text width=2.55cm,right=of d] (v) {5. \textbf{Verification}\\primary sources + counterexamples};
+\node[box,text width=2.55cm,right=of v] (s) {6. \textbf{Stress tests}\\leave-one-out, perturbations};
+\draw[gate](q)--(r);\draw[gate](r)--(m);\draw[gate](m)--(d);\draw[gate](d)--(v);\draw[gate](v)--(s);
+\end{tikzpicture}}
+\caption{S.V.E. ``AI-to-evidence'' pipeline. Consensus is an input to verification, never a substitute for it.}
+\label{fig:pipeline}
+\end{figure}
+
+A minimal protocol is:
+\begin{enumerate}
+\item \textbf{Predeclare the construct.} What exactly counts as exposure? Current physical exposure, financial loss, family exposure, legal liability, or historical experience are different variables.
+\item \textbf{Separate facts from scores.} Models may propose factual claims, but each factual input receives a source and timestamp before entering the audit.
+\item \textbf{Blind the aggregation where possible.} Remove model identity before synthesis; randomize presentation order; perturb prompt wording; log model/version/date.
+\item \textbf{Measure reliability only after calibration.} For categorical or ordinal coding, use a defensible inter-rater statistic such as Krippendorff's $\alpha$ with an explicit distance function~\cite{hayeskrippendorff}. Reliability is not validity.
+\item \textbf{Carry uncertainty forward.} If a dimension cannot be verified, report an interval or ``unknown''; do not let a meta-model manufacture a precise midpoint.
+\item \textbf{Attack the result.} Leave out one model, one actor, one event, and one weighting choice. Search deliberately for counterexamples. A conclusion that changes sign under a plausible perturbation is a hypothesis, not a finding.
+\end{enumerate}
+
+\section{Three ``fruits tests'' from the source material}
+A verification framework should become stronger when inconvenient facts are admitted.
+
+\begin{table}[ht]
+\centering\small
+\caption{Examples of correction rather than confirmation.}
+\begin{tabularx}{\textwidth}{@{}p{3.0cm}Y Y@{}}
+\toprule
+Initial intuition & Check & What survives \\
+\midrule
+Corporate downside is ``zero'' & Boeing's departing CEO Dennis Muilenburg received about \$62M in compensation and pension benefits while receiving no severance after the 737 MAX crisis~\cite{boeing2020}. & Not zero downside; rather, a potentially high contractual/equity floor.\\
+Defense exposure behaves as one convex sector & The field-note comparison of Rheinmetall and Lockheed Martin showed markedly heterogeneous post-2022 equity paths. & Estimate curvature at the firm / contract level; sector labels are too coarse.\\
+Corporate decision-makers have negligible physical exposure & The 2024 disrupted plot against Rheinmetall CEO Armin Papperger is a documented counterexample~\cite{papperger2024}. & Exposure is empirical, dynamic, and can change abruptly; do not hard-code ``zero''.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These examples do not prove a geopolitical theory. They demonstrate something more useful for S.V.E.: the framework can be made to \emph{lose claims} when evidence contradicts them.
+
+\section{Open research vector}
+The project becomes substantially more interesting when the next step is not ``score more leaders'' but test the mechanism across systems.
+
+\begin{enumerate}
+\item \textbf{Measurement theory for $\mathbf R$ and $\mathbf E$.} Build domain-specific, observable units before any composite score. Compare scalar RAI-style ranking with vector-valued auditing and quantify how much rankings depend on arbitrary weights.
+\item \textbf{Time and latency.} Estimate $\mathbf H(t)$ rather than a snapshot. Test whether long feedback latency $\tau$ predicts persistence of costly policies after controlling for institutional constraints.
+\item \textbf{Distributed responsibility.} Replace ``one decider'' with a decision graph. Allocate marginal responsibility through causal contribution or Shapley-style decomposition, then compare the \emph{authority network} with the \emph{consequence network}.
+\item \textbf{Reversibility as a first-class variable.} Test whether high $A$ becomes dangerous primarily when $I$ is also high: irreversible launches, lock-in contracts, automated deployments, medical protocols, or infrastructure commitments.
+\item \textbf{Causal identification.} Use office transitions, compensation-plan changes, liability reforms, exogenous security shocks, and natural experiments. The key falsifiable question is whether changing exposure or payoff curvature changes behavior, not whether a retrospective score ``looks right.''
+\item \textbf{AI governance.} AI systems can have enormous consequence radius and no intrinsic capacity to suffer loss. The relevant exposure must therefore be traced to accountable human/legal principals: capital at risk, liability, insurance, audit duties, revocable authority, and incident feedback. This may be the cleanest modern test bed for the framework.
+\item \textbf{Cross-domain replication.} Apply the same protocol to climate adaptation, medicine, finance, cybersecurity, infrastructure, and safety-critical engineering. A real systemic primitive should survive outside the geopolitical case that inspired it.
+\item \textbf{Adversarial falsification.} Pre-register conditions that would weaken the theory: for example, if high $A$ does not predict greater tolerance for variance after controlling for mandate, information, and constraints, or if reducing $\tau$ and $I$ leaves behavior unchanged, the proposed mechanism must be revised.
+\end{enumerate}
+
+\begin{researchbox}
+\textbf{Research vector in one sentence.} Do not ask only, ``Who has skin in the game?'' Ask: \emph{How large is the consequence gap, how delayed is feedback, how reversible is the decision, and who owns the convex upside / bounded downside?} Then make each answer independently falsifiable.
+\end{researchbox}
+
+\section{Scope and conclusion}
+This note does \textbf{not} infer motives or character of named living people; does not take a position on the causes or resolution of any active armed conflict; and does not import the author's separate Christ-vector / kernel-alignment programme as evidence about real individuals. Those constructs may generate future hypotheses, but they require their own validation protocol.
+
+The SKIG experiment is therefore most valuable not as a leaderboard but as a methodological seed. Its heuristic scores exposed a genuine research problem; its model disagreements exposed construct instability; its over-strong claims generated useful corrections; and its counterexamples show how an S.V.E. audit can become self-correcting.
+
+\begin{keybox}
+\textbf{Conclusion.} Consequence asymmetry is worth measuring, but measurement must precede judgment. The goal is not to force equal suffering. It is to engineer \textbf{integrity of consequence}: systems in which authority, exposure, feedback, reversibility, and incentives are visible enough to be tested rather than merely narrated.
+\end{keybox}
+
+\vspace{4mm}
+\textit{``Ye shall know them by their fruits.''} --- Matthew 7:16\\
+\textbf{Soli Deo Gloria}
+
+\section*{Provenance and reproducibility}
+The source field notes and AI-analysis logs are archived in the S.V.E. project at:\\
+\url{https://gitlab.com/opa-collective/sve/-/tree/a489f097ad69c548891b22c234b59243afeba661/Applications/_FieldNotes/SKIG}
+
+The legacy SKIG scoring should be treated as exploratory material. Future replications should archive prompts, model identifiers/versions, timestamps, source snapshots, aggregation code, and all negative or contradictory results under the same reproducibility policy.
+
+\begin{thebibliography}{9}
+\bibitem{taleb2018} N. N. Taleb. \textit{Skin in the Game: Hidden Asymmetries in Daily Life}. Random House (2018).
+\bibitem{jensenmeckling} M. C. Jensen and W. H. Meckling. Theory of the firm: Managerial behavior, agency costs and ownership structure. \textit{Journal of Financial Economics} 3(4), 305--360 (1976).
+\bibitem{colesdanielnaveen} J. L. Coles, N. D. Daniel and L. Naveen. Managerial incentives and risk-taking. \textit{Journal of Financial Economics} 79(2), 431--468 (2006).
+\bibitem{hayeskrippendorff} A. F. Hayes and K. Krippendorff. Answering the Call for a Standard Reliability Measure for Coding Data. \textit{Communication Methods and Measures} 1(1), 77--89 (2007). DOI: \href{https://doi.org/10.1080/19312450709336664}{10.1080/19312450709336664}.
+\bibitem{zheng2023} L. Zheng et al. Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS 2023 Datasets and Benchmarks Track; arXiv:2306.05685. \url{https://arxiv.org/abs/2306.05685}.
+\bibitem{panickssery2024} A. Panickssery, S. R. Bowman and S. Feng. LLM Evaluators Recognize and Favor Their Own Generations. arXiv:2404.13076 (2024). \url{https://arxiv.org/abs/2404.13076}.
+\bibitem{boeing2020} Reuters. Boeing's ousted CEO departs with \$62 million, even without severance pay (10 January 2020), reporting Boeing regulatory disclosures. \url{https://finance.yahoo.com/news/corrected-2-boeings-ousted-ceo-220000446.html}.
+\bibitem{papperger2024} Public reporting on the 2024 disrupted plot against Rheinmetall CEO Armin Papperger; see, e.g., CNN, 11 July 2024. \url{https://www.cnn.com/2024/07/11/politics/us-germany-foiled-russian-assassination-plot/index.html}.
+\end{thebibliography}
+
+\vfill
+\small\textbf{License.} S.V.E. Meta-License v5.0. This document is part of the S.V.E. (Systemic Verification Engineering) research series.\\
+\textbf{Version.} 1.0 --- research note / methodological preprint.
+
+\end{document}
