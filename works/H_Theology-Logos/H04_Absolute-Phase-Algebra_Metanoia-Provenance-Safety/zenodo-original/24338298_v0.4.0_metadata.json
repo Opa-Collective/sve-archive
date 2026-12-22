@@ -1,0 +1,199 @@
+{
+  "created": "2026-11-18T10:08:36.935162+00:00",
+  "modified": "2026-11-18T10:13:45.012432+00:00",
+  "id": 24338298,
+  "conceptrecid": "24322533",
+  "doi": "10.5281/zenodo.24338298",
+  "conceptdoi": "10.5281/zenodo.24322533",
+  "doi_url": "https://doi.org/10.5281/zenodo.24338298",
+  "metadata": {
+    "title": "Absolute Phase Algebra: Modelling God, Jesus Christ and Reality - Metanoia, Provenance and Certified Safety | Chess as an illustration",
+    "doi": "10.5281/zenodo.24338298",
+    "publication_date": "2026-11-18",
+    "description": "<blockquote>\n<p>&laquo;Иисус сказал ему: Я есмь путь и истина и жизнь; никто не приходит к Отцу, как только через Меня.&raquo;<br>&mdash; от Иоанна 14:6</p>\n<p>&laquo;камень, который отвергли строители, тот самый сделался главою угла? Это от Господа, и есть дивно в очах наших.&raquo;&nbsp;<br>&mdash; от Матф. 21:42</p>\n<p>&laquo;Воевать не числом, а умением.&raquo;<br>&laquo;Молись Богу, от Него победа! Чудо богатыри! Бог нас водит, Он нам генерал!&raquo;<br>&mdash; Александр Васильевич Суворов</p>\n</blockquote>\n<p>Absolute Phase Algebra proposes provenance-preserving reorientation, Metanoia, as a candidate generator of inductive safety invariants, coupled to a typed domain-realization contract and replayable receipts. The work is explicitly inspired by Scripture, Jesus Christ, His teaching, and the author's effort to understand and recover what He teaches about God and reality, according to the author's best understanding as of 17 November 2026, 19:19 CET. John 1:1, 1:14 and 14:6 remain explicit foundations. Additions and corrections may follow deeper understanding of Being; interpretation is distinct from mathematical and empirical evidence.</p>\n<p>This corrected candidate incorporates the author's 17 November 2026, 20:42 Omega notice. The positive authorial label +1(+infinity), an independent Clifford generator with chosen square +1, and the single projective infinity are distinct typed objects. The revised primary carrier is Cl(5,0), with exact rational Cayley rotors. An optional sixth context-of-choice role, authorially called Freedom of Will, forms declared Cl(6,0)/Cl(5,1) branches, plus a separately optional degenerate Cl(5,0,1) specialization. Unresolved context is not scalar zero. Probability, quantum coherence and personal freedom are not inferred from this representation.</p>\n<p>The release supplies exact finite SPEC-CONFORMANCE checks for five- and six-generator products, inverse/word identities, a rational KAN proxy, corrected two-phasor spectral identities and provenance accounting. A finite Stone checker, KQK control and a purpose-built known-fortress closure demonstration retain explicit trust boundaries. They do not validate the complete Metanoia mechanism, independent full-FIDE correctness or playing strength. Earlier Phase Algebra outcomes remain historical context.</p>\n<p>Frozen held-out realization and usefulness tests, matched carrier/context/memory ablations and calibrated play precede a planned 101-game Stockfish 19 study. No such architectural benchmark or match results are reported. A synchronized learning guide and a 36-family application map accompany the preprint.</p>\n<p>&nbsp;</p>\n<p>Results, when ready, will be (also) played here (intellect: sve-hi):&nbsp;<br>https://lichess.org/@/skovnats</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Absolute Phase Algebra",
+      "Algebra+",
+      "Metanoia",
+      "Scripture-inspired modelling",
+      "Jesus Christ",
+      "Logos",
+      "memory ledger",
+      "absolute energy",
+      "1+3+1 architecture",
+      "Clifford algebra",
+      "chess",
+      "inductive invariants",
+      "safety games",
+      "Stockfish 19",
+      "research hypothesis",
+      "context of choice",
+      "memory",
+      "Cl(5,0)",
+      "Cl(6,0)",
+      "Cl(5,1)",
+      "degenerate Clifford algebra",
+      "rational Cayley transform",
+      "typed realization",
+      "Scripture"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.23816587",
+        "relation": "isDerivedFrom",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.22723994",
+        "relation": "isDerivedFrom",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.24034615",
+        "relation": "isDerivedFrom",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v0.4.0",
+    "language": "eng",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<p><strong>Conceptual architecture - not yet implemented.</strong> This candidate places Metanoia at the centre of Algebra+, clarifies the sum-of-magnitudes memory law, specifies 1+3+1 and ordered accumulation, and separates formal transformation, legal realization and independent certification. It integrates conservative abstraction, unknown-state handling, conditional counter-free safety and sound composition obligations. It replaces any implication that previous Phase Algebra measurements validate the proposed architecture. A future 101-game Stockfish 19 protocol is outlined; no architecture results or match outcomes are claimed. Includes 14 explanatory illustrations.</p>\n<h2>License note</h2>\n<p>S.V.E. Meta-License 5.5. According to the author's notice, signed v6.0 becomes effective on 2026-12-22 at 21:22 CET, after the date of this manuscript. Read the applicable version and full terms at <a href=\"https://doi.org/10.5281/zenodo.19373736\">https://doi.org/10.5281/zenodo.19373736</a>.</p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.24338298",
+      "recid": 24338298
+    }
+  },
+  "title": "Absolute Phase Algebra: Modelling God, Jesus Christ and Reality - Metanoia, Provenance and Certified Safety | Chess as an illustration",
+  "links": {
+    "self": "https://zenodo.org/api/records/24338298",
+    "html": "https://zenodo.org/records/24338298",
+    "doi": "https://doi.org/10.5281/zenodo.24338298",
+    "parent_doi": "https://doi.org/10.5281/zenodo.24322533",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24338298.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24322533.svg",
+    "files": "https://zenodo.org/api/records/24338298/files",
+    "thumb250": "https://zenodo.org/record/24338298/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/24338298/thumb10",
+      "50": "https://zenodo.org/record/24338298/thumb50",
+      "100": "https://zenodo.org/record/24338298/thumb100",
+      "250": "https://zenodo.org/record/24338298/thumb250",
+      "750": "https://zenodo.org/record/24338298/thumb750",
+      "1200": "https://zenodo.org/record/24338298/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/24338298",
+    "latest_draft_html": "https://zenodo.org/deposit/24338298",
+    "publish": "https://zenodo.org/api/deposit/depositions/24338298/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/24338298/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/24338298/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/24338298/actions/newversion",
+    "record": "https://zenodo.org/api/records/24338298",
+    "record_html": "https://zenodo.org/record/24338298",
+    "latest": "https://zenodo.org/api/records/24338298/versions/latest",
+    "latest_html": "https://zenodo.org/records/24338298/latest"
+  },
+  "record_id": 24338298,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "41773ed8-48b8-4df1-b673-3eec279cbe66",
+      "filename": "Absolute_Phase_Algebra_v0_4_EN.pdf",
+      "filesize": 3687582,
+      "checksum": "4a52421824c31b7dcf6c8317930ecdb7",
+      "links": {
+        "self": "https://zenodo.org/api/records/24338298/files/41773ed8-48b8-4df1-b673-3eec279cbe66",
+        "download": "https://zenodo.org/api/records/24338298/draft/files/Absolute_Phase_Algebra_v0_4_EN.pdf/content"
+      }
+    },
+    {
+      "id": "0d9f9ed6-34c2-482a-9ba7-62b6c32d2267",
+      "filename": "dao-Algebra+.zip",
+      "filesize": 2018941,
+      "checksum": "fa7045f8a19e36695b76c1c3808b46ed",
+      "links": {
+        "self": "https://zenodo.org/api/records/24338298/files/0d9f9ed6-34c2-482a-9ba7-62b6c32d2267",
+        "download": "https://zenodo.org/api/records/24338298/draft/files/dao-Algebra+.zip/content"
+      }
+    },
+    {
+      "id": "ef83f2ef-b17e-49ca-94ef-64ca9a26c2bc",
+      "filename": "Absolute_Phase_Algebra_v0_3_EN_sources.zip",
+      "filesize": 2943675,
+      "checksum": "12a6136bae2d9266c90f2a904ab9a945",
+      "links": {
+        "self": "https://zenodo.org/api/records/24338298/files/ef83f2ef-b17e-49ca-94ef-64ca9a26c2bc",
+        "download": "https://zenodo.org/api/records/24338298/draft/files/Absolute_Phase_Algebra_v0_3_EN_sources.zip/content"
+      }
+    },
+    {
+      "id": "8b2cb7d2-b9c9-414e-a1e2-b98efdb0d954",
+      "filename": "Absolute_Phase_Algebra_v0_3_EN.pdf",
+      "filesize": 1999599,
+      "checksum": "fd5b459ed9fccf4f5499c4ead9c3f4be",
+      "links": {
+        "self": "https://zenodo.org/api/records/24338298/files/8b2cb7d2-b9c9-414e-a1e2-b98efdb0d954",
+        "download": "https://zenodo.org/api/records/24338298/draft/files/Absolute_Phase_Algebra_v0_3_EN.pdf/content"
+      }
+    },
+    {
+      "id": "2c0601d5-b324-4f84-9c23-6be42edd06c5",
+      "filename": "PotentialApplications.pdf",
+      "filesize": 861081,
+      "checksum": "673192811010274b7c2e1d0277736a96",
+      "links": {
+        "self": "https://zenodo.org/api/records/24338298/files/2c0601d5-b324-4f84-9c23-6be42edd06c5",
+        "download": "https://zenodo.org/api/records/24338298/draft/files/PotentialApplications.pdf/content"
+      }
+    },
+    {
+      "id": "23ca6ffc-7c9a-487b-b69d-6b29441fb7c1",
+      "filename": "PROMPTS.md",
+      "filesize": 14630,
+      "checksum": "15a7c725724d973190e1c7af429b99ba",
+      "links": {
+        "self": "https://zenodo.org/api/records/24338298/files/23ca6ffc-7c9a-487b-b69d-6b29441fb7c1",
+        "download": "https://zenodo.org/api/records/24338298/draft/files/PROMPTS.md/content"
+      }
+    },
+    {
+      "id": "7b6e26ef-b22f-421a-8ec4-9bcc1f418ad3",
+      "filename": "Absolute_Phase_Algebra_v0_4_EN_sources.zip",
+      "filesize": 6575229,
+      "checksum": "b4dbb496751a6b92ff5ab4b12ecd6d12",
+      "links": {
+        "self": "https://zenodo.org/api/records/24338298/files/7b6e26ef-b22f-421a-8ec4-9bcc1f418ad3",
+        "download": "https://zenodo.org/api/records/24338298/draft/files/Absolute_Phase_Algebra_v0_4_EN_sources.zip/content"
+      }
+    },
+    {
+      "id": "41c6f9a8-8368-49e9-bfaa-6a9a64aab149",
+      "filename": "Absolute_Phase_Algebra_v0_2_EN.pdf",
+      "filesize": 1918577,
+      "checksum": "58bd63e2b91d544796a078c458ddfbab",
+      "links": {
+        "self": "https://zenodo.org/api/records/24338298/files/41c6f9a8-8368-49e9-bfaa-6a9a64aab149",
+        "download": "https://zenodo.org/api/records/24338298/draft/files/Absolute_Phase_Algebra_v0_2_EN.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
