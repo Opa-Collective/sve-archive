@@ -1,0 +1,69 @@
+{
+  "created": "2025-12-31T10:55:19.051073+00:00",
+  "modified": "2026-01-21T10:56:31.839878+00:00",
+  "id": 18107020,
+  "conceptrecid": "18107019",
+  "doi": "10.5281/zenodo.18107020",
+  "conceptdoi": "10.5281/zenodo.18107019",
+  "doi_url": "https://doi.org/10.5281/zenodo.18107020",
+  "metadata": {
+    "title": "skovnats/SVE-Systemic-Verification-Engineering: Release v0.3 [Zenodo]",
+    "doi": "10.5281/zenodo.18107020",
+    "publication_date": "2025-12-31",
+    "description": "<p>Systemic Verification Engineering (S.V.E.) v0.3 Release.</p>\n<p>Reproducible epistemic protocols for high-stakes systems.</p>\n<p>\"Git for Thinking\": building reproducible and transparent hybrid-AI verification and trust infrastructure for complex systems in high-stakes domains — AI, governance, science and policy.\nAlready applied in real-world civic and media stress tests (2025–).</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Artiom Kovnatsky",
+        "affiliation": null
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/tree/v0.3",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "version": "v0.3",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering"
+    },
+    "license": "cc-by-4.0",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "software",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.18107020",
+      "recid": 18107020
+    }
+  },
+  "title": "skovnats/SVE-Systemic-Verification-Engineering: Release v0.3 [Zenodo]",
+  "links": {
+    "self": "https://zenodo.org/api/deposit/depositions/18107020",
+    "html": "https://zenodo.org/deposit/18107020",
+    "doi": "https://doi.org/10.5281/zenodo.18107020",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18107020.svg",
+    "files": "https://zenodo.org/api/deposit/depositions/18107020/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/18107020",
+    "latest_draft_html": "https://zenodo.org/deposit/18107020",
+    "publish": "https://zenodo.org/api/deposit/depositions/18107020/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/18107020/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/18107020/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/18107020/actions/newversion",
+    "record": "https://zenodo.org/api/records/18107020",
+    "record_html": "https://zenodo.org/record/18107020",
+    "latest": "https://zenodo.org/api/records/18107020/versions/latest",
+    "latest_html": "https://zenodo.org/records/18107020/latest"
+  },
+  "record_id": 18107020,
+  "owner": 1503754,
+  "files": [],
+  "state": "inprogress",
+  "submitted": true
+}
