@@ -1,0 +1,103 @@
+{
+  "created": "2026-05-28T18:21:18.569021+00:00",
+  "modified": "2026-05-28T18:21:19.219697+00:00",
+  "id": 20433698,
+  "conceptrecid": "20433697",
+  "doi": "10.5281/zenodo.20433698",
+  "conceptdoi": "10.5281/zenodo.20433697",
+  "doi_url": "https://doi.org/10.5281/zenodo.20433698",
+  "metadata": {
+    "title": "ADAM-TPU: Rotation as a Shared Hardware Primitive for Analog LLM Inference",
+    "doi": "10.5281/zenodo.20433698",
+    "publication_date": "2026-05-28",
+    "description": "<p>This paper presents a position and architecture proposal for ADAM-TPU, a non-von Neumann tensorial core optimized for Large Language Model (LLM) serving on a complex-polar analog substrate. We demonstrate that a single physical primitive&mdash;a programmable unitary rotation engine&mdash;underlies three otherwise separate problems in transformer optimization: rotary positional encoding (RoPE), inner-product-preserving similarity via Johnson-Lindenstrauss projections, and near-optimal KV-cache quantization.&nbsp;</p>\n<p>By combining a coherent photonic Mach-Zehnder interferometer (MZI) mesh for orthogonal rotations with a non-volatile memristive crossbar lattice for diagonal scaling, ADAM-TPU executes low-rank Singular Value Decomposition (SVD) factorizations in constant physical settling time. This unified approach directly resolves the traditional analog noise floor bottleneck (~6-8 bits); since rotation-based quantization algorithms achieve quality-neutral long-context retrieval at 2.5&ndash;3.5 bits per channel, the hardware error budget easily sits inside what the optical primitives provide for free. The architecture is paired with a static VLIW front-end, a recurrent low-rank context state, and a hardware-enforced measured-boot attestation layer for execution integrity. Known physical boundaries&mdash;including the ADC/DAC conversion wall, conductance drift, and the scale constraints of in-memory eigensolving&mdash;are systematically mapped in an explicit \"Socratic Tail.\"</p>\n<p>Released under the Systemic Verification Engineering (S.V.E.) Meta-License v4.0 (share-alike).</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "In-Memory Computing",
+      "Memristor Crossbars",
+      "Photonic Unitary Meshes",
+      "Low-Rank Approximation",
+      "Rotary/Spherical Embeddings",
+      "Linear Attention",
+      "Hardware Attestation",
+      "S.V.E.",
+      "S.V.E. Meta-License v4.0"
+    ],
+    "version": "v0.02",
+    "language": "eng",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.20433698",
+      "recid": 20433698
+    }
+  },
+  "title": "ADAM-TPU: Rotation as a Shared Hardware Primitive for Analog LLM Inference",
+  "links": {
+    "self": "https://zenodo.org/api/records/20433698",
+    "html": "https://zenodo.org/records/20433698",
+    "doi": "https://doi.org/10.5281/zenodo.20433698",
+    "parent_doi": "https://doi.org/10.5281/zenodo.20433697",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.20433698.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.20433697.svg",
+    "files": "https://zenodo.org/api/records/20433698/files",
+    "thumb250": "https://zenodo.org/record/20433698/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/20433698/thumb10",
+      "50": "https://zenodo.org/record/20433698/thumb50",
+      "100": "https://zenodo.org/record/20433698/thumb100",
+      "250": "https://zenodo.org/record/20433698/thumb250",
+      "750": "https://zenodo.org/record/20433698/thumb750",
+      "1200": "https://zenodo.org/record/20433698/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/20433698",
+    "latest_draft_html": "https://zenodo.org/deposit/20433698",
+    "publish": "https://zenodo.org/api/deposit/depositions/20433698/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/20433698/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/20433698/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/20433698/actions/newversion",
+    "record": "https://zenodo.org/api/records/20433698",
+    "record_html": "https://zenodo.org/record/20433698",
+    "latest": "https://zenodo.org/api/records/20433698/versions/latest",
+    "latest_html": "https://zenodo.org/records/20433698/latest"
+  },
+  "record_id": 20433698,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "48eff43a-0a64-4b9d-ad80-242b2dd74638",
+      "filename": "ADAM-1Pager.pdf",
+      "filesize": 472607,
+      "checksum": "c37b6cee00086ab17189db6e9cde9011",
+      "links": {
+        "self": "https://zenodo.org/api/records/20433698/files/48eff43a-0a64-4b9d-ad80-242b2dd74638",
+        "download": "https://zenodo.org/api/records/20433698/draft/files/ADAM-1Pager.pdf/content"
+      }
+    },
+    {
+      "id": "3436557a-ba4c-4d9f-9c48-1ec3e53f20b8",
+      "filename": "ADAM.pdf",
+      "filesize": 536930,
+      "checksum": "8f2b19bf28548d36c56a7f0a733c9f2b",
+      "links": {
+        "self": "https://zenodo.org/api/records/20433698/files/3436557a-ba4c-4d9f-9c48-1ec3e53f20b8",
+        "download": "https://zenodo.org/api/records/20433698/draft/files/ADAM.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
