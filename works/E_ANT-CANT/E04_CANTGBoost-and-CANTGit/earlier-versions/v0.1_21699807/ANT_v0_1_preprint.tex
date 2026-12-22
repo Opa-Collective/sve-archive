@@ -1,0 +1,422 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{graphicx}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!60!black,
+  pdftitle={ANT v0.1: Residual-Wave Digestion over Pointed Stratified Riemannian Ontology Atlases},
+  pdfauthor={Artiom Kovnatsky}
+}
+
+\definecolor{codegray}{gray}{0.96}
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codegray},
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  showstringspaces=false
+}
+
+\pagestyle{fancy}
+\setlength{\headheight}{14pt}
+\fancyhf{}
+\lhead{ANT v0.1}
+\rhead{Reference architecture and implementation}
+\cfoot{\thepage}
+
+\title{\textbf{ANT v0.1: Residual-Wave Digestion over Pointed Stratified Riemannian Ontology Atlases}\\
+\large A Reference Architecture for Geometric Model Digestion, Contextual Transport, and Multimodal Reconstruction}
+\author{Artiom Kovnatsky}
+\date{30 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note specifies and implements ANT v0.1, a correctness-first reference architecture in which data, hidden states, and semantic structures are organized as local variable-dimensional charts equipped with compact Riemannian metrics, Bayesian drift beliefs, typed transports, and residual-wave corrections. A routing tree locates local charts; an ontology graph types admissible relations; a context contract activates a sparse subgraph and selects invariant-preserving transport; and a sequence of atlas trees models what previous waves failed to explain. Directions and route passports may be parameterized on pointed spheres of dimension zero through ten, while Givens rotations and low-rank generator atoms provide compact executable transformations. The architecture also defines a practical protocol for digesting selected modules of an open language model such as Qwen by approximating its behavior on visited activation regions rather than reproducing every weight globally. The accompanying Python package contains executable reference components, tests, examples, a portable \texttt{.antcolony} bundle, and a production roadmap toward C, Rust, SIMD, CUDA, ROCm, and Metal. The paper explicitly separates mathematical and engineering claims from metaphysical interpretation: a common ``Absolute'' anchor gives canonical reachability, but it does not preserve arbitrary semantic content without a learned typed bridge; paraphrasing is not literally Ricci flow, although curvature-inspired metric regularization may be a useful hypothesis.
+\end{abstract}
+
+\section{Motivation}
+
+Dense neural models, gradient-boosted trees, vector databases, geometric learning, and symbolic knowledge systems each solve a different portion of the representation problem. Dense models provide expressive function approximation but hide reusable laws inside large matrices. Trees route efficiently but their leaves generally store simple predictions rather than local geometry and dynamics. Manifold methods capture local structure but usually assume one fixed dimension or one global geometry. Knowledge graphs preserve relation types but often lack a native continuous execution substrate. ANT v0.1 asks whether these capabilities can be combined without pretending that every datum belongs to one homogeneous Euclidean vector space.
+
+The central engineering hypothesis is:
+\begin{quote}
+A large transformation may be cheaper to represent and execute on the regions of state space that are actually visited as a hierarchy of local charts, compact generator programs, and explicit residuals than as one dense operator applied everywhere.
+\end{quote}
+
+The corresponding learning hypothesis is residual and iterative. A first wave captures the shortest high-support structure. A second wave receives the remaining innovation. Later waves add only structure whose predictive gain exceeds its storage, runtime, and risk cost. This resembles boosting and matching pursuit, but the weak learner is a local geometric program rather than a scalar-valued leaf.
+
+\section{Epistemic layer separation}
+
+The architecture uses three layers of statements.
+
+\begin{description}[leftmargin=2.2cm,style=nextline]
+\item[Layer A: executable mathematics.] Pointed sphere coordinates, local charts, metrics, drift posteriors, typed linear transports, residual trees, bounded graph search, and bundle serialization are implemented in the package.
+\item[Layer B: research hypotheses.] Real activations may have sufficiently reusable local structure for atlas programs to outperform selected dense or quantized baselines. Curvature-inspired flow may regularize semantic bridge lengths. Shared generator routes may transfer across modalities. These claims require benchmarks.
+\item[Layer C: interpretation.] The distinguished common anchor can be read metaphysically as an ``Absolute'' or common origin of ontologies. This interpretation is not a theorem and is not required by the runtime.
+\end{description}
+
+This separation is important because an evocative geometric image can otherwise become an invalid computational assumption.
+
+\section{Pointed ontology spheres}
+
+\subsection{Dimension family}
+
+ANT v0.1 indexes ontology-local coordinate capacities by dimensions
+\[
+0,1,2,\ldots,10.
+\]
+For $d\geq 1$, direction carriers may lie on the sphere $S^d\subset\mathbb{R}^{d+1}$. The implementation uses $d=0$ as a one-point stratum $\{\ast\}$ rather than the full two-point topological sphere $S^0$. This point is the distinguished anchor.
+
+A nonzero local vector $v$ is parameterized as
+\[
+v=e^{\lambda}u,\qquad u\in S^{d-1},\quad \lambda=\log\lVert v\rVert.
+\]
+The separation of direction and log-scale is useful for routing, local gradients, normals, drift directions, and generator amplitudes. It is not by itself a compression theorem: an arbitrary $u\in S^{d-1}$ still has $d-1$ degrees of freedom. Compression requires a reusable codebook, low rank, sparsity, symmetry, or a short generator word.
+
+\subsection{Nested tower versus pointed wedge}
+
+Two constructions must not be conflated.
+
+\begin{enumerate}
+\item A \emph{nested equatorial tower} uses canonical inclusions $S^d\hookrightarrow S^e$ for $d<e$. This is convenient for numerical promotion and projection.
+\item A \emph{pointed ontology family} treats each ontology sphere as a separate semantic fiber with a distinguished anchor. Cross-ontology movement requires an explicit typed bridge.
+\end{enumerate}
+
+The package supports a common API and stores the semantic distinction in bridge contracts. A route through the anchor alone maps to the target anchor and reports total information loss. Therefore the common point guarantees reachability, not semantic equivalence.
+
+\section{Local stratified atlas}
+
+Let observations live in an ambient space $\mathcal{X}\subseteq\mathbb{R}^{D}$. ANT does not assume that all observations form one smooth manifold. Instead it constructs local stores
+\[
+\mathcal{A}=\{C_k\}_{k=1}^{K}
+\]
+with potentially different intrinsic dimensions. A chart is
+\[
+C_k=(U_k,d_k,\phi_k,\psi_k,g_k,b_k,A_k,G_k,R_k,\Sigma_k),
+\]
+where:
+\begin{itemize}
+\item $U_k$ is the supported region;
+\item $d_k\leq 10$ is the local intrinsic dimension in v0.1;
+\item $\phi_k:U_k\to\mathbb{R}^{d_k}$ encodes local coordinates;
+\item $\psi_k:\mathbb{R}^{d_k}\to\mathbb{R}^{D}$ reconstructs the ambient representation;
+\item $g_k$ is a local metric;
+\item $b_k$ is expected drift;
+\item $A_k$ is dynamic variation or diffusion;
+\item $G_k$ is an executable generator genome;
+\item $R_k$ is an explicit residual;
+\item $\Sigma_k$ summarizes uncertainty and confidence.
+\end{itemize}
+
+The reference inverse chart is
+\[
+\psi_k(z)=a_k+F_kz+\frac{1}{2}B_k(z,z),
+\]
+where $a_k$ is an ambient anchor, $F_k$ an orthonormal frame, and $B_k$ an optional quadratic correction. The current fitting routine uses PCA for $F_k$ and leaves $B_k$ optional.
+
+\subsection{Decoder is inverse atlas plus realization}
+
+For numerical data, the decoder can indeed be the inverse chart together with residual waves. The metric alone is insufficient. If $\psi_k$ is differentiable, its induced metric is
+\[
+g_k(z)\approx J_{\psi_k}(z)^{\top}J_{\psi_k}(z),
+\]
+but many embeddings can share related intrinsic metrics. Reconstruction requires the anchor, frame, embedding law, transitions, and residual.
+
+For multimodal data, two levels are needed:
+\[
+z\xrightarrow{\psi_k}h\xrightarrow{O_m}y_m.
+\]
+The first map reconstructs a structured state $h$; the second materializes text, pixels, waveform, or a graph. One shared state can have many valid textual realizations, so $O_{\mathrm{text}}$ is generally probabilistic.
+
+\section{Metric, drift, and uncertainty}
+
+\subsection{Compact metric}
+
+The local metric is represented as
+\[
+G=\operatorname{diag}(d)+U\operatorname{diag}(w)U^{\top},
+\]
+with positive diagonal $d$ and nonnegative low-rank weights $w$. This supports $O(dr)$ application and a Woodbury inverse rather than a full $O(d^2)$ matrix.
+
+A point cloud does not determine a unique meaningful metric. In later versions, metric evidence should combine activation covariance, task sensitivity, transition cost, semantic invariants, and physical or user-defined grounding. The reference implementation estimates a local precision-like metric from covariance and shrinkage.
+
+\subsection{Bayesian drift belief}
+
+Drift is not uncertainty. In local coordinates,
+\[
+\mathbb{E}[\Delta z\mid z]\approx b_k(z)\Delta t.
+\]
+Dynamic variability is represented by
+\[
+\operatorname{Cov}[\Delta z\mid z]\approx A_k(z)\Delta t,
+\]
+while epistemic uncertainty concerns uncertainty in the estimates of $b_k$, $A_k$, and $g_k$.
+
+ANT v0.1 implements an affine Bayesian field
+\[
+b_k(z)=W_k[1,z]^{\top}
+\]
+with online posterior precision and a separate residual covariance. The preferred production time-scale ordering is
+\[
+\tau_{\mathrm{state}}\ll \tau_{\mathrm{drift}}\ll \tau_{\mathrm{metric}}\ll \tau_{\mathrm{dimension/stratum}}.
+\]
+A state can change every step; a drift posterior adapts faster than a metric; dimensions and split/merge decisions require persistent evidence.
+
+\section{Typed transport and context}
+
+\subsection{Transport classes}
+
+The Levi--Civita connection is a special case, not the universal semantics of context. On one smooth Riemannian stratum $(\mathcal{M},g)$, parallel transport along $\gamma$ maps
+\[
+\Pi_\gamma:T_{\gamma(0)}\mathcal{M}\to T_{\gamma(1)}\mathcal{M}
+\]
+while preserving the metric inner product. Across unequal dimensions or different ontologies, ANT uses typed operators:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Situation & Operator kind \\
+\midrule
+Same smooth stratum & approximate Levi--Civita / chart transition \\
+Dimension reduction & projection with loss bound \\
+Dimension increase & lift with uncertainty \\
+Ontology change & typed ontology morphism \\
+Representation change & modality realization \\
+World-state change & generator \\
+Only common anchor known & reachability with total information loss \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A bridge returns a value, information-loss estimate, uncertainty, relation type, preserved-invariant set, and provenance.
+
+\subsection{Context as active connection policy}
+
+Context is represented as
+\[
+C=(\mathcal{G}_C,I_C,\Gamma_C,\Omega_C,B_C),
+\]
+where $\mathcal{G}_C$ is an active ontology/chart subgraph, $I_C$ the invariants to preserve, $\Gamma_C$ the connection or family of transports, $\Omega_C$ the allowed operators, and $B_C$ compute/distortion budgets.
+
+Thus context is not merely a dense vector. It is a conditional policy for selecting and composing transports. Attention allocates compute among candidate routes. Transport moves the cargo. A generator changes the cargo or world-state.
+
+\section{Ontology-routed attention}
+
+Let each semantic record have a spherical passport $p_j$, a chart/ontology binding, typed tags, confidence, and provenance. A query passport $q$ first retrieves candidates by angular similarity. It then performs bounded typed graph expansion. A route score includes geometry, goal relevance, bridge confidence, information loss, uncertainty, and hop cost.
+
+Conceptually:
+\begin{lstlisting}
+query
+-> spherical candidate retrieval
+-> ontology and relation filtering
+-> bounded graph expansion
+-> transport/risk scoring
+-> top-k aggregation
+\end{lstlisting}
+
+This implements the principle that geometric proximity, graph reachability, and contextual relevance are different. The statement ``an ant and a bird may help save humanity'' need not make those concepts geometric neighbors. It may be represented by a typed path through collective coordination, biological sensing, early warning, intervention, and risk reduction. The path must retain its relation types, intermediate bindings, uncertainty, time horizon, and provenance.
+
+\section{Residual atlas waves}
+
+\subsection{Boosting formulation}
+
+Let $F_0(x)$ be a base prediction. At wave $m$, the residual is
+\[
+r_m=y-F_m(x).
+\]
+An atlas tree $H_m$ is fitted to $r_m$, and
+\[
+F_{m+1}(x)=F_m(x)+\eta_m H_m(x).
+\]
+Each internal node uses a projection split. Each leaf fits a local input chart and a low-rank generator genome for the residual target.
+
+The acceptance criterion should be cost-aware:
+\[
+\operatorname{Gain}(H_m)=\Delta\mathcal{L}_{\mathrm{held\mbox{-}out}}
+-\beta\operatorname{Bytes}(H_m)
+-\gamma\operatorname{Latency}(H_m)
+-\delta\operatorname{Risk}(H_m).
+\]
+The v0.1 code stops on insufficient training gain; the production roadmap requires held-out predictive gain and complete byte/runtime accounting.
+
+\subsection{Relationship to Fourier and wavelets}
+
+A Fourier expansion uses a fixed global orthogonal basis. ANT residual waves use learned local routing, dimensions, metrics, and generator programs. Fourier, wavelet, graph-spectral, or phasor atoms can be members of the generator codebook when the residual supports them. Therefore the architecture is better described as adaptive nonlinear geometric pursuit than as literal Fourier decomposition.
+
+\section{Curvature-inspired metric flow}
+
+Paraphrasing should not be identified with Ricci flow. A more defensible model is that paraphrases move within an equivalence family or realization fiber while declared semantic invariants remain stable. A metric flow may then regularize distortions among these representations.
+
+The package implements a transparent Forman-inspired graph curvature proxy. Bridge lengths are updated by a small exponential rule involving curvature, confidence, and information-loss penalties. It is explicitly named \texttt{SemanticGraphMetricFlow}, not a smooth Ricci solver. Future work may compare Forman, Ollivier--Ricci, sheaf-Laplacian, and learned connection regularizers on controlled equivalence tasks.
+
+\section{Digesting an open Qwen model}
+
+\subsection{Functional rather than coefficient-wise digestion}
+
+For a frozen teacher module $F$, calibration activations $x$ and outputs $F(x)$ are collected. ANT fits
+\[
+\widehat{F}(x)=c+\sum_{m=1}^{M}\eta_m H_m(x)
+\]
+only on the visited activation distribution. This can be much easier than approximating $F$ uniformly on all of $\mathbb{R}^{D}$.
+
+The first target should be one MLP projection, not the entire language model. The protocol is:
+\begin{enumerate}
+\item inspect the exact model configuration and module names;
+\item collect module input/output pairs on representative prompts;
+\item split validation by prompt, not by correlated token rows;
+\item compare the atlas digest with FP16/BF16, INT8/INT4, truncated SVD, pruning, and plain low rank;
+\item replace only profitable modules and retain explicit dense/quantized fallback;
+\item extend to a full MLP, then attention projections, then several blocks;
+\item finally calibrate hidden states and logits end to end.
+\end{enumerate}
+
+The delivered optional adapter records hidden states and selected module I/O using \texttt{transformers}. Its Torch wrapper crosses through NumPy and is therefore a correctness reference, not a fast implementation.
+
+\subsection{Attention digestion}
+
+The safe first step preserves exact causal attention while digesting $W_Q,W_K,W_V,W_O$. A later sparse variant may use spherical passports to retrieve candidate keys, followed by exact attention on the selected set plus a local window, global tokens, and fallback. ``Geometric resonance'' is then a retrieval feature rather than the semantics of attention.
+
+\section{Reference implementation}
+
+The package is organized as follows:
+\begin{lstlisting}
+src/ant_atlas/geometry/   sphere, rotors, metric, drift, flow
+src/ant_atlas/atlas/      chart, bridge, ontology graph
+src/ant_atlas/learning/   tree, boosting, operator digest
+src/ant_atlas/semantics/  context and typed sparse attention
+src/ant_atlas/runtime/    carriers, compiler, serialization
+src/ant_atlas/adapters/   optional Qwen adapter
+\end{lstlisting}
+
+The executable components include:
+\begin{itemize}
+\item \texttt{SphericalCode} and \texttt{PointedSphereTower};
+\item \texttt{GivensRotor}, \texttt{RankOneGenerator}, and \texttt{GeneratorGenome};
+\item \texttt{LocalChart}, \texttt{LowRankMetric}, and \texttt{BayesianLinearDrift};
+\item \texttt{AtlasBridge}, \texttt{OntologyAtlas}, and \texttt{OntologyGraph};
+\item \texttt{TypedAtlasAttention};
+\item \texttt{AtlasTreeRegressor}, \texttt{ResidualAtlasBoostingRegressor}, and \texttt{ResidualAtlasCodec};
+\item \texttt{OperatorAtlasDigest};
+\item \texttt{.antcolony} JSON+NPZ bundles.
+\end{itemize}
+
+Eight reference tests cover sphere and metric operations, Bayesian drift fitting, chart reconstruction, cross-dimensional bridges, two-hop typed attention, residual improvement, codec encode/decode consistency, and bundle round trips.
+
+\section{Complexity and expected performance}
+
+For a sample routed to one leaf per wave, the reference cost is roughly
+\[
+C_{\mathrm{online}}=C_{\mathrm{route}}+\sum_{m=1}^{M}
+\left(C_{\mathrm{encode},m}+C_{\mathrm{genome},m}\right)+C_{\mathrm{residual/fallback}}.
+\]
+A rank-$r$ generator from $d$ local inputs to $p$ outputs costs $O(r(d+p))$, compared with $O(dp)$ for a dense matrix. This is beneficial only when $r$ is small, routing is cheap, codebooks are reused, and the residual/fallback is limited.
+
+The hardest baseline is not an unoptimized dense model but an optimized quantized GEMM. A component should migrate only when
+\[
+B_{\mathrm{route}}+B_{\mathrm{codebook}}+B_{\mathrm{residual}}+B_{\mathrm{metadata}}
+< B_{\mathrm{quantized\ baseline}}
+\]
+and
+\[
+C_{\mathrm{routing}}+C_{\mathrm{route}}+C_{\mathrm{residual}}+C_{\mathrm{fallback}}
+< C_{\mathrm{quantized\ GEMM}}
+\]
+under held-out quality constraints. Hybrid execution is therefore the intended design, not a temporary failure mode.
+
+\section{Limitations}
+
+\begin{enumerate}
+\item The intrinsic-dimension estimator is PCA-based and not a posterior over stratification.
+\item The drift field is affine and unimodal; branching dynamics require mixtures.
+\item The reference metric is covariance-derived and not yet task-grounded.
+\item Exact Levi--Civita transport and Christoffel integration are not implemented.
+\item The curvature flow is a graph proxy, not a smooth Ricci-flow solver.
+\item Routing and attention use Python/NumPy and brute-force candidate search.
+\item Generator genomes use low-rank SVD atoms; a full Lie/Clifford compiler is future work.
+\item The current codec estimates coordinate bytes but does not yet include a complete entropy coder and all model metadata in the compression figure.
+\item The Qwen wrapper is not production speed and no claim of beating quantized Qwen is made.
+\item A common anchor does not guarantee that two ontologies share a meaningful morphism.
+\end{enumerate}
+
+\section{Roadmap}
+
+The production path is deliberately staged:
+\begin{enumerate}
+\item build rigorous Python/PyTorch benchmarks and ablations;
+\item vectorize routing and route execution;
+\item define a stable C ABI for packed carriers, metrics, trees, bridges, and genomes;
+\item move the typed control plane, compiler, schema, and rollback logic to Rust;
+\item implement SIMD CPU kernels and memory-mapped bundles;
+\item bucket route signatures and lower fused programs through Triton/CUDA, then ROCm;
+\item implement Metal kernels for Apple unified-memory systems;
+\item add distributed versioned atlases and immutable evidence journals;
+\item add modality-specific realization layers and measure cross-modal generator reuse;
+\item publish negative/null results and independent replication artifacts.
+\end{enumerate}
+
+The first decisive experiment remains intentionally small: digest one Qwen MLP projection and compare it against FP16/BF16, INT8/INT4, and truncated SVD on unseen prompts, including all metadata, routing, and fallback costs.
+
+\section{Conclusion}
+
+ANT v0.1 turns a broad geometric metaphor into a bounded executable architecture. The routing tree answers where to search. Local charts answer how to represent a region. Metrics answer how local change is measured. Drift beliefs answer how states are expected to evolve and how uncertain that expectation is. Ontologies type admissible relations. Context activates a connection policy. Attention allocates computation among routes. Typed transport changes frames or representations. Generators change state. Residual waves model what previous maps did not explain. Decoding is inverse atlas reconstruction followed, when necessary, by modality realization.
+
+The strongest concise statement is:
+\begin{quote}
+Do not store every possible global connection. Store local verified geometry, typed relations, short laws of composition, and explicit residuals. Let context activate a sparse connection; let residual waves search farther only where the current map still fails.
+\end{quote}
+
+Whether this architecture becomes computationally superior is an empirical question. The reference package is designed so that the answer can be measured rather than asserted.
+
+\begin{thebibliography}{9}
+\bibitem{chen2016}
+T. Chen and C. Guestrin,
+``XGBoost: A Scalable Tree Boosting System,''
+\emph{Proceedings of KDD}, 2016.
+
+\bibitem{vaswani2017}
+A. Vaswani et al.,
+``Attention Is All You Need,''
+\emph{Advances in Neural Information Processing Systems}, 2017.
+
+\bibitem{forman2003}
+R. Forman,
+``Bochner's Method for Cell Complexes and Combinatorial Ricci Curvature,''
+\emph{Discrete and Computational Geometry}, 2003.
+
+\bibitem{ollivier2009}
+Y. Ollivier,
+``Ricci Curvature of Markov Chains on Metric Spaces,''
+\emph{Journal of Functional Analysis}, 2009.
+
+\bibitem{lee2018}
+J. M. Lee,
+\emph{Introduction to Riemannian Manifolds},
+Springer, 2018.
+
+\bibitem{chowknopf}
+B. Chow and D. Knopf,
+\emph{The Ricci Flow: An Introduction},
+American Mathematical Society, 2004.
+\end{thebibliography}
+
+\end{document}
