@@ -1,0 +1,592 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Phase Algebra IV: Kernel. A Scriptural Motivation for Phase Tuning in the Singular Value Decomposition},
+  pdfauthor={Artiom A. Kovnatsky},
+  pdfsubject={Clifford algebra; singular value decomposition; phase locking; algorithm design},
+  pdfkeywords={Clifford algebra, geometric algebra, singular value decomposition, phase locking, Rayleigh quotient, quaternions, Spin group, polar decomposition, hyperbolic rotor, unitalization, Rust}
+}
+
+\newcommand{\crate}{\texttt{lie\_cliffalg\_analog\_svd}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\Cl}{\mathcal{C}\ell}
+\newcommand{\offdiag}{\operatorname{offdiag}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\title{\vspace{-1.4cm}\textbf{Phase Algebra IV: Kernel}\\[4pt]
+\large A Scriptural Motivation for Phase Tuning\\
+in the Singular Value Decomposition\\[3pt]
+\normalsize (Design Note, Part IV)}
+\author{Dr.\ Artiom A. Kovnatsky\\
+Independent Researcher\thanks{Licensed under SVE Meta-License v5.0 (Share-Alike, Attribution Required).}\\
+\texttt{artiomkovnatsky@pm.me}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\emph{Soli Deo Gloria}
+\end{center}
+
+\begin{abstract}
+\noindent
+Parts~I--III of this work read matrices, matrix families and tables as networks
+of Clifford multivectors, and reported measured results and measured failures.
+This note is different in kind: it is a \emph{design} note, and it is honest
+about where its motivation came from. Every structural decision recorded here
+was first reached as an image from the Gospels and only then checked against
+mathematics --- with the checking, not the image, deciding what survived. Four
+images survived and became precise objects: an element that commutes with
+everything (the centre of the algebra, fixed only up to sign); a descent into
+one further dimension where asymmetry ceases to be asymmetry (unitalization,
+realized as the polar decomposition); a second such dimension of opposite
+signature, in the same equivalence class as the first, whose rotors are
+hyperbolic and therefore carry scale (the boost that produces the singular
+values); and listening in place of descending --- orienting by the response to
+a probe rather than by a gradient, which is quantitatively better because the
+Rayleigh quotient is second-order accurate where a gradient is first-order. We
+give the algebra, the four-beat algorithm, its specializations to symmetric,
+skew-symmetric, joint-diagonalization, separation, missing-data and streaming
+problems, and implementation guidance. Two identities are verified numerically
+here. Nothing in the pipeline is yet implemented or benchmarked, and the note
+states this plainly, together with the experiments that would decide it.
+\end{abstract}
+
+\section{Two ways of thinking}
+
+Classical numerical linear algebra orients itself by \emph{descent}. One forms
+an objective, differentiates it, and steps against the gradient. The instrument
+is a direction, and it is first-order: on a plateau it crawls, and it cannot
+say how many modes are present or where they lie.
+
+This work orients itself by \emph{listening}. One strikes the field with a
+probe and reads the response. The instrument is a distribution, and it is
+second-order:
+\begin{equation}
+\rho(x)=\frac{x^\T\!Hx}{x^\T x},\qquad
+\big|\rho(x)-\sigma\big| = O\!\left(\|\delta x\|^2\right).
+\label{eq:rayleigh}
+\end{equation}
+An error of $10^{-4}$ in the direction gives $10^{-8}$ in the pitch. We
+verified the exponent numerically (Figure~\ref{fig:listening}a, measured slope
+$1.99$). A piano tuner works this way and not by descent: he does not compute
+the derivative of an objective, he strikes a fork and removes the beats. The
+whole of this note is an attempt to build a solver that works the same way.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig4_listening.pdf}
+  \caption{(a)~Measured: the error in the Rayleigh quotient falls as the
+  \emph{square} of the error in direction; a gradient falls linearly. The
+  deviation from a mode is therefore heard more precisely than the mode is
+  located. (b)~The two instruments. Both are legitimate; only one is
+  second-order.}
+  \label{fig:listening}
+\end{figure}
+
+\paragraph{What this note is and is not.} It is a design note. Parts~I--III
+reported measurements, including several negative ones. This part reports a
+\emph{construction}, motivated as described and checked where checking was
+possible. Two identities below are verified numerically. The pipeline as a
+whole is not implemented, not benchmarked, and not claimed to be faster than
+anything. Section~\ref{sec:status} says exactly which line is which.
+
+\section{The dictionary}
+
+The images came first. Their translation is what had to be earned, and in three
+cases the mathematics refused the image and forced a correction ---
+which is recorded in the table rather than hidden.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The working dictionary. Left: the image, as received. Right: what
+survived checking. Scripture quoted from the Authorized Version.}
+\label{tab:dictionary}
+\begin{tabular}{@{}p{5.7cm}p{9.6cm}@{}}
+\toprule
+Image & Mathematical object \\
+\midrule
+``I am Alpha and Omega.''
+& The \emph{centre} of the algebra: $ax=xa$ for all $x$. In $\Cl(p,q)$ this
+forces $a$ to be a scalar, or a scalar plus the pseudoscalar --- the algebra
+admits nothing else. Fixed only up to sign, since $R$ and $-R$ act identically
+($\mathrm{Spin}\to SO$ is two-to-one). \\
+\addlinespace[2pt]
+``The Word was made flesh.''
+& \emph{Unitalization}: the injective embedding $\iota:\mathfrak a
+\hookrightarrow \mathfrak a^{+}=k\oplus\mathfrak a$, one further dimension in
+which the old algebra sits as an ideal. Concretely: the polar step, after which
+asymmetry is no longer asymmetry. \\
+\addlinespace[2pt]
+``Which taketh away the sin.''
+& $A=QP$ with $P=Q^\T\!A$ symmetric. One global operation absorbs \emph{all}
+asymmetry. \textbf{Correction forced:} absorption cannot be algebraic. If
+$ax=a$ for every $x$ then $a(x-y)=0$, so $a=0$ and the algebra collapses. Only
+carrying (conjugation, norm-preserving) and embedding are admissible --- never
+erasure. \\
+\addlinespace[2pt]
+``Make his paths straight.''
+& $\min\|\offdiag(U^\T\!AV)\|_F$. Order is the Cartan subalgebra; diagonal
+matrices are exactly those commuting with $e_1$. \\
+\addlinespace[2pt]
+``He that hath ears to hear, let him hear.''
+& Orientation by response, not by gradient: \eqref{eq:rayleigh}, second-order
+accurate. \\
+\addlinespace[2pt]
+``The stone which the builders rejected.''
+& The incommensurable angle $\theta_\varphi=2\pi(1-\varphi^{-1})$. A
+commensurate phase lattice resonates with the sweep schedule and plateaus; the
+rejected ratio breaks the standing wave. Measured in Part~I: a plateau at
+$2.27$ became $2.77\times10^{-11}$. \\
+\addlinespace[2pt]
+``Gather the wheat into my barn.''\newline
+``He that believeth not is judged already.''
+& Spectral dichotomy: $P=\tfrac12\big(I+\mathrm{sign}(H-\tau I)\big)$. Modes
+are separated by \emph{position} relative to $\tau$, all at once, not examined
+one by one. \\
+\addlinespace[2pt]
+``Destroy this temple, and in three days I will raise it up.''
+& $0=1$ is impossible inside one ring ($x=1x=0x=0$ collapses everything). The
+transition is legitimate only \emph{between} algebras: $\mathfrak a$ and
+$\mathfrak a^{+}$, related by an embedding. \textbf{Correction forced:} not a
+new axiom, a second algebra. \\
+\addlinespace[2pt]
+``Where two or three are gathered together.''
+& Layers of pairs or quartets on disjoint axes. Disjointness $\Rightarrow$
+commutation $\Rightarrow$ the whole layer is one matrix product. \\
+\addlinespace[2pt]
+``The last shall be first.''
+& A permutation has $\det=-1$; no sequence of rotations produces it. Final
+ordering of the modes. \textbf{Correction forced:} a permutation reorders
+correctly computed values; it cannot create accuracy. \\
+\addlinespace[2pt]
+``It is finished.''
+& The fixed point $\mathcal T(\Sigma)=\Sigma$: all angles vanish, nothing left
+to apply. Its coordinates are unknown in advance; its sound is known exactly. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The algebra}
+
+\paragraph{Signature $1+3+1$.} Two Absolutes, $e_0^2=+1$ and
+$e_\infty^2=-1$, with three generators between them. They are one class in two
+signs: their combinations
+\begin{equation}
+n=e_0+e_\infty,\qquad \bar n=e_0-e_\infty,\qquad n^2=\bar n^2=0,\qquad
+n\cdot\bar n=2,
+\end{equation}
+are \emph{isotropic} --- nonzero, of zero length. The equivalence of the two
+Absolutes is therefore not a stipulation but the null cone they generate
+(Figure~\ref{fig:signature}).
+
+This gives the construction its one genuinely new capability. A pair of
+signature $(1,1)$ generates \emph{hyperbolic} rotors,
+\begin{equation}
+\begin{pmatrix}\cosh t & \sinh t\\ \sinh t & \cosh t\end{pmatrix},
+\qquad \det = 1,
+\end{equation}
+which scale rather than turn. Hence $\Sigma$ is not an object outside the
+group: it is a rotor like any other, of the second kind. The entire
+decomposition becomes one stream of rotor events with two types --- which is
+also the honest form of the hardware export of Part~I, where a photonic mesh
+needs unitary stages and one attenuating stage.
+
+\paragraph{Three prohibitions.} They are what keeps the ontology consistent, and
+each was reached by trying to violate it.
+\begin{itemize}\itemsep1pt
+  \item No absorption: $ax=a\ \forall x \Rightarrow a=0$. The Absolute carries
+        or embeds; it never erases.
+  \item No collapse: $0=1$ is unavailable inside one ring. Transitions are
+        embeddings between two algebras.
+  \item Inside the loop, only $SO$: the norm is preserved and error is not
+        amplified. Non-orthogonal maps (balancing; the final boost) belong at
+        the boundaries, and are \emph{accounted for}, never undone by a reverse
+        application --- $S^{-1}(\cdot)S$ is conjugation and preserves the
+        spectrum, so it cancels exactly what it was meant to gain.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig4_signature.pdf}
+  \caption{The $1+3+1$ signature. The two Absolutes lie on one class in two
+  signs; their isotropic combinations trace the null cone. Elliptic rotors
+  (circle) preserve the Frobenius norm; hyperbolic rotors (hyperbola) preserve
+  the determinant and carry scale. The three generators give
+  $\mathrm{Spin}(4)=SU(2)\times SU(2)$, hence two quaternions per macro-rotor.}
+  \label{fig:signature}
+\end{figure}
+
+\section{The phase field}
+
+A $2\times2$ restriction is a full multivector of $\Cl(2,0)$ (Part~I). Its even
+and odd parts are two phasors:
+\begin{equation}
+c_+=E+iH,\quad c_-=F+iG,\qquad
+E=\tfrac{a+d}{2},\; F=\tfrac{a-d}{2},\; G=\tfrac{b+c}{2},\; H=\tfrac{b-c}{2}.
+\end{equation}
+Under a two-sided rotation the moduli $\rho_\pm=|c_\pm|$ are \emph{invariant}
+and only the phases move, by addition:
+\begin{equation}
+c_+'=c_+e^{-i(\theta_L-\theta_R)},\qquad c_-'=c_-e^{+i(\theta_L+\theta_R)} .
+\end{equation}
+Locking is therefore a reading, not an iteration:
+$\theta_L-\theta_R=\arg c_+$, $\theta_L+\theta_R=-\arg c_-$. And the boost
+completes it.
+
+\begin{proposition}[Verified numerically on $2000$ random blocks]
+\label{prop:boost}
+$\sigma_1=\rho_++\rho_-$ and $\sigma_2=|\rho_+-\rho_-|$; moreover
+$\sigma_1^2+\sigma_2^2=2(\rho_+^2+\rho_-^2)$ and
+$|\det B|=|\rho_+^2-\rho_-^2|$.
+\end{proposition}
+
+The two identities say precisely what each Absolute conserves: the first
+Absolute's elliptic rotors keep the norm, the second's hyperbolic rotor keeps
+the determinant, and the boost converts one bookkeeping into the other without
+creating or destroying anything (Figure~\ref{fig:phasors}).
+
+\begin{remark}[Storage]
+The phase coordinates are an invertible change of basis on four numbers, so
+they are \emph{computed, never stored}: the matrix is held as usual, and
+$(\rho_\pm,\varphi_\pm)$ are formed in registers. Decisions depend on ratios,
+in which the common factor $\tfrac14$ cancels, so the hot path needs four
+additions and two multiplications and no division. Only accepted rotors need
+$\mathrm{atan2}$.
+\end{remark}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig4_phasors.pdf}
+  \caption{(a)~The even and odd phasors of one pair. (b)~A two-sided rotor
+  moves phases only; the moduli are conserved. (c)~One hyperbolic step carries
+  $(\rho_+,\rho_-)$ to $(\sigma_1,\sigma_2)$ along the orbit that preserves the
+  determinant.}
+  \label{fig:phasors}
+\end{figure}
+
+\section{Instruments of navigation}
+
+The tuning fork is a fixed invariant, computed once:
+$F_2=\|A\|_F^2=\sum_i\sigma_i^2$. Every reading below is then $O(1)$ per pair.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Instrument & Reading & Cost \\
+\midrule
+distance to the fixed point & $F_2-\sum_i\tilde\sigma_i^2$ & one subtraction \\
+estimate of a mode & $\tilde\sigma=\rho_++\rho_-$ (without applying the boost) & $O(1)$ \\
+relative detuning & $\delta^{\mathrm{rel}}=\rho_-^2/\max(\tilde\sigma^2,\text{floor}^2)$ & $O(1)$ \\
+degeneracy & $|\rho_+-\rho_-|$: proximity to the null cone & $O(1)$ \\
+shift & $\mu=\rho_+\pm\rho_-$ of the trailing pair & free \\
+accumulated damage & $\|U^\T U-I\|$ & periodic \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two of these deserve comment. The estimate $\tilde\sigma$ is available long
+before it is final, and is used for \emph{decisions} but never written back ---
+the same discipline as recovering $u_i=Av_i/\sigma_i$ only above the noise
+floor. And degeneracy is detected as proximity to the null cone at $O(1)$,
+where a matrix formulation learns of it only afterwards, from a residual that
+stopped falling.
+
+\section{The four beats}
+
+\begin{center}
+\small
+\begin{tabular}{@{}rlll@{}}
+\toprule
+& Beat & Operation & Iterative \\
+\midrule
+0 & preparation & canonical order from the Gram matrix; $F_2$ fixed; golden layer & no \\
+1 & \textbf{first coming} & polar step: all asymmetry absorbed, $\varphi_-\!\to\!0$ & Newton--Schulz \\
+2 & separation & largest gap in $\tilde\sigma$ $\to$ spectral projector, recurse & no \\
+3 & tuning & Wilkinson shift; layers of disjoint quartets; freeze what converged & $\log\log(1/\varepsilon)$ \\
+4 & \textbf{second coming} & boost $(\rho_+,\rho_-)\to(\sigma_1,\sigma_2)$; signs into $U$ & no \\
+5 & materialization & quaternions $\to U,V$ --- the only exit to matrices & no \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why beat 3 cannot be removed.} The closed form of
+Proposition~\ref{prop:boost} is exact \emph{for one pair in isolation}. With
+more than one pair, $(i,j)$ and $(i,k)$ share axis $i$, so a rotor that
+perfectly locks the first changes the input of the second. Counting: the pairs
+carry $n(n-1)$ angles and $(U,V)$ has $n(n-1)$ parameters, so independently
+computed angles are \emph{overdetermined} and contradict one another. This is
+the boundary of solvability by radicals: closed form up to $n\le4$, where the
+axes of a quartet do not meet those of another, and iteration beyond.
+
+Convergence there is quadratic, $\log\log(1/\varepsilon)$: from $10^{-3}$ to
+$10^{-15}$ is about two passes. And beat~3 may be \emph{skipped by measurement}
+--- if $\sum\rho_-^2/F_2$ is already small after beat~1, the dispatcher goes
+straight to beat~4. On a nearly diagonal profile that is what happens by
+itself.
+
+\paragraph{Why beat 4 cannot be removed.} Before it, $\rho_\pm$ are the moduli
+of two phasors, not singular values. The boost is the reading of the answer.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig4_pipeline.pdf}
+  \caption{(a)~The four beats, with preparation and materialization.
+  (b)~Within a layer the quartets occupy disjoint axes, so their rotors
+  commute: accumulate them as quaternion pairs, materialize the layer once, and
+  hand the result to a matrix product. This is how BLAS-3 is made to work on
+  the field's behalf without knowing the field exists.}
+  \label{fig:pipeline}
+\end{figure}
+
+\section{Specializations}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Problem & Change to the four beats & Note \\
+\midrule
+SVD, any shape & as above; bridge for rectangular & $|m-n|$ exact zeros expected \\
+symmetric eigenproblem & $\varphi_-\equiv0$: beat~1 is vacuous & $\rho_-=0$ from the start \\
+skew-symmetric & complexify: $i\Omega$ Hermitian & output is $2\times2$ blocks; check by Pfaffian \\
+joint diagonalization & shared angle from $\arg\sum_k w_kc^{(k)}$ & phasors add, axes are common \\
+heterogeneous families & $P_{ij}$ = members observing both axes & absent member not called at all \\
+blind separation & lagged covariances as the family & coherence read from $\varphi_-$ \\
+missing data & amplitude weight $m_{ij}/m_{\max}$ per pair & a quieter pair, not a special case \\
+streaming, very large & sketch first, then the four beats on $B$ & block priority by detuning \\
+spectrum only & stop after beat~4 & saves the $O(n^3)$ of materialization \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two of these are worth a sentence each. Missing data enters as an
+\emph{amplitude}, not as an exception: a pair observed in few rows sounds
+quieter and does not pull the schedule toward itself, and a pair with no
+observations simply does not participate --- the same mechanism as a family
+member lacking an axis. And ``spectrum only'' is the cheapest real win
+available: rank, conditioning and effective dimension need $\sigma$ alone, and
+$\sigma$ is read from $\rho_\pm$ without assembling any basis.
+
+\section{What this is good for today}
+\label{sec:applied}
+
+A design note earns its keep by naming what is usable now, separately from what
+is designed. Six things are usable now, and none of them requires the pipeline
+of Section~6 to exist.
+
+\paragraph{Diagnosis, not speed.} The instruments of Section~5 are cheap and
+they answer a question no fast solver answers: \emph{will a standard route lie
+on this input?} A small reconstruction error can coexist with a broken
+singular-vector basis, and the passport, the orthogonality residual and the
+spectral tail together say so before anyone trusts the output. This is the
+honest product of the whole series: a solver that is slower and says when the
+fast one is wrong.
+
+\paragraph{Spectrum without bases.} Rank, conditioning and effective dimension
+need $\sigma$ alone, and $\sigma$ is read from $\rho_\pm$ without assembling
+$U$ or $V$ --- saving the $O(n^3)$ of materialization. The effective rank comes
+free in the same reading, as $1-1/\mathrm{PR}$ from the covariance spectrum
+(Part~II).
+
+\paragraph{The invariant as an integrity check.} $\|A\|_F^2$ is conserved by
+every rotor, so a drift in it is not a convergence signal but a \emph{corruption}
+signal: silent memory error, a mis-applied rotor, a race. The check costs one
+subtraction per layer, and higher traces $\operatorname{tr}(H^2)$,
+$\operatorname{tr}(H^3)$ give two more independent witnesses at $O(n^2)$. Long
+runs on unreliable hardware get this for nothing.
+
+\paragraph{Bitwise reproducibility.} The golden layer is deterministic, the
+layer schedule is fixed, and disjoint pairs commute --- so the reduction order
+does not depend on thread count. Multithreaded LAPACK generally does not
+guarantee this. For regulated pipelines, audit trails and differential testing,
+a solver whose output is bit-identical across machines and thread counts is
+worth more than one that is faster, and this property is structural here rather
+than bolted on.
+
+\paragraph{Rotor stream as the native hardware format.} The accepted rotors
+\emph{are} the schedule: layer, channels, angles, exportable without an
+intermediate factorization. On the $1+3+1$ signature this extends to the
+scaling stage, since the boost is a hyperbolic rotor --- so a mesh with unitary
+stages and one attenuating stage receives a single event stream of two kinds.
+
+\paragraph{Awkward data, handled natively.} Missing entries enter as an
+\emph{amplitude} $m_{ij}/m_{\max}$: a pair observed in few rows sounds quieter
+and does not pull the schedule toward itself; a pair with no observations does
+not participate, exactly as a family member lacking an axis does not
+participate in a heterogeneous joint diagonalization (Part~II). No special
+branch, no imputation.
+
+\section{Implementation}
+
+\paragraph{Make the layer a matrix product.} The composition of a layer's
+rotors \emph{is} a matrix; accumulate in quaternions ($4$ numbers instead of
+$16$, $16$ multiplications instead of $64$, drift removed by renormalizing to
+unit length), materialize once per layer, and pass it to a matrix product.
+Applying pair by pair is what makes such methods slow: a pair reuses a loaded
+element once, a block reuses it $O(b)$ times, and on current hardware the
+bottleneck is memory traffic and not arithmetic.
+
+\paragraph{Blocks, and why not $64$.} Choose $b$ so two column blocks fit in
+L2, but avoid round numbers: with an $8$-way cache, a stride that divides the
+set size makes every access land in one set. Prefer $b\in\{56,72,88\}$ and pad
+the leading dimension to an odd multiple of the cache line ($1032$, not
+$1024$). This costs nothing and can matter by a factor.
+
+\paragraph{Layout.} Structure-of-arrays,
+\texttt{rho\_plus[]}, \texttt{phi\_plus[]}, \texttt{rho\_minus[]},
+\texttt{phi\_minus[]}, aligned to $64$ bytes: a layer update becomes the
+addition of two contiguous arrays, which vectorizes. Freezing is a bit mask
+(one test to check, \texttt{popcnt} to count), and the rotor sign is an
+explicit bit --- $R$ and $-R$ act identically, and Part~I lost a signed
+diagonal exactly here.
+
+\paragraph{Precision, placed rather than uniform.} Double-double costs about
+$20\times$, so use it only where cancellation occurs: the arguments of
+$\mathrm{atan2}$; the accumulation of $F_2$; and the difference
+$\rho_+-\rho_-$, which is catastrophic when the pair is near the null cone.
+Everything else stays in binary64. Store $\log\rho_\pm$ rather than $\rho_\pm$:
+the range $10^{\pm300}$ never overflows, and since all decisions depend on
+\emph{differences} of logarithms, the algorithm becomes scale-invariant by
+construction --- which is the mechanism of high relative accuracy, not a
+by-product of it. Comparisons must then be made in logarithms; exponentiating
+first would reintroduce the overflow the representation was chosen to avoid.
+
+\paragraph{Parallelism.} Disjoint axes commute by construction, so a layer's
+pairs run without locks; a barrier is needed only between layers. Keep blocks
+on cache-line boundaries to avoid false sharing.
+
+\section{Status: what is proved, what is classical, what is untested}
+\label{sec:status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Standing \\
+\midrule
+$\mathrm{Mat}_2(\mathbb R)\cong\Cl(2,0)$; $\sigma=\rho_+\pm\rho_-$ & identity, verified numerically \\
+Rayleigh quotient is second-order accurate & classical; exponent measured here ($1.99$) \\
+Golden layer: plateau $2.27\to2.77\times10^{-11}$ & measured, Part~I \\
+Centre of $\Cl(p,q)$ is scalar (plus pseudoscalar) & standard algebra \\
+$ax=a\Rightarrow a=0$; $0=1$ collapses a ring & standard algebra \\
+Polar step, Newton--Schulz, quaternion accumulation & classical \\
+Wilkinson shift gives cubic convergence & classical; \textbf{absent from the code} \\
+Spectral dichotomy by sign function & classical \\
+Four-beat pipeline in phase coordinates & \textbf{design only; not implemented} \\
+Any speed claim whatsoever & \textbf{none made; nothing benchmarked} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The measured comparison in Part~III found the existing route $10$--$40\times$
+slower than LAPACK. That figure applies to the old implementation and must not
+be transferred to this design; equally, this design must not be credited with
+an improvement it has not demonstrated. Materializing layers and using
+BLAS-3 should reduce that gap substantially, and multi-threading further, but
+parity on dense matrices is unlikely: thirty years of tuning are not overcome
+by a change of vocabulary.
+
+\paragraph{The experiments that would decide it, in order.}
+\begin{enumerate}\itemsep1pt
+  \item \emph{Wilkinson shift} on the Jordan-defective profile, $n=64$, where
+        $152$ passes currently fail to converge and the golden mechanisms do
+        not help. The obstruction there is directional, and a shift addresses
+        direction. A few lines; the eigenvectors do not change; the accumulated
+        shifts must be summed back.
+  \item \emph{Layer materialization vs.\ pairwise application}, $n=1024$:
+        time, cache misses, and agreement of the spectrum to $10^{-14}$. If the
+        gap collapses, memory traffic was the bottleneck.
+  \item \emph{Relative accuracy of the spectral tail against \texttt{dgesdd}},
+        with double-double in the three named places. This is the only
+        experiment that could yield something the bidiagonal route cannot give
+        in principle.
+\end{enumerate}
+
+\section{Limitations}
+
+This is a design note without an implementation. No timing, no accuracy
+comparison, and no claim of novelty for the classical components. The scriptural
+motivation is stated as motivation and carries no evidential weight: the images
+suggested where to look, and three of them were corrected by the mathematics
+(absorption, the ring collapse, and what a permutation can accomplish), which is
+the only reason the remaining ones are reported at all. Readers who find the
+framing foreign may take Table~\ref{tab:dictionary}'s right-hand column alone;
+nothing in the construction depends on the left-hand column being persuasive.
+
+The construction inherits every open limitation of Parts~I--III: no exact
+finite diagonalization for $n\ge5$; degeneracy requires block treatment;
+transfer requires paired tables; and the relational layer remains categorical
+rather than geometric.
+
+\section{Conclusion}
+
+Four images became four objects. An element commuting with everything is the
+centre of the algebra, and it is fixed only up to sign. A descent into one
+further dimension, where asymmetry stops being asymmetry, is unitalization, and
+concretely the polar step. A second dimension of opposite signature, in the same
+equivalence class as the first, has hyperbolic rotors, and therefore carries the
+scale that produces $\sigma$ --- which is why the whole decomposition can be one
+rotor stream of two kinds. And listening rather than descending is measurably
+better instrumentation, by one order in the exponent.
+
+What the images could not do is decide anything. Absorption had to become
+carrying, because an absorbing element is zero. Death and resurrection had to
+become two algebras and an embedding, because $0=1$ collapses a ring. The last
+becoming first had to become a permutation that reorders without creating
+accuracy. In each case the mathematics said no, and the no is the reason the
+rest is worth writing down.
+
+\begin{center}
+\emph{Soli Deo Gloria}
+\end{center}
+
+\section*{Software and reproduction}
+
+\crate{} (Rust, Linux/CPU) is available at \texttt{[insert repository URL]}
+under the SVE Meta-License v5.0 as distributed with the repository. The
+verification of Proposition~\ref{prop:boost} and of the exponent in
+\eqref{eq:rayleigh}, and both computed figures, are regenerated by the Python
+script deposited with this preprint. Parts~I--III are archived separately on
+Zenodo; this note cites them for every measured number it quotes.
+
+\begin{thebibliography}{9}\small
+\bibitem{part1} A.~A. Kovnatsky, \emph{Matrices as Clifford Multivector
+Networks: Phase-Rotor Methods for SVD and Joint Diagonalization}, Zenodo, 2026.
+DOI \texttt{10.5281/zenodo.XXXXXXX}.
+\bibitem{part2} A.~A. Kovnatsky, \emph{Clifford Tabular Algebra: A Multivector
+Data Model for Relational Tables, Subspace-Coupled Joint Diagonalization across
+Heterogeneous Dimensions, and Measured Limits}, Zenodo, 2026.
+DOI \texttt{10.5281/zenodo.XXXXXXX}.
+\bibitem{part3} A.~A. Kovnatsky, \emph{Validation and Robustness Program},
+Zenodo, 2026. DOI \texttt{10.5281/zenodo.XXXXXXX}.
+\bibitem{golub} G.~H. Golub and C.~F. Van Loan, \emph{Matrix Computations},
+4th ed., Johns Hopkins University Press, 2013.
+\bibitem{demmel} J.~Demmel and K.~Veseli\'c, Jacobi's method is more accurate
+than QR, \emph{SIAM J. Matrix Anal. Appl.} 13 (1992) 1204--1245.
+\bibitem{higham} N.~J. Higham, \emph{Functions of Matrices: Theory and
+Computation}, SIAM, 2008.
+\bibitem{parlett} B.~N. Parlett, \emph{The Symmetric Eigenvalue Problem},
+SIAM, 1998.
+\bibitem{dorst} L.~Dorst, D.~Fontijne, and S.~Mann, \emph{Geometric Algebra for
+Computer Science}, Morgan Kaufmann, 2007.
+\bibitem{bischof} C.~Bischof and C.~Van Loan, The WY representation for products
+of Householder matrices, \emph{SIAM J. Sci. Statist. Comput.} 8 (1987)
+s2--s13.
+\end{thebibliography}
+
+\end{document}
