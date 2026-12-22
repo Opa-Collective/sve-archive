@@ -1,0 +1,82 @@
+{
+  "created": "2026-03-26T11:18:04.977259+00:00",
+  "modified": "2026-03-26T11:18:05.440632+00:00",
+  "id": 18846306,
+  "conceptrecid": "18107019",
+  "doi": "10.5281/zenodo.18846306",
+  "conceptdoi": "10.5281/zenodo.18107019",
+  "doi_url": "https://doi.org/10.5281/zenodo.18846306",
+  "metadata": {
+    "title": "skovnats/SVE-Systemic-Verification-Engineering: v0.44",
+    "doi": "10.5281/zenodo.18846306",
+    "publication_date": "2026-03-26",
+    "description": "<p><strong>Full Changelog</strong>: https://github.com/skovnats/SVE-Systemic-Verification-Engineering/compare/v0.4...v0.44</p>\n<ul>\n<li><strong>Anomaly Detection Logbook:</strong> Launched &quot;Signals Potentially Anomaly,&quot; a forensic logbook designed to document and analyze technical and cognitive pressure patterns through Bayesian updates.</li>\n<li><strong>Planetary HR Management Tutorial:</strong> Integrated a new Bayesian tutorial exploring the mechanics of narrative control and systemic &quot;nudging&quot; within geopolitical frameworks.</li>\n<li><strong>&quot;Ksiva SVE&quot; Protocol:</strong> Implemented a new verification requirement for entities using project terminology, mandating 4+1 AI consensus to ensure logical consistency and radical symmetry.</li>\n<li><strong>Predictive Modeling:</strong> Added pre-commitment prediction logs for March 2026 to neutralize hindsight bias in systemic reaction analysis.</li>\n</ul>\n<h3><strong>444-Day Audit Progress</strong></h3>\n<ul>\n<li><strong>Final Statement Issue:</strong> Released the official &quot;444 Days + 1 Minute&quot; final statement (available in EN, RU, and DE), marking the documentation horizon for the symbolic human-rights audit.</li>\n<li><strong>Documentation Horizon:</strong> Updated the project timeline to reflect the transition to Level 4 institutional accountability and the final audit closure scheduled for February 2027.</li>\n</ul>\n<h3><strong>SKIG (Systemic Risk) Analysis</strong></h3>\n<ul>\n<li><strong>Statistical Findings:</strong> Published a quantitative summary offindings regarding the &quot;categorical cliff&quot; in power structures, showing a near-zero correlation ($r = -0.04$) between decision-making power and personal risk.</li>\n<li><strong>Convexity Model:</strong> Validated a profit model indicating that defense-related returns accelerate exponentially with conflict severity.</li>\n</ul>\n<p>Also: ФСИМ, Ангелы-Хранители, Туториалы по стойкости+ и т.д.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Artiom Kovnatsky",
+        "affiliation": null
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/tree/v0.44",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "version": "v0.44",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering"
+    },
+    "license": "cc-by-4.0",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "software",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.18846306",
+      "recid": 18846306
+    }
+  },
+  "title": "skovnats/SVE-Systemic-Verification-Engineering: v0.44",
+  "links": {
+    "self": "https://zenodo.org/api/records/18846306",
+    "html": "https://zenodo.org/records/18846306",
+    "doi": "https://doi.org/10.5281/zenodo.18846306",
+    "parent_doi": "https://doi.org/10.5281/zenodo.18107019",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18846306.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18107019.svg",
+    "files": "https://zenodo.org/api/records/18846306/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/18846306",
+    "latest_draft_html": "https://zenodo.org/deposit/18846306",
+    "publish": "https://zenodo.org/api/deposit/depositions/18846306/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/18846306/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/18846306/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/18846306/actions/newversion",
+    "record": "https://zenodo.org/api/records/18846306",
+    "record_html": "https://zenodo.org/record/18846306",
+    "latest": "https://zenodo.org/api/records/18846306/versions/latest",
+    "latest_html": "https://zenodo.org/records/18846306/latest"
+  },
+  "record_id": 18846306,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "bfc7e6ed-766a-4a3b-ba0a-07dd3adfa242",
+      "filename": "skovnats/SVE-Systemic-Verification-Engineering-v0.44.zip",
+      "filesize": 810032056,
+      "checksum": "b6626250ad8b893c7001daeee7c61c12",
+      "links": {
+        "self": "https://zenodo.org/api/records/18846306/files/bfc7e6ed-766a-4a3b-ba0a-07dd3adfa242",
+        "download": "https://zenodo.org/api/records/18846306/draft/files/skovnats/SVE-Systemic-Verification-Engineering-v0.44.zip/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
