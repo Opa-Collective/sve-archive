@@ -1,0 +1,262 @@
+{
+  "created": "2026-09-20T08:00:03.561874+00:00",
+  "modified": "2026-09-20T08:00:10.496815+00:00",
+  "id": 22854918,
+  "conceptrecid": "22846294",
+  "doi": "10.5281/zenodo.22854918",
+  "conceptdoi": "10.5281/zenodo.22846294",
+  "doi_url": "https://doi.org/10.5281/zenodo.22854918",
+  "metadata": {
+    "title": "SVE VALOR: Ethical Stadium Combat Promotion, 1+3+1 Divisions, and ASCENSION",
+    "doi": "10.5281/zenodo.22854918",
+    "publication_date": "2026-09-20",
+    "description": "<p>Version 3.0 Pre-Art package for SVE ARENA / VALOR: PEMY 25/25/25/25 economics, fighter and family care, VALOR-BASTION-ARETE-MUJIK honors, 44-month Natural Competition Mass, four pilot divisions plus the multi-event ASCENSION Open tournament, SVE Academies, accessible live media, Covenant Partner integration, a lean launch plan, financial model, deck, and rules specification. This is not a securities offer, medical recommendation, regulatory approval, or operating business.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "PEMY Model",
+      "25/25/25/25 Distribution",
+      "Equitable Stakeholder Capitalism",
+      "Fighter Equity Ownership",
+      "Fan Dividend Governance",
+      "No-Predatory Sponsors Policy",
+      "Non-Voting Investor Capital",
+      "Sovereign Pankration",
+      "Minoan Boxing",
+      "Open-Air Stadium MMA",
+      "Non-Cage Fighting Arena",
+      "Colosseum Revival",
+      "The Last Standing Tournament",
+      "Openweight Redemption Bracket",
+      "44-Month Weighted Average Weight",
+      "Anti-Weight Cutting Protocol",
+      "Two-Witness Verification",
+      "1+3+1 Division Matrix",
+      "Honest Lot Boundary Protocol",
+      "Fighter Health Sovereignty",
+      "VALOR Championship",
+      "ARETE Civic Virtue Award",
+      "BASTION Defense Trophy",
+      "MUJIK Supreme Status",
+      "Purse Tripartition (1/3 Rule)",
+      "Lifelong Neurological & Medical Coverage",
+      "Skin in the Game Athletics",
+      "combat sports",
+      "MMA",
+      "pankration",
+      "fighter ownership",
+      "PEMY",
+      "athlete welfare",
+      "stadium event",
+      "weight cutting",
+      "ASCENSION",
+      "Pre-Art"
+    ],
+    "version": "v3.1",
+    "language": "eng",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v6.0</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.5, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>\n<h3><strong>Brief Description:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md</a></p>\n<h3><strong>For Serious People:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md</a></p>",
+    "upload_type": "publication",
+    "publication_type": "report",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.22854918",
+      "recid": 22854918
+    }
+  },
+  "title": "SVE VALOR: Ethical Stadium Combat Promotion, 1+3+1 Divisions, and ASCENSION",
+  "links": {
+    "self": "https://zenodo.org/api/records/22854918",
+    "html": "https://zenodo.org/records/22854918",
+    "doi": "https://doi.org/10.5281/zenodo.22854918",
+    "parent_doi": "https://doi.org/10.5281/zenodo.22846294",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22854918.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22846294.svg",
+    "files": "https://zenodo.org/api/records/22854918/files",
+    "thumb250": "https://zenodo.org/record/22854918/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/22854918/thumb10",
+      "50": "https://zenodo.org/record/22854918/thumb50",
+      "100": "https://zenodo.org/record/22854918/thumb100",
+      "250": "https://zenodo.org/record/22854918/thumb250",
+      "750": "https://zenodo.org/record/22854918/thumb750",
+      "1200": "https://zenodo.org/record/22854918/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/22854918",
+    "latest_draft_html": "https://zenodo.org/deposit/22854918",
+    "publish": "https://zenodo.org/api/deposit/depositions/22854918/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/22854918/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/22854918/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/22854918/actions/newversion",
+    "record": "https://zenodo.org/api/records/22854918",
+    "record_html": "https://zenodo.org/record/22854918",
+    "latest": "https://zenodo.org/api/records/22854918/versions/latest",
+    "latest_html": "https://zenodo.org/records/22854918/latest"
+  },
+  "record_id": 22854918,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "02b7b760-2ecc-4498-9a20-e07df29c199c",
+      "filename": "SVE_VALOR_Final_Pre_Art_Concept_v3.0.pdf",
+      "filesize": 4999116,
+      "checksum": "21552c20cfbca00e56a08ffeca0def26",
+      "links": {
+        "self": "https://zenodo.org/api/records/22854918/files/02b7b760-2ecc-4498-9a20-e07df29c199c",
+        "download": "https://zenodo.org/api/records/22854918/draft/files/SVE_VALOR_Final_Pre_Art_Concept_v3.0.pdf/content"
+      }
+    },
+    {
+      "id": "7e902565-283d-4298-8267-ab1990acf2fb",
+      "filename": "SVE_ARENA_Pre_Art_Package_v0.1_ZENODO.zip",
+      "filesize": 16672268,
+      "checksum": "3b5978a40640d1194b179c57affae728",
+      "links": {
+        "self": "https://zenodo.org/api/records/22854918/files/7e902565-283d-4298-8267-ab1990acf2fb",
+        "download": "https://zenodo.org/api/records/22854918/draft/files/SVE_ARENA_Pre_Art_Package_v0.1_ZENODO.zip/content"
+      }
+    },
+    {
+      "id": "d8b89d5e-3236-4c69-ae65-5bb67210338b",
+      "filename": "sve_arena_stadium_concept.png",
+      "filesize": 2296750,
+      "checksum": "b82f55458a9a5fcc8b1ebf5d6fe3a3b7",
+      "links": {
+        "self": "https://zenodo.org/api/records/22854918/files/d8b89d5e-3236-4c69-ae65-5bb67210338b",
+        "download": "https://zenodo.org/api/records/22854918/draft/files/sve_arena_stadium_concept.png/content"
+      }
+    },
+    {
+      "id": "79d012d1-beec-4d59-b77f-ede42957ac12",
+      "filename": "SVE_VALOR_Executive_One_Pager_v3.0.pdf",
+      "filesize": 60681,
+      "checksum": "1a6ce0b0dac3e8cf8dfe4b4b055ea39c",
+      "links": {
+        "self": "https://zenodo.org/api/records/22854918/files/79d012d1-beec-4d59-b77f-ede42957ac12",
+        "download": "https://zenodo.org/api/records/22854918/draft/files/SVE_VALOR_Executive_One_Pager_v3.0.pdf/content"
+      }
+    },
+    {
+      "id": "96022ee2-bdf3-4c8f-ac4c-7ba73b3b28e7",
+      "filename": "README.pdf",
+      "filesize": 60709,
+      "checksum": "34bfa46e96e65ada567de5eb127caaa3",
+      "links": {
+        "self": "https://zenodo.org/api/records/22854918/files/96022ee2-bdf3-4c8f-ac4c-7ba73b3b28e7",
+        "download": "https://zenodo.org/api/records/22854918/draft/files/README.pdf/content"
+      }
+    },
+    {
+      "id": "792fa689-ed58-4903-872d-3446bcad62f1",
+      "filename": "SVE_VALOR_Pre_Art_Package_v2.0_ZENODO.zip",
+      "filesize": 17399773,
+      "checksum": "b08615dff97f90d3bcb362f9847bfb2a",
+      "links": {
+        "self": "https://zenodo.org/api/records/22854918/files/792fa689-ed58-4903-872d-3446bcad62f1",
+        "download": "https://zenodo.org/api/records/22854918/draft/files/SVE_VALOR_Pre_Art_Package_v2.0_ZENODO.zip/content"
+      }
+    },
+    {
+      "id": "7c08fa43-906f-4d0c-b546-1da94948689a",
+      "filename": "field_of_valor.png",
+      "filesize": 2705289,
+      "checksum": "4196d98c79df46c63ec958f33c71895f",
+      "links": {
+        "self": "https://zenodo.org/api/records/22854918/files/7c08fa43-906f-4d0c-b546-1da94948689a",
+        "download": "https://zenodo.org/api/records/22854918/draft/files/field_of_valor.png/content"
+      }
+    },
+    {
+      "id": "63ce4900-b634-488c-9d07-171ee075bdf1",
+      "filename": "SVE_VALOR_Final_Pre_Art_Package_v3.0_ZENODO.zip",
+      "filesize": 23470663,
+      "checksum": "d8a11767b22d5a69c007b7636254cfdd",
+      "links": {
+        "self": "https://zenodo.org/api/records/22854918/files/63ce4900-b634-488c-9d07-171ee075bdf1",
+        "download": "https://zenodo.org/api/records/22854918/draft/files/SVE_VALOR_Final_Pre_Art_Package_v3.0_ZENODO.zip/content"
+      }
+    },
+    {
+      "id": "f9d70201-5c4a-4486-91d2-c1234fb37801",
+      "filename": "SVE_VALOR_Summary_RU_v3.0.pdf",
+      "filesize": 39080,
+      "checksum": "73affb66fc1eaf1bb76373610bad437a",
+      "links": {
+        "self": "https://zenodo.org/api/records/22854918/files/f9d70201-5c4a-4486-91d2-c1234fb37801",
+        "download": "https://zenodo.org/api/records/22854918/draft/files/SVE_VALOR_Summary_RU_v3.0.pdf/content"
+      }
+    },
+    {
+      "id": "2a6b80e6-4309-49f6-ba02-df0cde52722e",
+      "filename": "SVE_VALOR_Business_Deck_v3.0_ZENODO.pptx",
+      "filesize": 8984130,
+      "checksum": "b3edc0e492400830d9ead9f0686e40b5",
+      "links": {
+        "self": "https://zenodo.org/api/records/22854918/files/2a6b80e6-4309-49f6-ba02-df0cde52722e",
+        "download": "https://zenodo.org/api/records/22854918/draft/files/SVE_VALOR_Business_Deck_v3.0_ZENODO.pptx/content"
+      }
+    },
+    {
+      "id": "ee0d9375-2fb1-42e4-aa45-7c93ccbb11a7",
+      "filename": "SVE_VALOR_Lean_Launch_and_Sport_Model_v3.0.xlsx",
+      "filesize": 22563,
+      "checksum": "8f6327d390ae1e907a24423b6b3bc505",
+      "links": {
+        "self": "https://zenodo.org/api/records/22854918/files/ee0d9375-2fb1-42e4-aa45-7c93ccbb11a7",
+        "download": "https://zenodo.org/api/records/22854918/draft/files/SVE_VALOR_Lean_Launch_and_Sport_Model_v3.0.xlsx/content"
+      }
+    },
+    {
+      "id": "36d8721a-8cca-4315-86c5-1fd9ff9d1193",
+      "filename": "SVE_VALOR_Detailed_Business_Plan_v3.0.pdf",
+      "filesize": 65976,
+      "checksum": "16640a635d60ec827d341dd9aa7400e6",
+      "links": {
+        "self": "https://zenodo.org/api/records/22854918/files/36d8721a-8cca-4315-86c5-1fd9ff9d1193",
+        "download": "https://zenodo.org/api/records/22854918/draft/files/SVE_VALOR_Detailed_Business_Plan_v3.0.pdf/content"
+      }
+    },
+    {
+      "id": "edb09f4f-a38f-41d2-b678-274fd1c23e53",
+      "filename": "SPORT_RULES_ASCENSION_v3.0.pdf",
+      "filesize": 117310,
+      "checksum": "f672b13db41f4f671d4a0bfc9c276e69",
+      "links": {
+        "self": "https://zenodo.org/api/records/22854918/files/edb09f4f-a38f-41d2-b678-274fd1c23e53",
+        "download": "https://zenodo.org/api/records/22854918/draft/files/SPORT_RULES_ASCENSION_v3.0.pdf/content"
+      }
+    },
+    {
+      "id": "eecd4606-4846-4573-aab0-ac2bc2b5dc17",
+      "filename": "NOTES.md",
+      "filesize": 3323,
+      "checksum": "16aebb49e9d1809697563fd39cb15be9",
+      "links": {
+        "self": "https://zenodo.org/api/records/22854918/files/eecd4606-4846-4573-aab0-ac2bc2b5dc17",
+        "download": "https://zenodo.org/api/records/22854918/draft/files/NOTES.md/content"
+      }
+    },
+    {
+      "id": "40f38479-4407-46c3-bc24-ce60efecf4b6",
+      "filename": "SVE_Combat_Ledger_MVP_v0.1.zip",
+      "filesize": 90650,
+      "checksum": "4d9663566bd018f4e7a555586cafb38e",
+      "links": {
+        "self": "https://zenodo.org/api/records/22854918/files/40f38479-4407-46c3-bc24-ce60efecf4b6",
+        "download": "https://zenodo.org/api/records/22854918/draft/files/SVE_Combat_Ledger_MVP_v0.1.zip/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
