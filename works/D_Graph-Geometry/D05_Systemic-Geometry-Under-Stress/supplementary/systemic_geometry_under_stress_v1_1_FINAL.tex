@@ -1,0 +1,979 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=16.5mm,top=17mm,bottom=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs,longtable,tabularx,array,multirow}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{ragged2e}
+\usepackage{listings}
+\usepackage{url}
+\usepackage{etoolbox}
+\usepackage{caption}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\sloppy
+\titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Systemic Geometry Under Stress}
+\fancyhead[R]{\small Dr. Artiom A. Kovnatsky}
+\fancyfoot[C]{\thepage}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black,
+ pdftitle={Systemic Geometry Under Stress},pdfauthor={Dr. Artiom A. Kovnatsky}}
+\newcommand{\A}{\textsf{[A]}}
+\newcommand{\M}{\textsf{[M]}}
+\newcommand{\N}{\textsf{[N]}}
+\newcommand{\Pp}{\textsf{[P]}}
+\newcommand{\Xx}{\textsf{[X]}}
+\newcommand{\src}[1]{\textsf{[#1]}}
+\newcommand{\ORC}{\kappa}
+\newcommand{\Rtwo}{\mathbb{R}}
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{8mm}
+{\Huge\bfseries Systemic Geometry Under Stress\par}
+\vspace{4mm}
+{\Large From Measurable Social Geometry and Bottleneck Cascades\par}
+{\Large to Controlled Diffusions, Antifragile Policy Loops, and Consequence-Aware Governance\par}
+\vspace{6mm}
+{\large A source-complete synthesis of the graph-bottleneck, social-geometry, controlled-diffusion, and antifragility series\par}\vspace{2mm}
+{\large\itshape A verification-first applied topology of systemic risk\par}
+\vspace{10mm}
+{\Large Dr. Artiom A. Kovnatsky\par}
+Independent Researcher -- Systemic Verification Engineering (S.V.E.)\\
+\href{mailto:artiomkovnatsky@pm.me}{artiomkovnatsky@pm.me}\\
+ORCID: 0009-0002-1230-1639
+\vfill
+\begin{tcolorbox}[width=.92\textwidth,colback=black!2,colframe=black!55,title=Epistemic contract]
+\small
+\A\ exact identity, established theorem, or logically forced constraint under stated assumptions; \quad
+\M\ measured result from the supplied source experiments; \quad
+\N\ negative result, correction, null, or boundary that constrains the programme; \quad
+\Pp\ new synthesis proposal introduced here; \quad
+\Xx\ cross-work interface or domain transfer not yet validated in that domain.\\[1mm]
+\textbf{No metric becomes a target merely because it is measurable. No detector becomes a selector merely because it is fast. No static robustness result is called antifragility merely because the graph survives.}
+\end{tcolorbox}
+\vfill
+{\large S.V.E. Meta-License v5.0 -- Share-Alike, Attribution Required\par}
+\vspace{2mm}
+12 September 2026\\
+Version 1.1 -- reviewer-integrated final candidate\\[3mm]
+\emph{Soli Deo Gloria}\\[1mm]
+``Prove all things; hold fast that which is good.'' -- 1 Thessalonians 5:21
+\end{titlepage}
+
+\begin{abstract}
+This preprint integrates a sequence of methodological and experimental works into one verification-first theory of systemic stress. The starting point is deliberately modest: if social, institutional, infrastructural, financial, biological, or computational systems are described geometrically, the geometry must produce measurable objects, survive counterexamples, and remain subordinate to the process being modelled. The source sequence begins by replacing an inadmissible asymmetric ``social metric'' with a symmetric metric plus drift, deriving a Fisher--Rao state geometry rather than positing one, and computing Ollivier--Ricci curvature on empirical graphs. A matched-pair counterexample then forces the first major correction: mean curvature can point in the wrong direction; fragility lives in the lower tail. A controlled Langevin extension adds internal potential, environmental drift, agency, and shocks, replacing force-balance stories with directional It\^o calculus, Kramers escape rates, identifiability constraints, and the theorem-backed chain curvature $\rightarrow$ spectral gap $\rightarrow$ relaxation rate.
+
+The graph-bottleneck line then turns measurement into an engineering pipeline. Plain Forman curvature is measured to be a degree statistic and rejected for the task; augmented Forman initially works as a cheap proxy, then a later correction shows that ordinary neighbourhood overlap is a better screening ranker. A proposed hard common-neighbour rejection rule is falsified. A proposed LP early-stopping rule is shown to have its inequality backwards and is replaced by a two-sided Kantorovich bracket whose greedy feasible upper bound resolves about 98.5\% of candidates and yields exact 3.2--8.7$\times$ confirmation speedups on the tested families. The mature detector becomes a typed cascade: optional Fiedler boundary, exact Tarjan promotion, heuristic overlap ranking, exact lower/upper certificates, and exact LP confirmation. Its limits are as important as its speedups: sparse graphs can destroy threshold semantics while preserving ranking; a spectral pre-screen can be excellent on clean sparse cuts and useless or silently misleading elsewhere; CPU Sinkhorn does not beat the exact LP at the tested neighbourhood sizes; and cheaper curvature-guided GNN rewiring does not imply useful rewiring.
+
+The later works ask the harder question: what should an intervention do? K-step unpeeling converts a flat risk list into a sequential failure hierarchy; inverse fortification exposes non-equivalent objectives; geometric Braess effects show that supportive additions can damage other edges; adding capacity inside a weak channel can worsen its curvature; signal-preserving rewiring requires a brake; a single buffer hub underperforms distributed bypasses; and attacker/defender games price protection roughly one-for-one. Most importantly, a static graph fails the Taleb test: robustness is not antifragility. Antifragility appears only after the state includes an adaptive policy loop, and even then a placebo can improve geometry, so the causal contribution of ``intelligence'' must be separated from mere continual repair. Directed and multilayer extensions deepen the lesson: an interchange can be a new bottleneck species invisible to every layer alone; cross-layer budgets are not fungible; the second layer can donate survivability without improving local curvature; spectral modes have explicit validity regimes; and the same added edges can accelerate both recovery and contagion.
+
+The synthesis adds a new systems-level formulation: a bottleneck is not an intrinsic edge label but a \emph{process-relative claim} that must name the geometry, dynamics, shock set, objective, intervention budget, side-effect constraints, and consequence ownership. A proposed Systemic Stress Contract and Stress Passport make those declarations explicit. A reviewer-driven strengthening pass then adds five explicitly proposed extensions: a process-polarity test for recovery versus contagion, a placebo-adjusted antifragility score, an online repair-work/structural-change ledger for dynamic graphs, information-asymmetric attacker--defender games, and a latent-multiplex hypothesis with a decisive held-out test. These proposals culminate in a typed Systemic Stress Compiler architecture. Unsupported extrapolations are rejected explicitly: no fixed Consequence-Gap threshold authorises automatic quarantine; synthetic buffer-node results are not direct regulatory prescriptions; geometric Braess measurements are not by themselves a proof of global non-submodularity; and no Phase/Clifford acceleration claim transfers without matched benchmarks. The final sections integrate the separate Consequence Gap methodology as a governance layer, and interface this work -- without transferring evidential status -- to the broader S.V.E. Verified Executable Knowledge and Phase/Clifford programmes. The result is not a universal geometry of society or a universal network optimiser. It is a falsifiable research programme for moving from observation to verified intervention while preserving corrections, negative results, and the right to abstain.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{The integrated thesis: geometry is a diagnostic, intervention is a contract}
+The supplied works are best read as an evolving chain of increasingly difficult questions:
+\begin{enumerate}
+\item \textbf{Can a geometric claim be made measurable?} This yields $(M,g,b)$, Fisher--Rao geometry, empirical graph curvature, and a counterexample that kills the mean statistic. \src{MSG}
+\item \textbf{Can the geometry be made dynamic?} This yields a controlled diffusion with internal structure, environment, agency, and shocks; it also exposes an identification problem rather than hiding it. \src{Dynamics}
+\item \textbf{Can a bottleneck be found cheaply without lying about exactness?} This yields a sequence of failed proxies, corrected screens, certificates, and a typed cascade. \src{Scanner, Screen, Bracket, Pipeline}
+\item \textbf{Can the detector act?} Unpeeling, inverse fortification, signal-aware constraints, attack/defence, and self-healing reveal that an action objective is not the same object as a detection score. \src{AntiGraph}
+\item \textbf{Can the same logic survive multiple layers and explicit dynamics?} The multilayer and three-term notes show that transfer edges, support locality, shock direction, signal preservation, and control margins split the apparently unified problem into several process-specific ones. \src{Multilayer, ThreeTerms}
+\item \textbf{Who is allowed to choose the intervention, and who bears the downside?} The Consequence Gap adds a governance axis orthogonal to graph geometry. \src{SKIG}
+\end{enumerate}
+
+The integrated claim is therefore deliberately narrower than ``geometry explains systems'':
+\begin{quote}
+\textbf{A systemic claim becomes actionable only after the object, process, shock, objective, intervention, validation test, and consequence ownership are all declared.}
+\end{quote}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=7mm and 6mm,>=Latex,every node/.style={font=\small,align=center}]
+\node[draw,rounded corners,minimum width=28mm,minimum height=10mm] (state) {State model\\$(M,g,b)$};
+\node[draw,rounded corners,right=of state,minimum width=28mm,minimum height=10mm] (dyn) {Dynamics\\$V,b,u,\sigma$};
+\node[draw,rounded corners,right=of dyn,minimum width=28mm,minimum height=10mm] (graph) {Empirical graph\\$G,\kappa,\lambda_2$};
+\node[draw,rounded corners,right=of graph,minimum width=31mm,minimum height=10mm] (detect) {Detect\\screen $\rightarrow$ certify};
+\node[draw,rounded corners,below=12mm of detect,minimum width=31mm,minimum height=10mm] (act) {Act\\unpeel / fortify / protect};
+\node[draw,rounded corners,left=of act,minimum width=31mm,minimum height=10mm] (shock) {Stress test\\named shocks / signal};
+\node[draw,rounded corners,left=of shock,minimum width=31mm,minimum height=10mm] (loop) {Adaptive loop\\repair + memory};
+\node[draw,rounded corners,left=of loop,minimum width=31mm,minimum height=10mm] (gov) {Governance\\$G=R-E$, $H=(A,\tau,I,\chi)$};
+\draw[->] (state)--(dyn);\draw[->] (dyn)--(graph);\draw[->] (graph)--(detect);\draw[->] (detect)--(act);\draw[->] (act)--(shock);\draw[->] (shock)--(loop);\draw[->] (loop)--(gov);\draw[->,bend left=17] (gov) to node[above,font=\scriptsize]{constraints / accountability} (state);
+\end{tikzpicture}
+\caption{The integrated stack. The central change across the source sequence is the move from a descriptive scalar to a declared intervention loop.}
+\end{figure}
+
+\subsection{Evidence classes and why the negative results carry weight}
+The source series is unusually useful because several attractive ideas are weakened or discarded by later measurements. This is not cleanup around the result; it \emph{is} part of the result. Examples include: the Riemannian-metric asymmetry error; mean curvature as the wrong statistic; the incorrect $[-1,1]$ curvature range under the stated convention; plain Forman as a blind detector; augmented Forman being superseded by neighbourhood overlap at screening; the unsound hard common-neighbour rejection; the backwards LP early-stop condition; CPU Sinkhorn failing to pay; threshold semantics collapsing on sparse graphs; geometry-only GNN rewiring failing to improve Cora; static ``antifragility'' failing the Taleb convexity test; cross-layer substitution buying exactly zero in the tested multiplex; and the supposed three-term control objective reducing largely to repeated instances of the same Laplacian quadratic form.
+
+\begin{tcolorbox}[colback=black!2,colframe=black!45,title=The correction chain]
+\small
+\textbf{Propose cheaply $\rightarrow$ test directly $\rightarrow$ preserve the failure $\rightarrow$ narrow the claim $\rightarrow$ reuse only what survives.} This is the common methodology linking the otherwise different notes.
+\end{tcolorbox}
+
+\section{A proposed Systemic Stress Contract and Stress Passport}
+\Pp\ The synthesis suggests that a graph metric by itself is too underspecified for action. Define a \emph{Systemic Stress Contract}
+\[
+\mathcal C_{\rm stress}=(\mathcal O,\mathcal P,\mathcal S,\mathcal A,\mathcal V,\mathcal G),
+\]
+where $\mathcal O$ declares the observed object and graph construction, $\mathcal P$ the process/dynamics, $\mathcal S$ the shock family, $\mathcal A$ the admissible intervention set and budget, $\mathcal V$ the validation and side-effect panel, and $\mathcal G$ the governance/consequence allocation. Two statements such as ``edge $e$ is the worst bottleneck'' are comparable only if their contracts agree on enough of these fields.
+
+A corresponding \emph{Stress Passport} can remain vector-valued:
+\[
+\Pi = (\kappa_{\rm tail},\lambda_2,\lambda_{\max},T_{\rm rec},B_{\rm Braess},E_{\rm signal},D_{\rightarrow},\eta_{\rm layer},H_{\rm consequence}).
+\]
+Here $B_{\rm Braess}$ records intervention externality, $E_{\rm signal}$ a signal-preservation cost, $D_{\rightarrow}$ directional asymmetry, $\eta_{\rm layer}$ an empirically estimated cross-layer substitution rate, and $H_{\rm consequence}$ the governance vector introduced later. This is a research interface, not a validated composite index. In fact, the source series repeatedly warns against scalar collapse: the different coordinates answer different questions and can order designs oppositely.
+
+\section{Measurable social geometry: replacing metaphor with observable structure}
+\subsection{Asymmetry cannot live inside a Riemannian distance}
+\A\ A Riemannian distance is symmetric: $d_g(x,y)=d_g(y,x)$. Therefore a narrative in which a transition is intrinsically cheaper in one direction than the reverse cannot be encoded by $g$ alone. The source note gives three mathematically coherent alternatives: a Finsler metric, a metric plus drift, or a gradient flow. For practical measurement it recommends
+\[
+(M,g,b),
+\]
+where $g$ describes symmetric distinguishability/cost and $b$ the ambient directional pull. This separation is foundational because it turns one vague claim into two independently falsifiable ones: \emph{how far apart are states?} and \emph{which way does the environment push?}
+
+\subsection{Derive the metric: Fisher--Rao rather than modeller preference}
+For a statistical family $p_\theta$, the Fisher information metric
+\[
+g_{ij}(\theta)=\mathbb E_{p_\theta}\!\left[\frac{\partial\log p_\theta}{\partial\theta_i}\frac{\partial\log p_\theta}{\partial\theta_j}\right]
+\]
+is derived from the observable model family and is invariant under reparameterisation in the Chentsov sense. For Bernoulli states the source note uses
+\[
+d_{\rm FR}(p,q)=2\left|\arcsin\sqrt p-\arcsin\sqrt q\right|,
+\]
+to show that the same percentage-point change near a boundary can be more than twice as large geometrically as a mid-range change. The methodological point is broader than that example: if a metric is meant to carry scientific meaning, deriving it from observation is stronger than choosing it because a narrative prefers it.
+
+\subsection{Compute curvature -- and allow the counterexample to choose the statistic}
+On a graph with shortest-path distance $d$ and neighbour measures $m_x,m_y$,
+\[
+\kappa(x,y)=1-\frac{W_1(m_x,m_y)}{d(x,y)}.
+\]
+The matched-pair experiment holds node and edge counts fixed while changing one graph into a genuinely fragile topology. \M\ Density is blind; average clustering and mean Ollivier curvature point in the wrong direction; the minimum/lower tail identifies the cut. The crucial correction is therefore not ``curvature works'' but \textbf{the lower tail is the quantity licensed by the counterexample}. Later work also corrects an early range statement: under the stated $\alpha=0$ convention the lower bound is $-2$, not $-1$. \N
+
+\subsection{Robustness obligations and limits of ensemble inference}
+The source note requires sensitivity to graph construction, idleness, and curvature variant. It also records three ensemble limits: dependence/non-convergence can become an early-warning signal rather than noise to average away; ecological inference is forbidden without a multilevel model; and reflexivity means policy changes the process being estimated. These restrictions are not decorative. They are what prevent a geometric description of a population from becoming a person-level score.
+
+\subsection{The diagnostic-only clause}
+The strongest governance sentence in the early series is also the simplest: \textbf{none of the derived quantities is an optimisation objective}. A curvature indicator can be gamed by manufacturing the ties it counts; an aggregate social diagnostic can become a governance hazard if used to rank individuals or directly drive policy. The synthesis preserves this rule and later generalises it: diagnostics propose where to inspect; interventions are validated against independent outcomes and side-effect panels.
+
+\section{From kinematics to dynamics: controlled diffusion on the state manifold}
+\subsection{The four-term model}
+The controlled-diffusion extension completes $(M,g,b)$ with internal potential, agency, and stochastic shocks:
+\[
+ dX_t=\big[-\nabla_g V(X_t)+b(X_t,t)+u(X_t,t)\big]dt+\sigma(X_t)dW_t^g.
+\]
+Its generator is
+\[
+Lf=\langle-\nabla_gV+b+u,\nabla_g f\rangle_g+\tfrac12\sigma^2\Delta_g f.
+\]
+The source note records three corrections that are part of the definition, not implementation details: the gradient must be Riemannian; Brownian motion on a manifold is generated by the Laplace--Beltrami operator rather than coordinate Brownian motion; and the Fokker--Planck equation evolves density with respect to Riemannian volume.
+
+\subsection{Why ``willpower must exceed the pull'' is the wrong condition}
+For any smooth target functional $f$, It\^o's formula gives
+\[
+\frac{d}{dt}\mathbb E f(X_t)=\mathbb E\!\left[\langle-\nabla_gV+b+u,\nabla_gf\rangle_g+\tfrac12\sigma^2\Delta_g f\right].
+\]
+\A\ Progress is directional, not norm-based. A large control orthogonal to $\nabla_g f$ contributes nothing; a small aligned control can matter. Noise enters with a sign controlled by the local convexity of $f$. This is the first appearance of a theme that later recurs on graphs: a resource budget has no meaning until the direction/process it acts on is named.
+
+\subsection{Escape rates, barriers, and persistent intervention}
+With noise, deterministic force balance is replaced by an escape problem. In a small-noise gradient regime the expected exit time follows Kramers-type scaling,
+\[
+\mathbb E\tau_{\rm exit}\asymp C\exp\!\left(\frac{2\Delta V}{\sigma^2}\right).
+\]
+This makes barrier modification the natural intervention variable. Small persistent changes can have exponential leverage; greater noise destabilises all basins; and ``effort'' is better described as modifying the effective barrier than as winning a vector tug-of-war.
+
+\subsection{Identification: the model earns meaning only when the terms can be separated}
+The decomposition is not observationally identified for free. A Hodge-type split can separate gradient from non-gradient components under assumptions; circulation is direct evidence that no global scalar potential is sufficient; realised quadratic variation helps identify $\sigma$; but agency $u$ and environmental drift $b$ remain confounded without intervention, exogenous variation, or repeated units under changing exposure. The paper's best methodological sentence is implicit here: \emph{a term that cannot be separately identified is a story, not a variable}.
+
+\subsection{Curvature, spectral gap, recovery, and critical slowing}
+The continuous Bakry--\'Emery and discrete Ollivier frameworks both connect positive curvature lower bounds to contraction/spectral-gap behaviour. The source note uses this to unify three measurements previously presented separately:
+\[
+\text{curvature lower bound}\quad\Rightarrow\quad\text{spectral gap}\quad\Rightarrow\quad\text{relaxation rate}.
+\]
+The resulting prediction is stronger than a correlation: pre-shock curvature should bound measured recovery rates, subject to graph-construction and estimation error. This provides the mathematical bridge from static geometry to stress recovery, while still leaving escape from metastable basins and nonlinear dynamics as separate regimes.
+
+\section{Bottleneck measurement I: which curvature, which baseline, which correction?}
+\subsection{Prior art first}
+The bottleneck note explicitly rejects novelty inflation. Negative graph curvature, over-squashing, Ricci-flow community boundaries, and systemic-fragility applications have substantial prior literature. The contribution is practical: determine which object works on the tested task, what it costs, and where it fails.
+
+\subsection{Plain Forman: fast and wrong for this task}
+\M\ On unweighted graphs the plain Forman expression is the negative degree sum up to a constant, correlating perfectly with that statistic and negatively with exact Ollivier in the benchmark. It can therefore win a speed contest while failing the bottleneck task. This is a canonical S.V.E. negative control: a cheap proxy does not become useful merely because it is cheap.
+
+\subsection{Augmented Forman: an initially useful screen, then superseded}
+Triangle-corrected Forman is much cheaper than exact Ollivier and initially ranks the planted bottleneck well. The first cascade therefore used augmented Forman to screen and exact Ollivier to confirm. A later screening note then tests the underlying information more directly and finds that neighbourhood overlap/Jaccard performs better as a ranker. The correct lineage is therefore not ``augmented Forman is the final screen'' but ``triangle information was useful; the curvature wrapper was unnecessary at screening.''
+
+\section{Bottleneck measurement II: the screening rule that failed, and the ranker that survived}
+\subsection{Why a hard common-neighbour rejection is unsound}
+A tempting rule says: if the endpoints of an edge have at least two common neighbours, alternative paths exist, so discard the edge. The counterexample is decisive: two cliques joined by a three-edge cut contain a genuine cut edge with two common neighbours and strongly negative Ollivier curvature. The alternative paths still cross the same narrow cut. \N\ Local redundancy is not independent bypass capacity.
+
+\subsection{Why it was not even a cheaper pre-filter}
+The same triangle count was already being computed inside augmented Forman, so the proposed Boolean rule cost roughly as much as the stage it was meant to precede. This is an engineering correction rather than a mathematical one: a pre-filter must be priced against the work already paid for downstream.
+
+\subsection{Continuous overlap ranking}
+\M\ Used as a ranker rather than a certificate, neighbourhood overlap correlates more strongly with exact Ollivier on the tested families and recovers the exact bottom-five where augmented Forman does not. The resulting principle is reusable: \textbf{when a cheap statistic is not a safe rejection rule, it may still be valuable as a proposal score provided recall is measured explicitly.}
+
+\section{Bottleneck measurement III: exact certificates before the LP}
+\subsection{The early-stopping direction error}
+The first proposed optimisation watched a primal minimisation objective and tried to stop when it exceeded the decision threshold. This is backwards: every feasible primal value starts above the optimum and descends. It cannot certify that the optimum is large. The repair uses the two sides of Kantorovich duality.
+
+For threshold $\tau$ with $\kappa<\tau$ equivalent to $W_1>1-\tau$:
+\begin{itemize}
+\item any feasible transport plan gives $W_1\le UB$; if $UB\le1-\tau$, reject the edge without an LP;
+\item any 1-Lipschitz test function gives $W_1\ge LB$; if $LB>1-\tau$, accept the edge without an LP;
+\item solve the exact LP only when $[LB,UB]$ straddles the threshold.
+\end{itemize}
+Every shortcut decision is therefore a proof, not an approximation.
+
+\subsection{The upper bound decides the economics}
+The obvious product coupling is too loose and resolves none of the benchmark candidates. A greedy cheapest-cell feasible plan tightens the bracket enough to resolve roughly 98.5\% of candidates. \M\ End-to-end confirmation speedups are 3.2--8.7$\times$, with output identical to full LP confirmation in every trial. The result does not improve screening recall and disappears when a full curvature distribution rather than a threshold decision is required.
+
+\section{The mature detection cascade}
+The source sequence converges to a typed pipeline:
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=6mm and 6mm,>=Latex,every node/.style={font=\small,align=center}]
+\node[draw,rounded corners,minimum width=24mm,minimum height=10mm] (s) {$-1$ Fiedler\\optional heuristic};
+\node[draw,rounded corners,right=of s,minimum width=23mm,minimum height=10mm] (t) {0 Tarjan\\exact promotion};
+\node[draw,rounded corners,right=of t,minimum width=24mm,minimum height=10mm] (o) {1 overlap\\heuristic rank};
+\node[draw,rounded corners,right=of o,minimum width=28mm,minimum height=10mm] (b) {2 bracket\\exact certificates};
+\node[draw,rounded corners,right=of b,minimum width=26mm,minimum height=10mm] (l) {3 LP\\exact confirm};
+\draw[->] (s)--(t);\draw[->] (t)--(o);\draw[->] (o)--(b);\draw[->] (b)--(l);
+\node[below=8mm of o,font=\scriptsize,align=center] {Only the heuristic stages can silently lose recall.\\Everything after candidate selection can be exact.};
+\end{tikzpicture}
+\caption{The bottleneck cascade after the source corrections. Rounded Sinkhorn can supply a feasible upper bound, but on the tested CPU neighbourhood sizes it did not beat HiGHS.}
+\end{figure}
+
+\subsection{Regime map: dense, sparse, core--periphery}
+No cheap ranker survives all tested graph families. Augmented Forman collapses when triangles are scarce; overlap ties on sparse/core-periphery regions; effective resistance can be dominated by pendant edges; betweenness is robust but expensive. Exact global minimum cut can answer a mathematically correct but operationally irrelevant question by cutting off one peripheral leaf.
+
+The threshold $\kappa<\tau$ also has a regime boundary. On sparse graphs nearly every edge can be negatively curved, so threshold semantics collapse while ranking survives. The appropriate output becomes the $k$ most negative edges, not a level set.
+
+\subsection{The Fiedler pre-screen}
+\M\ On clean sparse cuts, a single global Fiedler boundary can reduce the universe to 0.3--1.1\% of edges and take a V=4000 cascade from about 10.3 s to 1.3 s without losing the planted bridges. On the dense family it is dead weight. One eigenvector sees one dominant cut, so parallel bottlenecks can be invisible; core--periphery graphs can be governed by the periphery rather than the operational corridor. The stage is a declared dial, not an invisible theorem.
+
+\subsection{Sinkhorn, incremental updates, weighted graphs, and GNN rewiring}
+\M\ Rounded Sinkhorn decisions match the exact LP in the reported tests but do not buy CPU time at neighbourhood sizes up to roughly 25 because the exact LP is already cheap. Incremental updates are exact against full recomputation over 17,606 labels, but Python overhead reduces the theoretical locality advantage to 2--3$\times$. Weighted graphs are supported in prototype form. The cascade makes curvature-guided GNN rewiring 10--14$\times$ cheaper, yet the value does not reproduce: on Cora the tested SDRF-lite rewiring fails to improve accuracy and can hurt it. \N\ Cheaper intervention is not evidence for beneficial intervention.
+
+\section{From detection to hierarchy: K-step unpeeling}
+A flat set of suspicious edges does not answer what fails second after the first bottleneck is removed. K-step unpeeling repeatedly removes the current worst edge, updates the affected region, and audits the result against a full recomputation twin.
+
+\M\ Across the tested dense, sparse, and stylised interbank families, planted bottlenecks are recovered before non-planted edges and the incremental path agrees with the full-rerun audit in 14/14 removals. The speedup is strongly regime-dependent: about 4.6$\times$ on the sparse family but only 1.2--1.4$\times$ when each removal touches much of the graph. The sequential nature matters: one wrong removal changes every later problem, so the audit twin is not optional on a new family.
+
+The output is better interpreted as a \emph{failure narrative} than a score. It is a path through changing system geometry.
+
+\section{The inverse problem: fortify what, for which objective?}
+\subsection{Curvature, algebraic connectivity, and random addition are not interchangeable}
+Given a budget of new edges, curvature-greedy maximises the weakest local geometry, Ghosh--Boyd improves $\lambda_2$, and random addition can be surprisingly competitive on $\lambda_2$. \M\ On the sparse family, the spectral optimiser can improve $\lambda_2$ while making the global minimum curvature worse. The result is not that one objective is superior. It is that \textbf{every selector wins its own objective and can lose another}. Any intervention claim must therefore name the process it is supposed to improve.
+
+\subsection{Geometric Braess}
+Adding ``supportive'' edges changes neighbourhood measures everywhere they touch. \M\ Across the tested families, six added edges reduce curvature on 104--296 other edges, with a worst observed single drop of about $-0.443$. A local improvement can create a nonlocal geometric externality. A global rescan is therefore part of the intervention contract.
+
+A later Braess guard tests candidate additions against these side effects. The result is revealing: genuinely harmless additions are often unavailable; most admissions fail. The guard can soften the worst externality as a tie-breaker but at 3--29$\times$ the cost. Safety constraints can be valuable even when they do not create free gains.
+
+\subsection{Liquidity: why adding capacity inside the weak channel can make it worse}
+For weighted transport geometry, raising capacity on a channel changes the transport measure and can concentrate flow rather than create bypasses. \M\ In the stylised experiment, injecting budget directly into the weak channel makes its minimum curvature more negative (roughly $-5.9\rightarrow-9.96$ as budget grows). The geometric intervention is to create alternative routes \emph{around} the channel, not to thicken the bottleneck itself. This is an important warning for any attempt to translate ``more capacity'' directly into ``more resilience.''
+
+\section{Signals, brakes, and the cost of preserving what the graph carries}
+Graph topology is often only infrastructure for a signal. A rewiring can improve geometry while damaging the features, labels, beliefs, voltages, or flows that the graph exists to carry.
+
+\subsection{Cora: do-no-harm is a real result, gain is not}
+Blind supportive-edge rewiring is measured to hurt Cora in one experiment. A simple Laplacian smoothness admission rule -- only connect endpoints at least as similar as a typical existing tie -- removes the measured harm and returns accuracy near the unrewired baseline. It does not beat the baseline. \M\ The correct claim is therefore \emph{do no harm was achieved under the tested rule}; a beneficial GNN-rewiring claim is not supported.
+
+\subsection{The three-term objective collapses algebraically}
+The later one-graph addendum writes the proposed objective as geometry gain minus a signal brake plus a Lyapunov margin. For an added edge $e=(u,v)$ with incidence vector $b=e_u-e_v$, the Laplacian update has the exact rank-one form
+\[
+L\mapsto L+\delta bb^{\top}.
+\]
+The signal Dirichlet change, a dissipation term on a named shock, and the classical Ghosh--Boyd spectral score are all instances of the same quadratic form evaluated on different vectors. \A\ The numerical checks agree to machine precision. \M
+
+This explains several later observations: the ISS-style selector and Ghosh--Boyd become identical when the named shock is the Fiedler mode; the brake and Lyapunov term can oppose one another exactly when the signal aligns with the shock; and a ``three-term'' scalar can contain fewer independent instruments than its typography suggests.
+
+\subsection{When the brake matters}
+At K=3 the brake gives up substantial curvature improvement for negligible downstream accuracy benefit. At K=16 the accumulated signal damage becomes material: geometry-only repair achieves the best $\kappa$ and the worst task accuracy among the repair policies. A ratio selector that prices shock benefit per signal damage recovers most of the spectral gain with less damage and much lower compute. The synthesis-level lesson is quantitative: \textbf{price a safety brake against intervention volume, not merely against the existence of a signal.}
+
+\section{Attack, defence, protection, and the limits of static robustness}
+\subsection{Attacker and defender can share an instrument without creating leverage}
+On the planted families the curvature attacker and betweenness attacker select the same critical edges. Defence is approximately one-for-one: each added edge makes the attacker spend about one extra removal. This is robustness, but there is no superlinear leverage.
+
+\subsection{Static topology fails the Taleb test}
+The source note explicitly tests antifragility as gain from volatility rather than resistance to it. Fortification can multiply $\lambda_2$ by 2--4 while shock-response curves remain approximately flat in the required convexity test. \N\ A static graph does not learn from being shocked; it can be robust but not antifragile in this sense.
+
+\subsection{The closed loop earns the word -- with a placebo warning}
+Once the state includes repeated shock, repair, memory/policy, and another shock, every repairing policy in the tested loop ends with stronger geometry than it started with under the shared stress stream. That meets the stated operational antifragility criterion. Yet a placebo repair policy also passes the geometry criterion. \M\ The intelligent local policy's distinctive benefit is keeping all nodes connected rather than achieving uniquely superior geometry. Antifragility therefore belongs to the \emph{policy-environment loop}, and causal attribution inside that loop still requires controls.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=7mm and 8mm,>=Latex,every node/.style={font=\small,align=center}]
+\node[draw,rounded corners] (g) {Graph / state $G_t$};
+\node[draw,rounded corners,right=of g] (z) {Shock $\xi_t$};
+\node[draw,rounded corners,right=of z] (m) {Measure\\geometry + process};
+\node[draw,rounded corners,below=of m] (p) {Policy $\pi$\\repair / protect / abstain};
+\node[draw,rounded corners,left=of p] (c) {Commit after\\side-effect audit};
+\node[draw,rounded corners,left=of c] (g2) {$G_{t+1}$ + ledger};
+\draw[->] (g)--(z);\draw[->] (z)--(m);\draw[->] (m)--(p);\draw[->] (p)--(c);\draw[->] (c)--(g2);\draw[->,bend left=20] (g2) to node[left,font=\scriptsize]{next stress} (g);
+\end{tikzpicture}
+\caption{Antifragility requires state beyond topology. A static graph can resist shocks; an adaptive loop can change after them. The placebo control remains essential.}
+\end{figure}
+
+\section{Directed geometry: asymmetry finally becomes the payload}
+The original social-geometry note insisted that asymmetric transition cost cannot be hidden in a symmetric Riemannian metric. Directed graph curvature provides a discrete counterpart: $\kappa(x\to y)$ and $\kappa(y\to x)$ need not agree.
+
+\M\ In the first stylised interbank orientation, the worst corridor becomes almost twice as severe in the downstream direction, while the reverse direction is near benign; the ordering below the worst edge also changes. This is one family and one orientation, not a general theorem. But it already shows why direction can alter decisions rather than merely decimals. Weighted directed networks remain a major untested bridge to real payments, supply, and communication systems.
+
+\section{Multilayer systems: transfer points are a new bottleneck species}
+\subsection{The interchange is not visible in any layer alone}
+In the synthetic two-layer multiplex, only 20 transfer arcs are present among roughly 600 arcs, yet 15--17 of the 20 worst-curvature positions are transfers and 4--5 of the first six unpeeling removals are transfers. \M\ The transfer is therefore a genuine supra-graph object: per-layer analysis cannot see a bottleneck that exists only in the coupling.
+
+\subsection{Survivability is not the same as local geometric repair}
+When a planted corridor fails, the single layer splits while the multiplex can remain connected through a detour. Yet the local corridor curvature is unchanged or slightly worse when a transfer touches the endpoint. The second layer contributes \emph{survivability}, not necessarily improved local curvature. This is one of the cleanest examples in the corpus of two defensible metrics answering different questions.
+
+\subsection{Support locality and the cross-layer fungibility fallacy}
+\A\ Ollivier curvature of edge $(x,y)$ depends on the transport geometry between the supports of the neighbour measures around $x$ and $y$. A remote change in another layer cannot alter that local transport problem unless the coupling enters the relevant neighbourhood/distance structure. The experiments make the boundary visible: with budget K=4, neighbouring-layer spending or new transfers buy exactly zero watched-curvature improvement in all three seeds, while same-layer bypasses help; substitution turns on only when a transfer enters the bottleneck's own neighbourhood and then achieves only part of the home-layer rate.
+
+This yields a synthesis principle: \textbf{resources are not fungible across representations merely because the optimiser can express them in one budget}. ``One dollar in another layer'' is not one dollar of geometric effect.
+
+\subsection{Cross-layer Braess and the absent geometric cascade}
+Adding transfer arcs can damage many intra-layer arcs while buying nothing at the watched objective. Conversely, killing a bridge in layer A changes the curvature of zero layer-B arcs in the reported experiment; what is interdependent is connectivity, not the local curvature field. Claims of an ``interdependent geometric cascade'' are therefore not supported by this family.
+
+\subsection{Spectral validity regime and mode flip}
+The supra-Fiedler screen finds both planted bridges while the interlayer coupling cut dominates; once the coupling weakens past the intra-layer cut, the Fiedler mode becomes the interlayer mode and bridge recall collapses. A simple correlation with the layer-indicator vector detects the flip. This is valuable because it turns a silent heuristic failure into an observable regime diagnostic.
+
+\subsection{Coupled bases work -- and can still be unpaid-for}
+Coupled quasi-harmonic bases transfer correspondence from anchors to held-out nodes with high correlation, but naive per-layer eigenvectors are perfect on the planted family. The machinery therefore demonstrates feasibility without demonstrating need. The natural next domain is one in which node sets genuinely differ and direct correspondence is not available.
+
+\section{Detection is not selection: the recurring firewall}
+One of the strongest general results in the corpus is not a new metric but a repeated failure mode. A screen can have enough recall to \emph{find} a bottleneck and still be unsafe for choosing the best intervention. In the multilayer inverse problem, the exact optimum sits around spectral ranks 85--120 of roughly 266 candidates, outside any 30-candidate shortlist; the shortlist buys zero where the optimum buys a substantial gain. The same pattern reappears in the one-graph three-term note.
+
+\Pp\ Generalise this as a \emph{Detection/Selection Firewall}:
+\[
+\texttt{Detector}(G)\neq\texttt{InterventionAuditor}(G,a)\neq\texttt{ActionSelector}(G,\mathcal A).
+\]
+A detector is allowed to reduce a search universe only under a declared recall budget. An action selector needs counterfactual evidence about the candidate action itself. This is exactly the same systems principle used in the separate Verified Executable Knowledge programme; here it is independently motivated by graph-intervention failures.
+
+\section{The Lyapunov question: stability depends on the named process and shock}
+\subsection{When the Lyapunov margin is just $\lambda_2$ in disguise}
+For linear consensus-like dynamics with the simplest certificate choices, the contraction margin collapses to a function of the Laplacian spectrum, so Ghosh--Boyd wins by construction. The control-theoretic label does not create a new instrument. The three-term note confirms this algebraically and numerically.
+
+\subsection{The genuine addition: direction-aware response}
+Once a shock direction is named, a directional ISS-style score can differ from worst-case $\lambda_2$ and can better predict the recovery it was built for. This is the useful control-layer addition. Its scope is precise: the certificate says something about a specified dynamics and disturbance geometry, not about generic ``resilience.''
+
+\subsection{Linear certificate, nonlinear plant}
+The source experiments show that a linear bound can be acceptably tight within the linear model and still misorder designs for a nonlinear Kuramoto system. A service-level guarantee can therefore be honest only if the model class is named in the same sentence.
+
+\subsection{Grounded equilibria change the ranking}
+For leaky/absorbing dynamics, the relevant grounded margin can order interventions differently from $\lambda_2$ because the equilibrium includes sinks. This matters directly to liquidity, contagion, thermal, and evacuation-like systems. A process with a sink is misdescribed by a pure consensus objective.
+
+\subsection{Faster recovery can mean faster contagion}
+\M\ In the multiplex experiment, a fortification that speeds recovery also sends a disturbance to the other community much faster. The same added edges and same operator carry opposite signs of usefulness depending on whether the process is consensus or contagion. This is perhaps the most compact empirical argument for the process-relative bottleneck principle.
+
+\subsection{Delay ceiling}
+Raising connectivity can also raise $\lambda_{\max}$ and reduce the delay margin of a communication/control loop. Even if the measured effect is modest in the test, it exposes a missing coordinate: a topology optimised for instantaneous consensus can destabilise a delayed controller.
+
+\section{One graph, three terms: the algebraic simplification}
+The one-graph addendum is an important consolidation because it asks whether geometry, signal preservation, and Lyapunov stability really form three independent terms.
+
+\subsection{Two and a half instruments, not four}
+The exact edge-update identity shows that several scores are the same quadratic form on different potentials. On the systemic shock, ISS and Ghosh--Boyd correlate at 1.00 and return identical graphs. Dissipation is strongly aligned with them; curvature remains nearly orthogonal. The useful distinction is therefore \emph{geometric transport} versus a family of \emph{Laplacian-energy} objectives, plus the signal brake.
+
+\subsection{Cancellation and noise}
+When the signal lies along the shock direction, the brake and Lyapunov objective oppose each other: what one wants to preserve the other wants to dissipate. With realistic feature noise, the raw brake begins to measure noise rather than structure; low-pass filtering restores its meaning. This is a concrete example of why a constraint must itself be measured before it is trusted.
+
+\subsection{The ratio selector}
+The algebra suggests a weight-free ratio of shock benefit to signal damage. In the planted family it reaches most of the Ghosh--Boyd $\lambda_2$ gain with substantially less signal damage and orders of magnitude less compute than exact greedy selection. It does not fix the corridor curvature. Again: every objective preserves its own semantics.
+
+\section{A synthesis principle: there is no process-free ``worst edge''}
+\Pp\ The accumulated evidence supports the following research principle:
+\begin{quote}
+An edge is not a bottleneck in the abstract. It is a bottleneck \emph{for a declared process, direction, shock, timescale, signal, and failure criterion}.
+\end{quote}
+The same edge can be severe under directed transport, unimportant to $\lambda_2$, critical for a local shock, irrelevant to an absorbing-set margin, beneficial for consensus when added, and harmful for contagion when added. Geometry provides one family of observables, not an ontology that erases dynamics.
+
+This principle also explains why the source notes repeatedly reject universal scalar KPIs. A useful system report is a vector of incompatible but named questions, with abstention where the model does not identify the process.
+
+\section{Consequence-aware governance: who chooses, who is exposed?}
+The separate \emph{Skin in the Game... or Not?} note supplies a governance layer that should not be conflated with topology. For decision-maker $i$, let $R_i$ be a responsibility radius and $E_i$ the commensurable personally borne exposure. Then
+\[
+G_i=R_i-E_i,
+\qquad
+A_i=1-\min\left(1,\frac{E_i}{R_i+\varepsilon}\right).
+\]
+The research vector
+\[
+H_i=(A_i,\tau_i,I_i,\chi_i)
+\]
+keeps consequence asymmetry, feedback latency, irreversibility, and private-payoff curvature separate. (The source note uses $\kappa$ for payoff curvature; this synthesis writes $\chi$ here to avoid collision with graph curvature.)
+
+\subsection{Convex private payoff and bounded downside}
+\A\ If one action is a mean-preserving spread of another and private payoff is convex over the relevant range, expected private payoff rises under the more dispersed outcome. A downside floor can strengthen the practical asymmetry. This does not prove bad motives; it identifies a structural incentive geometry.
+
+\subsection{Why this belongs after, not inside, network optimisation}
+A fortification policy can improve $\lambda_2$ while worsening local curvature; it can speed recovery and contagion; it can protect the core while leaving peripheral failure probability unchanged. These are already externalities inside the mathematical system. The Consequence Gap asks the institutional question that follows: does the actor selecting the policy bear those externalities?
+
+\Pp\ A \emph{Consequence-Aware Intervention Contract} should therefore report, beside the technical objective:
+\begin{itemize}
+\item who has authority to commit the graph/model change;
+\item which populations or subsystems absorb its downside;
+\item how delayed the feedback is;
+\item whether the action is reversible;
+\item whether the decision-maker has convex upside or a downside floor;
+\item which side effects are measured before commit and after deployment.
+\end{itemize}
+Do not collapse these into one moral score. Treat them as a governance Sentinel around the technical optimiser. No numerical threshold for automatic quarantine is established by the source note; any future gate must be calibrated against outcomes, audited for disparate failure modes, and retain a human-review/appeal path where decisions affect persons or institutions.
+
+\subsection{AI panels: proposal, not evidence}
+The SKIG note also supplies a methodological warning relevant to every source in this synthesis: multiple LLMs are not independent measurement instruments by default. They can generate hypotheses, alternative rubrics, and disagreement maps; claims about the world still require source-level verification. This matches the detector/selector split at a different scale.
+
+\section{What this work adds as an integrated methodology}
+The core synthesis can be stated as seven rules.
+\begin{enumerate}
+\item \textbf{Separate distance from drift.} Symmetric geometry and asymmetric pull are different objects.
+\item \textbf{Derive before declaring.} Prefer Fisher--Rao, exact transport, or other measurable constructions to narrative metrics.
+\item \textbf{Use tails for local failure.} Averages can improve while the weakest connection collapses.
+\item \textbf{Cheap stages propose; exact stages certify.} A heuristic's proper output is a candidate set with measured recall, not permission to act.
+\item \textbf{Detection and intervention are different inference problems.} A shortlist safe for finding anomalies can be unsafe for choosing repairs.
+\item \textbf{Robustness and antifragility require different state spaces.} Antifragility needs adaptation/memory across shocks.
+\item \textbf{Every action is process- and consequence-relative.} Name the dynamics, shock, signal, side effects, authority, and exposure.
+\end{enumerate}
+
+\section{Synergy with the broader S.V.E. programme -- interfaces, not evidence transfers}
+This is a different research work from the Phase Algebra and Verified Executable Knowledge syntheses. The connections below are architectural interfaces. They do not make an unmeasured graph claim true because a different S.V.E. component exists.
+
+\subsection{Verified Executable Knowledge: the same firewall appears independently}
+The VEK/ANT programme separates candidate detection from intervention auditing and atomic commit. The graph series arrives at the same requirement through measurement: spectral and overlap screens can reduce a candidate set; they cannot authorise a fortification. A graph intervention can therefore be represented as an atomic transaction:
+\[
+\text{proposal}\rightarrow\text{counterfactual audit}\rightarrow\text{shock/signal Sentinels}\rightarrow\text{commit or rollback}.
+\]
+\Xx\ A future \texttt{.antcolony} or related typed artifact could store graph construction, candidate lineage, exact certificates, added/removed edges, shock panels, signal costs, directed/multilayer scope, and rollback history. This is a serialization proposal, not a result of the graph experiments.
+
+\subsection{Phase/Clifford work: possible computational substrate, not justification}
+The Phase/Clifford programme develops rotor schedules, spectral diagnostics, local bases, streaming passports, and heterogeneous subspace coupling. Several operations here -- Fiedler screening, spectral gaps, coupled bases, streaming updates -- could in principle use those computational primitives. But the graph findings stand or fail independently. A faster eigensolver does not make $\lambda_2$ the right resilience objective; a local basis does not make a cross-layer budget fungible; a photonic backend does not convert a heuristic screen into a certificate.
+
+\subsection{Phase Algebra V: the killer doctrine as research governance}
+Phase Algebra V's strongest point of contact is methodological: every ambitious programme needs a reality anchor, decisive experiment, killer observation, and preserved negative result. The graph line already behaves this way. The obvious next step is to formalise each proposed domain transfer below with a killer before any large deployment effort.
+
+\subsection{A useful cross-programme stack}
+\begin{center}\small
+\begin{tabularx}{.98\textwidth}{@{}p{31mm}X X@{}}\toprule
+Layer & This work & Possible S.V.E. interface \\\midrule
+Observe & $(M,g,b)$, graph construction, curvature tail, spectra & Phase/Clifford passports as optional computational accelerators \\
+Propose & Fiedler/overlap/curvature screens & ANT candidate detectors / cheap scouts \\
+Verify & bracket, exact LP, audit twin, named-shock tests & Sentinel / intervention auditor \\
+Act & unpeel, add, redistribute, protect, rewire & atomic bite / transaction + rollback \\
+Remember & failure hierarchy, negative results, repair history & content-addressed provenance / CANTGit-like lineage \\
+Govern & diagnostic-only clause, Consequence Gap & evidence gates, abstention, accountability \\
+Execute & CPU graph-bottlenecks reference package & optional colony-native / phase-native runtime only after parity tests \\
+\bottomrule\end{tabularx}
+\end{center}
+
+
+\section{Reviewer-driven strengthening: what survives scrutiny}
+An external AI review of the first full synthesis was used here as \emph{editorial adversarial input}, not as evidence. Its useful role was to propose missing interfaces and stronger formulations. Every suggestion below is therefore either derived from an existing measured result or marked \Pp/\Xx; several attractive extrapolations are explicitly rejected in \S\ref{sec:review-ledger}.
+
+\subsection{Process polarity: the same repair can help recovery and help contagion}
+\M\ The source series contains a particularly important process reversal: adding connectivity that improves recovery or consensus can also accelerate contagion/default propagation. The measured statement is not a universal equality of time constants; it is that the \emph{sign of utility reverses with the named process}. This suggests a mandatory \emph{process-polarity test}: every candidate intervention should be evaluated under at least one beneficial flow and one harmful flow whenever both are plausible.
+
+\begin{center}\small
+\begin{tabularx}{.96\textwidth}{@{}p{32mm}X X@{}}\toprule
+Intervention effect & Benign process & Harmful process \\\midrule
+More mixing / shorter effective paths & faster recovery, consensus, load sharing & faster contagion, panic, malware, default, misinformation \\
+More redundancy & alternate routes and graceful degradation & more channels for correlated failure or attack propagation \\
+More coupling across layers & survivability through detours & new transfer bottlenecks and cross-layer Braess externalities \\
+Faster local repair & shorter outage duration & greater intervention volume and possible signal/topology distortion \\
+\bottomrule\end{tabularx}
+\end{center}
+The table is a test matrix, not a theorem. Its purpose is to forbid the phrase ``resilience improved'' until the process has been named.
+
+\subsection{Placebo-adjusted antifragility}
+\M\ The adaptive repair experiments show why a shock--repair loop needs a placebo: repeated random repair can improve a badly configured graph simply because continued intervention changes the state. \Pp\ A conservative effect measure is therefore a matched difference-in-differences,
+\[
+\mathcal A_{\rm policy}
+=\big[F(G_T^{\rm policy})-F(G_0)\big]
+-\big[F(G_T^{\rm placebo})-F(G_0^{\rm placebo})\big],
+\]
+computed under the same shock stream, intervention count, intervention opportunity, and budget. A positive raw end-state gain is not enough. The policy earns an ``adaptive antifragility'' claim only if the improvement survives the placebo/no-repair comparison on the declared performance functional $F$ and does not merely exchange one failure mode for another.
+
+\subsection{Dynamic graphs without false thermodynamics}
+The review suggested a ``thermodynamics of the graph.'' That phrase is evocative but too strong unless a physical state function and conservation law are defined. \Pp\ What can be made precise now is an \emph{online repair-work ledger}. Let $G_t$ be the time-varying graph, $a_t$ the intervention, $c(a_t)$ its cost, and $S(G_t)$ any explicitly chosen structural-complexity statistic (for example degree entropy, spectral entropy, motif entropy, or description length). Record
+\[
+\mathcal L_t=\big(c(a_t),\;\Delta S_t,\;\Delta\Pi_t,\;\Delta Q_t\big),
+\]
+where $\Pi_t$ is the Stress Passport and $Q_t$ the process-specific performance vector. The research question is then empirical: does increasing repair work buy stable process performance, or merely drive structural complexity/Braess externalities elsewhere? No thermodynamic interpretation is claimed unless a later theory earns it.
+
+\subsection{Information-asymmetric attacker--defender games}
+The measured attacker/defender experiments use symmetric knowledge of the graph. Real adversaries often spend resources on reconnaissance while defenders act under partial observability. \Pp\ Extend the game state to
+\[
+\Gamma_t=(G_t,\;I_A,\;I_D,\;B_A,\;B_D),
+\]
+with attacker/defender information sets $I_A,I_D$ and budgets $B_A,B_D$. Candidate objectives may use expected damage, regret, KL divergence between pre/post-shock outcome distributions, or information gain from reconnaissance, but these are research choices rather than established consequences of the present experiments. The decisive test is whether explicitly modelling information changes the optimal attack/defence ordering out of sample; if not, the extra game layer is decoration.
+
+\subsection{Latent multiplexing: when an unobserved layer is a hypothesis, not an excuse}
+The multilayer experiments assume known layers and known transfer arcs. \Pp\ A harder inverse problem is to infer whether a hidden layer is needed at all. The null model is the best one-layer dynamic model. A latent-multiplex hypothesis is admitted only if adding a hidden layer improves \emph{held-out} prediction of transfer failures, mode flips, shock propagation, or intervention response and if the inferred layer is stable to perturbation. \Xx\ Subspace-coupled JAD or other heterogeneous-basis tools from the separate Phase/Clifford programme may serve as candidate estimators, but they receive no evidential privilege here.
+
+\subsection{The Systemic Stress Compiler}
+\Pp\ The strongest engineering synthesis is a typed compiler rather than another scalar score. Its input is a declared stress contract; its output is a reproducible intervention bundle.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=5.5mm and 7mm,>=Latex,every node/.style={font=\scriptsize,align=center}]
+\node[draw,rounded corners,minimum width=25mm,minimum height=9mm] (in) {Typed input\\graph/layers + process\\shock + budget + governance};
+\node[draw,rounded corners,right=of in,minimum width=23mm,minimum height=9mm] (diag) {Diagnose\\tail curvature, spectra,\\direction, interchange};
+\node[draw,rounded corners,right=of diag,minimum width=23mm,minimum height=9mm] (prop) {Propose\\unpeeling, shortlist,\\candidate repairs};
+\node[draw,rounded corners,below=of prop,minimum width=23mm,minimum height=9mm] (audit) {Counterfactual audit\\Braess + signal +\\process-polarity tests};
+\node[draw,rounded corners,left=of audit,minimum width=23mm,minimum height=9mm] (gov) {Governance gate\\authority, exposure,\\delay, reversibility};
+\node[draw,rounded corners,left=of gov,minimum width=25mm,minimum height=9mm] (val) {Validation\\no-action + placebo\\exact certificates};
+\node[draw,rounded corners,below=of gov,minimum width=32mm,minimum height=9mm] (out) {Stress Passport + action plan\\commit / abstain / rollback + provenance};
+\draw[->] (in)--(diag); \draw[->] (diag)--(prop); \draw[->] (prop)--(audit); \draw[->] (audit)--(gov); \draw[->] (gov)--(val); \draw[->] (val)--(out);
+\draw[->,dashed] (out.east) .. controls +(18mm,0) and +(18mm,0) .. (in.south east);
+\end{tikzpicture}
+\caption{Proposed Systemic Stress Compiler. The compiler does not ``optimize resilience.'' It compiles a declared process/shock contract into candidate actions, audits side effects and consequence ownership, and is allowed to abstain.}
+\label{fig:stress-compiler}
+\end{figure}
+
+A minimal compiler intermediate representation should contain: graph/layer schema; process semantics; shock generator; admissible action grammar; candidate lineage; exact/heuristic status; side-effect panel; authority/exposure map; no-action/placebo controls; commit/rollback semantics; and provenance. The first product milestone is deliberately mundane: reproduce the existing single/multilayer experiments through one typed API without changing their answers. Only then should domain-specific optimisers or hardware acceleration be added.
+
+\section{Review-integration ledger: adopted, downgraded, and rejected}\label{sec:review-ledger}
+A verification-first synthesis should record not only what an external review suggested, but what status each suggestion deserves.
+\begin{longtable}{@{}p{44mm}p{30mm}p{82mm}@{}}\toprule
+Review suggestion & Status & Integration decision \\\midrule\endfirsthead
+\toprule Review suggestion & Status & Integration decision \\\midrule\endhead
+Detection $\neq$ selection & adopted & Strengthened as a universal methodological firewall: screens propose; intervention audits decide. \\
+Recovery versus contagion duality & adopted with scope & Added as a process-polarity test. The measured result is process reversal on tested systems, not a universal equality of rates. \\
+Placebo repair can mimic antifragility & adopted & Formalised as a matched placebo/no-repair requirement and a proposed placebo-adjusted effect. \\
+Interchange as a new bottleneck species & adopted & Already a measured core result of the multilayer note. \\
+Consequence Gap as governance overlay & adopted with correction & Kept vector-valued. No fixed ``RAI $>70$'' or similar automatic threshold is supported; any gate requires independent calibration and pre-registration. \\
+Geometric Braess implies global non-submodularity & downgraded & Measured Braess externalities reject naive monotone-local-benefit reasoning. A formal non-submodularity theorem for the full objective remains open. \\
+Central buffer result as regulatory prescription & rejected as extrapolation & The buffer-node result is synthetic and motivates real-data tests; it is not by itself a prescription for CCPs, central banks, or antitrust policy. \\
+Phase/Clifford accelerates the cascade by orders of magnitude & proposal only & The programmes may provide eigensolver/heterogeneous-basis primitives; speed claims require matched end-to-end benchmarks on this workload. \\
+Curvature directly detects echo chambers / bifurcations & proposal only & Lower-tail geometry can generate hypotheses. Prediction of polarization or bifurcation needs longitudinal labels and pre-registered tests. \\
+``Graph thermodynamics'' & renamed / narrowed & Recast as a measurable repair-work/structural-change ledger; no physical thermodynamic claim is made. \\
+Attacker reconnaissance / information bottleneck & new proposal & Added as an information-asymmetric game with a decisive test: it must change held-out attack/defence decisions. \\
+Latent multiplex inference & new proposal & Added with a strong null: a hidden layer must improve held-out prediction beyond the best one-layer model. \\
+Systemic Stress Compiler & adopted as engineering target & Expanded into a typed compiler architecture whose first milestone is semantic parity with existing experiments. \\
+``Modern global systems are structurally doomed'' & rejected & Nothing in the source corpus proves a universal sociopolitical theorem of this kind. The framework identifies measurable failure modes under declared models. \\
+\bottomrule\end{longtable}
+
+\section{Use and potential across domains}
+The application map below separates what the source papers actually measured from domain transfers that remain hypotheses. Every transfer must pass a domain-specific gate: define the graph construction and process, specify a known-truth or outcome benchmark, pre-register the failure criterion, and compare against the strongest simple baseline. Synthetic findings are design hypotheses until that gate is crossed.
+
+\begin{longtable}{@{}p{29mm}p{39mm}p{55mm}p{29mm}@{}}
+\toprule Domain & Natural object / bottleneck & What this synthesis can test & Status \\\midrule\endfirsthead
+\toprule Domain & Natural object / bottleneck & What this synthesis can test & Status \\\midrule\endhead
+Interbank / payments & cross-border exposure, funding or settlement corridor & hierarchy, bypass versus channel thickening, directed asymmetry, absorbing/default dynamics, consequence ownership & measured on stylised graphs; real-data open \\
+GNNs / graph ML & over-squashed message route & cheap detection, signal-aware admission, cumulative signal damage, no-repair baseline & measured on Cora; no gain observed \\
+Multimodal transport & interchange across rail/bus/metro layers & transfer bottlenecks, handover cost, survivability versus local geometry, budget nonfungibility & synthetic multilayer evidence \\
+Power + SCADA & tie line plus communication/control layer & named-shock recovery, delay ceiling, physical/control layer coupling & unmeasured transfer \\
+Telecom / data centres & peering / inter-DC corridor & directed bottlenecks, repair under latency, contagion versus recovery & unmeasured transfer \\
+Supply chains & single-supplier or port/terminal dependence & unpeeling narrative, distributed bypasses, multilayer handover, directed flow & unmeasured transfer \\
+Cybersecurity & attack path / trust edge & reverse use of hierarchy, protect versus add, adaptive attacker/defender loop & unmeasured transfer \\
+Epidemics / contagion & corridor the defender may wish to slow & explicit sign reversal: faster mixing can be harm; process-relative selector required & unmeasured transfer \\
+Organisations & liaison / cross-team interface & signal-preserving cross-ties, consequence-aware authority, aggregate-only diagnostics & unmeasured transfer \\
+Social / institutional panels & empirical association networks and state distributions & Fisher--Rao stability, curvature tails, recovery after exogenous shocks & methodological proposal; real panels open \\
+Sensor / IoT multiplexes & device present in multiple sensing/communication layers & transfer bottlenecks, support-local substitution, streaming incremental updates & unmeasured transfer \\
+AI agent/tool networks & critical tool route, shared service, delegation edge & typed detection/selection firewall, rare-route Sentinels, consequence ownership of automated actions & synthesis proposal \\
+Climate / infrastructure adaptation & irreversible commitments and coupled service networks & recovery, barrier engineering, multilayer survivability, $H=(A,\tau,I,\chi)$ governance & synthesis proposal \\
+Medicine / care pathways & referral or supply bottlenecks, treatment pathway & escape-time framing, process-specific risk, consequence exposure; requires strict causal design & synthesis proposal \\
+\bottomrule
+\end{longtable}
+
+\section{Research roadmap: from the cheapest falsifiers to the most ambitious programme}
+\subsection{Horizon 0 -- reproduce, unify, and remove avoidable uncertainty}
+\begin{enumerate}
+\item \textbf{Single reproducible package.} Consolidate all graph-bottlenecks experiments, exact seeds, source-version hashes, and result tables under one command; include negative experiments by default.
+\item \textbf{External replication.} Re-run the full cascade, unpeeling, fortification, multilayer, and three-term experiments on independent hardware and by an independent implementer.
+\item \textbf{Real weighted directed graphs.} The most immediate scientific gap is not a new metric but real data with direction and weight: payments, logistics, transport, or communication.
+\item \textbf{Screen calibration maps.} Learn when Fiedler, overlap, effective resistance, or no screen at all has positive expected value; predeclare refusal regimes.
+\item \textbf{Threshold versus ranking.} Formalise an automatic diagnostic that switches from level-set output to top-$k$ ranking when sparse-graph curvature loses discriminative threshold semantics.
+\end{enumerate}
+
+\subsection{Horizon 1 -- make intervention audits harder than detection audits}
+\begin{enumerate}
+\item \textbf{Selection-safe candidate generation.} Develop bounds on the regret caused by action shortlists; detection recall is not enough.
+\item \textbf{Proof-carrying graph edits.} Every proposed addition/removal should ship local gain, global Braess scan, signal cost, named-shock effect, and rollback data.
+\item \textbf{Protection as a first-class budget.} Optimise edge addition, capacity redistribution, and protection under one constrained budget rather than treating them as separate worlds.
+\item \textbf{Hidden shock/Sentinel panels.} Reduce adaptive overfitting to a fixed resilience benchmark by holding out dynamically generated or cryptographically committed stress panels.
+\item \textbf{No-repair and placebo baselines.} Make them mandatory in self-healing studies; without them ``antifragility'' is too easy to manufacture.
+\end{enumerate}
+
+\subsection{Horizon 2 -- dynamics, time, and multilayer systems}
+\begin{enumerate}
+\item \textbf{$N>2$ multiplexes with non-identical node sets.} This is where coupled bases and transfer geometry can earn their cost.
+\item \textbf{Time-varying graphs.} Treat unpeeling and fortification as online policies with concept drift, not repeated static solves; maintain the repair-work/structural-change ledger $\mathcal L_t$.
+\item \textbf{Process-specific certificates.} Separate consensus, contagion, absorbing/default, evacuation, and flow dynamics; derive the certificate appropriate to each.
+\item \textbf{Delay-aware fortification.} Add communication delay and actuation latency to the design objective so that $\lambda_2$ gains do not silently consume phase margin.
+\item \textbf{Barrier + graph coupling.} Link the continuous Kramers barrier picture to empirical graph transition rates without assuming they are interchangeable.
+\item \textbf{Latent multiplex challenge.} Hide one layer in a synthetic/semisynthetic benchmark and require a latent-layer method to improve held-out shock/intervention prediction over the best one-layer null.
+\end{enumerate}
+
+\subsection{Horizon 3 -- theory that the experiments now demand}
+\begin{enumerate}
+\item \textbf{Support-locality theorems.} Characterise when remote edits can and cannot change local Ollivier curvature in multiplexes.
+\item \textbf{Restricted submodularity.} Braess measurements show that naive monotone local-benefit assumptions fail; determine formally whether the relevant action objectives are submodular on any useful graph classes and where guarantees return.
+\item \textbf{Action-shortlist theory.} Bound the probability/regret of excluding the optimum under spectral or local screens.
+\item \textbf{Antifragility definition for adaptive graphs.} Define an operational performance functional for policy loops that excludes trivial placebo improvement and separates learning from continuous repair.
+\item \textbf{Information-asymmetric stress games.} Add reconnaissance/observability budgets and test whether partial information changes the optimal attack/defence order.
+\item \textbf{Vector certificates.} Formalise when a Pareto/vector report is strictly preferable to any scalar ``resilience score.''
+\end{enumerate}
+
+\subsection{Horizon 4 -- consequence-aware autonomous resilience}
+\begin{enumerate}
+\item \textbf{Decision graphs.} Map authority, technical control, and consequence exposure as separate networks; compare them under interventions.
+\item \textbf{Consequence-aware self-healing.} An automated repair agent may improve technical metrics while externalising cost. Require a governance Sentinel before commit.
+\item \textbf{Verified model/network surgery.} Apply the graph intervention protocol to computational graphs, tool-use networks, and model-routing systems with rare-function tests.
+\item \textbf{Cross-institution federation.} Exchange verified local intervention laws only where state spaces and consequence domains overlap; preserve local residuals elsewhere.
+\end{enumerate}
+
+\subsection{Horizon 5 -- ambitious but killable}
+\begin{enumerate}
+\item \textbf{A systemic stress compiler.} Given data, a declared process, shock family, and action budget, compile a typed diagnostic/intervention plan whose every shortcut has a certificate and every action has a rollback path. \emph{Killer:} it provides no better reliability/cost frontier than domain-specific pipelines.
+\item \textbf{Digital twins that learn from stress.} Couple streaming geometry, controlled diffusion, and adaptive repair. \emph{Killer:} apparent antifragility disappears against no-repair/placebo controls or under distribution shift.
+\item \textbf{Independent audit standard.} Define a machine-readable Stress Contract for critical networks. \emph{Killer:} operators cannot agree on observable fields or audits are as expensive as full recomputation.
+\item \textbf{Hardware acceleration only after semantics stabilise.} Phase/Clifford or photonic backends are relevant only if the algorithmic contract survives real data. \emph{Killer:} conversion/verification overhead dominates the saved computation or the accelerated metric is not the decision-relevant one.
+\end{enumerate}
+
+\section{Strong falsifiers and claims this synthesis does not make}
+The integrated programme should be weakened, split, or rejected when the following persist under fair replication.
+\begin{enumerate}
+\item Curvature-tail rankings do not predict independent recovery or failure outcomes better than simpler baselines on real graphs.
+\item Screening savings vanish once recall is externally audited across heterogeneous graph families.
+\item Action shortlists cannot be made safe without scoring nearly the full candidate pool.
+\item Braess side effects erase the benefit of local fortification under realistic global constraints.
+\item Adaptive repair is no better than placebo/no-repair after matching for intervention volume and opportunity.
+\item Directed/multilayer extensions add complexity but do not change decisions on real systems.
+\item Consequence-aware governance variables do not predict or constrain intervention behaviour once mandates and information are controlled.
+\item Latent-layer models do not improve held-out shock/intervention prediction beyond a well-tuned one-layer null, or inferred layers are unstable to small perturbations.
+\item The proposed Stress Compiler cannot reproduce existing experiment semantics without hidden per-domain exceptions, or its audit overhead dominates the benefit of the compiled shortcuts.
+\item Information-asymmetric attacker--defender models do not change out-of-sample decisions relative to simpler full-information baselines.
+\end{enumerate}
+
+Equally important, the paper does \textbf{not} claim that negative curvature is a moral property; that social systems possess a unique hidden manifold; that $\lambda_2$ is resilience; that more edges are safer; that static robustness is antifragility; that one graph metric predicts all processes; that transfer capacity is fungible across layers; that an AI panel is independent evidence; or that the prior S.V.E. Phase/Clifford work validates any graph result by association.
+
+\section{Practical protocol: what to do on a new system tomorrow}
+A conservative first deployment requires fewer ideas than the full research programme.
+\begin{enumerate}
+\item Declare the process and the question: detection, failure order, recovery, contagion, signal preservation, or governance.
+\item Build at least two plausible graph constructions and report sensitivity.
+\item Use exact simple baselines first: Tarjan for literal bridges; known spectral/cut baselines where they answer the same question.
+\item If curvature is relevant, report the lower tail/ranking, not only the mean.
+\item Enable a heuristic screen only after measuring its recall on planted or known-truth controls resembling the target family.
+\item Use the bracket/exact LP path for threshold decisions when it closes economically.
+\item Before any intervention, rescore the candidate action counterfactually; detection score alone is insufficient.
+\item Audit global side effects (Braess), process outcome, signal damage, direction, and multilayer transfer consequences.
+\item Run a process-polarity test when the same coupling can plausibly aid recovery and accelerate harmful spread.
+\item Include no-action and placebo controls in repeated repair, matched for intervention volume, opportunity, budget, and shock stream.
+\item Record who authorises the action, who bears the downside, who possesses the relevant information, feedback latency, and reversibility.
+\item For multilayer claims, test whether the layer is observed or inferred; a latent layer must beat the best one-layer null on held-out outcomes.
+\item Preserve rejected proposals and rolled-back interventions in the lineage.
+\item Refuse to act when the declared validation contract does not close.
+\end{enumerate}
+
+\section{Conclusion}
+The source series begins with a question about whether social geometry can be made measurable and ends with a much harder answer: \textbf{measurement is only the first layer of a verified intervention system}. The most valuable results are often corrections. Symmetric geometry cannot encode asymmetric pull. Mean curvature can hide a fragile cut. A fast curvature proxy can be the wrong statistic. A cheap rejection rule can discard the true bottleneck. A minimisation bound can point the wrong way. A spectral screen can work brilliantly in one regime and collapse in another. A robustness improvement can accelerate contagion. A static network can be robust without being antifragile. A second layer can save connectivity without improving local geometry. A Lyapunov label can reduce to $\lambda_2$. A graph repair can improve geometry while damaging the signal. And an intervention can be technically successful while its consequences are borne elsewhere.
+
+What survives is a compact discipline: derive the object, declare the process, use cheap structure only to propose, certify what can be certified, test actions rather than proxies, preserve negative results, keep diagnostics out of direct objective functions, and make consequence ownership visible. That discipline is useful far beyond the particular graphs in the source notes. Its strongest next test is not a larger manifesto. It is a real directed, weighted, dynamic system with independent outcomes, predeclared shocks, action side-effects, matched placebo controls, explicit information asymmetry, consequence ownership, and a reproducible audit trail. The proposed Stress Compiler is useful only if it can reproduce those semantics without hiding domain knowledge in the compiler itself.
+
+\begin{center}
+\emph{Soli Deo Gloria.}
+\end{center}
+
+\appendix
+\section{Source corpus and version lineage}
+\begin{longtable}{@{}p{28mm}p{86mm}p{39mm}@{}}
+\toprule Tag & Source & Role in this synthesis \\\midrule\endfirsthead
+\toprule Tag & Source & Role in this synthesis \\\midrule\endhead
+MSG & \emph{Measurable Social Geometry: Three Constructions, One Worked Counterexample, and Five Falsifiable Predictions} (2026) & measurement ontology; metric+drift; Fisher--Rao; curvature tail; diagnostic-only clause \\
+Dynamics & \emph{From Kinematics to Dynamics: The Controlled-Diffusion Extension of $(M,g,b)$} (2026) & Langevin dynamics, agency/noise, Kramers, identification, curvature--relaxation bridge \\
+Scanner & \emph{Curvature as a Bottleneck Scanner} (2026) & curvature comparison, first cascade, theorem/range corrections \\
+Screen & \emph{Screening for Bottlenecks} (2026) & hard-rule falsification; overlap ranker replacing curvature proxy at screen stage \\
+Bracket & \emph{Early Stopping for the Ollivier LP} (2026) & corrected two-sided exact bracket and measured confirmation speedups \\
+Pipeline & \emph{The Pipeline at Work} (2026) & Fiedler stage, Sinkhorn null, incremental updates, weighted graphs, GNN experiment \\
+AntiGraph & \emph{Antifragility on Graphs: The Bottleneck Hierarchy, the Inverse Problem, and an Honest KPI} v0.4.0 (2026) & unpeeling, fortification, Braess, liquidity, signals, attack/defence, self-healing, directed curvature \\
+Multilayer & \emph{Antifragility on Graphs -- Multilayer} (2026) & transfer bottlenecks, support locality, cross-layer budgets, spectral regimes, control margins \\
+ThreeTerms & \emph{Antifragility on Graphs -- One Graph, Three Terms} (2026) & quadratic-form collapse, brake, ratio selector, cumulative repair \\
+SKIG & \emph{Skin in the Game... or Not? The Consequence Gap as a Verifiable System-Design Primitive} (2026) & consequence governance and AI-to-evidence discipline \\
+Editorial & External AI review of the first full synthesis (2026) & adversarial editorial input only; generated proposals/cautions, not evidence \\
+Interface-1 & \emph{Clifford--Phase Verified Executable Knowledge} (2026) & interface only: verification stack / optional computational substrate \\
+Interface-2 & \emph{Phase Algebra V: The Epistemic Engine} (2026) & interface only: killer doctrine / research operating system \\
+\bottomrule
+\end{longtable}
+
+\section{Complete source-section atlas}
+The table below is a compact completeness check. It lists every substantive numbered source section used to construct the synthesis; duplicate earlier versions of the same note are treated as version history rather than independent evidence.
+
+\scriptsize
+\begin{longtable}{@{}p{24mm}p{12mm}p{119mm}@{}}
+\toprule Source & Sec. & Section / idea \\\midrule\endfirsthead
+\toprule Source & Sec. & Section / idea \\\midrule\endhead
+MSG & 1 & The problem with geometric language in social science \\
+MSG & 2 & The asymmetry constraint: what you want is not Riemannian \\
+MSG & 3 & Derive the metric, do not posit it: Fisher--Rao \\
+MSG & 4 & Compute the curvature -- and let it refute you \\
+MSG & 4.1 & A matched pair \\
+MSG & 4.2 & Robustness obligations \\
+MSG & 5 & Three limits of ensemble inference, and the protocol \\
+MSG & 6 & Five predictions with falsifiers \\
+MSG & 7 & The diagnostic-only clause \\
+MSG & 8 & How to attack this paper \\
+Dynamics & 1 & The extension \\
+Dynamics & 2 & Correction: ``willpower must exceed the pull'' is false as stated \\
+Dynamics & 3 & The real upgrade: escape rates, not force balance \\
+Dynamics & 4 & The identification problem the decomposition creates \\
+Dynamics & 5 & The unification: curvature bounds the relaxation rate \\
+Dynamics & 6 & Two cautions, and one that carries over \\
+Dynamics & 7 & One paragraph for referees \\
+Scanner & 1 & Placement: the method is not new, and that is good news \\
+Scanner & 2 & The speed question depends entirely on which curvature \\
+Scanner & 3 & The cascade: screen cheaply, confirm exactly \\
+Scanner & 4 & What this note contributes, stated at its actual size \\
+Scanner & 5 & Correction: the theorem chain runs one way only \\
+Scanner & 6 & Correction to the parent preprint: the range is $[-2,1]$ \\
+Scanner & 7 & Recommendation, and when not to use this \\
+Screen & 1 & The proposal \\
+Screen & 2 & Result 1: the rule is unsound \\
+Screen & 3 & Result 2: it is not a pre-filter \\
+Screen & 4 & Result 3: the instinct is right, and better than proposed \\
+Screen & 5 & The deflationary conclusion, stated plainly \\
+Bracket & 1 & The proposal, and the direction error \\
+Bracket & 2 & Which bound: the measurement \\
+Bracket & 3 & End-to-end \\
+Bracket & 4 & Two claims that do not survive \\
+Bracket & 5 & Score-keeping for this thread \\
+Pipeline & 1 & What this note adds \\
+Pipeline & 2 & The artefact \\
+Pipeline & 3 & The landscape, re-measured on three families \\
+Pipeline & 4 & Stage $-1$: the spectral pre-screen \\
+Pipeline & 5 & Stage 3 alternative: Sinkhorn, measured honestly \\
+Pipeline & 6 & Incremental updates on a changing graph \\
+Pipeline & 7 & Weighted graphs, briefly \\
+Pipeline & 8 & In-library training: the GNN experiment \\
+Pipeline & 9 & The application map, against the measured failure modes \\
+Pipeline & 10 & Getting into the libraries \\
+Pipeline & 11 & What was not measured \\
+Pipeline & 12 & Recommendation \\
+AntiGraph & 1 & What this note adds \\
+AntiGraph & 2 & The hierarchy: K-iterative unpeeling \\
+AntiGraph & 3 & The inverse problem: K-fortification \\
+AntiGraph & 4 & Fortification without new edges: liquidity \\
+AntiGraph & 5 & Fortification when the graph carries a signal \\
+AntiGraph & 6 & Attacker and defender on the same instrument \\
+AntiGraph & 7 & The KPI, and the Taleb test it fails \\
+AntiGraph & 8 & The closed loop: self-healing measured \\
+AntiGraph & 9 & Directed curvature: the first datapoint \\
+AntiGraph & 10 & What the thread had not considered \\
+AntiGraph & 11 & Where this applies -- and what it would honestly give \\
+AntiGraph & 12 & The library, v0.4.0 \\
+AntiGraph & 13 & Not measured \\
+Multilayer & 1 & What this addendum adds, and what it is not \\
+Multilayer & 2 & The new species: the interchange is the bottleneck \\
+Multilayer & 3 & What the second layer donates: survivability, not curvature \\
+Multilayer & 4 & Cross-layer budgets: the substitution that is not there \\
+Multilayer & 5 & Screening across layers, and where it stops working \\
+Multilayer & 6 & The exact inverse problem: MILP, MCF, and one measurement \\
+Multilayer & 7 & The Lyapunov question: four margins, and which one you have \\
+Multilayer & 8 & What the discussions had not considered \\
+Multilayer & 9 & Where this applies -- and what it would honestly give \\
+Multilayer & 10 & The proposed API, and what already exists \\
+Multilayer & 11 & Not measured \\
+ThreeTerms & 1 & The question, and the honest scope \\
+ThreeTerms & 2 & One form, four names \\
+ThreeTerms & 3 & How many instruments are there really? \\
+ThreeTerms & 4 & When do the brake and the Lyapunov term cancel? \\
+ThreeTerms & 5 & The three-term greedy, weight by weight \\
+ThreeTerms & 6 & The selector the algebra implies \\
+ThreeTerms & 7 & The cascade audit, on one graph \\
+ThreeTerms & 8 & The closed loop, where the brake earns its keep \\
+ThreeTerms & 9 & What the discussions had not considered \\
+ThreeTerms & 10 & Where this applies \\
+ThreeTerms & 11 & The proposed API \\
+ThreeTerms & 12 & Not measured \\
+SKIG & 1 & The object: consequence, not character \\
+SKIG & 2 & Why the gap can matter: incentive geometry \\
+SKIG & 3 & What the original multi-AI experiment actually teaches \\
+SKIG & 4 & The S.V.E. verification pipeline \\
+SKIG & 5 & Three ``fruits tests'' from the source material \\
+SKIG & 6 & Open research vector \\
+SKIG & 7 & Scope and conclusion \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Full labelled finding / correction registry}
+This appendix preserves every labelled Finding, Prediction, Proposition, Caution, or Remark detected in the ten core source documents. It is included as a source-completeness ledger rather than as a second narrative. The registry below is a machine-assisted source-completeness ledger. The source labels and evidential direction are preserved; compact mathematical notation recovered from PDF text can be lossy, so the integrated narrative and original source files remain authoritative for equations and typography.
+\scriptsize
+\begin{longtable}{@{}p{18mm}p{22mm}p{116mm}@{}}
+\toprule Source & Label & Preserved statement / boundary\\\midrule\endfirsthead
+\toprule Source & Label & Preserved statement / boundary\\\midrule\endhead
+MSG & Proposition 1 & Proposition 1. Let (M, g) be a Riemannian manifold and dg its induced distance. Then dg (x, y) = dg (y, x) for all x, y. Consequently no Riemannian metric can represent a transition cost that is asymmetric --- cheaper in one direction than the other --- between any pair of states. R 1q Proof. dg (x, y) = inf gamma 0 ggamma(t) (gamma, gamma) dt over paths from x to y. Reversing the parameter t 7-> 1 - t is a bijection between admissible paths that leaves the integrand invariant, since g is a quadratic form and thus even in gamma. Hence the infima coincide. This is elementary, and it invalidates a large class of informal models at once. The phenomenon such models exist to express --- descent into degradation is cheap, ascent toward some good is expensive --- is by construction asymmetric, so it cannot be carried by a Riemannian metric, h... \\
+MSG & Remark 1 & Remark 1 (Recommended form). Option (ii) is the practical choice, for three reasons. It preserves the standard Riemannian toolkit for the symmetric part, including comparison results such as Bonnet--Myers that geometric social arguments frequently invoke [7]. It separates the two claims that informal models conflate --- these states are far apart and the environment pushes one way --- so each can be measured and refuted independently. And the drift field is estimable from panel data by standard methods, whereas an asymmetric norm is not. State the model as (M, g, b); never as g alone. \\
+MSG & Finding 1 & Finding 1 (The mean is the wrong statistic). Mean curvature does not distinguish the fragile graph from the robust one, and points weakly in the wrong direction: kappaA = +0.1970 versus kappaB = +0.2121. Average clustering also points the wrong way (0.562 versus 0.750), and density is identical by construction. What identifies the difference is the lower tail: min kappaA = -0.500 while min kappaB = -1.000, the latter attained exactly at the bridge and exactly at the theoretical extremum. The lesson is methodological and it is the main practical result of this paper. Fragility is a local property of the weakest connection, and averaging destroys it: the single cut edge in B is diluted by ten well-connected edges, while Bs tighter clusters raise its mean above As. Two standard aggregate statistics --- density and clustering --- fail here... \\
+MSG & Prediction 1 & Prediction 1 (Structure and value regime). In a panel of >= 20 countries, the lower tail of the Ollivier--Ricci distribution of association networks (co-membership, associational density, local mo- bility, kin proximity) falls as indicators of the second demographic transition advance, controlling for income and urbanisation. Falsifier : no association, or association in the opposite direction, in the pre-specified tail statistic. \\
+MSG & Prediction 2 & Prediction 2 (Lead--lag). Decline in the tail statistic precedes decline in cohort fertility, with a detectable lead in a panel local-projection design. Falsifier : no lead, or reversed ordering. \\
+MSG & Prediction 3 & Prediction 3 (Matched-community contrast). Communities independently classified as high- commitment exhibit both a higher curvature tail statistic and greater Fisher--Rao stability of behavioural distributions across generations than secular communities matched on size and in- come. Falsifier : no difference after matching. \\
+MSG & Prediction 4 & Prediction 4 (Critical signature). Populations approaching a fertility or institutional-trust tran- sition display the standard early-warning signature in the preceding years [16]. Falsifier : absence of the signature in retrospective panels where the transition is known to have occurred. \\
+MSG & Prediction 5 & Prediction 5 (Machine-side test). An agent architecture that filters by hard externally-sourced constraints, then selects by maximality over the admissible set, then refuses with a stated reason when that set is empty, attains lower catastrophic-violation rates at equal task performance than a scalar-reward baseline on a pre-specified constrained benchmark. Falsifier : no improvement, or improvement only at prohibitive capability cost. \\
+MSG & Prediction 5 & Prediction 5 is the cheapest to run and requires no demographic panel; it is recommended as the first test. \\
+Dynamics & Proposition 1 & Proposition 1. Let f be any smooth functional of state (a measure of the good being sought). Along (1), Itos formula gives d h i E[f (Xt )] = E - gradg V + b + u, gradg f g + 12 sigma 2 Deltag f . (4) dt Hence progress in f depends on inner products, not norms: a control u orthogonal to gradg f con- tributes nothing however large its magnitude, while an arbitrarily small u aligned with gradg f con- tributes. Moreover the noise term 21 sigma 2 Deltag f enters with a sign set by the convexity of f , so volatility is not neutral --- it systematically helps or hurts depending on the local geometry, independently of anyones effort. Two consequences worth stating plainly. First, the correct condition is directional: <u, gradg f >g must dominate the opposing component of the ambient drift, and all inner products and norms must be taken in g,... \\
+Dynamics & Prediction 1 & Prediction 1 (Curvature predicts recovery). In a panel of networks or communities subjected to identifiable exogenous shocks, the measured rate of return to pre-shock configuration is bounded below by the pre-shock curvature statistic, and systems in the low-curvature tail exhibit the standard slowing signature before observed transitions. Falsifiers: recovery rates uncorrelated with curvature; recovery systematically faster in low-curvature systems; or observed rates violating the kappa bound after accounting for estimation error, which would indict the graph construction rather than the theorem. \\
+Scanner & Finding 1 & Finding 1 (Plain Forman is a degree statistic, not a bottleneck detector). On an unweighted graph the unaugmented Forman--Ricci curvature 4 - du - dv correlates with the negative degree sum at r = +1.0000 --- it is that statistic, up to an additive constant. Its correlation with exact Ollivier curvature is -0.3238: not merely weak but of the wrong sign. It ranked the planted bridge 476th, 1027th and 76th in the three instances. A speed comparison won with plain Forman is therefore won with a method that does not perform the task. The mechanism is easy to see once stated. Plain Forman calls an edge negatively curved whenever its endpoints have high degree. But an edge joining two well-connected nodes inside a dense community has high degree and strongly positive Ollivier curvature, while the bridge between two communities may join nodes... \\
+Scanner & Finding 2 & Finding 2 (Augmented Forman is the practical instrument). Triangle-corrected Forman curva- ture costs 0.0217 s where exact Ollivier costs 47 s --- a 2100x reduction --- and 24x less than betweenness centrality, while correlating +0.6896 with exact Ollivier and ranking the planted bridge first in two of three instances (tenth of 701 in the third). This, not plain Forman, is what curvature is a fast local scanner should mean. \\
+Scanner & Finding 3 & Finding 3 (Exact Ollivier does not beat betweenness at these scales). Exact Ollivier is 89x slower than betweenness at n = 300 and both achieve rank 1. On sparse graphs of bounded degree the gap narrows monotonically with size --- 15.3x, 6.0x, 2.5x, 1.4x as n runs 200 -> 2000 --- so the asymptotic crossover (O(E d3 log d) local against O(VE) global) exists and is visible, but was not reached here. Claims of a headline speedup for exact Ollivier are not supported. \\
+Scanner & Finding 4 & Finding 4 (The cascade localises reliably but does not reconstruct the tail exactly). At a 5\% screen the planted bottleneck was recovered in every trial at 17.6--18.5x speedup. The exact bottom-five set was not always reproduced --- it was recovered at a 10\% screen for n = 200 but not for n = 100 or n = 300. Use the cascade to answer where is the bottleneck ; do not use it to claim an exact ranking of the whole lower tail without widening the screen and reporting recall. An earlier attempt is reported so that no one repeats it: the Jost--Liu lower bound [11], computable from degrees and triangle counts, was verified to hold on every edge of every instance --- and pruned nothing, with 100.2--102.9\% of edges surviving and a speedup of 1.0x. It is a valid bound and useless as a screen at these densities. \\
+Screen & Finding 1 & Finding 1 (Rule R discards genuine bottlenecks). The edge (0, 10) has two common neighbours and is therefore rejected by Rule R, yet it is one of the three most negatively curved edges in the entire graph and belongs to the minimum cut. Two common neighbours do not imply two independent routes around the edge: here both common neighbours are themselves inside the same narrow cut, so the alternative paths cross the same bottleneck. The rule is a heuristic, not a certificate, and it must not be stated as definitely not a bottleneck. \\
+Screen & Finding 2 & Finding 2 (The screen is a strictly weaker use of data already paid for). Thresholding T at two is not a cheap step before Forman; it is the same computation followed by discarding everything except one bit. There is no saving to be had at this stage, and there is information to be lost. As for the claimed reduction: measured across four graph families, Rule R removes between 42.7\% and 99.1\% of edges --- 99.1\% on dense communities (p = 0.25), 42.7\% at p = 0.10, 70.9\% on sparse degree-6, 89.9\% on sparse degree-10. The 80--90\% estimate is right for dense graphs and wrong by a factor of two elsewhere. In all four planted families the planted bridge did survive the screen --- Finding 1 shows that this is luck about the instances, not a property of the rule. \\
+Screen & Remark 1 & Remark 1 (What would restore the certificate ambition). Rule R fails because it counts local redundancy without asking whether that redundancy is independent of the cut being tested. A sound certificate exists and is classical: an edge is not a cut edge if and only if it lies on a cycle, which Tarjans algorithm decides for all edges at once in O(V + E) [7]; for the weighted or near- bridge version, edge connectivity and max-flow give exact answers at higher but polynomial cost. If a certificate is genuinely wanted, it should come from connectivity algorithms, not from triangle counts. Code Two scripts are published with this record and reproduce every number above: screen test.py (the counterexample, the reduction rates, the ranker comparison, and the cost of T against aug- mented Forman) and cascade compare.py (the three-screener casc... \\
+Bracket & Remark 1 & Remark 1 (Why the stated test cannot fire usefully). For a minimisation problem, every primal- feasible iterate has objective value above the optimum and descends toward it. So a running value exceeding 1 - tau is the normal condition at the start of essentially every solve and carries no information: it says W1 <= something large. What is needed to conclude W1 > 1 - tau is a lower bound, which the primal never supplies. The correct construction is two-sided, and both halves are standard optimal-transport facts. Any feasible transport plan gives W1 <= UB; if UB <= 1 - tau then kappa >= tau and the edge is rejected without solving. Any 1-Lipschitz test function f gives W1 >= |Emu f - Enu f | = LB by Kantorovich duality; if LB > 1 - tau then kappa < tau and the edge is accepted without solving. The LP is solved only for the edges whose b... \\
+Bracket & Finding 1 & Finding 1 (The naive bound fails; a greedy plan succeeds). The product coupling --- the first feasible plan anyone writes down, and essentially free once the cost matrix exists --- is roughly eight times looser than a greedy cheapest-cell plan and resolves nothing at all. With the greedy plan the same bracket resolves 98.5\% of candidates. The difference between a useless optimisation and a large one is entirely in the choice of feasible plan, not in the idea of stopping early. \\
+Bracket & Finding 2 & Finding 2 (Exact speedup, growing with size). The bracket reduced the confirmation stage by 3.2 to 8.7x, with the factor growing as the graph grows, and returned an identical answer in every trial. At V >= 200 only two linear programs remained --- and those two were the genuinely ambiguous edges, which is exactly the behaviour a bracket should produce. This is a real optimisation and it composes cleanly with the overlap cascade of [2]. \\
+Bracket & Remark 2 & Remark 2 (What it does not do). The bracket accelerates the confirmation of an already chosen candidate set. It does not improve recall, does not change which edges the cascade examines, and cannot rescue a screening stage that discarded a bottleneck earlier. It is also threshold-dependent by construction: with no threshold --- if the full curvature distribution is wanted rather than the set below a cutoff --- the bracket has nothing to decide and the saving disappears. Note also the 2 empty by LB column: acceptance never fired, because the two cheap Lipschitz functions are weak near the threshold. All the work was done by rejection. \\
+Pipeline & Finding 1 & Finding 1 (The failure map is method-specific, and no cheap ranker survives all three families). Augmented Forman collapses on the sparse family (rank 1798 of 5861: too few triangles to see). Jaccard overlap degrades on both sparse (rank 157) and interbank (rank 61: peripheral banks share no neighbours, so thousands of edges tie at overlap zero). Effective resistance is excellent on both planted families and catastrophic on the interbank topology (rank 356 of 916): a degree-1 peripheral edge has the maximum possible resistance of 1, so the periphery drowns the cross-border exposures. Edge betweenness is the only ranker that held rank <= 3 everywhere --- at O(V E) [3], which is exactly what the cascade exists to avoid paying. \\
+Pipeline & Finding 2 & Finding 2 (The exact global min cut answers the wrong question on core--periphery graphs). On the interbank family the Gomory--Hu tree returns a lambda = 1 cut --- it severs a single peripheral bank with one relationship, which is the correct minimum cut and a useless answer: the systemic edges are the three cross-border exposures, which carry lambda = 3. The consolidated note recommended Gomory--Hu below a few thousand nodes; that recommendation survives only on graphs without pendant structure, i.e. not on realistic financial or social topologies, unless the periphery is pruned first (iterated 1-core peeling) --- which is itself a preprocessing heuristic with its own failure modes. The recommendation is hereby narrowed, and the narrowing is measured, not rhetorical. \\
+Pipeline & Finding 3 & Finding 3 (On sparse graphs the threshold semantics collapse; ranking survives). On the sparse family the cascade returned every candidate it examined: 586 edges with kappa < -0.20, all confirmed --- recall 100\%, precision 2/586. This is not a bug in the cascade; it is the geometry: in a graph of mean degree 12 nearly every edge is negatively curved, so kappa < tau stops meaning bottleneck and starts meaning sparse here. The exact all-edge computation still ranks the planted bridges at position 2, so curvature-as-ordering survives where curvature-as-threshold does not. Consequently the bracket, which prunes by threshold, resolved 0 of 586 candidates (against 259 of 261 on the dense family): bracket efficiency is a dense-graph phenomenon. On sparse graphs report the k most negative edges, not a level set. 3 \\
+Pipeline & Finding 4 & Finding 4 (The spectral stage is the single best addition on sparse graphs, and a dead weight on dense ones). At V =4000 the boundary keeps 82 of 28,379 edges (0.3\%), contains both planted bridges, costs 0.054 s to compute, and takes the cascade from 10.3 s to 1.3 s (7.8x) at unchanged recall. It also repairs the precision collapse of Finding 3 as a side effect: the sparse-family output shrinks from 586 reported edges to 65, because the universe no longer contains the merely-sparse bulk. On the dense family it keeps 31\% and buys nothing (0.201 -> 0.221 s). The stage earns its place exactly when lambda2 is small and the cut is clean. \\
+Pipeline & Caution 1 & Caution 1 (What the Fiedler boundary cannot promise). One eigenvector sees one cut. With k communities pairwise connected by bottlenecks, the sign boundary of lambda2 localises only the weakest global bisection; bottlenecks parallel to it need further eigenvectors (not measured here), and a boundary miss is a silent recall loss upstream of everything exact. On the interbank family the stage kept recall but worsened precision (174 vs 136 reported edges) --- core--periphery graphs have poor spectral separation (lambda2 is governed by the periphery, not the cross-border cut). The stage is a dial like the screen width: report whether it was on. \\
+Pipeline & Finding 5 & Finding 5 (On CPU, at these matrix sizes, Sinkhorn buys nothing). At 25 x 24 Sinkhorn ties the exact LP (3.53 vs 3.61 ms per call); at 13 x 12 it loses by 1.75x --- a modern simplex on a tiny dense problem is simply hard to beat with 200 Python-level matrix iterations. The accuracy story is clean: every one of 847 threshold decisions matched the exact solver, the rounded plan never 4 violated the upper-bound property (0 of 847), and the mean W1 error at eps = 0.05 was 2 * 10-4 . The honest conclusion: Sinkhorn is admissible and currently pointless here. The case that remains open --- and it is a real one --- is batching thousands of same-shape cost matrices on a GPU as one tensor operation, where the LP has no batched form at all. That experiment needs different hardware than this notes; it is named, not claimed. \\
+Pipeline & Finding 6 & Finding 6 (Locality is real; the Python constant eats most of it). The audit is the headline: 17,606 of 17,606 labels agreed with full recomputation across all three streams --- the 1-hop zone lost nothing on these families. The economics are more modest: 15x over full exact recomputation, but only 0.3--3.2x against simply re-running the whole cascade, because each event pays a fixed Python-side cost (graph-to-CSR conversion, distance oracle) that dwarfs the zones actual work. The scalable quantity is the zone fraction --- 38.5\% on the dense toy, 5.0\%, then 1.5\% as the graph grows --- which is what a C++ or Rust port would monetise. On the evidence of this note, incremental updates are correct and not yet profitable; the threads claim of microseconds per event is downgraded to milliseconds-per-event architecture, constant-bound in Python. \\
+Pipeline & Finding 7 & Finding 7 (The cascade changes the price of rewiring, not (here) its value). The economics reproduce cleanly: flagging via the cascade is 10--14x cheaper than exact all-edge curvature (1.3-- 1.8 s vs 18.3 s per pass on Cora), which is the difference between rewiring once at preprocessing and rewiring inside the training loop (a pass per epoch would cost \textasciitilde{}6 minutes vs \textasciitilde{}1 hour per 200 epochs). The value does not reproduce: at tau = - 0.5 rewiring hurt (-3.3 points exact, -0.9 cascade --- Cora is sparse, so the flagged set was 41\% of all edges, Finding 3 again), and at the conservative tau = - 1.0 it was accuracy-neutral. No claim is made that SDRF-lite improves Cora; the published SDRF gains involve careful per-edge selection and hyperparameter search this note did not perform. What is claimed, measured: curvature-guided rewiring at in-t... \\
+Pipeline & Remark 1 & Remark 1 (The differentiable-layer roadmap, stated as a roadmap). The thread proposed Sinkhorn + greedy bracket as a differentiable layer for in-flight GNN rewiring. Ingredients now in place: Sinkhorns iterations are differentiable and its decisions matched the LP 847/847 (5); the cascade makes per-epoch flagging affordable (Table 5). Still missing, and not claimed: a batched-GPU Sinkhorn measurement, a straight-through or soft relaxation for the discrete add-edge decision, and any evidence that the gradient through the rewiring helps. That is the correctly sized statement. \\
+AntiGraph & Finding 1 & Finding 1. The hierarchy is recovered exactly and in the right order: every planted bottleneck comes out before any non-planted edge, in all three families, and the incremental path agrees with the from-scratch audit twin in 14 of 14 removals. The sequence also self-terminates honestly: on the dense family, after both planted bridges are gone, no edge remains below the bracket certificate and unpeeling stops at depth 2 --- the hierarchy is as deep as the structure, not as deep as the requested K. \\
+AntiGraph & Caution 1 & Caution 1. Unpeeling is a sequential decision process, so any labelling error compounds: if step i removes the wrong edge, every later step optimises the wrong graph. Here the per-step labels are bracket-certified or exact-LP (never the probabilistic pre-screen, whose measured recall in the previous note dropped to 67\% at the 5\% screening budget), and the audit twin agreed 14/14 --- but that agreement is the guard, not a theorem. On families where certificates close less often, run the twin at every depth you intend to act on; a 1.2--4.6x speed-up is not worth acting on a misordered hierarchy. \\
+AntiGraph & Finding 2 & Finding 2. The incremental speed-up is a sparse-graph phenomenon, again. Zones are 2--6\% of E on the sparse family (4.6x over the audit twin) but 45--85\% of E on the dense and core--periphery families (1.2--1.4x): when the removed edge touches a dense core, local recomputation is most of the graph. The locality argument of the incremental-update section of the previous note transfers to unpeeling exactly where it held there, and nowhere else. \\
+AntiGraph & Remark 1 & Remark 1. The unpeeling order on the interbank family is a stress narrative a regulator can read directly: the three cross-border exposures fail first (kappa \textasciitilde{} -1.85 to -1.89), the system splits into two national components, and only then does the hierarchy descend into intra-core edges (kappa \textasciitilde{} -0.7) --- a factor-of-two curvature gap between systemic and domestic risk, measured, not assumed. \\
+AntiGraph & Finding 3 & Finding 3. Every selector wins its own objective and loses the others, in all three families. Curvature-greedy lifts the watched minimum by 0.24--0.46; Ghosh--Boyd manages 0.11--0.25 on that metric while taking lambda2 marginally higher on two of three families. There is no free geometry: choose the objective before choosing the selector. \\
+AntiGraph & Caution 2 & Caution 2. Random addition is embarrassingly competitive on lambda2 : within 2\% of Ghosh--Boyd on the dense family, 9\% on sparse, 13\% on interbank --- at zero cost and zero oracle. If algebraic connectivity is the only goal, the sophisticated selectors are hard to justify at these budgets on these families. (On min-kappa random is clearly worse than curvature-greedy everywhere, so the curvature objective does pay for its oracle.) \\
+AntiGraph & Finding 4 & Finding 4. Geometric Braess is real and everywhere. Every fortification --- including the success- ful ones --- reduced curvature on other edges: 104--296 edges per family (4--32\% of E), worst single drop -0.443 (interbank, Ghosh--Boyd). On the sparse family Ghosh--Boyds additions drove the global minimum from -1.622 to -1.693: the fortification made the weakest edge weaker, AK < 0. An optimiser that watches only its objective set and never rescans is blind to this; the honest report is the full scan, and the full scan costs 3--13 s per endpoint at these sizes. \\
+AntiGraph & Remark 2 & Remark 2. Greedy trajectories show roughly diminishing returns (dense increments: 0.076, 0.070, 0.060, 0.055, 0.053, 0.056) but not monotonically (sparse: 0.132, 0.084, 0.100, . . . ), and Finding 4 exhibits explicit non-submodularity witnesses: min-kappa as a set function of added edges is not sub- modular, so the Nemhauser--Wolsey--Fisher (1 - 1/e) guarantee [16] does not apply. The greedy is a measured heuristic, not an approximation algorithm --- worth stating plainly, since greedy plus coverage-flavoured objective is routinely misread as implying the guarantee. The Braess guard: admitting an edge only if the neighbourhood agrees \\
+AntiGraph & Finding 4 & Finding 4 left fortification with a known externality; the obvious repair is to make the externality part of the admission rule. guarded greedy fortify (exp15) ranks candidates by the watched objective exactly as the greedy does, shortlists the top 6, and admits the first whose 2-hop neigh- bourhood agrees: the sum of curvature changes over all edges of the ball around the candidates endpoints must be >= 0. If no shortlisted candidate passes, the least-damaging one is taken and the violation recorded --- never silent. K=6, same families, same watched sets: family selector min-kappa(w) F after Braess worst drop sec dense greedy -1.221 -1.760 140 -0.238 25.2 guarded -1.221 -1.696 163 -0.238 733.9 sparse greedy -0.708 -1.567 92 -0.270 21.3 guarded -0.708 -1.542 89 -0.270 165.5 interbank greedy -1.598 -1.655 287 -0.308 107.3 guarded -1.598... \\
+AntiGraph & Finding 5 & Finding 5. The guards first output is a non-existence result: in 17 of 18 steps no shortlisted candidate passed --- every useful bypass destroys more curvature in its own 2-hop neighbourhood than it creates (the single exception: one dense step at +0.113). Geometric Braess is not an artefact of careless selection; it is the price of the improvement, and a local admission rule cannot buy watched-set gains for free. What the fallback (least neighbourhood damage among equally- good candidates) does buy, at 2.6--29x the greedys cost: the watched objective is never sacrificed (identical on all three families), the global minimum ends strictly higher everywhere (-1.760 -> -1.696, -1.567 -> -1.542, -1.655 -> -1.614), and on the interbank family the worst single drop 4 collapses from -0.308 to -0.038 --- the damage is spread thin instead of la... \\
+AntiGraph & Finding 6 & Finding 6. The swarm is not an oracle replacement, and the failure is informative. On both planted families the ants lose to plain random addition on the watched objective (-1.59 vs -1.41 dense, -1.43 vs -1.05 sparse): reachability sampling concentrates pheromone on short bypasses, but which chord helps kappa is decided by the mass of the transported neighbourhoods --- a quantity the walks never see. On the interbank family the picture inverts: the ants recover about two-thirds of the greedys gain (-1.879 -> -1.690 vs -1.598) at 0.6\% of the cost (0.7 s vs 108 s), with a third of the Braess side-effects (97 vs 287 edges), and all six chords lie outside the greedys capped candidate universe --- the walks found bypass routes the 400-pair cap had discarded. Verdict: on structured core--periphery topology the colony is a legitimate cheap sh... \\
+AntiGraph & Finding 7 & Finding 7. Injecting into the weak channel makes its geometry strictly worse, linearly in the budget: min-kappa over the cross-border edges falls -5.93 -> -6.94 -> -7.94 -> -9.96 as B grows. The mechanism is the definition: kappa(x, y) = 1 - W1 /d(x, y); shortening the direct edge cuts d(x, y) while the transport between the two national neighbourhoods still has to travel the long way, so the ratio deteriorates. Only the around mode moves the sign the right way, and honestly: the gain is small (-5.925 -> -5.898 at B=2), because three bottleneck endpoints command only a few \\
+AntiGraph & Remark 3 & Remark 3. Read as a risk indicator this is a feature, not a bug: curvature measures bypass capacity relative to the direct channel. A central bank that responds to a fragile cross-border corridor by pumping liquidity into that corridor is increasing the systems dependence on it --- concentration risk up, kappa down, correctly. The geometry says: build or strengthen the paths around the corridor. That the honest gain is small at small budgets is part of the message, not a caveat to it. The slime mould as an allocator Physarum polycephalum designs efficient transport networks by a local rule: tubes that carry flow thicken, tubes that do not decay --- De = |Qe | - muDe , with Q the flow when a unit demand is routed through the current conductivities [6]. The natural question for this section: if the demand is routed between the two countr... \\
+AntiGraph & Finding 8 & Finding 8. Decentralised flow reinforcement discovers efficiency, not resilience. The demand between the two cores flows through the corridors, so the corridors are exactly what the mould thickens: it rediscovers the central-bank mistake of Remark 3 --- liquidity into the weak channel --- autonomously and at one second per run. Biological plausibility is not a fragility argument: the mould optimises throughput for the flow it is given, and concentration risk is invisible to that objective. The around allocation remains the only measured right-sign mode (-5.898 at B=2). The buffer node (the CCP pattern) A third alternative between adding edges and thickening them: add one node --- a virtual high- capacity hub attached across the bottleneck endpoints. This is the central clearing counterparty in finance, the buffer substation in power gr... \\
+AntiGraph & Finding 9 & Finding 9. The buffer node buys measurably less than the same budget spent on distributed bypasses: about a quarter of the lambda2 and curvature gains, and at least four fewer survivable attacker removals --- while costing 26 ms to construct against the greedys 51 s. The reason is the shape itself: a star through one new node is a new concentration --- the adaptive attacker simply adds the hubs spokes to its menu. The pattern that regulators reach for first (one central intermediary) is the pattern the geometry prices lowest; the concentration-risk debate around real-world CCPs is this table in institutional form. Where the hub wins is price and interpretability, not geometry. \\
+AntiGraph & Finding 10 & Finding 10. The damage mechanism is now measured, not conjectured. Existing Cora edges are 81\% same-class; the edges blind SDRF-lite adds are 48--54\% same-class --- roughly halfway down to the 15\% of uniformly random pairs --- and the exact variant nearly doubles the Dirichlet energy of the graph (x1.90). Accuracy tracks homophily across all six rows: the harm of geometry-only rewiring on Cora is homophily destruction, and the 4326-edge exact variant is the worst offender precisely because it is the most thorough. This is a diagnosis of the rewiring rule, not of the curvature detector: the detectors economics (10x cheaper flagging, previous note) are untouched. \\
+AntiGraph & Finding 11 & Finding 11. One smoothness constraint removes the harm; it does not create a gain. The median- similarity floor lifts added-edge homophily to 0.64--0.65, cuts the energy inflation to x1.10--1.62, and recovers accuracy from 76.8\% to 79.5\% (exact) and from 79.2\% to 80.1\% (cascade) --- statisti- cally indistinguishable from the un-rewired baseline (80.1\%), and never above it. On Cora, harmless is the ceiling this method reaches: the honest claim for signal-aware rewiring is do no harm at one- tenth the curvature bill, not improve the model. Whether datasets where over-squashing actually 7 binds (long-range benchmarks) convert harmless into helpful is the right next measurement, and it is not this one. \\
+AntiGraph & Remark 4 & Remark 4. The same constraint reads naturally outside ML: in an interbank or organisational network, similar signals are correlated balance sheets or adjacent functions, and the smoothness term encodes the institutional reality that ties between similar parties are cheap and ties across dissimilar ones are expensive (or forbidden). The full three-term objective with explicit per-edge costs Cij is implemented and smoke-tested but not measured at scale in this note. Is the floor the right gate? Two relaxations, measured Two natural objections to Finding 11s gate were raised in the source discussions: the median floor is local (each edge must individually clear the bar --- why not a global homophily budget that lets a few dissimilar edges in if the average stays healthy?), and cosine similarity is linear (why not an optimal transport dist... \\
+AntiGraph & Finding 12 & Finding 12. Nothing moves. The budget admits 29\% more edges at slightly lower homophily and returns 0.7986; the TV gate returns 0.8002; every row is within one standard deviation of the un-rewired 0.8008. The two relaxations were worth building because they delimit the result: \\
+AntiGraph & Finding 11 & Finding 11s null is not an artefact of the median floor or of cosine --- any reasonable similarity gate on Cora yields the same verdict, do no harm, no gain. The gates job is to keep bad edges out, and all three gates do it; none of them can make added edges help, because on Cora over-squashing does not bind. The design choice the discussions treated as pivotal is, measurably, not the pivot. \\
+AntiGraph & Finding 13 & Finding 13. On these families the curvature attacker and the betweenness attacker are the same attacker: both split the sparse graph at exactly K=2 and the interbank graph at exactly K=3 --- the number of planted bridges. The random attacker achieves nothing through K=8: the error/attack asymmetry of Albert--Jeong--Barabasi [14], reproduced here at planted-family scale. Curvature buys nothing over betweenness as a weapon on graphs this clean; its value (previous note) is the price and the failure map on graphs where betweenness misleads, not the kill itself. \\
+AntiGraph & Finding 14 & Finding 14. Defence trades approximately one-for-one: budget 3 moves the sparse splitting thresh- old from K=2 to K in (4, 6], budget 6 to K in (6, 8]; interbank behaves alike, and budget 6 holds through the whole tested range. Each added edge costs the adaptive attacker about one extra removal --- linear headroom, no leverage. A min--max certificate in the strong sense (no attacker 8 family attacker / defence K=1 2 3 4 6 8 sparse curvature 1.00 .50 .50 .50 .50 .50 betweenness (1-shot) 1.00 .50 .50 .50 .50 .50 betweenness adaptive 1.00 .50 .50 .50 .503 .503 random x3 1.00 1.00 1.00 1.00 1.00 1.00 defended +3 (either selector) 1.00 1.00 1.00 1.00 .50 .50 defended +6 (either selector) 1.00 1.00 1.00 1.00 1.00 .50 interbank curvature 1.00 1.00 .50 .50 .50 .50 betweenness (both) 1.00 1.00 .50 .50 .50 .50 random x3 1.00 1.00 1.00 1.00 1.00... \\
+AntiGraph & Caution 3 & Caution 3. Under the coarse connectivity metric the two defenders are indistinguishable here --- every row is identical. The differences that Table 2 shows (curvature vs lambda2 vs F ) are invisible to did it split. Choose the damage metric with as much care as the selector; a binary metric will tell you any defence is as good as any other until the day it is not. \\
+AntiGraph & Finding 15 & Finding 15. Fortification buys robustness; antifragility is not observed, anywhere. The budget multiplies lambda2 by 2.7--4.0, yet every measured shock-response curve is flat: dense and sparse families absorb 16 random removals with zero damage in 50 trials before and after fortification, and all second differences sit at +/-0.0004 or tighter --- no convexity, no gain from volatility, nothing for Taleb to certify. This is not a failed experiment; it is the honest shape of the concept: a static 9 topology cannot gain from shocks, it can only resist them. Antifragility, if it lives anywhere, lives in the policy loop --- detect (cascade), order (unpeeling), respond (fortification), re-measure --- executed between shocks. The loop is what this library ships; its closed-loop measurement (a shock generator driving repeated unpeel-and-fortify... \\
+AntiGraph & Finding 16 & Finding 16. The interbank family adds the governance lesson: fortification of the core moved pdisc not at all (0.90 -> 0.88--0.92 at s=16, within trial noise), because random failure disconnects leaf banks in the periphery --- nodes with one or two exposures --- while every selector spends its budget between the cores where the geometry is worst. The optimiser and the failure model look at different parts of the graph. A real fortification programme needs both books: targeted geometry for targeted risk, and plain degree floors (>= 2 independent exposures per bank) for random risk. The second is not geometry at all; no curvature computation is needed to find a degree-1 node. \\
+AntiGraph & Caution 4 & Caution 4. On regulatory antifragility certificates: after these measurements, a certificate this toolkit could honestly issue reads --- under random s-edge shocks up to s=16, measured discon- nection probability moved from X to Y ; under the adaptive curvature/betweenness attacker, the disconnection threshold moved from K to K +B; the global minimum curvature moved by AK * K; N edges lost curvature in the process, worst Deltakappa. Anything sold as more than that --- any unmea- sured claim of gain under stress --- is Finding 15 ignored, wearing a stamp. \\
+AntiGraph & Caution 5 & Caution 5. On the word itself: antifragility is Talebs metaphor, not a graph-theoretic quantity, and this note keeps the word only for the test it fails. Everything actually measured here has a boring, defensible name: AK is curvature gain per unit budget (iterative curvature maximisation), the defence result is a disconnection-threshold shift, the shock curves are empirical damage response. In a refereed venue, use the boring names in the claims and let the metaphor live in the discussion; a reviewer who sees antifragility asserted as a theorem-grade property will be right to object, because Finding 15 is precisely the measurement that the property, in Talebs sense, is absent in static graphs. \\
+AntiGraph & Finding 15 & Finding 15 ended with a conjecture and an unbuilt experiment: antifragility, if it lives anywhere, lives in a policy loop --- shock, repair, repeat --- not in a static topology. Version 0.4 builds the loop. self heal loop (exp18) runs the interbank graph through 12 rounds of (remove 4 random edges -> repair with budget 4), three seeds, one shared shock stream per seed so that policies differ only in how they repair: none no repair --- the decay baseline; random placebo --- random non-edges anywhere; local the self-healing automaton: each failure (u, v) triggers its own repair search --- candidates reconnect the endpoint to the 2-hop ball on the far side, scored by exact min-kappa over the edges the endpoints can still see; no global knowledge; spectral the centralised planner: Ghosh--Boyd on the same candidate universe. \\
+AntiGraph & Finding 17 & Finding 17. The loop delivers what the static graph could not: for every repairing policy Fend > F0 under sustained volatility --- the system ends geometrically stronger than it started because it was being damaged. That is the closed-loop antifragility Finding 15 predicted, now measured. The honest twist: even the placebo passes. Random repair, which knows nothing, is antifragile here (-1.879 -> -1.697, lambda2 4.6x) --- because the starting topology is so pathologically concentrated that any churn (random removal plus random rebuilding) walks it toward a random graph and random graphs are better expanders. The gain is not intelligence; it is the erosion of a bad prior 10 policy lambda2 end (x start) LCC end F: -1.879 -> none 0.028 (1.0x) 0.985 +/- 0.004 -1.881 +/- 0.013 random 0.128 (4.6x) 0.987 +/- 0.003 -1.697 +/- 0.039 local 0.109... \\
+AntiGraph & Remark 5 & Remark 5. The loops verdict rehabilitates the word this note spent 7 refusing: under Caution 5s own standard, Fend > F0 under sustained random shocks, three seeds, shared shock stream is a boring, defensible, measured sentence --- and it is precisely Talebs property. The refusal stands for static graphs; the loop earns the word. \\
+AntiGraph & Finding 18 & Finding 18. Direction sharpens the diagnosis and splits the ranking. The worst corridor stays the worst arc of the network and nearly doubles in severity (-1.88 -> -3.52): with directed distances the return leg of every bypass is priced, and the corridors neighbourhoods are further apart than the undirected measure admits. The other two corridors remain in the bottom 6\% but lose their podium (ranks 21 and 55 of 916) --- under this orientation some ordinary arcs price worse than two of the three planted bridges, so an undirected ranking read off a directed system will misorder the watch list below the top entry. The asymmetry is the payload: the same corridor measures -3.52 downstream and +0.04 upstream. A corridor is a bottleneck for the direction that must cross it; the reverse measure sees nothing wrong. One family, one orientation,... \\
+AntiGraph & Remark 6 & Remark 6. What adoption would honestly give, per the measurements above: a ranked failure narrative instead of a flat risk list (2); a budgeted action plan whose global side-effects are scanned, not assumed (the Braess audit); a defence budget priced linearly (F.14); and a certificate that says robust up to measured s and K --- never antifragile (Caution 5). What it would not give: gain from disorder, accuracy improvements on homophilous graphs, or any number on real data that has not been run. 12 domain a bottleneck is fortification means main calls status interbank / cross-border or bypass exposures around the k unpeel, measured systemic risk inter-tier exposure channel; liquidity around, never greedy fortify, (stylised) channel into (F.7); degree floors for leaf redistribute weights, banks (F.16); CCP hub is the virtual hub weakest... \\
+Multilayer & Finding 1 & Finding 1. Coupling two layers creates bottlenecks that neither layer contains. With 20 transfer arcs among \textasciitilde{} 600, transfers take 15--17 of the 20 worst-curvature slots and their mean curvature (-1.13 to -1.16) sits four times below the intra-layer mean (-0.29); in one seed of three the global minimum is a transfer, not a planted bridge. The mechanism is structural, not an artefact: a single interchange is the only short path between the two copies of a node, so the transport between its endpoints neighbourhoods has no bypass at all --- the textbook definition of what kappa measures. A practitioner reading only per-layer analyses will never see these arcs, because in every per-layer view they do not exist. \\
+Multilayer & Remark 1 & Remark 1. The design consequence is the one every transport authority already knows and every network model forgets: pair your transfers. A station with one platform link between modes prices like a single bridge; two independent transfer routes between the same pair of layers price like a bypassed corridor. This note does not measure the paired variant --- it is the cheapest next experiment on the list (11). 3 seed unpeeling sequence (layer of the removed arc) transfers split at \\
+Multilayer & Finding 2 & Finding 2. The hierarchy on a multiplex is dominated by transfers (4--5 of 6 removals), and the disconnection event is precise: the system splits at the step that removes the second bridge, never the first. The measured redundancy of this multiplex is therefore exactly one spare --- and that spare lives in the other layer, which is the whole point of building the other layer. Note what this implies for the unpeeling narrative: on a multiplex, the top of the hierarchy stops being a list of the systemically important corridors and becomes a list of transfer points. Both are worth knowing; only one of them was the question. \\
+Multilayer & Finding 3 & Finding 3. Curvature and survivability disagree about what the second layer is for, and they disagree in the direction opposite to intuition. Connectivity says the coupling works perfectly: the single layer splits into two halves when its only bridge fails, the multiplex stays whole and offers a detour of 7--9. Curvature says the coupling did nothing at all --- the corridors kappa in the supra-graph is identical to the last bit to its value in the isolated layer --- or, where a transfer sits at the corridors endpoints, that the coupling made things slightly worse (-1.500 -> -1.556, -1.333 -> -1.429, -1.381 -> -1.464). Both instruments are right, and Finding 9 says which one to read for which decision. The bit-identity is not luck; it is a theorem, and stating it explains most of the negative results in this note. \\
+Multilayer & Proposition 1 & Proposition 1 (Support locality of curvature). Let e = (x, y) be an arc of the supra-graph and let H = G + f for some new arc f with neither endpoint in N [x] N [y]. Then mux and muy are unchanged, and kappaH (x, y) = kappaG (x, y) only if f strictly shortens d(x, y) or some distance d(z, w) with z in N (x), w in N (y). In a multiplex with unit intra-layer lengths and transfer cost tau , every path between two layer-A nodes that leaves layer A uses at least two transfers, so it can shorten d(z, w) only if there is a layer-B route of length < dA (z, w) - 2tau . Hence an addition confined to layer B moves kappa of a layer-A arc only when 2tau < dA (z, w) - dB (z, w) for at least one relevant pair, and never when the corridors neighbourhood contains no correspondence node. Two lines, no cleverness --- and it predicts, in advance, every ze... \\
+Multilayer & Finding 4 & Finding 4. The second layer pays for the corridors geometry only when transferring is cheap --- and the harm peaks in the middle. Crossing from tau =0.5 to tau =1 flips the sign of the couplings contribution in all three seeds; below the flip the gain is large (-1.5 -> -0.5 at tau =0.05), above it the damage grows to a maximum near tau =2 and then recedes at tau =4. The non-monotonicity has a clean mechanism in the measure convention: a moderately expensive transfer still carries enough mass (mu proportional 1/tau ) to matter, and carries it to a place the transport cannot cheaply reach; a very expensive transfer carries almost no mass and is therefore almost invisible. The practical reading: a half-built interchange is worse than none, and the threshold is a measurable property of the system, not a modelling preference. \\
+Multilayer & Caution 1 & Caution 1. tau is expressed in intra-layer hops --- tau =1 means one transfer costs one stop. Real systems must calibrate it (minutes, fees, settlement latency, FX spread), and every number in Table 4 moves when they do. Before importing any conclusion from this note, measure tau in your own units and locate yourself relative to the flip. \\
+Multilayer & Finding 5 & Finding 5. Cross-layer substitution buys exactly nothing here --- not approximately, exactly. Four edges spent in the neighbouring layer and four spent on new transfers moved the watched curvature by 0.000 in 3 of 3 seeds, while the same four edges at home bought +0.267 to +0.329 each. Given the free choice of all three classes, the greedy spent 4/4 at home in every seed. Proposition 1 predicted this before the run: with tau =1 and no correspondence node inside the corridors neighbourhood, no layer-B arc can shorten any distance the corridors transport uses, so the objective is constant in the entire layer-B candidate space. The optimiser is not being conservative; the gradient is zero. \\
+Multilayer & Finding 6 & Finding 6. Where substitution does exist, it is weak, and it is priced. Force a transfer onto both corridor endpoints and the layer-B budget starts to matter --- but the substitution elasticity eta = (gain per edge in the other layer)/(gain per edge at home) measures 0.00--0.45 across tau in [0.05, 1] and three seeds, median \textasciitilde{} 0.21; in seed 2 it stays at 0.00 for every tau below 1. Cross-layer budget transfer is therefore not a free-lunch mechanism but a lossy exchange rate, and the loss is 55--100\%. A budget-allocation model that assumes fungibility across layers is assuming, on this family, something between an overstatement by a factor of five and an outright falsehood. \\
+Multilayer & Finding 7 & Finding 7. Cross-layer Braess is real and one-directional. Intra-layer additions damaged zero arcs in the other layer in 3 of 3 seeds (and 0--2 transfer arcs, worst -0.095). Transfer additions --- which bought nothing on any watched objective --- damaged 18--24 arcs in layer A and 12--25 in layer B, worst single drops -0.333. The transfers are the transmission channel of the externality: geometry does not leak between layers except through the couplings, and adding couplings is the one move that leaks in both directions at once. The Braess audit of Note \#3 therefore needs to be run globally across all layers only when the action is a coupling; for intra-layer actions, a per-layer rescan is measurably sufficient here. \\
+Multilayer & Finding 8 & Finding 8. The two objectives split along the layer seam. Ghosh--Boyd [4] happily buys cross- layer arcs (it picked B or X in 6 of 12 steps) and wins lambda2 everywhere (0.077--0.086 against the curvature-greedys 0.060--0.073), while moving the watched curvature by 0.000 in every seed. The curvature selector refuses every cross-layer candidate and wins the local geometry. This is Finding 2 of Note \#3 (every selector wins its own objective) reproduced at the multiplex level, with one addition worth keeping: the spectral objective is the one that treats budget as fungible across layers, because lambda2 is a global functional and kappa is not. Choose accordingly: for system-wide mixing use the spectral selector and let the budget roam; for a named corridor use the geometric selector and keep the budget at home. \\
+Multilayer & Finding 9 & Finding 9. The optimiser-versus-failure-model mismatch of Note \#3 recurs, sharpened. Removing the layer-A corridor changed the curvature of 0 of 272--321 layer-B arcs --- the interdependent geometric cascade of Buldyrev et al. [10] does not appear in this instrument at all --- while the same failure changed the systems survivability profile completely (one spare consumed, next failure splits). Geometry is layer-local; risk is not. Any multilayer resilience programme therefore needs both books open, and the curvature book is the one that will stay silent when the other one screams. \\
+Multilayer & Caution 2 & Caution 2. The free selector scores marginally below A only (+0.264 vs +0.267 per edge, and similarly in the other seeds). That is not geometry, it is arithmetic: the pool is quota-balanced across the three classes, so the free universe offers roughly a third as many home-layer candidates. The lesson survives the artefact and is worth stating in its own right --- diluting a fixed shortlist budget across layers that cannot help costs you the gains in the layer that can. Size candidate pools per layer by measured elasticity, not by symmetry. \\
+Multilayer & Finding 10 & Finding 10. The supra-spectral screen has a validity regime, and it fails silently outside it. While the interlayer cut outweighs the intra-layer cut (tau <= 8 here), the supra-Fiedler vector is an intra- layer mode and the screen recalls both planted bridges in all seeds at a 1\% budget. Once the coupling cut falls below the intra-layer cut (tau >= 16, cut <= 1.25), the Fiedler mode flips to the interlayer mode --- correlation with the layer indicator jumps from 0.01 to exactly 1.00, and lambda2 starts tracking the coupling rather than the community structure --- and planted-bridge recall collapses to 0/6 even at a 10\% budget. This is the structural transition of Radicchi and Arenas [9] arriving as a screening failure: the cheapest stage of the cascade quietly starts answering a different question. \\
+Multilayer & Remark 2 & Remark 2 (the one-line diagnostic). The flip is free to detect. Compute f once, then |corr(f, 1layer )|; it is 0.01 in the safe regime and 1.00 in the failed one, with no ambiguity anywhere in the sweep. Above a threshold of, say, 0.5: discard the supra screen and fall back to per-layer screens, or lift to f3 , f4 , . . . until an intra-layer mode appears. Any production multilayer pipeline should print this number next to lambda2 . \\
+Multilayer & Finding 11 & Finding 11. Coupled quasi-harmonic bases work, are tau -free, and are not paid for on this family. The Procrustes-aligned bases carry the correspondence from the 20 anchor nodes to the 80 held-out nodes with correlation 0.87 (seeds: 0.81, 0.90, 0.90) and give 6/6 planted recall at every coupling strength --- exactly the promised immunity to the parameter that breaks the supra screen. But the naive baseline --- each layers own Fiedler vector, no alignment at all --- scores 1.00 on the same held-out test, because this familys two layers share a node set and a planted community split, so their harmonics already correspond. Fitting a 10 x 10 rotation on 20 anchors (residual 0.93) is therefore a measured loss here. The honest scope of the method is the case this family does not exhibit: layers with different node sets, non-trivial partial c... \\
+Multilayer & Finding 12 & Finding 12. Neither screen sees the new species. Of the ten worst arcs by exact curvature, the supra screen retains 8--12 of 30 at a 5\% budget and the coupled screen 6--10 --- recall between 20\% and 40\%, against the 67\% that the single-layer note measured at the same budget. The reason is \\
+Multilayer & Finding 1 & Finding 1: the worst-curvature list is dominated by interchange arcs, which carry small spectral differences (both endpoints are the same node) and which the per-layer screens do not even contain in their universe. The cheap stage of the cascade transfers to the multiplex only for the class of bottleneck it was designed for. Transfers must be scored, not screened --- and since there are O(V ) of them rather than O(V 2 ), scoring all of them exactly is affordable. 7 \\
+Multilayer & Finding 13 & Finding 13. The screen that works for detection fails for selection. In 3 of 3 seeds the exact pool optimum lay at spectral rank 85--120 of \textasciitilde{} 266 candidates --- deep outside any plausible shortlist --- and a 30-candidate spectral shortlist bought 0.00 (seeds 1 and 3) or 0.33 less than the optimum (seed 2). The mechanism is Proposition 1 again: (fu - fv )2 rewards candidates that span the global spectral cut, most of which live in the other layer, while kappa of a named corridor responds only to arcs inside its own neighbourhood. Recall on the detection task does not transfer to the selection task, and a cascade that assumes it does will hand a MILP solver a shortlist with the answer removed. On these sizes the exhaustive alternative costs 2.5 seconds; use it. 8 \\
+Multilayer & Caution 3 & Caution 3. 2.5 s is a 270-candidate, 600-arc, K=1 statement. At V \textasciitilde{} 105 with O(V 2 ) candidates the exhaustive path is gone and some shortlist is unavoidable --- but Finding 13 says the shortlist must be built from a locality-respecting score (neighbourhood of the watched arc; the ant-colony shortlist generator of Note \#3 qualifies), not from the global spectral gap. \\
+Multilayer & Finding 14 & Finding 14. With P = I and gamma = 1/lambdamax the discrete contraction factor is rho = 1 - lambda2 /lambdamax on every graph in Table 5, so the ranking of selectors under rho is the ranking under lambda2 , exactly: Ghosh--Boyd wins in 3 of 3 seeds (0.9943--0.9952 against curvature-greedys 0.9953--0.9962), by construction rather than by insight. Adding an LMI to a pipeline that already reports lambda2 buys nothing for this dynamics, and the O(V 6 ) price would buy it slowly. The worst-case ISS gain is 1/lambda2 --- the same number again. The Lyapunov layer is not new information until it stops being worst-case. A certificate that names its shock: the one addition that pays The direction-aware selector (iss greedy fortify) is a plain greedy on g(w) for a stated shock --- here, a unit injection into one community of layer A. It costs 1.6... \\
+Multilayer & Finding 15 & Finding 15. Naming the shock is the whole value of the control layer, and it does pay. The direction-aware selector wins its own gain in 3 of 3 seeds (5.91, 6.05, 5.94 against Ghosh--Boyds 7.80, 7.26, 7.56) and wins the nonlinear recovery for that shock in 3 of 3 (2.83, 2.69, 2.58 against 3.94, 3.66, 3.67), at one-fifth of the curvature greedys cost. It also loses to Ghosh--Boyd against a shock in the other layer in 3 of 3 (4.17, 4.76, 4.98 against 3.68, 3.55, 4.10), and buys essentially no curvature (-1.500, -1.333, -1.238 against the curvature greedys -0.444, -0.143, -0.286). This is the four-way version of Note \#3s rule: every selector wins its own objective and loses the others. The novelty is not the machinery --- it is a greedy on ||L+ w|| --- it is that the objective now has a named shock in it, which is the thing a regulator or... \\
+Multilayer & Caution 4 & Caution 4. The direction-aware linear score is a good but imperfect predictor of the nonlinear outcome. It ranks ISS-greedy first correctly everywhere, but it ranks Ghosh--Boyd above curvature- greedy on g(wA ) in seeds 1 and 2 while Kuramoto ranks them the other way. A linear certificate --- worst-case or directional --- is a screening device for nonlinear dynamics, not a substitute for simulating them. \\
+Multilayer & Finding 16 & Finding 16. Where the shock lands decides which selector wins. Reading Table 8 across its two Kuramoto columns: against a kick straddling the corridor the curvature selector repaired, curvature-greedy beats Ghosh--Boyd in 3 of 3 seeds (3.42, 3.49, 2.89 against 3.94, 3.66, 3.67) despite losing lambda2 in all three; against a kick in the other layer it loses in 3 of 3 (6.07, 5.05, 5.22 against 3.68, 3.55, 4.10), and the direction-aware selector shows the same pattern one notch better. Local repair buys local shock rejection; spectral repair buys the average. A single scalar margin cannot express a preference that reverses with the disturbance direction --- which is the entire case for naming the shock set, and the reason Finding 15 is the only part of the control programme that survived. \\
+Multilayer & Caution 5 & Caution 5. The honest control disciplines all of the above: a kick applied to a random half of the nodes resynchronises in 0.15--0.17 s on every variant, base included, because an incoherent perturbation excites no slow mode. Shock-response results on graphs are statements about the overlap between the shock and the slow modes, never about the graph alone. Report the shock model, or report nothing. The guarantee, priced variant worst-case exact directional bound Kuramoto exact bound T1\% (wA ) / exact measured / measured base 153.2--156.4 134.4--138.1 1.13--1.14 9.35--10.03 6.9--7.3 curvature-greedy 63.5--76.5 52.3--63.7 1.18--1.21 2.89--3.49 8.2--9.3 Ghosh--Boyd 53.8--59.5 47.5--51.7 1.13--1.15 3.66--3.94 6.4--7.1 Table 9: What a guaranteed decay time would actually certify (E11), ranges over three seeds; the worst-case bound is ln(100... \\
+Multilayer & Finding 17 & Finding 17. The guarantee is honest only as a statement about the linear model, and it can order designs backwards. Within the linear world the certificate is tight enough to be useful: the worst-case bound overstates the exact directional decay by only 1.13--1.21x, because this shock has strong overlap with the slow mode. Across the model boundary it is not: the linear decay time overstates the measured nonlinear recovery by 6.4--9.3x, and --- the part that matters --- it prefers Ghosh--Boyd to curvature-greedy in 3 of 3 seeds while the nonlinear system prefers the opposite in 3 of 3. An SLA of the form any shock of size eps decays within T can therefore be issued, but only with the dynamics named in the same sentence; issued on a linear surrogate and applied to a nonlinear plant, it is both loose by an order of magnitude and capable... \\
+Multilayer & Finding 18 & Finding 18. Choosing the equilibrium matters more than choosing the certificate. Under the leaky dynamics the margin is 0.39--0.50 of lambda2 , and the ordering changes: curvature-greedy, which loses on lambda2 in all three seeds, overtakes Ghosh--Boyd on mu in two of them, because Ghosh--Boyds additions buy mixing between communities while mu rewards conductance towards the absorbing set. Every contagion, liquidity and thermal application in the application map has a sink; every one of them is therefore mis-served by lambda2 , which is the number all of this literature --- including my own earlier notes --- reports by default. The same edges that speed recovery speed contagion variant decay T1\% (wA ) (want small) spread to far community (want large) spread to other layer base 134.4--138.1 15.5--17.7 1.68--1.75 curvature-greedy 52.3--6... \\
+Multilayer & Finding 19 & Finding 19. Faster is not safer. The fortification that made the system recover 2.2x faster also made the disturbance reach the other community 5.6x faster --- the same edges, the same operator, opposite signs of usefulness. If the process on the graph is a control loop (consensus, synchronisation, frequency regulation) the trade is good; if it is a default cascade, an infection or a rumour, the stability improvement is the harm. Note the asymmetry: curvature-greedy buys less recovery than Ghosh--Boyd and costs more contagion speed, because it concentrates its budget 11 across the very cut the disturbance must traverse. Any resilience objective on a graph carrying a spreading process must state which of the two it is optimising --- and the third column shows where the multiplex is different: crossing into the other layer takes 1.7 rega... \\
+Multilayer & Finding 20 & Finding 20. The dynamic hierarchy the control thread proposed is worth computing --- it costs five seconds for six hundred arcs --- but it is a second answer, not a better one: its rank correlation with the curvature hierarchy is 0.15--0.32, the two top-tens share 2--3 arcs, and the single worst arc lives in a different layer in two of three seeds. The two dynamic scores agree with each other far better (0.64--0.78) than either agrees with geometry, which is the expected result and the useful one: spectral damage and geometric damage are close to independent rankings on a multiplex. Report both, and never silently replace one with the other --- an operator told this is the worst link deserves to know worst for which process. The localisation shortcut did not survive its test \\
+Multilayer & Finding 21 & Finding 21. Localised Lyapunov balls, in their cheapest form, do not preserve the global ranking. Scoring each candidate by the grounded margin of its own 2-hop ball ranks 198 candidates at Spearman 0.12--0.38 against the exact global change in g(w), and the globally best candidate sits at local rank 20, 67 and 152 of 198 in the three seeds. The speed-up is 2.6--2.9x, which is not a trade worth making at any accuracy. The reason is not subtle: the quantity being localised is a global response to a global shock direction, and truncating the graph at two hops throws away exactly the return paths that decide it. This does not refute localisation in general --- a boundary- condition-aware local solve, or a Krylov approximation of the global response, are both untested here --- but it does mean the shortcut cannot be assumed. It is the same... \\
+Multilayer & Caution 6 & Caution 6. One cost of lambda2 that nobody in either thread priced: consensus with communication delay is stable only for delays below pi/(2lambdamax ) [15], and fortification raises lambdamax . Measured here the effect is small but real --- the delay margin fell by 0--7.7\% at K=4 (worst: ISS-greedy, seed 1, lambdamax 14.06 -> 15.23) --- and it scales with how much the budget concentrates on already-high- degree nodes. For drone swarms, SCADA loops and any system where the control channel has latency, add edges to raise lambda2 has a stability ceiling that the lambda2 report does not show. What the control layer would honestly give in production The control threads four promises, against the measurements: Guaranteed decay in T under any shock up to eps. Available, cheap (O(E) matrix-- vector products), and worth issuing --- as a linear... \\
+Multilayer & Remark 3 & Remark 3. What adoption of the multilayer extension would honestly give, per the measurements above: a bottleneck ranking that includes the transfer points (which no per-layer pipeline produces), a measured exchange rate between per-layer budgets instead of an assumed one, a diagnostic that tells you when your spectral screen has stopped working, and a survivability account that is explicitly separate from the geometric one. What it would not give: a justification for moving budget between layers, a geometric early-warning of interdependent cascades, or a spectral shortlist you can hand to a MILP solver. 14 domain the layers are a transfer is what the measurements above say status urban rail, metro, bus, interchange the interchange, not the line, tops the measured multimodal bike station bottleneck ranking (F.1); a transfer (synthetic)... \\
+ThreeTerms & Proposition 1 & Proposition 1 (the four selectors are one form on four potentials). Let e = (u, v) be a candidate edge added with capacity delta, so that L 7-> L + delta bbT with b = eu - ev . Then, exactly --- not to first order: Delta Tr(X T LX) = delta||xu - xv ||2 , Delta - V (w) = Delta (wT Lw) = delta (wu - wv )2 ,  | \{z \} | \{z \} Laplacian / signal brake Lyapunov dissipation at the shock w Delta(f T Lf ) = delta (fu - fv )2 , Delta(L+ w) = - delta (L+ b) (L+ w)u - (L+ w)v + O(delta 2 ).   | \{z \} | \{z \} Ghosh--Boyd score ISS / steady-state response Every one of these is the squared difference of some node potential across the candidate edge: the data X, the shock w, the Fiedler vector f , and the response y = L+ w respectively. In particular the signal brake and the Lyapunov dissipation term are the same functional with opposite signs, differi... \\
+ThreeTerms & Finding 1 & Finding 1. The two exact identities were checked numerically on 30 candidates per seed against a full recomputation of both quantities: maximum absolute error 1.6 x 10-10 for the brake and exactly zero for the dissipation term (S1, three seeds). There is no approximation here to argue about. 2 \\
+ThreeTerms & Finding 2 & Finding 2. The control-theoretic instruments collapse onto one axis, and it is not the geometric one. The ISS score for the systemic shock and the Ghosh--Boyd score correlate at exactly 1.00 in both families --- the response L+ w to a shock aligned with the slowest mode is the Fiedler vector up to scale, so add a direction-aware Lyapunov term and run Ghosh--Boyd are, on this shock, the same instruction. Dissipation correlates with Ghosh--Boyd at 0.86. Curvature correlates with the whole family at 0.08--0.16 (and with dissipation at 0.23--0.46). The brake sits nearly orthogonal to everything here (|rho| <= 0.14) for a reason 4 makes precise. Counting honestly: two and a half instruments, not four. \\
+ThreeTerms & Finding 3 & Finding 3. The collapse is not an artefact of scoring: the Ghosh--Boyd greedy and the ISS greedy returned bit-identical graphs in 3 of 3 seeds --- same kappa (-1.467, -1.618, -1.500), same lambda2 (0.0610, 0.0638, 0.0630), same energy, same accuracy (S5). Two names, one selector. \\
+ThreeTerms & Remark 1 & Remark 1. The one place the family does not collapse is the local shock: dissipation (local) cor- relates with Ghosh--Boyd at only 0.16--0.22. This is Note \#4s finding naming the shock is the whole value of the control layer reappearing on a single graph --- the Lyapunov layer is redundant exactly when the named shock is the worst-case one, and stops being redundant as soon as it is not. \\
+ThreeTerms & Proposition 1 & Proposition 1 says the brake is -1 times the dissipation term evaluated on X instead of w. Two knobs control how much that matters: theta, which rotates the signals group structure from the block partition (finer than the bottleneck) onto the country partition (the systemic shock direction itself), and the feature noise. \\
+ThreeTerms & Finding 4 & Finding 4. The two terms cancel exactly to the extent that what you want to preserve is what you want to dissipate. At theta=1 and low noise the rank correlation is -0.86: the edges the Lyapunov term most wants are, in the same order, the edges the brake most forbids. A three-term objective in that regime is a two-term objective with a tug-of-war stapled to it, and the sign of the sum is decided by gamma versus beta rather than by the graph. \\
+ThreeTerms & Finding 5 & Finding 5. At realistic feature noise the brake stops measuring structure and starts measuring noise. With per-dimension noise 5 (features still good enough for 0.97--1.00 downstream accuracy) the correlation collapses from -0.86 to -0.06, because ||xu - xv ||2 is then dominated by the noise 3 rho(-brake, dissipation), raw features same, after low-passing the features feature noise theta=0 theta=0.5 theta=1 theta=0 theta=0.5 theta=1 0.5 -0.47 -0.83 -0.86 -0.72 -0.86 -0.86 2.0 -0.41 -0.39 -0.73 -0.71 -0.86 -0.86 5.0 -0.09 -0.06 -0.18 -0.65 -0.77 -0.86 Table 2: The brake against the Lyapunov term (S4), mean of three seeds, 200 candidates. theta rotates the signal onto the shock direction; low-passing is three steps of 12 (I + D-1 A) applied to X before the brake is computed. Downstream accuracy at noise 5.0 is 0.974--1.000, i.e. the feat... \\
+ThreeTerms & Caution 1 & Caution 1. The low-passed brake is stricter, not looser: the feasible fraction (candidates that improve kappa, cost below-median brake, and help dissipation) falls from 11--13\% to 2--8\%, and the price of the brake --- the share of the best available curvature gain that becomes unreachable --- is 0.30--0.60 raw and 0.07--0.46 low-passed, depending on theta. A better-aimed brake is a brake that refuses more. \\
+ThreeTerms & Finding 6 & Finding 6. As a third term on a single graph, the Lyapunov margin is inert. Across 27 cells it changed the selected edge in exactly one (seed 3, gamma=2), and there it helped --- lambda2 0.0310 -> 0.0615 and kappa -1.250 -> -1.125 --- by breaking a tie the other two terms had left. Everywhere else the curvature term is far more discriminative (only 4.5--22.5\% of candidates improve kappa at all, and the best is well separated) and the dissipation term is nearly monotone in it, so beta has nothing left to 4 decide. If you already report lambda2 , adding a Lyapunov term to the objective on a single graph is adding lambda2 twice. \\
+ThreeTerms & Finding 7 & Finding 7. The brake binds, and at K=3 it is pure cost. Raising gamma from 0 to 2 gives up 23\%, 16\% and 97\% of the curvature gain in the three seeds, in exchange for a Dirichlet-energy improve- ment of 0.09--0.25 percentage points and a downstream accuracy change of -0.001 to +0.001 --- indistinguishable from the +/-0.004 seed-to-seed noise of the classifier. Three edges added to an eight-hundred-edge graph simply cannot damage a signal enough for a brake to be worth its price. Note \#3s brake protected Cora against a rewiring of thousands of edges; the reconciliation is in 8, and the rule that follows is: price the brake against the volume of rewiring, not against the existence of a signal. \\
+ThreeTerms & Finding 8 & Finding 8. The ratio selector is the best trade on this family, and it is free. It reaches 93--99\% of Ghosh--Boyds lambda2 while doing a third of the signal damage (1.0010--1.0017 against 1.0028--1.0048), gives the best accuracy in two seeds of three, needs no weight tuning, and runs in under a tenth of a second against the exact greedys seven. What it does not do is fix the corridor: its kappa is essentially the baselines. This is Note \#3s rule once more --- every selector wins its own objective --- with the useful addition that the ratio of two members of the same family is itself a well-posed objective, while their weighted difference is not. \\
+ThreeTerms & Finding 9 & Finding 9. The spectral screen fails the selection task on a single graph too --- and the cheap screens that work are the ones built from the other potential. The exact optimum ranked 85--101 of 200 under the Fiedler score in 3 of 3 seeds, never inside a 20-candidate shortlist, with a regret of 0.12--0.20 --- against a total achievable gain of 0.20--0.40, i.e. the shortlist threw away half to all 5 screen rank of the exact optimum (3 seeds) in a 20-shortlist? regret of the shortlists best spectral (Fiedler / Ghosh--Boyd) 101, 85, 98 0/3 0.163, 0.121, 0.200 similarity (brake, ascending) 103, 3, 12 2/3 0.016, 0.000, 0.000 ratio (dissipation/brake) 44, 3, 3 2/3 0.011, 0.000, 0.000 random 69, 2, 93 1/3 0.131, 0.000, 0.073 Table 5: Screening the inverse problem (S6). Exhaustive scoring of the whole pool costs 2.9--3.0 s. of it. The similari... \\
+ThreeTerms & Finding 10 & Finding 10. Cumulative geometric repair is where the signal damage becomes real --- and where the brake would finally pay. After sixteen repairs the curvature policy has by far the best geometry (kappa from -1.467 to 0.000, and -1.618 to -0.077) and the worst downstream accuracy of every policy tested, 2.1 and 1.2 points below doing nothing at all; its accuracy declines monotonically round by round (0.921 -> 0.899) while the no-repair baseline stays flat (0.921 -> 0.920). The ratio policy, which prices signal damage explicitly, keeps the lowest Dirichlet energy of all repairing policies and recovers roughly two thirds of the gap (0.913, 0.840), at one-thirtieth of the cost. The brakes value scales with the volume of rewiring --- inert at K=3 (F.7), material at K=16, decisive at Note \#3s thousands. \\
+ThreeTerms & Caution 2 & Caution 2. No repair policy beat no repair at all on downstream accuracy. Repair bought geometry (kappa) and mixing (lambda2 ) and paid for both in signal, every time. If the only thing you care about is the model on top of the graph, the measured advice on this family is to leave the graph alone --- and if you care about the corridor or the shock response, to know what the repair is costing you and to use a selector that prices it. 6 \\
+SKIG & Proposition 1 & Proposition 1 (Convex private payoff rewards dispersion). Let two actions a1 , a2 produce outcome severities S1 , S2 with the same mean and suppose S2 is a mean-preserving spread of S1 . If the decision- makers private payoff pi(s) is convex over the relevant range, then E[pi(S2 )] >= E[pi(S1 )], with strict inequality when pi is strictly convex on a region receiving positive probability mass. A down- side floor strengthens the practical asymmetry by truncating part of the decision-makers losses. Proof sketch. This is the convex-order form of Jensens inequality. A mean-preserving spread raises expected value under a convex utility/payoff transformation even though a social objective that dislikes severity or variance need not improve. [A] convex upside + bounded downside private payoff pi(s) consequence-linked loss outcome severity s F... \\
+\bottomrule
+\end{longtable}
+
+
+\section{Reproducibility and audit checklist}
+For any replication or domain transfer, archive at minimum:
+\begin{itemize}
+\item graph construction code, thresholds, weights, direction rules, and timestamps;
+\item every random seed and planted-truth generator where applicable;
+\item exact versions of LP, eigensolver, graph, and ML libraries;
+\item heuristic screen settings and measured recall, not only end-to-end accuracy;
+\item bracket closure rates, exact-solver calls, runtime boundaries, and hardware;
+\item all intervention candidates considered, rejected, committed, and rolled back;
+\item side-effect metrics: global curvature changes, $\lambda_2$, $\lambda_{\max}$, signal energy, recovery, contagion, connectivity, and delay margin as relevant;
+\item no-action and placebo baselines for adaptive repair;
+\item explicit shock model and process model;
+\item governance fields: authority, consequence exposure, feedback latency, irreversibility, and incentive structure when human/institutional decisions are involved;
+\item negative, null, and abandoned runs under the same publication policy as positive runs.
+\end{itemize}
+
+\section{Selected references and source series}
+\begin{thebibliography}{99}\small
+\bibitem{msg} A. A. Kovnatsky, \emph{Measurable Social Geometry: Three Constructions, One Worked Counterexample, and Five Falsifiable Predictions}, methodological preprint, 2026.
+\bibitem{dyn} A. A. Kovnatsky, \emph{From Kinematics to Dynamics: The Controlled-Diffusion Extension of $(M,g,b)$}, extension note, 2026.
+\bibitem{scan} A. A. Kovnatsky, \emph{Curvature as a Bottleneck Scanner: Which Curvature, Against Which Baseline, at What Accuracy}, 2026.
+\bibitem{screen} A. A. Kovnatsky, \emph{Screening for Bottlenecks}, update note, 2026.
+\bibitem{bracket} A. A. Kovnatsky, \emph{Early Stopping for the Ollivier LP}, update note, 2026.
+\bibitem{pipeline} A. A. Kovnatsky, \emph{The Pipeline at Work}, practitioner note, 2026.
+\bibitem{anti} A. A. Kovnatsky, \emph{Antifragility on Graphs: The Bottleneck Hierarchy, the Inverse Problem, and an Honest KPI}, v0.4.0, 2026.
+\bibitem{multi} A. A. Kovnatsky, \emph{Antifragility on Graphs -- Multilayer}, experimental addendum, 2026.
+\bibitem{three} A. A. Kovnatsky, \emph{Antifragility on Graphs -- One Graph, Three Terms}, experimental addendum, 2026.
+\bibitem{skig} A. A. Kovnatsky, \emph{Skin in the Game... or Not? The Consequence Gap as a Verifiable System-Design Primitive}, S.V.E. research note, 2026.
+\bibitem{ollivier} Y. Ollivier, Ricci curvature of Markov chains on metric spaces, \emph{J. Functional Analysis} 256 (2009), 810--864.
+\bibitem{topping} J. Topping, F. Di Giovanni, B. P. Chamberlain, X. Dong, M. M. Bronstein, Understanding over-squashing and bottlenecks on graphs via curvature, ICLR 2022.
+\bibitem{ghosh} A. Ghosh and S. Boyd, Growing well-connected graphs, CDC 2006.
+\bibitem{kramers} H. A. Kramers, Brownian motion in a field of force and the diffusion model of chemical reactions, \emph{Physica} 7 (1940), 284--304.
+\bibitem{jko} R. Jordan, D. Kinderlehrer, F. Otto, The variational formulation of the Fokker--Planck equation, \emph{SIAM J. Math. Anal.} 29 (1998), 1--17.
+\bibitem{scheffer} M. Scheffer et al., Early-warning signals for critical transitions, \emph{Nature} 461 (2009), 53--59.
+\end{thebibliography}
+
+\end{document}
