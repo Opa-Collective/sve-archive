@@ -1,0 +1,81 @@
+==========================================================================
+PART 1 - does the statistic find the planted bottleneck?
+==========================================================================
+    n  bridges    mean k    min k   planted in bottom-k?
+   50        1   +0.1473  -1.4167                    YES
+   50        2   +0.1369  -1.2987                    YES
+   50        3   +0.1245  -1.2917                    YES
+  100        1   +0.2078  -1.6753                    YES
+  100        2   +0.2040  -1.5508                    YES
+  100        3   +0.2003  -1.6000                    YES
+
+mean-kappa across bridge counts (same graph family, only the
+bottleneck count changes) - does the mean track fragility?
+  bridges=1:  mean=+0.2018   min=-1.6182   #(k<0)=20
+  bridges=2:  mean=+0.1965   min=-1.4773   #(k<0)=20
+  bridges=3:  mean=+0.1922   min=-1.4773   #(k<0)=22
+  bridges=4:  mean=+0.1874   min=-1.3239   #(k<0)=26
+  bridges=6:  mean=+0.1773   min=-1.5500   #(k<0)=29
+
+==========================================================================
+PART 2 - runtime, exact methods
+==========================================================================
+     n       E   Tarjan(s)   e-betw(s)  Ollivier(s)  ratio O/T
+    50     192      0.0016      0.0058       0.3851        240x
+   100     711      0.0033      0.0256       1.8343        549x
+   200    2689      0.0099      0.1550      12.5875       1272x
+
+==========================================================================
+PART 3 - two-stage screen: cheap bound first, exact OT only on candidates
+==========================================================================
+n=50   E=174   exact-OT solves:  179/174   (102.9%)  time 0.331s -> 0.339s ( 1.0x)  bottom-5 identical: True  bound valid: True
+n=100  E=670   exact-OT solves:  675/670   (100.7%)  time 1.653s -> 1.652s ( 1.0x)  bottom-5 identical: True  bound valid: True
+n=200  E=2584  exact-OT solves: 2589/2584  (100.2%)  time 11.385s -> 11.531s ( 1.0x)  bottom-5 identical: True  bound valid: True
+==============================================================================
+(a) SPARSE graphs (bounded degree) - where the asymptotics should favour curvature
+==============================================================================
+     n       E  avg deg  Tarjan(s)   e-betw(s)  Ollivier(s)   O/betw
+   200     602      6.0     0.0030      0.0653       1.0693   16.36x
+   500    1502      6.0     0.0061      0.4562       2.6684    5.85x
+  1000    3002      6.0     0.0183      2.3428       5.5369    2.36x
+  2000    6002      6.0     0.0397      9.9841      13.3292    1.34x
+
+==============================================================================
+(b) TRIANGLE screen: exact OT only for edges with few common neighbours
+==============================================================================
+n=200   E=802   OT solves  118/802   (14.7%)  1.54s -> 0.24s ( 6.3x)  bottom-5 identical: True  planted found: False
+n=500   E=2002  OT solves  258/2002  (12.9%)  3.90s -> 0.51s ( 7.7x)  bottom-5 identical: True  planted found: False
+n=1000  E=4002  OT solves  485/4002  (12.1%)  7.49s -> 0.90s ( 8.3x)  bottom-5 identical: True  planted found: False
+
+==============================================================================
+(c) RANGE of Ollivier curvature under this convention (alpha=0, uniform)
+==============================================================================
+  observed min = -1.3810   observed max = +0.6667
+  theory: any neighbour of x reaches any neighbour of y in <= 3 hops
+  (u -> x -> y -> v), so W1 <= 3 and kappa = 1 - W1 >= -2.
+  => the admissible range is [-2, 1], NOT [-1, 1]: values below -1 are normal (53 of 1004 here).
+======================================================================================
+PART A - speed AND accuracy on planted bottlenecks (dense communities)
+  'rank' = position of the planted bridge in that method's ranking; 1 is perfect
+======================================================================================
+    n      E |   Tarjan |   Forman  rank |  Forman+  rank |  Ollivier  rank |     betw  rank
+  100    701 |   0.0080 |   0.0010   476 |   0.0027    10 |    1.8355     1 |   0.0247     1
+  200   2664 |   0.0130 |   0.0025  1027 |   0.0106     1 |   12.1212     1 |   0.1508     1
+  300   5870 |   0.0284 |   0.0074    76 |   0.0301     1 |   48.2324     1 |   0.3967     1
+
+======================================================================================
+PART B - is plain Forman just a degree statistic?
+======================================================================================
+  corr(plain Forman, -degree sum) = +1.0000   <- plain Forman IS the degree sum, up to a constant
+  corr(plain Forman, Ollivier)    = -0.3238
+  corr(aug.  Forman, Ollivier)    = +0.6896
+
+======================================================================================
+PART C - cascade: augmented Forman screens, exact Ollivier confirms
+======================================================================================
+n=100  E=683   screen= 5%  OT solves   34     1.69s ->   0.09s ( 18.1x)  exact bottom-5 recovered: False  planted found: True
+n=100  E=683   screen=10%  OT solves   68     1.69s ->   0.18s (  9.4x)  exact bottom-5 recovered: False  planted found: True
+n=200  E=2604  screen= 5%  OT solves  130    11.54s ->   0.66s ( 17.4x)  exact bottom-5 recovered: False  planted found: True
+n=200  E=2604  screen=10%  OT solves  260    11.54s ->   1.29s (  9.0x)  exact bottom-5 recovered: True  planted found: True
+n=300  E=5855  screen= 5%  OT solves  292    47.17s ->   2.07s ( 22.8x)  exact bottom-5 recovered: False  planted found: True
+n=300  E=5855  screen=10%  OT solves  585    47.17s ->   4.20s ( 11.2x)  exact bottom-5 recovered: False  planted found: True
