@@ -1,0 +1,166 @@
+{
+  "created": "2026-07-26T10:51:56.359288+00:00",
+  "modified": "2026-09-06T19:17:37.901494+00:00",
+  "id": 21597762,
+  "conceptrecid": "21597761",
+  "doi": "10.5281/zenodo.21597762",
+  "conceptdoi": "10.5281/zenodo.21597761",
+  "doi_url": "https://doi.org/10.5281/zenodo.21597762",
+  "metadata": {
+    "title": "The Pipeline at Work: Spectral Pre-Screening, Sinkhorn, Incremental Updates, and In-Library GNN Rewiring — the Four Untested Items, Now Measured",
+    "doi": "10.5281/zenodo.21597762",
+    "publication_date": "2026-07-26",
+    "description": "<p>A practitioner's note, companion to the consolidated note on the measured cascade pipeline for graph bottleneck detection via Ollivier curvature. The four items previously marked \"not yet tested\" are now measured, with a reference Python implementation (graph-bottlenecks) shipped alongside: planted-truth generators, every baseline behind one harness, and a PyTorch Geometric transform. Measured outcomes: (1) a spectral Fiedler-boundary pre-screen cuts the edge universe to 0.3&ndash;1.1% on sparse graphs and takes the cascade from 10.3 s to 1.3 s at V=4000 at unchanged recall &mdash; and is worthless on dense graphs; (2) Sinkhorn confirmation matched the exact LP in 847 of 847 decisions but buys nothing on CPU; (3) incremental updates maintain exact agreement with full recomputation (17,606 of 17,606 labels) but beat a cascade re-run by only 2&ndash;3&times; in pure Python; (4) cascade-driven GNN rewiring is 10&ndash;14&times; cheaper, while SDRF-lite accuracy gains did not reproduce on Cora. Additional findings: threshold semantics collapse on sparse graphs (rank, don't threshold); the exact global min cut and effective resistance both fail on a stylised interbank core&ndash;periphery topology. An application map (banks, payment systems, fraud/AML, social networks, GNN training, plus seven further domains) is written against the measured failure modes. Every figure is produced by the published scripts; nothing is extrapolated. Raw outputs ship under results/.</p>\n<blockquote>\n<p>exp1_baselines.py, exp2_sinkhorn.py, exp3_spectral.py, exp4_resistance.py, exp5_incremental.py, exp6_weighted.py, exp7_gnn.py, exp7b_gnn_conservative.py...</p>\n</blockquote>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Ollivier-Ricci curvature",
+      "graph bottleneck detection",
+      "optimal transport",
+      "Sinkhorn algorithm",
+      "spectral graph theory",
+      "Fiedler vector",
+      "graph neural networks",
+      "over-squashing",
+      "graph rewiring",
+      "incremental algorithms",
+      "systemic risk",
+      "interbank networks",
+      "network analysis",
+      "Python",
+      "PyTorch Geometric"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21559735",
+        "relation": "isSupplementTo",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v1.0",
+    "language": "eng",
+    "custom": {
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<p>Reference implementation: pip install -e . inside graph-bottlenecks.zip; every table reproduces via experiments/exp1&ndash;exp7b. Soli Deo Gloria.</p>\n<p>[wAI ~ (prhps) wErrors]</p>",
+    "upload_type": "publication",
+    "publication_type": "report",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21597762",
+      "recid": 21597762
+    }
+  },
+  "title": "The Pipeline at Work: Spectral Pre-Screening, Sinkhorn, Incremental Updates, and In-Library GNN Rewiring — the Four Untested Items, Now Measured",
+  "links": {
+    "self": "https://zenodo.org/api/records/21597762",
+    "html": "https://zenodo.org/records/21597762",
+    "doi": "https://doi.org/10.5281/zenodo.21597762",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21597761",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21597762.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21597761.svg",
+    "files": "https://zenodo.org/api/records/21597762/files",
+    "thumb250": "https://zenodo.org/record/21597762/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/21597762/thumb10",
+      "50": "https://zenodo.org/record/21597762/thumb50",
+      "100": "https://zenodo.org/record/21597762/thumb100",
+      "250": "https://zenodo.org/record/21597762/thumb250",
+      "750": "https://zenodo.org/record/21597762/thumb750",
+      "1200": "https://zenodo.org/record/21597762/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21597762",
+    "latest_draft_html": "https://zenodo.org/deposit/21597762",
+    "publish": "https://zenodo.org/api/deposit/depositions/21597762/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21597762/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21597762/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21597762/actions/newversion",
+    "record": "https://zenodo.org/api/records/21597762",
+    "record_html": "https://zenodo.org/record/21597762",
+    "latest": "https://zenodo.org/api/records/21597762/versions/latest",
+    "latest_html": "https://zenodo.org/records/21597762/latest"
+  },
+  "record_id": 21597762,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "bc0a6c47-1a54-41bb-ae50-279c7f1d2993",
+      "filename": "pipeline_at_work.zip",
+      "filesize": 345912,
+      "checksum": "5faa5f6cae4cbf32f1390c939ad53a38",
+      "links": {
+        "self": "https://zenodo.org/api/records/21597762/files/bc0a6c47-1a54-41bb-ae50-279c7f1d2993",
+        "download": "https://zenodo.org/api/records/21597762/draft/files/pipeline_at_work.zip/content"
+      }
+    },
+    {
+      "id": "7e935536-f858-44f6-9d9f-a68ea707931b",
+      "filename": "pipeline_at_work.pdf",
+      "filesize": 310225,
+      "checksum": "ed51e09ae210c9fb418d505292af36d1",
+      "links": {
+        "self": "https://zenodo.org/api/records/21597762/files/7e935536-f858-44f6-9d9f-a68ea707931b",
+        "download": "https://zenodo.org/api/records/21597762/draft/files/pipeline_at_work.pdf/content"
+      }
+    },
+    {
+      "id": "c3abc1cc-5f85-4753-867a-e2b89e1c093c",
+      "filename": "graph-bottlenecks-v0.2.zip",
+      "filesize": 707576,
+      "checksum": "5356fcbd5a5e143a2a2e468325297d20",
+      "links": {
+        "self": "https://zenodo.org/api/records/21597762/files/c3abc1cc-5f85-4753-867a-e2b89e1c093c",
+        "download": "https://zenodo.org/api/records/21597762/draft/files/graph-bottlenecks-v0.2.zip/content"
+      }
+    },
+    {
+      "id": "7980502a-8587-48fd-80f6-47d7bc960b0a",
+      "filename": "pipeline_at_work.tex",
+      "filesize": 39113,
+      "checksum": "d7f6ef2289b3c0f4e8b59dbc1daeea9c",
+      "links": {
+        "self": "https://zenodo.org/api/records/21597762/files/7980502a-8587-48fd-80f6-47d7bc960b0a",
+        "download": "https://zenodo.org/api/records/21597762/draft/files/pipeline_at_work.tex/content"
+      }
+    },
+    {
+      "id": "46f902d0-0cc6-4d17-836e-0a74430e9d30",
+      "filename": "antifragility_on_graphs.pdf",
+      "filesize": 340631,
+      "checksum": "85629f47ace8034daf24a97fb5da7a27",
+      "links": {
+        "self": "https://zenodo.org/api/records/21597762/files/46f902d0-0cc6-4d17-836e-0a74430e9d30",
+        "download": "https://zenodo.org/api/records/21597762/draft/files/antifragility_on_graphs.pdf/content"
+      }
+    },
+    {
+      "id": "504873a1-365c-4a1f-829a-96a1ae7b8717",
+      "filename": "antifragility_on_graphs.tex",
+      "filesize": 33448,
+      "checksum": "01a05723e6f4a985ee4412428b732274",
+      "links": {
+        "self": "https://zenodo.org/api/records/21597762/files/504873a1-365c-4a1f-829a-96a1ae7b8717",
+        "download": "https://zenodo.org/api/records/21597762/draft/files/antifragility_on_graphs.tex/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
