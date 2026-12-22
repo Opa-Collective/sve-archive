@@ -1,0 +1,164 @@
+{
+  "created": "2026-07-26T17:12:25.452740+00:00",
+  "modified": "2026-09-06T19:17:56.349859+00:00",
+  "id": 21607661,
+  "conceptrecid": "21604956",
+  "doi": "10.5281/zenodo.21607661",
+  "conceptdoi": "10.5281/zenodo.21604956",
+  "doi_url": "https://doi.org/10.5281/zenodo.21607661",
+  "metadata": {
+    "title": "Antifragility on Graphs: The Bottleneck Hierarchy, the Inverse Problem, and an Honest KPI — Measured. Practitioner's Note with a Reference Implementation (graph-bottlenecks v0.4.0)",
+    "doi": "10.5281/zenodo.21607661",
+    "publication_date": "2026-07-26",
+    "description": "<p>A measured practitioner's note extending the curvature-based bottleneck detection cascade to action: the K-step unpeeling hierarchy, the inverse fortification problem (curvature-greedy vs Ghosh&ndash;Boyd vs random; geometric Braess effects measured everywhere), liquidity reweighting, adversarial attack/defence on the same instrument, signal-aware rewiring on Cora (do no harm, no gain), the buffer-node/CCP pattern, and an antifragility KPI that honestly fails Taleb's convexity test on static graphs. Version 0.4 sends five probes further out, each measured: (1) a Braess guard &mdash; harmless additions do not exist (17/18 admission attempts fail); the neighbourhood audit works as a tie-breaker: same watched gains, softer worst drop (interbank &minus;0.308 &rarr; &minus;0.038) at 2.6&ndash;29&times; the cost; (2) an ant-colony selector &mdash; loses to plain random on planted families; on the interbank graph recovers 2/3 of the greedy's gain at 0.6% of the cost &mdash; a shortlist generator, not a selector; (3) Physarum dynamics &mdash; the mould allocates 21% of the liquidity budget directly into the weak channels, autonomously rediscovering the central-bank mistake: efficiency, not resilience; (4) a self-healing closed loop &mdash; the experiment the Taleb finding asked for: every repairing policy ends geometrically stronger than it started under sustained shocks (measured antifragility at last), but the placebo passes too, and what local intelligence actually buys is zero stranded nodes, not superior geometry; (5) directed curvature &mdash; the worst corridor is 2&times; worse than its undirected shadow (&minus;1.88 &rarr; &minus;3.52) and the ranking reshuffles below rank 0. Two gate relaxations for signal-aware rewiring (global homophily budget; total-variation similarity as the degenerate Wasserstein limit) return the same null &mdash; the median floor was not the pivot. Every figure is produced by the published scripts (experiments/exp8&ndash;exp20); nothing is extrapolated. Timings are single-machine CPU (2 vCPU) wall-clock &plusmn;20%. Companion to&nbsp;<a href=\"https://doi.org/10.5281/zenodo.21597761\">\"The Pipeline at Work\"</a>.</p>\n<blockquote>\n<p>Questions researched:&nbsp;<br>Okay, we&rsquo;ve identified a weak point.&nbsp;<br>What do we do now? <br>How do we allocate limited resources, and how do we verify that we&rsquo;ve actually improved the system without making things worse elsewhere?</p>\n</blockquote>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "graph theory",
+      "Ollivier-Ricci curvature",
+      "network bottlenecks",
+      "antifragility",
+      "robustness",
+      "network fortification",
+      "systemic risk",
+      "interbank networks",
+      "graph rewiring",
+      "over-squashing",
+      "graph neural networks",
+      "Braess paradox",
+      "spectral gap",
+      "reproducible research",
+      "swarm intelligence",
+      "ant colony optimization",
+      "Physarum polycephalum",
+      "self-healing networks",
+      "directed graphs"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21597761",
+        "relation": "isDerivedFrom",
+        "resource_type": "publication-report",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21559735",
+        "relation": "isDerivedFrom",
+        "resource_type": "publication-report",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v2.0",
+    "language": "eng",
+    "custom": {
+      "code:programmingLanguage": [
+        {
+          "id": "python",
+          "title": {
+            "en": "Python"
+          }
+        }
+      ],
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<p>[wAI ~ (prhps) wErrors]</p>",
+    "upload_type": "publication",
+    "publication_type": "report",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21607661",
+      "recid": 21607661
+    }
+  },
+  "title": "Antifragility on Graphs: The Bottleneck Hierarchy, the Inverse Problem, and an Honest KPI — Measured. Practitioner's Note with a Reference Implementation (graph-bottlenecks v0.4.0)",
+  "links": {
+    "self": "https://zenodo.org/api/records/21607661",
+    "html": "https://zenodo.org/records/21607661",
+    "doi": "https://doi.org/10.5281/zenodo.21607661",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21604956",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21607661.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21604956.svg",
+    "files": "https://zenodo.org/api/records/21607661/files",
+    "thumb250": "https://zenodo.org/record/21607661/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/21607661/thumb10",
+      "50": "https://zenodo.org/record/21607661/thumb50",
+      "100": "https://zenodo.org/record/21607661/thumb100",
+      "250": "https://zenodo.org/record/21607661/thumb250",
+      "750": "https://zenodo.org/record/21607661/thumb750",
+      "1200": "https://zenodo.org/record/21607661/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21607661",
+    "latest_draft_html": "https://zenodo.org/deposit/21607661",
+    "publish": "https://zenodo.org/api/deposit/depositions/21607661/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21607661/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21607661/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21607661/actions/newversion",
+    "record": "https://zenodo.org/api/records/21607661",
+    "record_html": "https://zenodo.org/record/21607661",
+    "latest": "https://zenodo.org/api/records/21607661/versions/latest",
+    "latest_html": "https://zenodo.org/records/21607661/latest"
+  },
+  "record_id": 21607661,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "e04e5a21-432f-404c-9f19-923183b5c1e1",
+      "filename": "graph-bottlenecks-v0.4.zip",
+      "filesize": 833895,
+      "checksum": "3851bafa5dacee51b951cf7fa7e3e196",
+      "links": {
+        "self": "https://zenodo.org/api/records/21607661/files/e04e5a21-432f-404c-9f19-923183b5c1e1",
+        "download": "https://zenodo.org/api/records/21607661/draft/files/graph-bottlenecks-v0.4.zip/content"
+      }
+    },
+    {
+      "id": "9213db42-fcd4-4452-b320-6c631675ec7f",
+      "filename": "antifragility_on_graphs.pdf",
+      "filesize": 427611,
+      "checksum": "fc0aa73d640737a36454739f4e6a0e1a",
+      "links": {
+        "self": "https://zenodo.org/api/records/21607661/files/9213db42-fcd4-4452-b320-6c631675ec7f",
+        "download": "https://zenodo.org/api/records/21607661/draft/files/antifragility_on_graphs.pdf/content"
+      }
+    },
+    {
+      "id": "a120c165-dc92-4972-bfd1-82fd9d04faa9",
+      "filename": "antifragility_on_graphs.tex",
+      "filesize": 67744,
+      "checksum": "1f851cd1dcb9c6d7d29d994155cb3827",
+      "links": {
+        "self": "https://zenodo.org/api/records/21607661/files/a120c165-dc92-4972-bfd1-82fd9d04faa9",
+        "download": "https://zenodo.org/api/records/21607661/draft/files/antifragility_on_graphs.tex/content"
+      }
+    },
+    {
+      "id": "a82e94c8-8a74-4ff4-9235-28359b281173",
+      "filename": "pipeline_at_work.pdf",
+      "filesize": 310225,
+      "checksum": "ed51e09ae210c9fb418d505292af36d1",
+      "links": {
+        "self": "https://zenodo.org/api/records/21607661/files/a82e94c8-8a74-4ff4-9235-28359b281173",
+        "download": "https://zenodo.org/api/records/21607661/draft/files/pipeline_at_work.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
