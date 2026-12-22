@@ -1,0 +1,102 @@
+{
+  "created": "2026-09-14T08:03:21.693980+00:00",
+  "modified": "2026-09-14T10:10:36.367478+00:00",
+  "id": 22744706,
+  "conceptrecid": "19373736",
+  "doi": "10.5281/zenodo.22744706",
+  "conceptdoi": "10.5281/zenodo.19373736",
+  "doi_url": "https://doi.org/10.5281/zenodo.22744706",
+  "metadata": {
+    "title": "Systemic Verification Engineering: A Meta-Licensing Framework for Truth, Reproducibility, and Ethical Enforcement & S.V.E. Public Meta-License v5.5",
+    "doi": "10.5281/zenodo.22744706",
+    "publication_date": "2026-09-14",
+    "description": "<p>Trust in institutional knowledge production is eroding across science, technology, pharmaceuticals, and environmental governance. The reproducibility crisis alone renders an estimated 50&ndash;70% of published findings in some fields unreliable, while corporate opacity enables data suppression with life-threatening consequences. Existing open-source licenses address code redistribution but not the veracity of claims made under their banner. This paper introduces Systemic Verification Engineering (SVE), a newly launched meta-licensing framework that treats truthfulness as a system property rather than a moral aspiration. SVE operates through three architectural layers&mdash;immutable core principles, a base copyleft license, and a living body of enforceable case precedents&mdash;governed by mechanisms including an outcome-based validity test (the \"Fruits Test\"), semantic fingerprinting for detecting derivative use, an escalating attorney incentive program, and symmetric audit requirements grounded in game theory. Conflict resolution employs a hybrid model combining community governance (Veche), a multi-persona AI oracle for value alignment, and cryptographically verifiable random sortition as a deadlock-breaking mechanism. This paper presents SVE as a design science contribution, analyzing its architecture, enforcement logic, and governance model, while candidly assessing the limitations of a framework that is, at the time of writing, newly activated and untested in adjudication. SVE is proposed as a step toward the \"engineering of conscience\"&mdash;the embedding of ethical accountability into the structural logic of knowledge systems.</p>\n<p><strong>[WIP]</strong></p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "open licensing",
+      "meta-licensing",
+      "reproducibility crisis",
+      "semantic fingerprinting",
+      "design science research",
+      "private ordering",
+      "AI governance",
+      "stochastic sortition",
+      "enforcement architecture",
+      "transparency",
+      "copyleft",
+      "ethical compliance",
+      "Law and technology",
+      "Open science",
+      "Information systems",
+      "AI ethics"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107019",
+        "relation": "isPartOf",
+        "resource_type": "other",
+        "scheme": "doi"
+      }
+    ],
+    "dates": [
+      {
+        "type": "created",
+        "description": "Released SVE Meta-License v4.0"
+      }
+    ],
+    "version": "v5.5",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<p>Planned to be submitted to First Monday (peer-reviewed). This preprint accompanies the SVE framework launch (Effective Date: 01 April 2026). Primary source documents available at: <a href=\"https://github.com/skovnats/SVE-Systemic-Verification-Engineering\">https://github.com/skovnats/SVE-Systemic-Verification-Engineering</a></p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.22744706",
+      "recid": 22744706
+    }
+  },
+  "title": "Systemic Verification Engineering: A Meta-Licensing Framework for Truth, Reproducibility, and Ethical Enforcement & S.V.E. Public Meta-License v5.5",
+  "links": {
+    "self": "https://zenodo.org/api/deposit/depositions/22744706",
+    "html": "https://zenodo.org/deposit/22744706",
+    "doi": "https://doi.org/10.5281/zenodo.22744706",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22744706.svg",
+    "files": "https://zenodo.org/api/deposit/depositions/22744706/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/22744706",
+    "latest_draft_html": "https://zenodo.org/deposit/22744706",
+    "publish": "https://zenodo.org/api/deposit/depositions/22744706/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/22744706/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/22744706/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/22744706/actions/newversion",
+    "record": "https://zenodo.org/api/records/22744706",
+    "record_html": "https://zenodo.org/record/22744706",
+    "latest": "https://zenodo.org/api/records/22744706/versions/latest",
+    "latest_html": "https://zenodo.org/records/22744706/latest"
+  },
+  "record_id": 22744706,
+  "owner": 1503754,
+  "files": [],
+  "state": "inprogress",
+  "submitted": true
+}
