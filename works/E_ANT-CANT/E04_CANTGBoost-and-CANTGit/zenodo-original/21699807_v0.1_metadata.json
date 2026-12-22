@@ -1,0 +1,133 @@
+{
+  "created": "2026-07-30T08:19:56.259222+00:00",
+  "modified": "2026-07-30T08:19:56.746045+00:00",
+  "id": 21699807,
+  "conceptrecid": "21699806",
+  "doi": "10.5281/zenodo.21699807",
+  "conceptdoi": "10.5281/zenodo.21699806",
+  "doi_url": "https://doi.org/10.5281/zenodo.21699807",
+  "metadata": {
+    "title": "CANTBoost: Residual-Wave Digestion over Pointed Stratified Riemannian Ontology Atlases [44th and (prhps) Final Author Publication]",
+    "doi": "10.5281/zenodo.21699807",
+    "publication_date": "2026-07-30",
+    "description": "<p><span class=\"description\">CANTBoost: ANT v0.1 is a correctness-first Python reference implementation of residual-wave digestion over pointed, variable-dimensional Riemannian ontology atlases. It includes spherical direction/log-scale carriers, Givens rotors, low-rank generator genomes, local inverse charts, diagonal-plus-low-rank metrics, Bayesian drift beliefs, typed cross-dimensional bridges, contextual ontology-routed attention, residual atlas boosting, a portable `.antcolony` bundle format, and optional tracing/digestion tools for open Qwen modules. The common Absolute anchor is implemented as a distinguished reachability point; semantic preservation still requires an explicit typed bridge. The accompanying preprint separates engineering hypotheses from metaphysical interpretation and states the limitations of the v0.1 reference runtime.</span></p>\n<div class=\"header\"><strong>S.V.E. Meta-License v4.0</strong></div>\n<div class=\"description\">[CC BY-NC-SA 4.0 + Symmetric Addendum + <strong>Share-Alike</strong>]</div>\n<div class=\"description\">\n<blockquote>\n<p>&laquo;<strong>Free for Academia, Humanity &amp; NOGO &mdash; Proprietary Constrained to Transparency-Audit &amp; Symmetry&nbsp;</strong><strong>Conditions</strong><strong>&raquo;</strong></p>\n</blockquote>\n</div>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "ANT",
+      "CatBoost",
+      "agentized neural computation",
+      "Riemannian geometry",
+      "stratified atlas",
+      "ontology graph",
+      "residual boosting",
+      "spherical parameterization",
+      "drift field",
+      "model compression",
+      "multimodal generation",
+      "CPU-First"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21628614",
+        "relation": "continues",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v0.1",
+    "language": "eng",
+    "custom": {
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h1>CANTBoost &amp; Manopt Integration: Zenodo Note</h1>\n<h2>Overview</h2>\n<p><span>CANTBoost transforms the high-performance C++ gradient-boosting engine of CatBoost into a geometric, swarm-driven architecture</span><span><span><sup class=\"superscript\"></sup></span></span><span>. Instead of relying on standard Euclidean gradients and Hessians, CANTBoost integrates local Riemannian metrics, dynamic drift, and compact rotor-based generator programs within its symmetric tree leaves</span><span><span><sup class=\"superscript\"></sup></span></span><span>.</span> </p>\n<h2>Key Integration Plans</h2>\n<ul>\n<li>\n<p><span><strong>C++ Engine Adaptation:</strong> Utilizing CatBoost's robust infrastructure for tree building, histograms, and multithreading, while replacing the core optimization logic with geometric operations</span><span><span><sup class=\"superscript\"></sup></span></span><span>.</span> </p>\n</li>\n<li>\n<p><span><strong>Manopt Mathematical Porting:</strong> Rather than creating a direct dependency on the MATLAB/Python Manopt library, core manifold optimization tools&mdash;specifically retractions, parallel transport, and exponential mappings&mdash;are re-implemented natively in C++ inside CANTBoost to handle non-Euclidean state transitions across stratified ontology atlases</span><span><span><sup class=\"superscript\"></sup></span></span><span>.</span></p>\n</li>\n</ul>\n<ul>\n<li>\n<p><span><strong>Horizon &amp; R&amp;D Status:</strong> Clearly label this as a development roadmap and research horizon rather than a fully realized production release</span><span><span><sup class=\"superscript\"></sup></span></span><span>.</span> </p>\n</li>\n<li>\n<p><span><strong>Adaptive Implementation:</strong> Note that the implementation details and roadmap steps may shift dynamically based on ongoing empirical feedback, benchmark results, and the author's available resources</span><span><span><sup class=\"superscript\"></sup></span></span><span>.</span></p>\n</li>\n</ul>",
+    "upload_type": "publication",
+    "publication_type": "workingpaper",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21699807",
+      "recid": 21699807
+    }
+  },
+  "title": "CANTBoost: Residual-Wave Digestion over Pointed Stratified Riemannian Ontology Atlases [44th and (prhps) Final Author Publication]",
+  "links": {
+    "self": "https://zenodo.org/api/records/21699807",
+    "html": "https://zenodo.org/records/21699807",
+    "doi": "https://doi.org/10.5281/zenodo.21699807",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21699806",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21699807.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21699806.svg",
+    "files": "https://zenodo.org/api/records/21699807/files",
+    "thumb250": "https://zenodo.org/record/21699807/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/21699807/thumb10",
+      "50": "https://zenodo.org/record/21699807/thumb50",
+      "100": "https://zenodo.org/record/21699807/thumb100",
+      "250": "https://zenodo.org/record/21699807/thumb250",
+      "750": "https://zenodo.org/record/21699807/thumb750",
+      "1200": "https://zenodo.org/record/21699807/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21699807",
+    "latest_draft_html": "https://zenodo.org/deposit/21699807",
+    "publish": "https://zenodo.org/api/deposit/depositions/21699807/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21699807/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21699807/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21699807/actions/newversion",
+    "record": "https://zenodo.org/api/records/21699807",
+    "record_html": "https://zenodo.org/record/21699807",
+    "latest": "https://zenodo.org/api/records/21699807/versions/latest",
+    "latest_html": "https://zenodo.org/records/21699807/latest"
+  },
+  "record_id": 21699807,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "7f8cddad-84bf-404e-a358-018608cebbe5",
+      "filename": "ANT_v0_1_preprint.tex",
+      "filesize": 23028,
+      "checksum": "cbc9bf8927a58947581ff477379ab10b",
+      "links": {
+        "self": "https://zenodo.org/api/records/21699807/files/7f8cddad-84bf-404e-a358-018608cebbe5",
+        "download": "https://zenodo.org/api/records/21699807/draft/files/ANT_v0_1_preprint.tex/content"
+      }
+    },
+    {
+      "id": "0debffa3-5ae7-4aee-aace-230dd3c38cb9",
+      "filename": "ANT_v0_1_complete_package.zip",
+      "filesize": 357967,
+      "checksum": "548b4bb8b67b13df523fa3a689b94754",
+      "links": {
+        "self": "https://zenodo.org/api/records/21699807/files/0debffa3-5ae7-4aee-aace-230dd3c38cb9",
+        "download": "https://zenodo.org/api/records/21699807/draft/files/ANT_v0_1_complete_package.zip/content"
+      }
+    },
+    {
+      "id": "cbc8d7b9-0581-4c67-95ce-9d31a36c165c",
+      "filename": "ANT_v0_1_preprint.pdf",
+      "filesize": 275331,
+      "checksum": "c6e85bcc2b0787a892f9ff26a81b0b2e",
+      "links": {
+        "self": "https://zenodo.org/api/records/21699807/files/cbc8d7b9-0581-4c67-95ce-9d31a36c165c",
+        "download": "https://zenodo.org/api/records/21699807/draft/files/ANT_v0_1_preprint.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
