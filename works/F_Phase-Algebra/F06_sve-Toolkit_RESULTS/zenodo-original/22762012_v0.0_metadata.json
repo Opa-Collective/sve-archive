@@ -1,0 +1,141 @@
+{
+  "created": "2026-09-15T05:27:26.610898+00:00",
+  "modified": "2026-09-15T06:41:12.562530+00:00",
+  "id": 22762012,
+  "conceptrecid": "22762011",
+  "doi": "10.5281/zenodo.22762012",
+  "conceptdoi": "10.5281/zenodo.22762011",
+  "doi_url": "https://doi.org/10.5281/zenodo.22762012",
+  "metadata": {
+    "title": "RESULTS",
+    "doi": "10.5281/zenodo.22762012",
+    "publication_date": "2026-09-15",
+    "description": "<p><strong>English</strong> This record serves as an operational placeholder for incoming results, published iteratively as they mature. While synthetic tests and/or academic benchmarks may be used as auxiliary validation tools, the core vector and non-negotiable priority is <strong>production-ready, real-world execution</strong>: robust code, algorithms, and/orsystems built to operate reliably under extreme, high-complexity scenarios.</p>\n<p><strong>Русский</strong> Этот плейсхолдер создан для публикации результатов по мере их готовности. Синтетические тесты и/или академические бенчмарки допустимы как вспомогательный инструмент проверки, но безусловный вектор и главный приоритет &mdash; <strong>работающие в реальном мире решения</strong>: production-ready код, алгоритмы и/или системы, способные надежно функционировать в предельно сложных условиях.</p>\n<p><strong>Deutsch</strong> Dieser Eintrag dient als Platzhalter f&uuml;r fortlaufende Ergebnisse, die sukzessive ver&ouml;ffentlicht werden. Synthetische Tests und/oder akademische Benchmarks k&ouml;nnen als unterst&uuml;tzende Pr&uuml;fwerkzeuge dienen, der uneingeschr&auml;nkte Vektor und die oberste Priorit&auml;t liegen jedoch auf <strong>robuster Praxistauglichkeit</strong>: produktionsreifer Code, tragf&auml;hige Algorithmen und/oder Systeme, die unter extrem komplexen Realbedingungen zuverl&auml;ssig funktionieren.</p>\n<p>&nbsp;</p>\n<h3>Stay Tuned.</h3>\n<h1>To be continued...</h1>\n<p><strong>S.V.E. Meta-License v5.5</strong></p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "https://archive.org/details/sve-meta-license-v-5-5",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "S.V.E."
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://zenodo.org/communities/sve/records",
+        "relation": "compiles",
+        "resource_type": "publication-milestone",
+        "scheme": "url"
+      },
+      {
+        "identifier": "https://huggingface.co/skovnats",
+        "relation": "compiles",
+        "resource_type": "publication-milestone",
+        "scheme": "url"
+      },
+      {
+        "identifier": "https://codeberg.org/skovnats",
+        "relation": "compiles",
+        "resource_type": "publication-milestone",
+        "scheme": "url"
+      },
+      {
+        "identifier": "https://x.com/ArtiomKovnatsky",
+        "relation": "compiles",
+        "resource_type": "publication-milestone",
+        "scheme": "url"
+      }
+    ],
+    "version": "v0.0",
+    "language": "eng",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.5</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.5, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>\n<h3><strong>Brief Description:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/README.md</a></p>\n<h3><strong>For Serious People:</strong></h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/ForBusySeriousPeopleOnly-WIP.md</a></p>",
+    "upload_type": "software",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.22762012",
+      "recid": 22762012
+    }
+  },
+  "title": "RESULTS",
+  "links": {
+    "self": "https://zenodo.org/api/records/22762012",
+    "html": "https://zenodo.org/records/22762012",
+    "doi": "https://doi.org/10.5281/zenodo.22762012",
+    "parent_doi": "https://doi.org/10.5281/zenodo.22762011",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22762012.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22762011.svg",
+    "files": "https://zenodo.org/api/records/22762012/files",
+    "thumb250": "https://zenodo.org/record/22762012/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/22762012/thumb10",
+      "50": "https://zenodo.org/record/22762012/thumb50",
+      "100": "https://zenodo.org/record/22762012/thumb100",
+      "250": "https://zenodo.org/record/22762012/thumb250",
+      "750": "https://zenodo.org/record/22762012/thumb750",
+      "1200": "https://zenodo.org/record/22762012/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/22762012",
+    "latest_draft_html": "https://zenodo.org/deposit/22762012",
+    "publish": "https://zenodo.org/api/deposit/depositions/22762012/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/22762012/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/22762012/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/22762012/actions/newversion",
+    "record": "https://zenodo.org/api/records/22762012",
+    "record_html": "https://zenodo.org/record/22762012",
+    "latest": "https://zenodo.org/api/records/22762012/versions/latest",
+    "latest_html": "https://zenodo.org/records/22762012/latest"
+  },
+  "record_id": 22762012,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "eab48b82-a778-4233-90c3-042348fb5334",
+      "filename": "COMPASS-PLUS-SINGLE.png",
+      "filesize": 37127213,
+      "checksum": "fb5a55e8ffaa3dadaa6603b34bd9399a",
+      "links": {
+        "self": "https://zenodo.org/api/records/22762012/files/eab48b82-a778-4233-90c3-042348fb5334",
+        "download": "https://zenodo.org/api/records/22762012/draft/files/COMPASS-PLUS-SINGLE.png/content"
+      }
+    },
+    {
+      "id": "88d0a345-cea7-48a5-a4dd-ad670ae2c53c",
+      "filename": "logo_opa.png",
+      "filesize": 453841,
+      "checksum": "d01d6e3cb911eb75a5417b2e274f6f7e",
+      "links": {
+        "self": "https://zenodo.org/api/records/22762012/files/88d0a345-cea7-48a5-a4dd-ad670ae2c53c",
+        "download": "https://zenodo.org/api/records/22762012/draft/files/logo_opa.png/content"
+      }
+    },
+    {
+      "id": "1262aea7-9a65-43e0-87dc-67e3262caae9",
+      "filename": "qr-code_mod.png",
+      "filesize": 1506986,
+      "checksum": "2857caec28faf417e0d199107b025355",
+      "links": {
+        "self": "https://zenodo.org/api/records/22762012/files/1262aea7-9a65-43e0-87dc-67e3262caae9",
+        "download": "https://zenodo.org/api/records/22762012/draft/files/qr-code_mod.png/content"
+      }
+    },
+    {
+      "id": "3ecee515-e5bc-4d76-9eca-bf558e119ff6",
+      "filename": "logo-cut.png",
+      "filesize": 214970,
+      "checksum": "fe921e5ac78e72255f147adffbd05517",
+      "links": {
+        "self": "https://zenodo.org/api/records/22762012/files/3ecee515-e5bc-4d76-9eca-bf558e119ff6",
+        "download": "https://zenodo.org/api/records/22762012/draft/files/logo-cut.png/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
