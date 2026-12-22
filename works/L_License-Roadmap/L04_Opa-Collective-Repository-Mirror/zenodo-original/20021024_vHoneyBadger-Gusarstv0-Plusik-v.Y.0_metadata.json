@@ -1,0 +1,82 @@
+{
+  "created": "2026-05-04T08:35:48.303052+00:00",
+  "modified": "2026-05-04T08:35:49.063174+00:00",
+  "id": 20021024,
+  "conceptrecid": "19502808",
+  "doi": "10.5281/zenodo.20021024",
+  "conceptdoi": "10.5281/zenodo.19502808",
+  "doi_url": "https://doi.org/10.5281/zenodo.20021024",
+  "metadata": {
+    "title": "Opa-Collective/SVE-Systemic-Verification-Engineering: HoneyBadger-Gusarstv0-Plusik-v.Ы.0",
+    "doi": "10.5281/zenodo.20021024",
+    "publication_date": "2026-05-04",
+    "description": "<p><strong>Full Changelog</strong>: https://github.com/Opa-Collective/SVE-Systemic-Verification-Engineering/compare/SVE-Meta-License-v4.0...HoneyBadger-Gusarstv0-Plusik-v.%D0%AB.0</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Artiom Kovnatsky",
+        "affiliation": null
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/Opa-Collective/SVE-Systemic-Verification-Engineering/tree/HoneyBadger-Gusarstv0-Plusik-v.Ы.0",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "version": "HoneyBadger-Gusarstv0-Plusik-v.Ы.0",
+    "custom": {
+      "code:codeRepository": "https://github.com/Opa-Collective/SVE-Systemic-Verification-Engineering"
+    },
+    "license": "cc-by-4.0",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "software",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.20021024",
+      "recid": 20021024
+    }
+  },
+  "title": "Opa-Collective/SVE-Systemic-Verification-Engineering: HoneyBadger-Gusarstv0-Plusik-v.Ы.0",
+  "links": {
+    "self": "https://zenodo.org/api/records/20021024",
+    "html": "https://zenodo.org/records/20021024",
+    "doi": "https://doi.org/10.5281/zenodo.20021024",
+    "parent_doi": "https://doi.org/10.5281/zenodo.19502808",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.20021024.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.19502808.svg",
+    "files": "https://zenodo.org/api/records/20021024/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/20021024",
+    "latest_draft_html": "https://zenodo.org/deposit/20021024",
+    "publish": "https://zenodo.org/api/deposit/depositions/20021024/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/20021024/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/20021024/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/20021024/actions/newversion",
+    "record": "https://zenodo.org/api/records/20021024",
+    "record_html": "https://zenodo.org/record/20021024",
+    "latest": "https://zenodo.org/api/records/20021024/versions/latest",
+    "latest_html": "https://zenodo.org/records/20021024/latest"
+  },
+  "record_id": 20021024,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "27b76098-0d26-4467-8590-9db6b039ba93",
+      "filename": "Opa-Collective/SVE-Systemic-Verification-Engineering-HoneyBadger-Gusarstv0-Plusik-v.Ы.0.zip",
+      "filesize": 1842269393,
+      "checksum": "a7066105f1c6608a7ef897140ef8aff1",
+      "links": {
+        "self": "https://zenodo.org/api/records/20021024/files/27b76098-0d26-4467-8590-9db6b039ba93",
+        "download": "https://zenodo.org/api/records/20021024/draft/files/Opa-Collective/SVE-Systemic-Verification-Engineering-HoneyBadger-Gusarstv0-Plusik-v.%D0%AB.0.zip/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
