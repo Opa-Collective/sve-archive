@@ -1,0 +1,483 @@
+% =====================================================================
+%  Measurable Social Geometry
+%  Standalone methodological preprint
+%  Dr. Artiom Kovnatsky -- Independent Researcher
+%  Licence: SVE Meta-License v4.0 (Share-Alike, Attribution Required)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage{multicol}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{construction}{Construction}
+\newtheorem{prediction}{Prediction}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem{finding}{Finding}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\W}{\mathcal{W}}
+
+\title{\LARGE Measurable Social Geometry\\[2mm]
+\large Three Constructions, One Worked Counterexample,\\
+and Five Falsifiable Predictions\\[2mm]
+\normalsize Methodological Preprint\thanks{This paper is self-contained and takes no position on
+the substantive social theses that have motivated geometric language in the literature; it is
+about what would make such language measurable. It arose as the methodological core of a larger
+series~\cite{sve} but depends on none of it. Code for \S\ref{sec:compute} is published with this
+record. Licensed under SVE Meta-License v4.0 (Share-Alike, Attribution Required).}}
+
+\author{Dr.\ Artiom Kovnatsky\\
+Independent Researcher\\
+\texttt{artiomkovnatsky@pm.me}}
+
+\date{Preprint v0.1 --- July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.93\textwidth}{\footnotesize\textbf{Summary.}
+Claims that social or cognitive space is ``curved'' --- that some transitions are downhill and
+others uphill, that atomisation is a geometric property --- are common, intuitive, and almost
+always unfalsifiable as stated. This paper does not argue for such claims. It specifies what
+would make them measurable, in four steps. \emph{(1)} A constraint most such models violate: the
+asymmetry they describe is inconsistent with any Riemannian metric, and the correct object is a
+metric plus a drift field. \emph{(2)} A derived rather than posited metric: Fisher--Rao.
+\emph{(3)} A computable rather than gestural curvature: Ollivier--Ricci on empirical graphs.
+\emph{(4)} A worked computation on a matched pair of graphs which \emph{refutes} the naive form
+of the hypothesis --- mean curvature points the wrong way, and only the lower tail identifies
+the fragility --- thereby fixing which statistic a prediction may use. Five pre-registrable
+predictions follow, plus a governance clause: indicators of this kind must be published as
+diagnostics and never used as optimisation objectives.}}
+\end{center}
+
+\section{The problem with geometric language in social science}\label{sec:intro}
+
+Geometric vocabulary is irresistible in social description, and for a reason: the phenomena
+really do look geometric. Some life transitions are cheap and nearly spontaneous while their
+reverses are expensive. Some communities recover from shocks and others shatter. Attention,
+capital and institutional inertia visibly shape which paths people take without compelling any
+particular person to take them. Writing $g_{\mu\nu}$ over this is tempting, and the temptation
+has a respectable defence: physics routinely posits unobservable structure and validates it
+through the deviations it induces on measurable trajectories, which is what structural realism
+describes~\cite{worrall1989}.
+
+The defence is sound as far as it goes, and it does not go far enough. General Relativity is in
+the textbooks not because its metric is unobservable but because it produced numbers before
+anyone measured them --- $43''$ per century for Mercury's anomalous precession, $1.75''$ of
+deflection at the solar limb --- from a field equation whose coupling constant was fixed by a
+limit requirement rather than fitted~\cite{einstein1916,dyson1920}. A metric asserted by fiat
+over a social state space has none of this: it can be tuned to any narrative, it forbids no
+observation, and it is therefore not yet a measurement. The gap between the two situations is
+not a reason to abandon geometric modelling. It is a specification of work to be done.
+
+This paper does that work in the smallest useful increment. \S\ref{sec:asym} states a constraint
+that rules out the most common form of these models. \S\ref{sec:fisher} replaces the posited
+metric with a derived one. \S\ref{sec:compute} replaces gestured curvature with a computed one
+and reports a negative result that constrains any subsequent hypothesis. \S\ref{sec:limits}
+gives the three limits of ensemble inference and the protocol they imply. \S\ref{sec:pred}
+states five predictions with falsifiers, and \S\ref{sec:goodhart} states the one clause that
+should accompany all such indicators.
+
+\section{The asymmetry constraint: what you want is not Riemannian}\label{sec:asym}
+
+\begin{proposition}\label{prop:asym}
+Let $(M,g)$ be a Riemannian manifold and $d_g$ its induced distance. Then $d_g(x,y)=d_g(y,x)$
+for all $x,y$. Consequently no Riemannian metric can represent a transition cost that is
+asymmetric --- cheaper in one direction than the other --- between any pair of states.
+\end{proposition}
+
+\begin{proof}
+$d_g(x,y)=\inf_\gamma\int_0^1\!\sqrt{g_{\gamma(t)}(\dot\gamma,\dot\gamma)}\,dt$ over paths from
+$x$ to $y$. Reversing the parameter $t\mapsto 1-t$ is a bijection between admissible paths that
+leaves the integrand invariant, since $g$ is a quadratic form and thus even in $\dot\gamma$.
+Hence the infima coincide.
+\end{proof}
+
+This is elementary, and it invalidates a large class of informal models at once. The
+phenomenon such models exist to express --- descent into degradation is cheap, ascent toward
+some good is expensive --- is by construction asymmetric, so it cannot be carried by a
+Riemannian metric, however elaborately indexed. Three well-posed alternatives exist:
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item[(i)] a \textbf{Finsler metric}: the norm on each tangent space need not be symmetric, so
+uphill and downhill costs differ intrinsically~\cite{bcs2000};
+\item[(ii)] a \textbf{metric plus drift}: a symmetric $g$ for distance, together with a vector
+field $b$ for the ambient pull, so that effective cost against the drift exceeds cost along it
+--- the geometry of a river is symmetric while its current is not;
+\item[(iii)] a \textbf{gradient flow}: the environment supplies a potential $V$ whose descent is
+spontaneous and whose ascent requires work, with dissipation setting the rate~\cite{ambrosio2008}.
+\end{itemize}
+
+\begin{remark}[Recommended form]\label{rem:rec}
+Option (ii) is the practical choice, for three reasons. It preserves the standard Riemannian
+toolkit for the symmetric part, including comparison results such as Bonnet--Myers that
+geometric social arguments frequently invoke~\cite{docarmo1992}. It separates the two claims
+that informal models conflate --- ``these states are far apart'' and ``the environment pushes
+one way'' --- so each can be measured and refuted independently. And the drift field is
+estimable from panel data by standard methods, whereas an asymmetric norm is not. State the
+model as $(M,g,b)$; never as $g$ alone.
+\end{remark}
+
+\section{Derive the metric, do not posit it: Fisher--Rao}\label{sec:fisher}
+
+\begin{construction}[Behavioural statistical manifold]\label{con:fisher}
+Let the state of a population be a probability distribution $p_\theta$ over measured behaviours,
+parameterised by $\theta\in\Theta\subseteq\R^k$. The natural metric on $\Theta$ is the Fisher
+information matrix
+\begin{equation}\label{eq:fisher}
+g_{ij}(\theta)\;=\;\E_{p_\theta}\!\left[\frac{\partial\log p_\theta}{\partial\theta^i}\,
+\frac{\partial\log p_\theta}{\partial\theta^j}\right],
+\end{equation}
+whose induced distance measures the statistical distinguishability of population
+states~\cite{rao1945,amari2016}.
+\end{construction}
+
+Three properties make this the right object rather than one option among many. It is
+\emph{derived}: nothing is chosen by the modeller once the observable family is fixed. It is
+\emph{unique}: up to scale it is the only metric invariant under sufficient statistics and
+reparameterisation, which is Chentsov's theorem --- so the accusation ``you could have picked any
+metric'' does not apply. And it is \emph{estimable}: \eqref{eq:fisher} is computable from data,
+with closed forms in the common families.
+
+The geometry is not the Euclidean one, and the difference has substantive content. For the
+Bernoulli family $g(p)=1/(p(1-p))$, so the induced distance is
+\begin{equation}\label{eq:bern}
+d_{\mathrm{FR}}(p,q)\;=\;2\left|\arcsin\sqrt{p}-\arcsin\sqrt{q}\right|,
+\end{equation}
+and for categorical families it is the Bhattacharyya angle
+$2\arccos\sum_i\sqrt{p_iq_i}$. Now consider two changes of equal magnitude in percentage
+points, both $0.08$:
+\[
+d_{\mathrm{FR}}(0.50,0.42)=0.1607,\qquad
+d_{\mathrm{FR}}(0.10,0.02)=0.3597,\qquad \text{ratio } 2.24.
+\]
+The same eight-point drop is more than twice as large a move in the space of distributions when
+it happens near a floor as when it happens mid-range. Any claim about the ``distance travelled''
+by a population whose rates are near a boundary --- participation rates, fertility, associational
+membership --- is therefore systematically understated by percentage-point arithmetic. This is a
+correction with teeth, and it costs nothing but using the right metric.
+
+\section{Compute the curvature --- and let it refute you}\label{sec:compute}
+
+\begin{construction}[Ollivier--Ricci curvature]\label{con:orc}
+For a graph $G$ with shortest-path distance $d$, let $m_x$ be the uniform measure on the
+neighbours of $x$. For an edge $(x,y)$,
+\begin{equation}\label{eq:orc}
+\kappa(x,y)\;=\;1-\frac{\W_1(m_x,m_y)}{d(x,y)},
+\end{equation}
+where $\W_1$ is the $1$-Wasserstein distance~\cite{ollivier2009}. Positive $\kappa$ indicates
+overlapping neighbourhoods and redundant paths; negative $\kappa$ indicates a bottleneck. For an
+unweighted graph, $\kappa=-1$ is the extremal value, attained exactly when the endpoints'
+neighbourhoods are disjoint and mutually non-adjacent --- a bridge.
+\end{construction}
+
+This is not a proposal awaiting validation. Discrete Ricci curvature is already used as an
+empirical indicator of systemic fragility: computed on weighted financial networks it correlates
+negatively with fragility, and system-level curvature declines precede
+crashes~\cite{sandhu2016}; the same apparatus has been applied to biological
+networks~\cite{sandhu2015}, with cheaper combinatorial variants
+available~\cite{sreejith2016}. The relevant question for social application is therefore not
+whether curvature is measurable but \emph{which functional of the curvature distribution}
+carries the signal. We answer that with a computation, and the answer is not the obvious one.
+
+\subsection{A matched pair}
+
+Construct two graphs with identical node count ($8$), identical edge count ($11$), and hence
+identical density ($0.393$). Both consist of two four-node clusters. In graph~$A$ the clusters
+are joined by \emph{two} links; in graph~$B$ by \emph{one}, with the freed edge spent inside a
+cluster. The only structural difference is the presence of a cut edge in $B$. Curvature was
+computed exactly from \eqref{eq:orc}, with $\W_1$ solved as a linear program (no
+approximation); the script is published with this record.
+
+\begin{finding}[The mean is the wrong statistic]\label{find:mean}
+Mean curvature does not distinguish the fragile graph from the robust one, and points weakly in
+the \emph{wrong} direction: $\bar\kappa_A=+0.1970$ versus $\bar\kappa_B=+0.2121$. Average
+clustering also points the wrong way ($0.562$ versus $0.750$), and density is identical by
+construction. What identifies the difference is the lower tail: $\min\kappa_A=-0.500$ while
+$\min\kappa_B=-1.000$, the latter attained exactly at the bridge and exactly at the theoretical
+extremum.
+\end{finding}
+
+The lesson is methodological and it is the main practical result of this paper. Fragility is a
+\emph{local} property of the weakest connection, and averaging destroys it: the single cut edge
+in $B$ is diluted by ten well-connected edges, while $B$'s tighter clusters raise its mean above
+$A$'s. Two standard aggregate statistics --- density and clustering --- fail here outright, which
+is the positive case for curvature; but the naive curvature statistic fails too. Any hypothesis
+of the form ``curvature declines as social structure degrades'' must therefore specify the
+functional in advance: the minimum, a low quantile, or the mass below zero --- never the mean.
+Hypotheses in the literature that do not specify this are not yet testable, and a study that
+reports mean curvature can produce a null result while the structure it sought is plainly
+present.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,
+  n/.style={circle, draw, fill=black!6, minimum size=6.5mm, inner sep=0pt,
+            font=\footnotesize},
+  e/.style={draw, black!50},
+  br/.style={draw, very thick, red!65!black}]
+% ---------------- Graph A ----------------
+\begin{scope}
+  \node[n] (a2) at (0,0.85) {2};   \node[n] (a1) at (0.85,0.2) {1};
+  \node[n] (a3) at (1.7,0.85) {3}; \node[n] (a7) at (0.85,-0.85) {7};
+  \node[n] (a4) at (4.2,0.85) {4}; \node[n] (a5) at (5.05,0.2) {5};
+  \node[n] (a6) at (5.9,0.85) {6}; \node[n] (a8) at (5.05,-0.85) {8};
+  \foreach \p/\q in {a1/a2,a1/a3,a2/a3,a1/a7,a3/a7,a4/a5,a4/a6,a5/a6,a4/a8}
+    \draw[e] (\p) -- (\q);
+  \draw[br] (a3) -- node[above, font=\scriptsize, red!65!black] {$\kappa=-0.50$} (a4);
+  \draw[br] (a7) -- node[below, font=\scriptsize, red!65!black] {$\kappa=0.00$} (a8);
+  \node[font=\footnotesize\bfseries] at (2.95,1.75) {$A$: two links --- no cut edge};
+  \node[font=\footnotesize, align=center] at (2.95,-1.85)
+    {$\bar\kappa=+0.197$\quad $\min\kappa=-0.500$};
+\end{scope}
+% ---------------- Graph B ----------------
+\begin{scope}[yshift=-4.4cm]
+  \node[n] (b2) at (0,0.85) {2};   \node[n] (b1) at (0.85,0.2) {1};
+  \node[n] (b3) at (1.7,0.85) {3}; \node[n] (b7) at (0.85,-0.85) {7};
+  \node[n] (b4) at (4.2,0.85) {4}; \node[n] (b5) at (5.05,0.2) {5};
+  \node[n] (b6) at (5.9,0.85) {6}; \node[n] (b8) at (5.05,-0.85) {8};
+  \foreach \p/\q in {b1/b2,b1/b3,b2/b3,b1/b7,b3/b7,b4/b5,b4/b6,b5/b6,b4/b8,b5/b8}
+    \draw[e] (\p) -- (\q);
+  \draw[br] (b3) -- node[above, font=\scriptsize, red!65!black] {$\kappa=-1.00$} (b4);
+  \node[font=\footnotesize\bfseries] at (2.95,1.75) {$B$: one bridge --- a cut edge};
+  \node[font=\footnotesize, align=center] at (2.95,-1.85)
+    {$\bar\kappa=+0.212$\quad $\min\kappa=-1.000$};
+\end{scope}
+\end{tikzpicture}
+\caption{\textbf{The matched pair of Finding~\ref{find:mean}.} Same node count, same edge count,
+same density. $A$ joins its clusters twice; $B$ once, spending the freed edge internally. Exact
+Ollivier--Ricci values from \eqref{eq:orc}. The bridge in $B$ sits at the theoretical extremum
+$\kappa=-1$; in $A$ the corresponding link is only $-0.50$ because mass can be routed around it.
+Mean curvature is \emph{higher} for the fragile graph. Fragility lives in the lower tail, not in
+the average.}\label{fig:pair}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Which statistic detects a cut edge?} Four candidate summaries applied to the
+matched pair. Only the curvature minimum separates the graphs in the correct direction. This is
+the constraint any subsequent hypothesis must respect.}\label{tab:stats}
+\small
+\begin{tabular}{@{}lccp{0.40\textwidth}@{}}
+\toprule
+\textbf{Statistic} & \textbf{$A$ (robust)} & \textbf{$B$ (fragile)} & \textbf{Verdict}\\
+\midrule
+Density & $0.393$ & $0.393$ & identical by construction: blind\\
+Average clustering & $0.562$ & $0.750$ & \emph{wrong direction}: rates the fragile graph
+higher\\
+Mean Ollivier--Ricci $\bar\kappa$ & $+0.1970$ & $+0.2121$ & \emph{wrong direction}: local
+fragility diluted by averaging\\
+Minimum Ollivier--Ricci $\min\kappa$ & $-0.500$ & $-1.000$ & \textbf{correct}, and at the
+theoretical extremum\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Robustness obligations}
+
+Three sensitivities must be reported in any application, because each can manufacture a result.
+\emph{Graph construction}: $\kappa$ depends on which relations count as edges and on any
+thresholding, so the construction must be pre-specified and results shown across at least two
+plausible constructions. \emph{Idleness}: \eqref{eq:orc} uses uniform measures on neighbours
+($\alpha=0$); results should be reported across a range of idleness values, since the sign of
+$\kappa$ for individual edges can move. \emph{Curvature variant}: Ollivier, Forman and
+Lin--Lu--Yau curvatures do not agree edge by edge~\cite{ollivier2009,sreejith2016}, so
+conclusions should be shown to survive the choice, or the choice must be justified in advance.
+
+\section{Three limits of ensemble inference, and the protocol}\label{sec:limits}
+
+The instrument that makes any of this visible is aggregation. That individual acts remain free
+while aggregate rates are stable to several digits is the founding observation of quantitative
+social science --- Quetelet's \emph{physique sociale}, and Durkheim's demonstration that suicide
+rates are properties of social structures rather than of
+biographies~\cite{quetelet1835,durkheim1897}. Three limits bound it.
+
+\textbf{(L1) Dependence, and the gift of non-convergence.} Classical convergence results assume
+independence or weak dependence. Social agents are strongly coupled by imitation and contagion,
+and near a critical threshold correlation length diverges so that fluctuations do not average
+away. This is not a defect to be hidden: rising variance and autocorrelation, and slowed
+recovery from perturbation, are established early-warning signals for approaching
+transitions~\cite{scheffer2009}. Where the ensemble refuses to converge, the refusal is a second
+measurement.
+
+\textbf{(L2) Level, and the fix.} Aggregate association licenses no individual inference --- the
+ecological fallacy~\cite{robinson1950} --- and can reverse under
+aggregation~\cite{simpson1951}. The constructive response is not a caveat but a model class:
+multilevel specifications that estimate individual- and group-level effects
+jointly~\cite{gelman2007}. No person-level claim may be made from any quantity in
+\S\S\ref{sec:fisher}--\ref{sec:compute}.
+
+\textbf{(L3) Reflexivity.} Published models of behaviour alter the behaviour they model:
+parameters estimated under one regime do not survive the regime change a policy
+effects~\cite{lucas1976}. Every prediction below is therefore time-indexed and conditional on a
+policy regime, and none is offered as a law of nature.
+
+\section{Five predictions with falsifiers}\label{sec:pred}
+
+Each is pre-registrable; each names what would refute it; each uses the statistic
+Finding~\ref{find:mean} licenses.
+
+\begin{prediction}[Structure and value regime]\label{pred:1}
+In a panel of $\geq20$ countries, the \emph{lower tail} of the Ollivier--Ricci distribution of
+association networks (co-membership, associational density, local mobility, kin proximity) falls
+as indicators of the second demographic transition advance, controlling for income and
+urbanisation. \emph{Falsifier}: no association, or association in the opposite direction, in the
+pre-specified tail statistic.
+\end{prediction}
+
+\begin{prediction}[Lead--lag]\label{pred:2}
+Decline in the tail statistic precedes decline in cohort fertility, with a detectable lead in a
+panel local-projection design. \emph{Falsifier}: no lead, or reversed ordering.
+\end{prediction}
+
+\begin{prediction}[Matched-community contrast]\label{pred:3}
+Communities independently classified as high-commitment exhibit both a higher curvature tail
+statistic and greater Fisher--Rao stability of behavioural distributions across generations than
+secular communities matched on size and income. \emph{Falsifier}: no difference after matching.
+\end{prediction}
+
+\begin{prediction}[Critical signature]\label{pred:4}
+Populations approaching a fertility or institutional-trust transition display the standard
+early-warning signature in the preceding years~\cite{scheffer2009}. \emph{Falsifier}: absence of
+the signature in retrospective panels where the transition is known to have occurred.
+\end{prediction}
+
+\begin{prediction}[Machine-side test]\label{pred:5}
+An agent architecture that filters by hard externally-sourced constraints, then selects by
+maximality over the admissible set, then refuses with a stated reason when that set is empty,
+attains lower catastrophic-violation rates at equal task performance than a scalar-reward
+baseline on a pre-specified constrained benchmark. \emph{Falsifier}: no improvement, or
+improvement only at prohibitive capability cost.
+\end{prediction}
+
+Prediction~\ref{pred:5} is the cheapest to run and requires no demographic panel; it is
+recommended as the first test.
+
+\section{The diagnostic-only clause}\label{sec:goodhart}
+
+One clause should accompany every indicator of this family, and it is a substantive proposal
+rather than a disclaimer. A measure that becomes a target ceases to be a good
+measure~\cite{goodhart1984}, and the failure is severe for indicators of social health because
+the cheapest way to raise a curvature tail statistic is to engineer the ties that the statistic
+counts, which is not the same as producing the resilience it was built to detect. Three binding
+conditions follow: reporting is aggregate-only, with no person-level scoring, which L2
+independently requires; methods and code are published, since an unauditable indicator of social
+degradation is a governance hazard in itself; and \textbf{no quantity derived from this apparatus
+may be used as an optimisation objective} --- not by a platform, not by a ministry, not by a
+model. These are diagnostics. The moment one becomes a target, the measurement has been
+converted into the pathology it was built to observe.
+
+\section{How to attack this paper}\label{sec:attack}
+
+Four openings, offered because a methods paper that hides them is not doing its job.
+\emph{(1) Identification}: many drift fields fit the same panel, and \S\ref{sec:asym} does not
+supply an identification strategy; a serious critique starts here. \emph{(2) Calibration}: there
+is no analogue of a coupling constant, so all predictions concern rank orderings and lead--lags
+rather than magnitudes --- a real limitation, not a stylistic choice. \emph{(3) Construct
+validity}: whether an association network measured from co-membership data is the relevant
+network for any social claim is an empirical question this paper does not settle.
+\emph{(4) Ceteris paribus}: social regularities hold only under shielding conditions, and the
+conditions are rarely stated~\cite{cartwright1983}. None of these is answered here. All are
+answerable, and each is a paper.
+
+\subsection*{Data and code availability}
+The exact curvature computation of \S\ref{sec:compute} is a short script using
+\texttt{networkx} and \texttt{scipy}, published with this record; $\W_1$ is solved as a linear
+program, so the reported values are exact rather than approximate and are reproducible to
+machine precision.
+
+\begin{multicols}{2}\raggedright
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1.5pt}
+
+\bibitem{sve} Kovnatsky, A. (2026). The \emph{Utilitarismus 404} / SVE series. Zenodo
+preprints, v0.1--v0.4.
+
+\bibitem{worrall1989} Worrall, J. (1989). Structural realism: the best of both worlds?
+\emph{Dialectica}, 43(1--2):99--124.
+
+\bibitem{einstein1916} Einstein, A. (1916). Die Grundlage der allgemeinen
+Relativit\"atstheorie. \emph{Annalen der Physik}, 49:769--822.
+
+\bibitem{dyson1920} Dyson, F. W., Eddington, A. S., and Davidson, C. (1920). A determination of
+the deflection of light by the Sun's gravitational field. \emph{Philosophical Transactions of
+the Royal Society A}, 220:291--333.
+
+\bibitem{bcs2000} Bao, D., Chern, S.-S., and Shen, Z. (2000). \emph{An Introduction to
+Riemann--Finsler Geometry}. New York: Springer.
+
+\bibitem{ambrosio2008} Ambrosio, L., Gigli, N., and Savar\'e, G. (2008). \emph{Gradient Flows
+in Metric Spaces and in the Space of Probability Measures}. Basel: Birkh\"auser.
+
+\bibitem{docarmo1992} do Carmo, M. P. (1992). \emph{Riemannian Geometry}. Boston: Birkh\"auser.
+
+\bibitem{rao1945} Rao, C. R. (1945). Information and the accuracy attainable in the estimation
+of statistical parameters. \emph{Bulletin of the Calcutta Mathematical Society}, 37:81--91.
+
+\bibitem{amari2016} Amari, S. (2016). \emph{Information Geometry and Its Applications}. Tokyo:
+Springer.
+
+\bibitem{ollivier2009} Ollivier, Y. (2009). Ricci curvature of Markov chains on metric spaces.
+\emph{Journal of Functional Analysis}, 256(3):810--864.
+
+\bibitem{sandhu2016} Sandhu, R. S., Georgiou, T. T., and Tannenbaum, A. R. (2016). Ricci
+curvature: an economic indicator for market fragility and systemic risk. \emph{Science
+Advances}, 2(5):e1501495.
+
+\bibitem{sandhu2015} Sandhu, R. et al. (2015). Graph curvature for differentiating cancer
+networks. \emph{Scientific Reports}, 5:12323.
+
+\bibitem{sreejith2016} Sreejith, R. P., Mohanraj, K., Jost, J., Saucan, E., and Samal, A.
+(2016). Forman curvature for complex networks. \emph{Journal of Statistical Mechanics},
+2016:063206.
+
+\bibitem{quetelet1835} Quetelet, A. (1835). \emph{Sur l'homme et le d\'eveloppement de ses
+facult\'es, ou Essai de physique sociale}. Paris: Bachelier.
+
+\bibitem{durkheim1897} Durkheim, E. (1897). \emph{Le Suicide: \'Etude de sociologie}. Paris:
+F\'elix Alcan.
+
+\bibitem{scheffer2009} Scheffer, M. et al. (2009). Early-warning signals for critical
+transitions. \emph{Nature}, 461:53--59.
+
+\bibitem{robinson1950} Robinson, W. S. (1950). Ecological correlations and the behavior of
+individuals. \emph{American Sociological Review}, 15(3):351--357.
+
+\bibitem{simpson1951} Simpson, E. H. (1951). The interpretation of interaction in contingency
+tables. \emph{Journal of the Royal Statistical Society B}, 13(2):238--241.
+
+\bibitem{gelman2007} Gelman, A. and Hill, J. (2007). \emph{Data Analysis Using Regression and
+Multilevel/Hierarchical Models}. Cambridge: Cambridge University Press.
+
+\bibitem{lucas1976} Lucas, R. E. (1976). Econometric policy evaluation: a critique.
+\emph{Carnegie-Rochester Conference Series on Public Policy}, 1:19--46.
+
+\bibitem{goodhart1984} Goodhart, C. A. E. (1984). Problems of monetary management: the UK
+experience. In \emph{Monetary Theory and Practice}, pp. 91--121. London: Macmillan.
+
+\bibitem{cartwright1983} Cartwright, N. (1983). \emph{How the Laws of Physics Lie}. Oxford:
+Oxford University Press.
+
+\end{thebibliography}
+\end{multicols}
+
+\vspace{2mm}
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\centering\small
+\emph{Licensed under SVE Meta-License v4.0 (Share-Alike, Attribution Required). Soli Deo
+Gloria.}}}
+\end{center}
+
+\end{document}
