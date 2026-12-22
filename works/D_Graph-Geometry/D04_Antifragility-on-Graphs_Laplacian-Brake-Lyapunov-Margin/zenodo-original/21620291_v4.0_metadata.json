@@ -1,0 +1,240 @@
+{
+  "created": "2026-07-27T08:08:03.044951+00:00",
+  "modified": "2026-09-06T19:18:13.504871+00:00",
+  "id": 21620291,
+  "conceptrecid": "21620290",
+  "doi": "10.5281/zenodo.21620291",
+  "conceptdoi": "10.5281/zenodo.21620290",
+  "doi_url": "https://doi.org/10.5281/zenodo.21620291",
+  "metadata": {
+    "title": "Antifragility on Graphs: The Laplacian Brake, the Lyapunov Margin, and Multilayer Supra-Laplacian Coupling as One Form (Practitioner's Notes #4–5)",
+    "doi": "10.5281/zenodo.21620291",
+    "publication_date": "2026-07-27",
+    "description": "<h2 class=\"font-semibold leading-tight text-pretty mb-2 mt-4 [.has-inline-images_&amp;]:clear-end text-lg first:mt-0 md:text-lg [hr+&amp;]:mt-4\">antifragility_three_terms.pdf</h2>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">This note tests a three-term objective for graph fortification: maximise the Ollivier&ndash;Ricci curvature gain, subtract a Laplacian/Dirichlet brake that protects the node signal, and add a Lyapunov margin that guarantees shocks decay. Written out, two of the three terms turn out to be the same quadratic form with opposite signs, evaluated on different vectors &mdash; and a fourth classical selector, Ghosh&ndash;Boyd, is that same form again.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">For a candidate edge (u,v) added with weight &delta;, the change in the brake is exactly &delta;‖x_u &minus; x_v‖&sup2;, the change in the Lyapunov dissipation rate at a shock w is exactly &delta;(w_u &minus; w_v)&sup2;, the Ghosh&ndash;Boyd score is &delta;(f_u &minus; f_v)&sup2;, and the first-order ISS response is governed by ((L⁺w)_u &minus; (L⁺w)_v). Every selector in the family is the squared difference of some node potential across the candidate edge; curvature is the only ingredient that is not. The identities are verified numerically to 1.6e-10.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong>Measured consequences</strong>, on two planted single-graph families with a signal on the nodes (blocks: V=200, E&asymp;820; interbank core&ndash;periphery: V=400, E&asymp;730; three seeds):</p>\n<ol class=\"marker:text-quiet list-decimal pl-8\">\n<li class=\"py-0 my-0 prose-p:pt-0 prose-p:mb-2 prose-p:my-0 [&amp;&gt;p]:pt-0 [&amp;&gt;p]:mb-2 [&amp;&gt;p]:my-0\">\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">The instruments are not independent &mdash; ISS and Ghosh&ndash;Boyd correlate at exactly 1.00, dissipation with Ghosh&ndash;Boyd at 0.86, and the two selectors return bit-identical graphs in 3/3 seeds, while curvature correlates with the family at only 0.08&ndash;0.16: two and a half instruments, not four.</p>\n</li>\n<li class=\"py-0 my-0 prose-p:pt-0 prose-p:mb-2 prose-p:my-0 [&amp;&gt;p]:pt-0 [&amp;&gt;p]:mb-2 [&amp;&gt;p]:my-0\">\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">In a 3&times;3 weight grid, the Lyapunov term changes the selected edge in one cell out of twenty-seven &mdash; as a third term on a single graph, it is inert.</p>\n</li>\n<li class=\"py-0 my-0 prose-p:pt-0 prose-p:mb-2 prose-p:my-0 [&amp;&gt;p]:pt-0 [&amp;&gt;p]:mb-2 [&amp;&gt;p]:my-0\">\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">The brake does bind and is expensive: at weight 2 it gives up 16&ndash;97% of the curvature gain for a Dirichlet-energy improvement of 0.1&ndash;0.3 percentage points and a downstream accuracy change within classifier noise.</p>\n</li>\n<li class=\"py-0 my-0 prose-p:pt-0 prose-p:mb-2 prose-p:my-0 [&amp;&gt;p]:pt-0 [&amp;&gt;p]:mb-2 [&amp;&gt;p]:my-0\">\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">The brake and the Lyapunov term cancel exactly to the extent that what one wants to preserve lies along what one wants to dissipate (rank correlation &minus;0.86); at realistic feature noise the raw brake measures noise rather than structure (&minus;0.06), but low-passing the features first restores it to &minus;0.65&hellip;&minus;0.86.</p>\n</li>\n<li class=\"py-0 my-0 prose-p:pt-0 prose-p:mb-2 prose-p:my-0 [&amp;&gt;p]:pt-0 [&amp;&gt;p]:mb-2 [&amp;&gt;p]:my-0\">\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">The ratio selector the algebra implies &mdash; dissipation per unit signal damage, (w_u&minus;w_v)&sup2;/‖x_u&minus;x_v‖&sup2; &mdash; needs no tuning, no LP, no eigensolve, runs in under 0.1 s against the exact greedy's 7 s, and buys 93&ndash;99% of Ghosh&ndash;Boyd's &lambda;₂ at a third of the signal damage.</p>\n</li>\n<li class=\"py-0 my-0 prose-p:pt-0 prose-p:mb-2 prose-p:my-0 [&amp;&gt;p]:pt-0 [&amp;&gt;p]:mb-2 [&amp;&gt;p]:my-0\">\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">The spectral pre-screen fails the selection task again: the exact optimum ranked 85&ndash;101 of 200 in 3/3 seeds, while similarity and ratio screens ranked it 3&ndash;44 &mdash; replicating on a single graph the negative result Note #4 found on a multiplex.</p>\n</li>\n<li class=\"py-0 my-0 prose-p:pt-0 prose-p:mb-2 prose-p:my-0 [&amp;&gt;p]:pt-0 [&amp;&gt;p]:mb-2 [&amp;&gt;p]:my-0\">\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">In a closed repair loop (8 rounds &times; &minus;3/+2 edges), curvature-greedy repair cost 2.1 and 1.2 accuracy points below doing nothing at all &mdash; no repair policy beat leaving the graph alone.</p>\n</li>\n</ol>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong>Reconciliation with Note #3</strong>, where a signal brake demonstrably protected accuracy: the brake's value scales with the volume of rewiring, not with the presence of a signal &mdash; inert at K=3, material at K=16, decisive at thousands of edges.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong>Constructive proposal</strong>: stop scalarising and treat the problem as a generalised Rayleigh quotient over a partitioned set of directions (preserve the signal subspace, dissipate the shock subspace), solvable as a linear-fractional program.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong>Limitations</strong>: two synthetic families, no real data, a smoothing + nearest-centroid downstream proxy rather than a GNN, small budgets, undirected and unweighted edges, no LMI/SDP, and only a single shock direction at a time.</p>\n\n\n<h2 class=\"font-semibold leading-tight text-pretty mb-2 mt-4 [.has-inline-images_&amp;]:clear-end text-lg first:mt-0 md:text-lg [hr+&amp;]:mt-4\">antifragility_multilayer.pdf</h2>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">Note #3 of this series closed by naming multilayer structure \"the honest gap\". This experimental addendum walks into the gap: it extends the curvature-based bottleneck cascade to a multiplex, and reports what the instruments read on a planted two-layer family (two layers &times; 100 nodes, ~600 arcs, 20 interchange arcs, three seeds). The results mostly contradict the hopeful version of the multilayer story, and the way they fail is the contribution.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong>Measured.</strong></p>\n<ol class=\"marker:text-quiet list-decimal pl-8\">\n<li class=\"py-0 my-0 prose-p:pt-0 prose-p:mb-2 prose-p:my-0 [&amp;&gt;p]:pt-0 [&amp;&gt;p]:mb-2 [&amp;&gt;p]:my-0\">\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">Coupling creates a bottleneck species that no single-layer analysis contains: the interchange itself takes 15&ndash;17 of the 20 worst-curvature slots and 4&ndash;5 of the first 6 unpeeling removals.</p>\n</li>\n<li class=\"py-0 my-0 prose-p:pt-0 prose-p:mb-2 prose-p:my-0 [&amp;&gt;p]:pt-0 [&amp;&gt;p]:mb-2 [&amp;&gt;p]:my-0\">\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">The second layer donates survivability, not geometry &mdash; the isolated layer splits when its bridge fails (LCC 0.50) while the multiplex keeps a detour of 7&ndash;9, yet the corridor's curvature is bit-identical to its single-layer value, and worse once a transfer sits at its endpoints.</p>\n</li>\n<li class=\"py-0 my-0 prose-p:pt-0 prose-p:mb-2 prose-p:my-0 [&amp;&gt;p]:pt-0 [&amp;&gt;p]:mb-2 [&amp;&gt;p]:my-0\">\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">Cross-layer budget substitution &mdash; the headline idea &mdash; buys exactly zero: at K = 4, spending in the neighbouring layer or on new transfers moved the watched curvature by 0.000 in 3/3 seeds, while the same budget at home bought +0.267 to +0.329 per edge; a two-line support-locality proposition predicts this in advance, and the measured substitution elasticity, where it exists at all, is 0&ndash;0.45 (median &asymp;0.21).</p>\n</li>\n<li class=\"py-0 my-0 prose-p:pt-0 prose-p:mb-2 prose-p:my-0 [&amp;&gt;p]:pt-0 [&amp;&gt;p]:mb-2 [&amp;&gt;p]:my-0\">\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">Cross-layer Braess is one-directional: intra-layer additions damaged zero arcs in the other layer; transfer additions damaged 18&ndash;24 arcs in one layer and 12&ndash;25 in the other while buying nothing.</p>\n</li>\n<li class=\"py-0 my-0 prose-p:pt-0 prose-p:mb-2 prose-p:my-0 [&amp;&gt;p]:pt-0 [&amp;&gt;p]:mb-2 [&amp;&gt;p]:my-0\">\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">The interdependent geometric cascade is not observed &mdash; killing a layer's only bridge changed the curvature of 0 of 272&ndash;321 arcs in the other layer; what is interdependent is connectivity.</p>\n</li>\n<li class=\"py-0 my-0 prose-p:pt-0 prose-p:mb-2 prose-p:my-0 [&amp;&gt;p]:pt-0 [&amp;&gt;p]:mb-2 [&amp;&gt;p]:my-0\">\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">The supra-Fiedler screen has a validity regime: recall of planted bridges is 6/6 while the interlayer cut outweighs the intra-layer cut, and collapses to 0/6 once it does not, the Fiedler mode flipping to the interlayer mode; a one-dot-product diagnostic detects the flip.</p>\n</li>\n<li class=\"py-0 my-0 prose-p:pt-0 prose-p:mb-2 prose-p:my-0 [&amp;&gt;p]:pt-0 [&amp;&gt;p]:mb-2 [&amp;&gt;p]:my-0\">\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">Coupled quasi-harmonic bases (Procrustes alignment on 20 anchors) transfer correspondence at 0.87 correlation to 80 held-out nodes and are immune to the coupling parameter &mdash; but the naive per-layer eigenvector scores 1.00 on this family, so the machinery only pays where node sets genuinely differ.</p>\n</li>\n<li class=\"py-0 my-0 prose-p:pt-0 prose-p:mb-2 prose-p:my-0 [&amp;&gt;p]:pt-0 [&amp;&gt;p]:mb-2 [&amp;&gt;p]:my-0\">\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">The spectral pre-screen that works for detection fails for selection: the exact pool optimum sat at spectral rank 85&ndash;120 of 266 in 3/3 seeds.</p>\n</li>\n<li class=\"py-0 my-0 prose-p:pt-0 prose-p:mb-2 prose-p:my-0 [&amp;&gt;p]:pt-0 [&amp;&gt;p]:mb-2 [&amp;&gt;p]:my-0\">\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">On the Lyapunov question: for linear consensus the contraction factor is &lambda;₂ in disguise, but under nonlinear Kuramoto the ranking of selectors depends on where the shock lands &mdash; curvature-greedy repair resynchronises 12&ndash;21% faster against a kick across the corridor it repaired and 38&ndash;65% slower against a kick in the other layer. That asymmetry, not the LMI machinery, is the argument for an input-to-state formulation.</p>\n</li>\n</ol>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">The MILP / multi-commodity-flow formulation of the multilayer inverse problem is stated exactly; no MILP or LMI solver was run.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong>Also raised and left open</strong>: the self-healing repair loop is a switched system, so per-round certificates do not compose; directed (non-normal) layers can amplify shocks transiently while every eigenvalue reports stability; and raising &lambda;₂ lowers the delay margin &pi;/(2&lambda;_max) (measured cost here: 0&ndash;7.7%).</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">The record includes the full experiment suite (<code>mlx.py</code>, <code>exp21_multilayer.py</code>) and raw results (<code>results.json</code>); every number in the note comes from that code.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong>Limitations</strong>: one synthetic family, two layers, undirected, V = 200, no real data.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "graph rewiring",
+      "Ollivier–Ricci curvature",
+      "Dirichlet energy",
+      "Laplacian regularisation",
+      "Lyapunov stability",
+      "input-to-state stability",
+      "algebraic connectivity",
+      "Ghosh–Boyd",
+      "graph signal processing",
+      "over-squashing",
+      "fractional programming",
+      "network resilience",
+      "self-healing networks",
+      "multilayer networks",
+      "multiplex",
+      "supra-Laplacian",
+      "graph bottlenecks",
+      "coupled quasi-harmonic bases",
+      "joint diagonalization",
+      "Braess paradox",
+      "interdependent networks",
+      "grounded Laplacian",
+      "Kuramoto synchronization",
+      "switched systems",
+      "contagion",
+      "mixed-integer programming",
+      "multi-commodity flow",
+      "systemic risk",
+      "multimodal transport"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21604956",
+        "relation": "isDerivedFrom",
+        "resource_type": "publication-report",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21597761",
+        "relation": "isDerivedFrom",
+        "resource_type": "publication-report",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21559735",
+        "relation": "isDerivedFrom",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v4.0",
+    "language": "eng",
+    "custom": {
+      "code:programmingLanguage": [
+        {
+          "id": "python",
+          "title": {
+            "en": "Python"
+          }
+        }
+      ],
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<p>[wAI ~ (prhps) wErrors]</p>\n<p>&nbsp;</p>",
+    "upload_type": "publication",
+    "publication_type": "report",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21620291",
+      "recid": 21620291
+    }
+  },
+  "title": "Antifragility on Graphs: The Laplacian Brake, the Lyapunov Margin, and Multilayer Supra-Laplacian Coupling as One Form (Practitioner's Notes #4–5)",
+  "links": {
+    "self": "https://zenodo.org/api/records/21620291",
+    "html": "https://zenodo.org/records/21620291",
+    "doi": "https://doi.org/10.5281/zenodo.21620291",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21620290",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21620291.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21620290.svg",
+    "files": "https://zenodo.org/api/records/21620291/files",
+    "thumb250": "https://zenodo.org/record/21620291/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/21620291/thumb10",
+      "50": "https://zenodo.org/record/21620291/thumb50",
+      "100": "https://zenodo.org/record/21620291/thumb100",
+      "250": "https://zenodo.org/record/21620291/thumb250",
+      "750": "https://zenodo.org/record/21620291/thumb750",
+      "1200": "https://zenodo.org/record/21620291/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21620291",
+    "latest_draft_html": "https://zenodo.org/deposit/21620291",
+    "publish": "https://zenodo.org/api/deposit/depositions/21620291/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21620291/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21620291/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21620291/actions/newversion",
+    "record": "https://zenodo.org/api/records/21620291",
+    "record_html": "https://zenodo.org/record/21620291",
+    "latest": "https://zenodo.org/api/records/21620291/versions/latest",
+    "latest_html": "https://zenodo.org/records/21620291/latest"
+  },
+  "record_id": 21620291,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "8bcbfd99-ced3-49a3-a5e6-267842633822",
+      "filename": "antifragility_multilayer.pdf",
+      "filesize": 454799,
+      "checksum": "29e2ce023726526a397958d68c91e774",
+      "links": {
+        "self": "https://zenodo.org/api/records/21620291/files/8bcbfd99-ced3-49a3-a5e6-267842633822",
+        "download": "https://zenodo.org/api/records/21620291/draft/files/antifragility_multilayer.pdf/content"
+      }
+    },
+    {
+      "id": "651aea62-91aa-41fc-8cb5-ec1ac4abbcb8",
+      "filename": "antifragility_three_terms.pdf",
+      "filesize": 386795,
+      "checksum": "842dac629ab1c955ef1bc75d58f17fd3",
+      "links": {
+        "self": "https://zenodo.org/api/records/21620291/files/651aea62-91aa-41fc-8cb5-ec1ac4abbcb8",
+        "download": "https://zenodo.org/api/records/21620291/draft/files/antifragility_three_terms.pdf/content"
+      }
+    },
+    {
+      "id": "0a8db676-8f3d-4d93-a1c5-7c276b482efc",
+      "filename": "antifragility_three_terms.tex",
+      "filesize": 39259,
+      "checksum": "67966dda1bb2976bf3e299a14475109c",
+      "links": {
+        "self": "https://zenodo.org/api/records/21620291/files/0a8db676-8f3d-4d93-a1c5-7c276b482efc",
+        "download": "https://zenodo.org/api/records/21620291/draft/files/antifragility_three_terms.tex/content"
+      }
+    },
+    {
+      "id": "8143fa27-0211-4faa-88f7-320ca8cc02c2",
+      "filename": "antifragility_multilayer.tex",
+      "filesize": 78001,
+      "checksum": "c86369242dd8caffb8e95fc85a047aee",
+      "links": {
+        "self": "https://zenodo.org/api/records/21620291/files/8143fa27-0211-4faa-88f7-320ca8cc02c2",
+        "download": "https://zenodo.org/api/records/21620291/draft/files/antifragility_multilayer.tex/content"
+      }
+    },
+    {
+      "id": "cc280c34-6917-4895-b9df-43589c24eb5e",
+      "filename": "exp22_single.py",
+      "filesize": 16391,
+      "checksum": "a2cc57771408063b114edb85aed4a74a",
+      "links": {
+        "self": "https://zenodo.org/api/records/21620291/files/cc280c34-6917-4895-b9df-43589c24eb5e",
+        "download": "https://zenodo.org/api/records/21620291/draft/files/exp22_single.py/content"
+      }
+    },
+    {
+      "id": "4eb5982f-faa3-423f-ad52-c2afa11baefe",
+      "filename": "results_antifragility_multilayer.json",
+      "filesize": 72254,
+      "checksum": "0e6b97de5f6d9daf9a2628b7ad2d3800",
+      "links": {
+        "self": "https://zenodo.org/api/records/21620291/files/4eb5982f-faa3-423f-ad52-c2afa11baefe",
+        "download": "https://zenodo.org/api/records/21620291/draft/files/results_antifragility_multilayer.json/content"
+      }
+    },
+    {
+      "id": "a573f082-03f5-4130-887f-1c36a2d8c11c",
+      "filename": "lyap1.py",
+      "filesize": 17499,
+      "checksum": "c408d84e9e5d2f9cd16fe6c4c657308a",
+      "links": {
+        "self": "https://zenodo.org/api/records/21620291/files/a573f082-03f5-4130-887f-1c36a2d8c11c",
+        "download": "https://zenodo.org/api/records/21620291/draft/files/lyap1.py/content"
+      }
+    },
+    {
+      "id": "9008973b-916d-443c-9f3e-d0ff892c203d",
+      "filename": "results_antifragility_three_terms.json",
+      "filesize": 75301,
+      "checksum": "88438f03531bf20ef9c514c0ff65f694",
+      "links": {
+        "self": "https://zenodo.org/api/records/21620291/files/9008973b-916d-443c-9f3e-d0ff892c203d",
+        "download": "https://zenodo.org/api/records/21620291/draft/files/results_antifragility_three_terms.json/content"
+      }
+    },
+    {
+      "id": "a19dea9a-ce45-48ae-9f87-c71067b938c7",
+      "filename": "exp21_multilayer.py",
+      "filesize": 36280,
+      "checksum": "c3b70092672c38c898153aba807fc29c",
+      "links": {
+        "self": "https://zenodo.org/api/records/21620291/files/a19dea9a-ce45-48ae-9f87-c71067b938c7",
+        "download": "https://zenodo.org/api/records/21620291/draft/files/exp21_multilayer.py/content"
+      }
+    },
+    {
+      "id": "a81c77a2-324f-4595-a449-f8dfdd29ccde",
+      "filename": "mlx.py",
+      "filesize": 19492,
+      "checksum": "27d328659eba26cebba0b6b4634867f3",
+      "links": {
+        "self": "https://zenodo.org/api/records/21620291/files/a81c77a2-324f-4595-a449-f8dfdd29ccde",
+        "download": "https://zenodo.org/api/records/21620291/draft/files/mlx.py/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
