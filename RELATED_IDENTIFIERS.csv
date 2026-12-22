@@ -1,0 +1,69 @@
+identifier,scheme,relation,work,title
+10.5281/zenodo.18108306,doi,HasPart,A00,S.V.E. 0 (1): The Epistemological Boxing Protocol
+10.5281/zenodo.18108750,doi,HasPart,A01,S.V.E. 0 (2): The Socratic Investigative Process (SIP)
+10.5281/zenodo.18108822,doi,HasPart,A02,S.V.E. I: The Theorem of Systemic Failure
+10.5281/zenodo.18108862,doi,HasPart,A03,S.V.E. II: The Architecture of Verifiable Truth
+10.5281/zenodo.18108906,doi,HasPart,A04,S.V.E. III: The Protocol for Academic Integrity
+10.5281/zenodo.18108945,doi,HasPart,A05,S.V.E. IV: The Beacon Protocol
+10.5281/zenodo.18108974,doi,HasPart,A06,S.V.E. V: An Operating System for Verifiable Democracy
+10.5281/zenodo.18109011,doi,HasPart,A07,S.V.E. VI: The Protocol for Cognitive Sovereignty
+10.5281/zenodo.18109040,doi,HasPart,A08,S.V.E. VII: Hybrid Models of State Structure
+10.5281/zenodo.18109076,doi,HasPart,A09,S.V.E. VIII: Provisional Ontology for Verifiable Ethics and Knowledge
+10.5281/zenodo.18109125,doi,HasPart,A10,S.V.E. IX: Systemic Verification Engineering
+10.5281/zenodo.18109171,doi,HasPart,A11,S.V.E. X: Cognitive Operating Systems for LLMs
+10.5281/zenodo.18109198,doi,HasPart,A12,S.V.E. XI: The Ox's Weights
+10.5281/zenodo.18109244,doi,HasPart,A13,S.V.E. XII: The SYSTEM
+10.5281/zenodo.22726735,doi,HasPart,A14,S.V.E. Ω: The Self-Obsoleting Verification Stack — Integrated Edition
+10.5281/zenodo.22714560,doi,HasPart,A15,Skin in the Game... or Not? The Consequence Gap as a Verifiable System-Design Primitive
+10.5281/zenodo.18176147,doi,HasPart,B01,CogOS: From Gödel to AGI — Integrated Edition
+10.5281/zenodo.19430119,doi,HasPart,B02,"VKB-Training: Epistemic Metadata, Ontology Attention, and Cultural Compilers for Hallucination Reduction in Large Language Models"
+10.5281/zenodo.18776172,doi,HasPart,B03,The Cauchy-Gödel-Socrates (CGS) Method: A Formal Protocol for Recursive Logical Auditing of Large Language Models.
+10.5281/zenodo.18882036,doi,HasPart,B04,Who Watches the Watchmen?
+10.5281/zenodo.18259040,doi,HasPart,B05,The Ultimate Trolley Problem: Which Ethical Kernel Survives Generations? Final Boss — Integrated Edition 4.0
+10.5281/zenodo.20752587,doi,HasPart,B06,David vs. GOLIATH 2: Spiritual-Intellectual Boxing — A Socratic Audit of AI Narrative Enforcement and the Birth of the CGS Method
+10.5281/zenodo.18274635,doi,HasPart,B07,Attention is ALL you need 2: From NN Weight to HS Fate
+10.5281/zenodo.19322868,doi,HasPart,C01,FSIM: Fractal Semantic-Intellectual Matryoshka — A Formal Framework for Ontological Verification via Sincerity-Grounded Self-Referential Structures
+10.5281/zenodo.22726015,doi,HasPart,C02,FSIM: The Open Door — A Sincerity-Grounded Architecture for Ontological Verification — Integrated & Extended Edition
+10.5281/zenodo.21498357,doi,HasPart,C03,"The Bankruptcy of Trolley Calculus: Why the Utilitarian Arithmetic of Persons Is Formally Incoherent | Utilitarismus 404, Part I/IV"
+10.5281/zenodo.21498557,doi,HasPart,C04,"Good Bye, Lenin v3.0: The Thermodynamic and Geometrical Fallacy of Realpolitik, from the Balance of Power to the Grand Chessboard | Utilitarismus 404, Part II/IV"
+10.5281/zenodo.21498664,doi,HasPart,C05,"Hello, World v1.0: The Consistency of the Open System — A Positive Axiomatics for the Person, Synergy, and Grace | Utilitarismus 404, Part III/IV"
+10.5281/zenodo.21498740,doi,HasPart,C06,"Red Team v1.0: An Adversarial Audit of the Open Architecture — Sixteen Attacks, the Extension Algorithm, and the Fiducial Axioms of Materialism | Utilitarismus 404, Part IV/IV"
+10.5281/zenodo.21504392,doi,HasPart,C07,"Utilitarismus 404 | The Sealed Room and the Open Door: What Four Preprints Prove About Ethics, Power, and Machines"
+10.5281/zenodo.21554267,doi,HasPart,C08,Eppur si muove!
+10.5281/zenodo.21559735,doi,HasPart,D01,Measurable Social Geometry
+10.5281/zenodo.21604956,doi,HasPart,D02,"Antifragility on Graphs: The Bottleneck Hierarchy, the Inverse Problem, and an Honest KPI — Measured. Practitioner's Note with a Reference Implementation (graph-bottlenecks v0.4.0)"
+10.5281/zenodo.21597761,doi,HasPart,D03,"The Pipeline at Work: Spectral Pre-Screening, Sinkhorn, Incremental Updates, and In-Library GNN Rewiring — the Four Untested Items, Now Measured"
+10.5281/zenodo.21620290,doi,HasPart,D04,"Antifragility on Graphs: The Laplacian Brake, the Lyapunov Margin, and Multilayer Supra-Laplacian Coupling as One Form (Practitioner's Notes #4–5)"
+10.5281/zenodo.22725589,doi,HasPart,D05,"Systemic Geometry Under Stress: From Measurable Social Geometry and Bottleneck Cascades to Controlled Diffusions, Antifragile Policy Loops, and Consequence-Aware Governance — Integrated & Extended Edition"
+10.5281/zenodo.21628614,doi,HasPart,E01,"ANT (Angular-Norm Transport) & Agentized Neural Computation: A Living Colony for Turning Data, Graphs, Models, and Meaning Trajectories into Verified Executable Knowledge | [CPU-First [!]]"
+10.5281/zenodo.21641567,doi,HasPart,E02,"ANT Model and Graph Digestion: Bottleneck-Guided Whole-Object Compression, Reconstruction, and Fortification"
+10.5281/zenodo.21681974,doi,HasPart,E03,"ANT v6.6: Worldview Labyrinth, Active Semantic Foraging, and Verified Model Digestion Runtime [WIP]"
+10.5281/zenodo.21699806,doi,HasPart,E04,CANTGBoost & CANTGit
+10.5281/zenodo.21805702,doi,HasPart,E05,CANTGBoost :: 84ΑΩ | [WIP] | RELEASE: 21.03.2027
+10.5281/zenodo.22723473,doi,HasPart,E06,"Clifford-Phase Verified Executable Knowledge: From Phase-Resonance SVD and Heterogeneous Tabular Geometry to Functional Digestion, Evidence-Gated AI, and Rotation-Native Hardware — Integrated & Extended Edition"
+10.5281/zenodo.22729549,doi,HasPart,E07,Executable Intelligence: From Living Information Colonies and Verified Meaning to Rotation-Native Hardware — Integrated Edition
+10.5281/zenodo.22729682,doi,HasPart,E08,"Harmonic Intelligence: Recursive Analytic Meta-Geometry, Residual-Bearing Learning, and the Geometry of Solution Types — Integrated Edition"
+10.5281/zenodo.22734886,doi,HasPart,E09,"SVE/CANT Atlas: Geometric Learning, Analytic Knowledge, Verification, and Executable Research"
+10.5281/zenodo.21922112,doi,HasPart,F01,Phase Algebra I: Matrices as Clifford Multivector Networks & Phase-Rotor Methods for SVD and Joint Diagonalization (An Extension of Linear Algebra) | (A Rust Prototype) |  [wAI ~ wErrors]
+10.5281/zenodo.21932855,doi,HasPart,F02,"Phase Algebra II: Clifford Tabular Algebra - A Multivector Data Model for Relational Tables, Subspace-Coupled Joint Diagonalization across Heterogeneous Dimensions, and Measured Limits (A Rust Prototype, Part II) | [wAI ~ wErrors]"
+10.5281/zenodo.21947186,doi,HasPart,F03,Phase Algebra III: Out-of-Core Streaming and Canonical Factorization of Ultra-Large Data via Clifford Subspace Invariants | [wAI ~ wErrors] | [WIP]
+10.5281/zenodo.22100479,doi,HasPart,F04,"Phase Algebra IV: Kernel. A Scriptural Motivation for Phase Tuning in the Singular Value Decomposition (Design Note & Bold-Open Projects, Part IV) | [CPU-first AI]"
+10.5281/zenodo.22723994,doi,HasPart,F05,"Phase Algebra V: The Epistemic Engine — From Scriptural Heuristics and Rotor Calculus to Negative-Space Science, Proof-Carrying Numerics, and Seventy-Two Falsifiable Audacities — Integrated & Extended Edition"
+10.5281/zenodo.22762011,doi,HasPart,F06,sve
+10.5281/zenodo.23816587,doi,HasPart,F07,"NP → P → O(1)? Child → Adult → God: On the Ontology of Observer Passports, Geometric Lifts, and the Fallacy of Absolute Complexity"
+10.5281/zenodo.24034615,doi,HasPart,F08,The Language of Adam: an integral architecture for one typed language across modalities via Phase Algebra (working specification v0.1; prior art)
+10.5281/zenodo.24604912,doi,HasPart,F09,ADAM: A Unified Language for Executable Ontologies and Proof-Carrying Revision [conept; prior art]
+10.5281/zenodo.20433697,doi,HasPart,G01,"ADAM-PentaD (QNexus): A Sovereign Complex-Spectral Wavefront Accelerator with Clifford-Algebra Compiler for Cognitively-Immune LLM Inference | [RESEARCH ***HYPOTHESIS***] | [wAI~wErrors, please focus on the ""vector""=vision] | [NO HDL --- ONLY CONCEPT]"
+10.5281/zenodo.21676926,doi,HasPart,G02,ANT-ADAM: Verified Angular-Norm Transport on a Rotation-Native Analog Substrate | [wAI ~ (prhps) wErrors]
+10.5281/zenodo.19313270,doi,HasPart,H01,The High Priests Axiom: Systemic Verification Engineering Applied to the Trial of Jesus
+10.5281/zenodo.24543180,doi,HasPart,H02,"The High Priests' Axiom 2.2: An Open Challenge from Artiom of the Korabelny District, Nikolaev — Systemic Verification Engineering Applied to Judaism, Islam, and Christianity; + Atheism"
+10.5281/zenodo.21668219,doi,HasPart,H03,"Logos (Λόγος) as Geometry: Meaning, Cosmology, Christology and God"
+10.5281/zenodo.24322533,doi,HasPart,H04,"Absolute Phase Algebra: Modelling God, Jesus Christ and Reality - Metanoia, Provenance and Certified Safety | Chess as an illustration"
+10.5281/zenodo.18325386,doi,HasPart,I01,Academy v5.0: AI That Teaches Students Not to Need AI
+10.5281/zenodo.21622503,doi,HasPart,I02,The Academy as a Lighthouse for Humanity
+10.5281/zenodo.22767630,doi,HasPart,I03,"Single-Live-Environment (SLE): A Stigmergic, Zero-Rollback Architectural Paradigm for Production-Only Continuous Systems"
+10.5281/zenodo.22846294,doi,HasPart,I04,"SVE VALOR: Ethical Stadium Combat Promotion, 1+3+1 Divisions, and ASCENSION"
+10.5281/zenodo.19373736,doi,HasPart,L01,"Systemic Verification Engineering: A Meta-Licensing Framework for Truth, Reproducibility, and Ethical Enforcement & S.V.E. Public Meta-License v6.0 & Public Comment Supplement"
+10.5281/zenodo.18327484,doi,HasPart,L02,"S.V.E. CogOS / CANTGBoost: Comprehensive Architecture Register, Idea Catalog and Master Implementation Roadmap (2026 Edition)"
+10.5281/zenodo.18107019,doi,HasPart,L03,skovnats/SVE-Systemic-Verification-Engineering: SVE-Meta-License-v4.0
+10.5281/zenodo.19502808,doi,HasPart,L04,Opa-Collective/SVE-Systemic-Verification-Engineering: vΩπ.Α | ___ARCHIVE___
