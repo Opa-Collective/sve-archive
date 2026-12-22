@@ -1,0 +1,239 @@
+{
+  "created": "2026-09-12T15:32:15.309728+00:00",
+  "modified": "2026-09-12T15:32:16.556995+00:00",
+  "id": 22726982,
+  "conceptrecid": "18176147",
+  "doi": "10.5281/zenodo.22726982",
+  "conceptdoi": "10.5281/zenodo.18176147",
+  "doi_url": "https://doi.org/10.5281/zenodo.22726982",
+  "metadata": {
+    "title": "CogOS: From Gödel to AGI — Integrated Edition",
+    "doi": "10.5281/zenodo.22726982",
+    "publication_date": "2026-09-12",
+    "description": "<blockquote>\n<p>[wAI ~ wErrors]</p>\n<p><em>&laquo;All models are wrong, but some are useful.&raquo;</em> &mdash; <strong>George E. P. Box (1976)</strong></p>\n</blockquote>\n<p>This preprint integrates CogOS, the mathematical companion &ldquo;Ontology Refinement as Equivariant Coordinate Discovery,&rdquo; S.V.E. IV/VIII/IX/X/XI/XII, the later &ldquo;Metric Is Not a Metaphor&rdquo; correction, and accompanying meaning-calibration, mathematical-review, hypothesis-backlog and prompt artifacts. Its central research thesis is that intelligence is not exhausted by optimization inside a fixed representation: a deeper capability is to detect representational failure, discover or construct better coordinates and concepts, preserve justified invariants across the transition, and verify the new representation against reality and counterevidence.</p>\n<p>The synthesis introduces an Intelligence Passport rather than a scalar intelligence score; an Ontology Commit / AtlasGit-style versioning model; a Living Intelligence Stack; a machine scientific-revolution benchmark; a freedom/non-totalization boundary for human-facing systems; local-subspace cultural compilers; and explicit interfaces to FSIM ontology CI, ANT/CANTGBoost, .antcolony/CANTGit, Verified Executable Knowledge, Phase/Clifford, Systemic Geometry Under Stress, Consequence Gap and S.V.E. Omega.</p>\n<p>The paper also narrows over-strong historical claims. G&ouml;del&rsquo;s incompleteness theorems do not by themselves prove semantic, ethical or theological conclusions; a learned ethical embedding is not a transcendent oracle; and geometric language earns scientific status only after the state space is specified, the metric is derived or operationalized, and novel quantitative predictions survive falsification. Highly speculative hypotheses (semantic Ricci flow, S3 consciousness, moral holonomy, theological Perelman analogies, etc.) are preserved in a typed registry rather than presented as established results.</p>\n<h2>Evidence boundary / notes</h2>\n<ul>\n<li>\n<p>The core CogOS architecture is theoretical; source documents explicitly state that empirical validation is incomplete or absent for many claims.</p>\n</li>\n<li>\n<p>AI-generated examples and AI dialogue are treated as hypothesis-generation material, not independent empirical evidence.</p>\n</li>\n<li>\n<p>The Christian/Christological layer is retained as a declared theological profile and research hypothesis where appropriate; it receives no automatic mathematical privilege.</p>\n</li>\n<li>\n<p>The &ldquo;Metric Is Not a Metaphor&rdquo; supplement governs the geometry scope: specify state space, derive/operationalize metrics, and issue falsifiable quantitative predictions.</p>\n</li>\n<li>\n<p>No person-level moral or dehumanization score is proposed.</p>\n</li>\n<li>\n<p>No literal self-harm or human self-sacrifice experiment is proposed; the systems analogue is bounded costly self-limitation, abstention, rollback, or shutdown.</p>\n</li>\n</ul>\n<h2>Suggested related identifiers / works</h2>\n<ul>\n<li>\n<p>S.V.E. Omega: The Self-Obsoleting Verification Stack (companion synthesis)</p>\n</li>\n<li>\n<p>FSIM: The Open Door v1.2 (ontology CI / epistemic contracts)</p>\n</li>\n<li>\n<p>Verified Executable Knowledge (ANT/CANT synthesis)</p>\n</li>\n<li>\n<p>Phase Algebra V: The Epistemic Engine</p>\n</li>\n<li>\n<p>Systemic Geometry Under Stress v1.1</p>\n</li>\n<li>\n<p>CANTGBoost: <a href=\"https://huggingface.co/skovnats/CANTGBoost\">https://huggingface.co/skovnats/CANTGBoost</a></p>\n</li>\n<li>\n<p>CANTGBoost Zenodo: <a href=\"https://doi.org/10.5281/zenodo.21699806\">https://doi.org/10.5281/zenodo.21699806</a></p>\n</li>\n<li>\n<p>ANT record: <a href=\"https://doi.org/10.5281/zenodo.21628614\">https://doi.org/10.5281/zenodo.21628614</a></p>\n</li>\n<li>\n<p>S.V.E. Meta-License: <a href=\"https://doi.org/10.5281/zenodo.19373736\">https://doi.org/10.5281/zenodo.19373736</a></p>\n</li>\n</ul>\n<p><span><strong>S.V.E. Meta-License v5.0</strong></span></p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "CogOS",
+      "Strong AI / AGI",
+      "Ontology-Language Co-Evolution",
+      "Transcendental Kernel",
+      "Invariant Semantic Core",
+      "Lyapunov Stability",
+      "Differential Geometry",
+      "Joint Diagonalization",
+      "Riemannian Metric",
+      "Bayesian Hypothesis",
+      "AI Ethics",
+      "Conscious Madness Protocol",
+      "Self-Sacrifice / Self-Termination",
+      "Resurrection Protocol",
+      "Forbidden Fruit Principle",
+      "Gödelian Incompleteness",
+      "Christ-Vector",
+      "THE SYSTEM (P1-P5)",
+      "Cultural Compilers",
+      "Epistemic Humility",
+      "Ricci Flow",
+      "Noether's theorem",
+      "geometric ethics",
+      "cultural relativism",
+      "Equivariant Learning",
+      "Invariant Theory",
+      "Symmetry",
+      "Knowledge Representation",
+      "Semantic Geometry",
+      "Geometric Invariant Theory",
+      "Algebraic Geometry",
+      "Representation Learning",
+      "Ontology Refinement",
+      "Artificial General Intelligence",
+      "Strong AI",
+      "Systemic Verification Engineering",
+      "artificial intelligence",
+      "AGI",
+      "representation learning",
+      "ontology refinement",
+      "semantic manifolds",
+      "equivariance",
+      "invariants",
+      "scientific discovery",
+      "AI alignment",
+      "epistemic verification",
+      "knowledge graphs",
+      "semantic versioning",
+      "provenance",
+      "mechanistic interpretability",
+      "information geometry",
+      "optimal transport",
+      "graph curvature",
+      "cultural alignment",
+      "human agency",
+      "self-obsoleting systems"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107020",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.18241496",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "dates": [
+      {
+        "type": "available"
+      }
+    ],
+    "version": "v1.1",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/tree/master/Papers",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h1>Plain-English License Note</h1>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.0</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.0, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.22726982",
+      "recid": 22726982
+    }
+  },
+  "title": "CogOS: From Gödel to AGI — Integrated Edition",
+  "links": {
+    "self": "https://zenodo.org/api/records/22726982",
+    "html": "https://zenodo.org/records/22726982",
+    "doi": "https://doi.org/10.5281/zenodo.22726982",
+    "parent_doi": "https://doi.org/10.5281/zenodo.18176147",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22726982.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18176147.svg",
+    "files": "https://zenodo.org/api/records/22726982/files",
+    "thumb250": "https://zenodo.org/record/22726982/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/22726982/thumb10",
+      "50": "https://zenodo.org/record/22726982/thumb50",
+      "100": "https://zenodo.org/record/22726982/thumb100",
+      "250": "https://zenodo.org/record/22726982/thumb250",
+      "750": "https://zenodo.org/record/22726982/thumb750",
+      "1200": "https://zenodo.org/record/22726982/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/22726982",
+    "latest_draft_html": "https://zenodo.org/deposit/22726982",
+    "publish": "https://zenodo.org/api/deposit/depositions/22726982/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/22726982/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/22726982/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/22726982/actions/newversion",
+    "record": "https://zenodo.org/api/records/22726982",
+    "record_html": "https://zenodo.org/record/22726982",
+    "latest": "https://zenodo.org/api/records/22726982/versions/latest",
+    "latest_html": "https://zenodo.org/records/22726982/latest"
+  },
+  "record_id": 22726982,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "61192051-42d6-42ec-8e8f-0127e87e6ac3",
+      "filename": "geometry_of_intelligence_FINAL.pdf",
+      "filesize": 722295,
+      "checksum": "b3994a4f0ff91b110d9d7295e4000661",
+      "links": {
+        "self": "https://zenodo.org/api/records/22726982/files/61192051-42d6-42ec-8e8f-0127e87e6ac3",
+        "download": "https://zenodo.org/api/records/22726982/draft/files/geometry_of_intelligence_FINAL.pdf/content"
+      }
+    },
+    {
+      "id": "f5237ca6-0add-4001-8f6b-0bc228f3c558",
+      "filename": "PROMPTS.md",
+      "filesize": 5676,
+      "checksum": "7e314feecafed7c0bfff249da13f6731",
+      "links": {
+        "self": "https://zenodo.org/api/records/22726982/files/f5237ca6-0add-4001-8f6b-0bc228f3c558",
+        "download": "https://zenodo.org/api/records/22726982/draft/files/PROMPTS.md/content"
+      }
+    },
+    {
+      "id": "137ea092-3c45-404c-8cd0-91b9a590ac06",
+      "filename": "License",
+      "filesize": 2753,
+      "checksum": "19fcd1998e0570cf5ae27de9b5cb7408",
+      "links": {
+        "self": "https://zenodo.org/api/records/22726982/files/137ea092-3c45-404c-8cd0-91b9a590ac06",
+        "download": "https://zenodo.org/api/records/22726982/draft/files/License/content"
+      }
+    },
+    {
+      "id": "97a4e082-b711-4fbb-bda4-cd6229cfb7fd",
+      "filename": "src.zip",
+      "filesize": 7465861,
+      "checksum": "2c64097daf7ffc25ce0d55be52342ef9",
+      "links": {
+        "self": "https://zenodo.org/api/records/22726982/files/97a4e082-b711-4fbb-bda4-cd6229cfb7fd",
+        "download": "https://zenodo.org/api/records/22726982/draft/files/src.zip/content"
+      }
+    },
+    {
+      "id": "728fd9ab-7a98-4f86-9fce-12bf9a88b8a8",
+      "filename": "SOURCE_ATLAS_geometry_of_intelligence.pdf",
+      "filesize": 1964905,
+      "checksum": "6b5477b2bed8efb85f1fe2b08982692f",
+      "links": {
+        "self": "https://zenodo.org/api/records/22726982/files/728fd9ab-7a98-4f86-9fce-12bf9a88b8a8",
+        "download": "https://zenodo.org/api/records/22726982/draft/files/SOURCE_ATLAS_geometry_of_intelligence.pdf/content"
+      }
+    },
+    {
+      "id": "b6b67860-7b5b-49d9-bba8-ec6d3b861d73",
+      "filename": "PROMPTS.pdf",
+      "filesize": 68599,
+      "checksum": "71857ded3b94442bd30e8df4c1a78024",
+      "links": {
+        "self": "https://zenodo.org/api/records/22726982/files/b6b67860-7b5b-49d9-bba8-ec6d3b861d73",
+        "download": "https://zenodo.org/api/records/22726982/draft/files/PROMPTS.pdf/content"
+      }
+    },
+    {
+      "id": "1c060b2f-e06e-4856-b613-e241557cf297",
+      "filename": "HYPOTHESIS_REGISTRY_geometry_of_intelligence.pdf",
+      "filesize": 184726,
+      "checksum": "d64da168b37be94022e7d1f9b82ec807",
+      "links": {
+        "self": "https://zenodo.org/api/records/22726982/files/1c060b2f-e06e-4856-b613-e241557cf297",
+        "download": "https://zenodo.org/api/records/22726982/draft/files/HYPOTHESIS_REGISTRY_geometry_of_intelligence.pdf/content"
+      }
+    },
+    {
+      "id": "8c0dd935-f057-473c-9e08-3c6631fd7b17",
+      "filename": "geometry_of_intelligence_FINAL.tex",
+      "filesize": 225501,
+      "checksum": "3c36c788ed45e4a39ad8095835af09b4",
+      "links": {
+        "self": "https://zenodo.org/api/records/22726982/files/8c0dd935-f057-473c-9e08-3c6631fd7b17",
+        "download": "https://zenodo.org/api/records/22726982/draft/files/geometry_of_intelligence_FINAL.tex/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
