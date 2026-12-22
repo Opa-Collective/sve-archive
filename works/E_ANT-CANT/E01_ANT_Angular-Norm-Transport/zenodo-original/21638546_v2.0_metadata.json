@@ -1,0 +1,272 @@
+{
+  "created": "2026-07-28T06:38:14.675961+00:00",
+  "modified": "2026-07-28T09:49:41.398662+00:00",
+  "id": 21638546,
+  "conceptrecid": "21628614",
+  "doi": "10.5281/zenodo.21638546",
+  "conceptdoi": "10.5281/zenodo.21628614",
+  "doi_url": "https://doi.org/10.5281/zenodo.21638546",
+  "metadata": {
+    "title": "ANT: Angular-Norm Transport and Agentized Neural Computation [CPU-First]",
+    "doi": "10.5281/zenodo.21638546",
+    "publication_date": "2026-07-28",
+    "description": "<blockquote>\n<p><em>ANT is not a new Taylor expansion. It is a mobile, route-aware and reliability-gated architecture for transporting and materializing local Taylor approximants.</em></p>\n<p><em>ANT является единым агентным протоколом для измерения, разделения, маршрутизации, проверки, реконструкции и сохранения информации в нейронных системах.</em></p>\n</blockquote>\n<p><strong>ANT 2.0 (Angular-Norm Transport and Agentized Neural Computation) presents a unified framework for treating neural credit assignment, routing, sparse memory, model compression, and persistent knowledge as the movement of finite-lifetime, provenance-carrying information agents.</strong> A nonzero carrier is separated into spherical direction and logarithmic magnitude, but the framework extends beyond polar gradients: agents share one measured residual field, construct typed shortcut routes, carry Taylor information, select metric-specific memories, digest frozen neural networks, and retain only structures that survive independent sentinel validation.</p>\n<p><strong>The central extension in version 2.0 is a transition from storing visited states to storing validated generators of transport</strong>. Routes on a sphere are represented in the unit tangent bundle and may be encoded as rank-two Lie generators, block-phasor programs, piecewise geodesics, harmonic controllers, shared metric charts, or sparse ordered words over a colony-wide Queen codebook. The Queen stores reusable generators; each ant stores a compact genome containing generator identifiers, amplitudes, chronology or timing, reliability, provenance, and a minimal residual correction. Simultaneous Lie-algebra flow is explicitly separated from chronological Lie-group composition, and short codecs are accepted only when they preserve route geometry, endpoint, length, task output, and provenance.</p>\n<p>The 15 retained experiment families include shared-field harvesting, partial-observability search, true manifold transport, one-reality Fourier partition, dynamic shortcut mosaics, Taylor packets, sparse trail models, integrated continual colonies, multi-metric attention, black-box oracle digestion, white-box structural digestion, spectral and phasor codecs, native-geometry and shared-chart studies, tangent-bundle route compression, and Queen-codebook sparse genome experiments.</p>\n<p>New results show that independent planar rotations admit 512x phase compression while generic orthogonal operators do not; metric-native hyperbolic coding preserves Poincare geometry better than Cartesian quantization; shared charts can amortize over a colony; and activation-weighted full-SPD digestion can preserve neural function better than Frobenius-optimal SVD at the same rank. On three Digits MLPs, full-SPD rank-75% int8 digestion reaches median accuracy 0.9667, teacher agreement 0.9911, and 3.45x compression. Structured spherical routes are compressed by 107x-765x at near-machine precision, whereas a random route permits only about a 4x faithful fallback. A four-generator Queen recipe occupies 335 bytes instead of a 16,512-byte raw path, and recipe cost approaches about 209x compression after codebook amortization. Ordered generator words can be recovered exactly in a controlled test, while simultaneous mixture discovery remains a documented bottleneck.</p>\n<p>ANT 2.0 is not claimed as a universal replacement for backpropagation, dense attention, SVD, conventional distillation, or GPU execution. Exact gradients remain preferable when trustworthy; FFT and complex notation do not automatically compress arbitrary directions; dense charts and generator dictionaries have real storage and discovery costs; and public CIFAR/DeepSeek model-zoo evaluation remains an external reproducibility target where completed score files are not yet part of this record.</p>\n<p>The archive contains the complete preprint and LaTeX source, figures, a 12-question PROMPTS.md guide, claims and experiment manifests, publication metadata, integrity hashes, and 16 companion experiment or runner packages with code, raw results, tables, plots, and documented negative controls.</p>\n<div class=\"header\"><strong>S.V.E. Meta-License v4.0</strong></div>\n<div class=\"description\">[CC BY-NC-SA 4.0 + Symmetric Addendum]</div>\n<div class=\"description\">&nbsp;</div>\n<blockquote>\n<div class=\"description\">ANT_Preprint_v2_0_Final_Candidate.zip; <br>Experiments:<br>ANT_autonomous_native_metric_experiments_v0_1.zip<br>ANT_final_integrated_experiments_v1_0.zip<br>ANT_manifold_experiment_v0_1.zip<br>ANT_multimetric_attention_experiment_v0_1.zip<br>ANT_native_geometry_model_zoo_addon_v0_2.zip<br>ANT_oracle_digestion_digits_v1_0.zip<br>ANT_public_cifar_zoo_runner_v4_1.zip<br>ANT_queen_codebook_experiment_v0_1.zip<br>ANT_shared_reality_experiment_v0_3.zip<br>ANT_shortcut_mosaic_experiment_v0_2.zip<br>ANT_sparse_trail_model_v0_1.zip<br>ANT_spectral_phasor_addon_v0_1.zip<br>ANT_tangent_path_experiment_v0_1.zip<br>ANT_taylor_shortcut_experiment_v0_1.zip<br>ANT_v1_2_foundation_package.zip<br>ANT_whitebox_digestion_digits_v1_0.zip</div>\n</blockquote>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Angular-Norm Transport",
+      "ANT optimization",
+      "neural network optimization",
+      "polar gradient representation",
+      "exact polar backpropagation",
+      "direction-magnitude decomposition",
+      "directional statistics",
+      "hyperspherical optimization",
+      "representation geometry",
+      "zeroth-order optimization",
+      "gradient-free optimization",
+      "hybrid first-order and zeroth-order optimization",
+      "mixed-precision training",
+      "quantized neural networks",
+      "gradient reliability",
+      "swarm refinement",
+      "manifold optimization",
+      "machine learning",
+      "deep learning",
+      "agentized credit assignment",
+      "angular-norm transport",
+      "polar backpropagation",
+      "graph-wave transport",
+      "discrete graph search",
+      "continuous-ray search",
+      "event-driven message passing",
+      "pheromone memory",
+      "reliability-gated optimization",
+      "discrete neural networks",
+      "graph bottlenecks",
+      "hardware-in-the-loop optimization",
+      "active learning",
+      "reliability-gated optimization",
+      "agentized credit assignment",
+      "distributed residual harvesting",
+      "partial observability",
+      "graph-wave transport",
+      "standardized bites",
+      "zeroth-order optimization",
+      "reliability-gated optimization"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.20433697",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v2.0",
+    "language": "eng",
+    "custom": {
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h1>The <code>.antcolony</code> Format: Typed Executable Memory for Angular-Norm Transport</h1>\n<p>This addon introduces and tests a prototype model container and reference runtime for Angular-Norm Transport (ANT). Unlike a weights-only checkpoint, an ANT colony may contain shared geometric charts, typed transport generators, sparse ordered genomes, metric summaries, Sentinel validation state, provenance, residual corrections and delta updates. The proposed <code>.antcolony</code> container is declarative and safe: it stores canonical metadata and numerical arrays without pickle or embedded executable code, while a trusted runtime interprets a restricted operator registry.</p>\n<p>Two experiments are included. First, a native program model combines Givens/phasor banks, diagonal metric scaling and low-rank residual trails without storing materialized dense matrices. The colony archive is compared with dense safetensors, NPZ and PyTorch packages for storage, loading, inference, deterministic hashing, corruption detection and delta checkpointing. Second, three trained Digits MLPs are digested into direct INT8, Euclidean low-rank and activation-SPD-aware low-rank colonies and evaluated for accuracy, teacher agreement, logit distortion, size and runtime.</p>\n<p>The results support a dedicated ANT schema and runtime contract, but not the categorical claim that existing tensor formats are unusable. Standard tensor encodings remain suitable as internal payload blocks or compatibility envelopes. The current NumPy runtime is a correctness reference rather than an optimized execution backend; fused CPU/GPU kernels, memory mapping, sharding, signatures and conformance tests remain future work.</p>\n<blockquote>\n<p>ANT_Colony_Format_Addon_v0_1.pdf<br>ANT_colony_format_addon_v0_1.zip</p>\n<p>То есть <code>.antcolony</code> &mdash; это не просто новый архив. Это <strong>типизированный контракт между памятью муравейника и его runtime</strong>.</p>\n<p>https://chatgpt.com/s/t_6a685a058ab88191bd7dbf29de589dad</p>\n</blockquote>",
+    "method": "<h2>ANT Ariadne-Labyrinth Addon: Connected Multi-Site Digestion of Functional Neural Routes</h2>\n<p>This addon extends Angular-Norm Transport (ANT) from tensor-wise structural digestion to route-wise digestion of connected functional objects. It formalizes a neural teacher as a causal labyrinth, an Ariadne thread as an ordered computational route with provenance and rollback, food as reducible global functional residual, and the Minotaur as a high-leverage unexplained bottleneck shared by useful routes.</p>\n<p>The release contains two fully executed experiments. A synthetic functional labyrinth includes useful routes, a shared rank-two generator, a high-attention cancelling decoy pair, and a low-frequency Sentinel route. A second experiment trains a modular Digits teacher composed of a router and five coherent expert paths.</p>\n<p>In the synthetic experiment, the Ariadne method reached median test MSE 4.3e-5 and Sentinel MSE 9.9e-5, found the shared bottleneck, completed the rare route, and selected no decoy positions. Attention-only route selection obtained test MSE 1.85e-2 and Sentinel MSE 2.53e-1 after selecting the cancelling decoys. In the Digits experiment, methods retained three of five expert paths. Overall test accuracy was similar across heuristics, but average-attention selection achieved only about 0.39 accuracy on the rare Sentinel group, compared with about 0.90 for Ariadne selection.</p>\n<p>The package includes source code, raw per-seed traces, aggregate CSV files, figures, a paper-style addon, a concept note, and explicit claims and limitations. The experiments support the narrow conclusion that attention is a useful thread-finding clue but not a causal proof, and that connected multi-site bites should be validated against one global functional residual before being committed.</p>\n<p>Suggested keywords: agentized neural computation; causal circuits; model compression; functional distillation; attention; Sentinel validation; minimum description length; modular neural networks; geometric AI; route compression.</p>\n<blockquote>\n<p>ANT_Ariadne_Labyrinth_Addon_v0_1.pdf<br>ANT_ariadne_labyrinth_addon_v0_1.zip</p>\n</blockquote>\n<div class=\"header\"><strong>S.V.E. Meta-License v4.0</strong></div>\n<div class=\"description\">[CC BY-NC-SA 4.0 + Symmetric Addendum]</div>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21638546",
+      "recid": 21638546
+    }
+  },
+  "title": "ANT: Angular-Norm Transport and Agentized Neural Computation [CPU-First]",
+  "links": {
+    "self": "https://zenodo.org/api/records/21638546",
+    "html": "https://zenodo.org/records/21638546",
+    "doi": "https://doi.org/10.5281/zenodo.21638546",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21628614",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21638546.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21628614.svg",
+    "files": "https://zenodo.org/api/records/21638546/files",
+    "thumb250": "https://zenodo.org/record/21638546/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/21638546/thumb10",
+      "50": "https://zenodo.org/record/21638546/thumb50",
+      "100": "https://zenodo.org/record/21638546/thumb100",
+      "250": "https://zenodo.org/record/21638546/thumb250",
+      "750": "https://zenodo.org/record/21638546/thumb750",
+      "1200": "https://zenodo.org/record/21638546/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21638546",
+    "latest_draft_html": "https://zenodo.org/deposit/21638546",
+    "publish": "https://zenodo.org/api/deposit/depositions/21638546/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21638546/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21638546/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21638546/actions/newversion",
+    "record": "https://zenodo.org/api/records/21638546",
+    "record_html": "https://zenodo.org/record/21638546",
+    "latest": "https://zenodo.org/api/records/21638546/versions/latest",
+    "latest_html": "https://zenodo.org/records/21638546/latest"
+  },
+  "record_id": 21638546,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "3165f6ac-ed66-462f-ad73-7e2e96faeb56",
+      "filename": "PUBLIC_RUN_STATUS.md",
+      "filesize": 875,
+      "checksum": "8a05e29d76b26b0046466d25e4ff0c1a",
+      "links": {
+        "self": "https://zenodo.org/api/records/21638546/files/3165f6ac-ed66-462f-ad73-7e2e96faeb56",
+        "download": "https://zenodo.org/api/records/21638546/draft/files/PUBLIC_RUN_STATUS.md/content"
+      }
+    },
+    {
+      "id": "8685ed28-cdbf-48ff-a16f-83481e2e2ef1",
+      "filename": "ANT_Colony_Format_Addon_v0_1.pdf",
+      "filesize": 485590,
+      "checksum": "0c7fcdea787ba9a6b5168641f1706e9f",
+      "links": {
+        "self": "https://zenodo.org/api/records/21638546/files/8685ed28-cdbf-48ff-a16f-83481e2e2ef1",
+        "download": "https://zenodo.org/api/records/21638546/draft/files/ANT_Colony_Format_Addon_v0_1.pdf/content"
+      }
+    },
+    {
+      "id": "ce861c87-1cd4-4240-ba24-7a9110713c6e",
+      "filename": "ANT_colony_format_addon_v0_1.zip",
+      "filesize": 4953132,
+      "checksum": "a759171fcc52aafc943515d904623933",
+      "links": {
+        "self": "https://zenodo.org/api/records/21638546/files/ce861c87-1cd4-4240-ba24-7a9110713c6e",
+        "download": "https://zenodo.org/api/records/21638546/draft/files/ANT_colony_format_addon_v0_1.zip/content"
+      }
+    },
+    {
+      "id": "5c9d3276-9b65-4666-98b5-643129d3d22c",
+      "filename": "CLAIMS_MATRIX.md",
+      "filesize": 2180,
+      "checksum": "b84d7ecab2e78623da371a7f730dc24f",
+      "links": {
+        "self": "https://zenodo.org/api/records/21638546/files/5c9d3276-9b65-4666-98b5-643129d3d22c",
+        "download": "https://zenodo.org/api/records/21638546/draft/files/CLAIMS_MATRIX.md/content"
+      }
+    },
+    {
+      "id": "e9487a2f-29d9-483a-918a-f0fabe553345",
+      "filename": "EXPERIMENT_MANIFEST.md",
+      "filesize": 1908,
+      "checksum": "e2039eba06897b34af50d4cf149769d8",
+      "links": {
+        "self": "https://zenodo.org/api/records/21638546/files/e9487a2f-29d9-483a-918a-f0fabe553345",
+        "download": "https://zenodo.org/api/records/21638546/draft/files/EXPERIMENT_MANIFEST.md/content"
+      }
+    },
+    {
+      "id": "30b0aecc-018b-434c-89ff-0becbce82ef0",
+      "filename": "ant_eat_open_model.py",
+      "filesize": 120509,
+      "checksum": "0d9c100b3bbf0e92a36b44f02847c836",
+      "links": {
+        "self": "https://zenodo.org/api/records/21638546/files/30b0aecc-018b-434c-89ff-0becbce82ef0",
+        "download": "https://zenodo.org/api/records/21638546/draft/files/ant_eat_open_model.py/content"
+      }
+    },
+    {
+      "id": "be89accb-1c9c-49c8-93f0-b444e81cb888",
+      "filename": "ANT_Ariadne_Labyrinth_Addon_v0_1.pdf",
+      "filesize": 343744,
+      "checksum": "59bf7e1a10555bd2a0fc8ab62be4e214",
+      "links": {
+        "self": "https://zenodo.org/api/records/21638546/files/be89accb-1c9c-49c8-93f0-b444e81cb888",
+        "download": "https://zenodo.org/api/records/21638546/draft/files/ANT_Ariadne_Labyrinth_Addon_v0_1.pdf/content"
+      }
+    },
+    {
+      "id": "a1e67749-e53d-4a63-a8fd-0a2e96e96ff0",
+      "filename": "ANT_ariadne_labyrinth_addon_v0_1.zip",
+      "filesize": 740528,
+      "checksum": "4bd3222f45d1a0ec408ca9f9a80abd42",
+      "links": {
+        "self": "https://zenodo.org/api/records/21638546/files/a1e67749-e53d-4a63-a8fd-0a2e96e96ff0",
+        "download": "https://zenodo.org/api/records/21638546/draft/files/ANT_ariadne_labyrinth_addon_v0_1.zip/content"
+      }
+    },
+    {
+      "id": "3584ca3f-594f-4430-9412-fb6a6cdca91c",
+      "filename": "ZENODO_DESCRIPTION.md",
+      "filesize": 3730,
+      "checksum": "82a08451adaac32ecaec1b918cb69651",
+      "links": {
+        "self": "https://zenodo.org/api/records/21638546/files/3584ca3f-594f-4430-9412-fb6a6cdca91c",
+        "download": "https://zenodo.org/api/records/21638546/draft/files/ZENODO_DESCRIPTION.md/content"
+      }
+    },
+    {
+      "id": "442b581f-0a67-4be6-9b7a-0e3fbed8aa27",
+      "filename": "ANT_Angular_Norm_Transport_v2_0.pdf",
+      "filesize": 1518180,
+      "checksum": "eb94953aab0f752463d1f435892fed65",
+      "links": {
+        "self": "https://zenodo.org/api/records/21638546/files/442b581f-0a67-4be6-9b7a-0e3fbed8aa27",
+        "download": "https://zenodo.org/api/records/21638546/draft/files/ANT_Angular_Norm_Transport_v2_0.pdf/content"
+      }
+    },
+    {
+      "id": "8f8c9bcf-0335-4cb8-9f76-7a2bf937ece2",
+      "filename": "PROMPTS.md",
+      "filesize": 4111,
+      "checksum": "5f27aa7e171c35de620c53c53317ccbb",
+      "links": {
+        "self": "https://zenodo.org/api/records/21638546/files/8f8c9bcf-0335-4cb8-9f76-7a2bf937ece2",
+        "download": "https://zenodo.org/api/records/21638546/draft/files/PROMPTS.md/content"
+      }
+    },
+    {
+      "id": "bcbf0b59-d912-4004-9395-5ec22d509629",
+      "filename": "ANT_Angular_Norm_Transport_v2_0.tex",
+      "filesize": 186231,
+      "checksum": "783f9ff280c1e8967b453f85a14cd208",
+      "links": {
+        "self": "https://zenodo.org/api/records/21638546/files/bcbf0b59-d912-4004-9395-5ec22d509629",
+        "download": "https://zenodo.org/api/records/21638546/draft/files/ANT_Angular_Norm_Transport_v2_0.tex/content"
+      }
+    },
+    {
+      "id": "86374eb0-9724-4500-92dd-e844c59f52cc",
+      "filename": "ANT_Preprint_v2_0_Final_Candidate.zip",
+      "filesize": 11014582,
+      "checksum": "6480b1650f314f0c29fe6d74abda4322",
+      "links": {
+        "self": "https://zenodo.org/api/records/21638546/files/86374eb0-9724-4500-92dd-e844c59f52cc",
+        "download": "https://zenodo.org/api/records/21638546/draft/files/ANT_Preprint_v2_0_Final_Candidate.zip/content"
+      }
+    },
+    {
+      "id": "b52bf5f1-ed86-4697-bc9c-e2a731ae8799",
+      "filename": "README.md",
+      "filesize": 1082,
+      "checksum": "61b5d6230aa18319c3dcf7dc279c2e6f",
+      "links": {
+        "self": "https://zenodo.org/api/records/21638546/files/b52bf5f1-ed86-4697-bc9c-e2a731ae8799",
+        "download": "https://zenodo.org/api/records/21638546/draft/files/README.md/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
