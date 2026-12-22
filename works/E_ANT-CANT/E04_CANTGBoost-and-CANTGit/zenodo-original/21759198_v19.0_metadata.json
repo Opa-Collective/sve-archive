@@ -1,0 +1,203 @@
+{
+  "created": "2026-08-02T12:34:42.430801+00:00",
+  "modified": "2026-09-14T09:15:45.823696+00:00",
+  "id": 21759198,
+  "conceptrecid": "21699806",
+  "doi": "10.5281/zenodo.21759198",
+  "conceptdoi": "10.5281/zenodo.21699806",
+  "doi_url": "https://doi.org/10.5281/zenodo.21759198",
+  "metadata": {
+    "title": "CANTGBoost & CANTGit",
+    "doi": "10.5281/zenodo.21759198",
+    "publication_date": "2026-08-02",
+    "description": "<h1>CANTGBoost v19.0 &mdash; Wave-Geometric AI Architecture</h1>\n<blockquote>\n<p><strong>Not a conventional neural network. Not a pretrained model.</strong></p>\n</blockquote>\n<p><strong>CANTGBoost</strong> is a CPU-first, wave-geometric applied-research architecture that rethinks learning as signal transport across curved mathematical spaces.</p>\n<p>Instead of relying only on weight fitting and classical backpropagation, it combines:</p>\n<ul>\n<li>\n<p>Riemannian and differential geometry on spherical manifolds;</p>\n</li>\n<li>\n<p>wave and phase dynamics, FFT-based binding, and Kuramoto coherence;</p>\n</li>\n<li>\n<p>agent-based transport of gradients, residuals, and other learning signals;</p>\n</li>\n<li>\n<p>conformal uncertainty, EVT/OOD detection, and <code>ALLOW / QUARANTINE / ABSTAIN</code> decisions;</p>\n</li>\n<li>\n<p>provenance, rollback, co-discovery, and Git-like versioning of knowledge.</p>\n</li>\n<li>.........</li>\n</ul>\n<h2>What it can do</h2>\n<p>CANTGBoost can:</p>\n<ul>\n<li>\n<p>learn from structured data from scratch;</p>\n</li>\n<li>\n<p>consume signals and representations produced by neural networks, trees, embeddings, and external models;</p>\n</li>\n<li>\n<p>operate as a calibration, safety, memory, provenance, and recovery layer around existing pipelines;</p>\n</li>\n<li>\n<p>run locally on CPUs without requiring a GPU cluster;</p>\n</li>\n<li>missing or corrupted attributes are not imputed, but geometrically processed as natural projections of the agent's phase state onto lower-dimensional manifolds ($\\mathbb{S}^{n-k}$).</li>\n<li>.........</li>\n</ul>\n<p>The learning process is treated as geometric and wave-like transport rather than only as parameter fitting. Classical backpropagation can be viewed as a special case in which the signal is clean and the delivery path is effectively straight.</p>\n<h2>Mathematical core</h2>\n<p>The architecture explores:</p>\n<ul>\n<li>\n<p>nested spherical parameterizations;</p>\n</li>\n<li>\n<p>Riemannian metrics and geometric drift;</p>\n</li>\n<li>\n<p>local Fourier and phase analysis;</p>\n</li>\n<li>\n<p>Lie-group and rotor representations;</p>\n</li>\n<li>\n<p>Krylov&ndash;Sobolev flows;</p>\n</li>\n<li>\n<p>joint diagonalization and commutator-based consistency;</p>\n</li>\n<li>\n<p>complex embeddings, RotatE-style phases, and FFT HRR bind/unbind;</p>\n</li>\n<li>\n<p>Lyapunov-style stabilization and conformal risk control.</p>\n</li>\n<li>.........</li>\n</ul>\n<h2>Multimodality</h2>\n<p>The architecture is designed for multimodal and variable-dimensional spaces rather than one fixed output format.</p>\n<p>Actual support depends on the available modality adapter. The current real benchmark covers tabular and text data (initial). Image, video, audio, code, 3D, medical, financial, and generative adapters remain explicitly deferred.</p>\n<p>This means the architecture is intended to extend beyond fixed image, video, or tensor dimensions, but unlimited output size or production-grade support for every modality is <strong>not yet claimed</strong>.</p>\n<h2>Practical profile</h2>\n<ul>\n<li>\n<p><strong>CPU-first</strong></p>\n</li>\n<li>\n<p>Can learn from scratch or consume representations from existing models</p>\n</li>\n<li>\n<p>Can surround neural networks, trees, and other learners rather than replace them in every use case</p>\n</li>\n<li>\n<p>Supports uncertainty-aware decisions</p>\n</li>\n<li>\n<p>Preserves provenance and rollback paths</p>\n</li>\n<li>\n<p>Produces reproducible benchmark artifacts</p>\n</li>\n<li>\n<p>Designed for local, inspectable execution</p>\n</li>\n</ul>\n<h2>Current evidence</h2>\n<ul>\n<li>\n<p>Real five-witness experiments on public datasets</p>\n</li>\n<li>\n<p>Controlled synthetic validation of specific mechanisms</p>\n</li>\n<li>\n<p><strong>309/309 tests passed</strong> from source</p>\n</li>\n<li>\n<p><strong>309/309 tests passed</strong> from the installed wheel</p>\n</li>\n<li>\n<p>Up to <strong>68.5% measured peak-RSS reduction</strong> in preserved validation protocols</p>\n</li>\n</ul>\n<p>These results demonstrate working implementations and reproducible behavior. They are not an external SOTA claim.</p>\n<h2>CANTGit</h2>\n<p><strong>CANTGit</strong> is the companion prototype for Git-like, content-addressed history of <code>.antcolony</code> knowledge maps.</p>\n<p>It supports immutable commits, branches, tags, three-way merge, quarantine, bundles, integrity checks, rollback, and provenance-aware history.</p>\n<p>Semantic merge creates an auditable proposal&mdash;not an automatic declaration of truth.</p>\n<h2>Research boundary</h2>\n<p>CANTGBoost is an applied-research architecture and prior-art package. It is not:</p>\n<ul>\n<li>\n<p>a pretrained foundation model;</p>\n</li>\n<li>\n<p>a proven universal semantic truth engine;</p>\n</li>\n<li>\n<p>a production-grade implementation for every modality;</p>\n</li>\n<li>\n<p>an externally validated SOTA system.</p>\n</li>\n</ul>\n<h2>Research record</h2>\n<ul>\n<li>\n<p><strong>Prior-art preprint:</strong> <a href=\"https://doi.org/10.5281/zenodo.21699806\">https://doi.org/10.5281/zenodo.21699806</a></p>\n</li>\n<li>\n<p><strong>SVE Meta-License:</strong> <a href=\"https://doi.org/10.5281/zenodo.19373736\">https://doi.org/10.5281/zenodo.19373736</a></p>\n</li>\n</ul>\n<p><strong>HuggingFace</strong> 🤗: <a href=\"https://huggingface.co/skovnats/CANTGBoost\">https://huggingface.co/skovnats/CANTGBoost</a></p>\n<div class=\"header\"><a href=\"https://archive.org/details/sve-meta-license-v-5-0\"><strong>S.V.E. Meta-License v5.0</strong></a></div>\n<div class=\"description\">\n<blockquote>\n<p>&laquo;<strong>Free for Academia, Humanity &amp; NOGO &mdash; Proprietary Constrained to Transparency-Audit &amp; Symmetry&nbsp;</strong><strong>Conditions</strong><strong>&raquo;</strong></p>\n</blockquote>\n</div>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "ANT",
+      "CatBoost",
+      "agentized neural computation",
+      "Riemannian geometry",
+      "stratified atlas",
+      "ontology graph",
+      "residual boosting",
+      "spherical parameterization",
+      "drift field",
+      "model compression",
+      "multimodal generation",
+      "CPU-First"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21628614",
+        "relation": "continues",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v19.0",
+    "language": "eng",
+    "custom": {
+      "code:programmingLanguage": [
+        {
+          "id": "python",
+          "title": {
+            "en": "Python"
+          }
+        },
+        {
+          "id": "c",
+          "title": {
+            "en": "C"
+          }
+        },
+        {
+          "id": "c++",
+          "title": {
+            "en": "C++"
+          }
+        }
+      ],
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h2>Evidence, Results, and Current Capabilities</h2>\n<p>CANTGBoost v19.0 now has two clearly separated evidence layers:</p>\n<ol>\n<li>\n<p>a <strong>real-data solo benchmark</strong> using real dataset values and a five-witness ensemble;</p>\n</li>\n<li>\n<p><strong>controlled synthetic and infrastructure validation</strong> of specific mechanisms.</p>\n</li>\n</ol>\n<p>The solo suite is a self-report of this implementation. It does <strong>not</strong> compare CANTGBoost with external models, vendors, or SOTA systems.</p>\n<h3>Real-data solo benchmark</h3>\n<table>\n<tbody>\n<tr>\n<th>Track</th>\n<th>Dataset</th>\n<th>Accuracy</th>\n<th>AUROC</th>\n<th>WDI mean</th>\n<th>Witness convergence</th>\n</tr>\n<tr>\n<td>Tabular</td>\n<td>credit-g</td>\n<td>0.748000</td>\n<td>0.782857</td>\n<td>0.168719</td>\n<td>0.868000</td>\n</tr>\n<tr>\n<td>Tabular</td>\n<td>diabetes</td>\n<td>0.713542</td>\n<td>0.831642</td>\n<td>0.521364</td>\n<td>0.848958</td>\n</tr>\n<tr>\n<td>Tabular</td>\n<td>kc1</td>\n<td>0.854167</td>\n<td>0.792423</td>\n<td>0.291718</td>\n<td>0.872727</td>\n</tr>\n<tr>\n<td>Tabular</td>\n<td>blood-transfusion-service-center</td>\n<td>0.780749</td>\n<td>0.737559</td>\n<td>0.247484</td>\n<td>0.835294</td>\n</tr>\n<tr>\n<td>Tabular</td>\n<td>spambase</td>\n<td><strong>0.923545</strong></td>\n<td><strong>0.975964</strong></td>\n<td>0.349486</td>\n<td>0.848653</td>\n</tr>\n<tr>\n<td>Text</td>\n<td>SST-2</td>\n<td>0.518000</td>\n<td>0.514950</td>\n<td>0.137486</td>\n<td>0.874800</td>\n</tr>\n</tbody>\n</table>\n<p>Across all completed datasets:</p>\n<ul>\n<li>\n<p>mean <strong>Witness Disagreement Index (WDI): 0.286043</strong>;</p>\n</li>\n<li>\n<p>mean <strong>Witness Convergence Rate: 0.858072</strong>;</p>\n</li>\n<li>\n<p>one outlier witness (<code>w2</code>) was flagged on the blood-transfusion dataset.</p>\n</li>\n</ul>\n<h4>Honest interpretation</h4>\n<ul>\n<li>\n<p><strong>Spambase</strong> produced the strongest result: approximately <strong>0.92 accuracy / 0.98 AUROC</strong>.</p>\n</li>\n<li>\n<p><strong>kc1</strong> produced approximately <strong>0.85 accuracy / 0.79 AUROC</strong>.</p>\n</li>\n<li>\n<p><strong>SST-2</strong> remained near chance: approximately <strong>0.52 accuracy / 0.51 AUROC</strong>.</p>\n</li>\n</ul>\n<p>The SST-2 result is expected. The current <code>typed_passport_features</code> adapter uses character-level statistics rather than semantic embeddings, so it provides a weak signal for sentiment. This is an honest negative result and an adapter limitation&mdash;not a benchmark or runtime failure.</p>\n<h3>Controlled and synthetic mechanism results</h3>\n<table>\n<tbody>\n<tr>\n<td>Experiment</td>\n<td>Evidence type</td>\n<td>Result</td>\n</tr>\n<tr>\n<td>Reconstruction failure prediction</td>\n<td>Synthetic</td>\n<td>Mean &Delta;AUROC <strong>+0.4892</strong> across 5 seeds</td>\n</tr>\n<tr>\n<td>Paired shared-latent alignment</td>\n<td>Synthetic</td>\n<td><strong>98.03%</strong> relative improvement over the mean baseline</td>\n</tr>\n<tr>\n<td>v18 clean Pareto gate</td>\n<td>Controlled synthetic</td>\n<td>&Delta;AUROC <strong>+6.92%</strong>, peak RSS <strong>&minus;46.2%</strong></td>\n</tr>\n<tr>\n<td>v18 heavy-tail scenario</td>\n<td>Controlled synthetic</td>\n<td>&Delta;AUROC <strong>+2.62%</strong>, peak RSS <strong>&minus;46.8%</strong></td>\n</tr>\n<tr>\n<td>v18 gradual drift</td>\n<td>Controlled synthetic</td>\n<td>&Delta;AUROC <strong>+6.44%</strong>, peak RSS <strong>&minus;55.4%</strong></td>\n</tr>\n<tr>\n<td>Independent memory repeat</td>\n<td>Infrastructure</td>\n<td>Median peak RSS reduction <strong>&minus;68.5%</strong></td>\n</tr>\n<tr>\n<td>v19 BUNKER under Cauchy poisoning</td>\n<td>Synthetic</td>\n<td>Non-abstain rate <strong>0.293 &rarr; 0.000</strong></td>\n</tr>\n<tr>\n<td>v19 RESTRICTED mode</td>\n<td>Synthetic</td>\n<td>Mean uncertainty <strong>0.190 &rarr; 0.284</strong></td>\n</tr>\n<tr>\n<td>v19 Guestbook attribution</td>\n<td>Synthetic</td>\n<td>Phantom royalty <strong>0.557 &rarr; 0.000</strong></td>\n</tr>\n<tr>\n<td>v19 Co-Discovery anti-Sybil</td>\n<td>Synthetic</td>\n<td>Stolen royalty <strong>1.0 &rarr; 0.0</strong>; <strong>50/50</strong> attacks blocked</td>\n</tr>\n</tbody>\n</table>\n<h3>Reproducibility artifacts</h3>\n<p>The complete evidence trail is stored in:</p>\n<ul>\n<li>\n<p><code>benchmark_workspace/solo_suite/reports/FINAL_REPORT.md</code></p>\n</li>\n<li>\n<p><code>benchmark_workspace/solo_suite/reports/EXECUTIVE_SUMMARY.md</code></p>\n</li>\n<li>\n<p><code>benchmark_workspace/solo_suite/manifests/preflight_report.json</code></p>\n</li>\n<li>\n<p><code>benchmark_workspace/solo_suite/manifests/datasets/*.json</code></p>\n</li>\n<li>\n<p><code>benchmark_workspace/solo_suite/checkpoints/progress_manifest.json</code></p>\n</li>\n<li>\n<p><code>benchmark_workspace/runs/20260802T143534Z_solo_benchmark/</code></p>\n</li>\n</ul>\n<p>The dataset manifests preserve hashes and split information; the preflight report records adapter and environment status; the progress manifest preserves the checkpoint tree; and the dedicated run directory contains this run's artifacts.</p>\n<h3>Resource and disk report</h3>\n<p>The benchmark budget was automatically scaled to the machine:</p>\n<ul>\n<li>\n<p>reference budget: <strong>88 GB</strong>;</p>\n</li>\n<li>\n<p>effective suite budget: <strong>57.158 GB</strong>;</p>\n</li>\n<li>\n<p>scale factor: <strong>0.6495</strong>;</p>\n</li>\n<li>\n<p>reported free space at completion: <strong>57.153 GB</strong>;</p>\n</li>\n<li>\n<p>no benchmark zone exceeded its quota.</p>\n</li>\n</ul>\n<p>The suite therefore records the real available budget instead of pretending that the full reference allocation was available.</p>\n<h3>Deferred modalities</h3>\n<p>Eight modalities were explicitly deferred:</p>\n<p><code>image</code>, <code>video</code>, <code>audio</code>, <code>code</code>, <code>3d_depth_normals</code>, <code>medical</code>, <code>financial</code>, and <code>generative</code>.</p>\n<p>Each is marked <code>NO_ADAPTER_WIRED</code>: no production-grade adapter is currently connected to <code>CANTGBoostV17Core.fit()</code> / <code>predict()</code> for that modality. They are reported as deferred&mdash;not silently omitted and not counted as successful tests.</p>\n<h3>Verified software reproducibility</h3>\n<ul>\n<li>\n<p><strong>309/309 tests passed</strong> from source.</p>\n</li>\n<li>\n<p><strong>309/309 tests passed</strong> from the installed wheel.</p>\n</li>\n<li>\n<p>Source/wheel parity, archive integrity, serialization, CLI operation, deterministic reports, and isolated memory measurements were validated.</p>\n</li>\n<li>\n<p>CANTGit v0.3 passed <strong>18/18 tests</strong> and a clean-wheel smoke test.</p>\n</li>\n</ul>\n<h3>Implemented capabilities</h3>\n<ul>\n<li>\n<p>Selective decisions: <strong>ALLOW / QUARANTINE / ABSTAIN</strong></p>\n</li>\n<li>\n<p>RCPS and conformal calibration</p>\n</li>\n<li>\n<p>OOD, drift, heavy-tail, EVT, Hill-index, and GPD diagnostics</p>\n</li>\n<li>\n<p>Complex amplitude-phase representations</p>\n</li>\n<li>\n<p>FFT-based HRR bind/unbind</p>\n</li>\n<li>\n<p>RotatE-style relation phases</p>\n</li>\n<li>\n<p>Kuramoto and PLV coherence monitoring</p>\n</li>\n<li>\n<p>ShipMode survival FSM with hysteresis and dwell timers</p>\n</li>\n<li>\n<p>Ultra-conservative $p \\ge 0.9999$ BUNKER whitelist</p>\n</li>\n<li>\n<p>Reconstruction and multimodal consistency diagnostics</p>\n</li>\n<li>\n<p>Canon Ledger, Boldness Ledger, half-life decay, and promotion protocols</p>\n</li>\n<li>\n<p>Append-only provenance and dynamic Shapley attribution</p>\n</li>\n<li>\n<p>Co-Discovery ownership DAG and anti-Sybil controls</p>\n</li>\n<li>\n<p>CANTGit content-addressed knowledge maps, bundles, merges, quarantine, and rollback</p>\n</li>\n<li>\n<p>CPU-first execution, caching, process-isolated RSS measurement, and reproducible reports</p>\n</li>\n</ul>\n<h3>Important limitations</h3>\n<p>The current release has <strong>not yet demonstrated</strong>:</p>\n<ul>\n<li>\n<p>reduced hallucination rates on independently labelled real-LLM corpora;</p>\n</li>\n<li>\n<p>external SOTA against specialized conformal, OOD, provenance, or graph-security baselines;</p>\n</li>\n<li>\n<p>full adversarial robustness against production attacks;</p>\n</li>\n<li>\n<p>rollback of trained model weights;</p>\n</li>\n<li>\n<p>automatic truth of semantic or ontology merges;</p>\n</li>\n<li>\n<p>Byzantine-safe federation, cryptographic identity, or formal differential privacy;</p>\n</li>\n<li>\n<p>universal multimodal generation.</p>\n</li>\n</ul>\n<p>The real-data benchmark demonstrates working pipelines and measurable five-witness behavior on the completed datasets. The controlled synthetic results validate specific mechanisms under known conditions. Neither evidence layer should be presented as an independent external SOTA result.</p>",
+    "upload_type": "publication",
+    "publication_type": "workingpaper",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21759198",
+      "recid": 21759198
+    }
+  },
+  "title": "CANTGBoost & CANTGit",
+  "links": {
+    "self": "https://zenodo.org/api/records/21759198",
+    "html": "https://zenodo.org/records/21759198",
+    "doi": "https://doi.org/10.5281/zenodo.21759198",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21699806",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21759198.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21699806.svg",
+    "files": "https://zenodo.org/api/records/21759198/files",
+    "thumb250": "https://zenodo.org/record/21759198/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/21759198/thumb10",
+      "50": "https://zenodo.org/record/21759198/thumb50",
+      "100": "https://zenodo.org/record/21759198/thumb100",
+      "250": "https://zenodo.org/record/21759198/thumb250",
+      "750": "https://zenodo.org/record/21759198/thumb750",
+      "1200": "https://zenodo.org/record/21759198/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21759198",
+    "latest_draft_html": "https://zenodo.org/deposit/21759198",
+    "publish": "https://zenodo.org/api/deposit/depositions/21759198/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21759198/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21759198/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21759198/actions/newversion",
+    "record": "https://zenodo.org/api/records/21759198",
+    "record_html": "https://zenodo.org/record/21759198",
+    "latest": "https://zenodo.org/api/records/21759198/versions/latest",
+    "latest_html": "https://zenodo.org/records/21759198/latest"
+  },
+  "record_id": 21759198,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "e92c363e-2f0b-4b16-b9e0-5c8e7eb14503",
+      "filename": "ZENODO_METADATA.md",
+      "filesize": 2248,
+      "checksum": "c7e536f913673534fab9d1a3de2f7fdb",
+      "links": {
+        "self": "https://zenodo.org/api/records/21759198/files/e92c363e-2f0b-4b16-b9e0-5c8e7eb14503",
+        "download": "https://zenodo.org/api/records/21759198/draft/files/ZENODO_METADATA.md/content"
+      }
+    },
+    {
+      "id": "2ad235e1-3377-4d07-a26f-57b4fb30a414",
+      "filename": "SVE_CANTGBoost_v19_Preprint.md",
+      "filesize": 80409,
+      "checksum": "60ea251a909d5826317c6d66a7a05edf",
+      "links": {
+        "self": "https://zenodo.org/api/records/21759198/files/2ad235e1-3377-4d07-a26f-57b4fb30a414",
+        "download": "https://zenodo.org/api/records/21759198/draft/files/SVE_CANTGBoost_v19_Preprint.md/content"
+      }
+    },
+    {
+      "id": "58549e2c-eb7d-4df2-9c6f-977bfce5ad42",
+      "filename": "ZENODO_PREPRINT_MAP_V19_RUS.pdf",
+      "filesize": 215748,
+      "checksum": "d74b366c8dbc24acba44a0bc3c250824",
+      "links": {
+        "self": "https://zenodo.org/api/records/21759198/files/58549e2c-eb7d-4df2-9c6f-977bfce5ad42",
+        "download": "https://zenodo.org/api/records/21759198/draft/files/ZENODO_PREPRINT_MAP_V19_RUS.pdf/content"
+      }
+    },
+    {
+      "id": "0ea5de7d-e3ee-48f8-81d3-04da5c79d2ab",
+      "filename": "SVE_Meta-License_v5_0.zip",
+      "filesize": 343375,
+      "checksum": "34e10e7df6ed9a80eba2fb6d96b6c9aa",
+      "links": {
+        "self": "https://zenodo.org/api/records/21759198/files/0ea5de7d-e3ee-48f8-81d3-04da5c79d2ab",
+        "download": "https://zenodo.org/api/records/21759198/draft/files/SVE_Meta-License_v5_0.zip/content"
+      }
+    },
+    {
+      "id": "0f156b66-487a-4aea-9a79-27eb73029590",
+      "filename": "SVE_CANTGBoost_v19_Preprint.pdf",
+      "filesize": 327640,
+      "checksum": "50fee6a8667411c7f03ed0adb60d51bb",
+      "links": {
+        "self": "https://zenodo.org/api/records/21759198/files/0f156b66-487a-4aea-9a79-27eb73029590",
+        "download": "https://zenodo.org/api/records/21759198/draft/files/SVE_CANTGBoost_v19_Preprint.pdf/content"
+      }
+    },
+    {
+      "id": "d451b85a-ceed-473f-8d51-e58459a45aea",
+      "filename": "PROMPTS_ENG.md",
+      "filesize": 13035,
+      "checksum": "b3be36bd31374d019425479e337579ad",
+      "links": {
+        "self": "https://zenodo.org/api/records/21759198/files/d451b85a-ceed-473f-8d51-e58459a45aea",
+        "download": "https://zenodo.org/api/records/21759198/draft/files/PROMPTS_ENG.md/content"
+      }
+    },
+    {
+      "id": "200d2edb-f3b0-4da1-882d-9d79873c818e",
+      "filename": "License",
+      "filesize": 2753,
+      "checksum": "19fcd1998e0570cf5ae27de9b5cb7408",
+      "links": {
+        "self": "https://zenodo.org/api/records/21759198/files/200d2edb-f3b0-4da1-882d-9d79873c818e",
+        "download": "https://zenodo.org/api/records/21759198/draft/files/License/content"
+      }
+    },
+    {
+      "id": "62f7e7ed-998a-49d0-92fe-9480863dd253",
+      "filename": "ZENODO_PREPRINT_MAP_V19_RUS.md",
+      "filesize": 106959,
+      "checksum": "89a41f9c2a75654a77c6b97b54226fe5",
+      "links": {
+        "self": "https://zenodo.org/api/records/21759198/files/62f7e7ed-998a-49d0-92fe-9480863dd253",
+        "download": "https://zenodo.org/api/records/21759198/draft/files/ZENODO_PREPRINT_MAP_V19_RUS.md/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
