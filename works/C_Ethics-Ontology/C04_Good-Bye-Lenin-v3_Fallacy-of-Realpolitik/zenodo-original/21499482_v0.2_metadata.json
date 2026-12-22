@@ -1,0 +1,201 @@
+{
+  "created": "2026-07-22T20:18:45.914355+00:00",
+  "modified": "2026-09-06T19:16:00.278167+00:00",
+  "id": 21499482,
+  "conceptrecid": "21498557",
+  "doi": "10.5281/zenodo.21499482",
+  "conceptdoi": "10.5281/zenodo.21498557",
+  "doi_url": "https://doi.org/10.5281/zenodo.21499482",
+  "metadata": {
+    "title": "Good Bye, Lenin v3.0: The Thermodynamic and Geometrical Fallacy of Realpolitik, from the Balance of Power to the Grand Chessboard | Utilitarismus 404, Part II/IV",
+    "doi": "10.5281/zenodo.21499482",
+    "publication_date": "2026-07-22",
+    "description": "<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong>Position preprint. Companion to \"Who Watches the Watchmen?\" and \"The Bankruptcy of Trolley Calculus\" | [wAI ~ (prhps) wErrors]</strong></p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong>Realpolitik</strong> &mdash; the balance-of-power doctrine codified by Morgenthau, refined by Kissinger and Brzezinski, and now re-implemented as algorithmic statecraft &mdash; rests on five structural axioms: the world political system is <em>closed</em>; its power is <em>conserved</em> (zero-sum); capability is <em>additive</em> across coalitions; agents are <em>objects</em> with fixed response functions; and persons enter the state space only as aggregate coefficients. We show that each axiom fails independently.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong><em>Closure</em></strong> is refuted by the thermodynamics of open systems and by the Great Enrichment (~30-fold per-capita growth), and the zero-sum appearance of the standard capability index is exposed as an artifact of share-normalised measurement.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong><em>Additivity</em></strong> is refuted by superadditive cooperative games; strictly competitive games are shown to form a Lebesgue-null subset of the space of games &mdash; Realpolitik models the measure-zero case as if it were generic &mdash; and every human birth is a counterexample to the conservation of subjects (1 + 1 &gt; 2).</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong><em>Objecthood</em></strong> is refuted by the Lucas critique, reflexivity, and constructivism; modelled geometrically, the security dilemma is exponential Jacobi divergence under negative curvature, which makes the long-horizon foresight the doctrine sells provably unavailable &mdash; the Grand Chessboard is a reductio of itself.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">A <strong>Misanthropy Lemma</strong> then shows that the doctrine is anti-human <em>by construction</em>, not by accident. Finally, under stated theological premises, Realpolitik fails the invariant-kernel test &Phi; of the companion framework: its fruits, its mechanism (managed mimetic rivalry), and its bookkeeping (grace is a non-conservative operation it cannot represent) locate its source outside the Teachings it would need to pass. What survives is Niebuhrian sobriety about sin and prudence under a negative \"do not do wrong\" floor. The constructive residue is an open-system statecraft whose empirical signature already exists: Versailles versus the Marshall Plan, and 1989 &mdash; the actual <em>Good bye, Lenin</em> event &mdash; which no balance mechanism produced.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">The target of critique is a published doctrine through its canonical texts, not the persons of its authors. Design principle: one figure and one table carry the argument; every bridge premise is a numbered, criticisable axiom.</p>\n<blockquote>\n<p class=\"query-text-line ng-star-inserted\"><strong>#ASPE</strong><br><strong>#Memtrioshka</strong> Жрецы секты \"Реал-Политик\" и псевдо-научного учения \"Троллейбусный Калкулус\"</p>\n<p class=\"query-text-line ng-star-inserted\">aka</p>\n<p class=\"query-text-line ng-star-inserted\"><strong>#Memtrioshka</strong> High priests of the \"Realpolitik\" sect and the pseudoscientific doctrine of \"Trolleybus Calculus\"<br><br></p>\n</blockquote>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong>S.V.E. Meta-License v4.0</strong><br>[CC BY-NC-SA 4.0 + Symmetric Addendum]</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Realpolitik",
+      "Balance of Power",
+      "Open Systems",
+      "Thermodynamics",
+      "Superadditivity",
+      "Reflexivity",
+      "Lucas Critique",
+      "Ricci Curvature",
+      "Security Dilemma",
+      "Mimetic Theory",
+      "External Grounding",
+      "SVE",
+      "Geopolitics"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21498357",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.18882036",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v0.2",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<p>Third paper of the four-part SVE series (Watchmen &rarr; Bankruptcy &rarr; Good Bye, Lenin v3.0 &rarr; Hello, World v1.0). Criticism of the numbered axioms is welcome at the author's e-mail. <br>Soli Deo Gloria.</p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21499482",
+      "recid": 21499482
+    }
+  },
+  "title": "Good Bye, Lenin v3.0: The Thermodynamic and Geometrical Fallacy of Realpolitik, from the Balance of Power to the Grand Chessboard | Utilitarismus 404, Part II/IV",
+  "links": {
+    "self": "https://zenodo.org/api/records/21499482",
+    "html": "https://zenodo.org/records/21499482",
+    "doi": "https://doi.org/10.5281/zenodo.21499482",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21498557",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21499482.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21498557.svg",
+    "files": "https://zenodo.org/api/records/21499482/files",
+    "thumb250": "https://zenodo.org/record/21499482/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/21499482/thumb10",
+      "50": "https://zenodo.org/record/21499482/thumb50",
+      "100": "https://zenodo.org/record/21499482/thumb100",
+      "250": "https://zenodo.org/record/21499482/thumb250",
+      "750": "https://zenodo.org/record/21499482/thumb750",
+      "1200": "https://zenodo.org/record/21499482/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21499482",
+    "latest_draft_html": "https://zenodo.org/deposit/21499482",
+    "publish": "https://zenodo.org/api/deposit/depositions/21499482/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21499482/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21499482/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21499482/actions/newversion",
+    "record": "https://zenodo.org/api/records/21499482",
+    "record_html": "https://zenodo.org/record/21499482",
+    "latest": "https://zenodo.org/api/records/21499482/versions/latest",
+    "latest_html": "https://zenodo.org/records/21499482/latest"
+  },
+  "record_id": 21499482,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "7b7109d2-4472-44e2-a93a-429b6de63820",
+      "filename": "2-PROMPTS.md",
+      "filesize": 9388,
+      "checksum": "23aa0b268a925e614eecbef7960f4eec",
+      "links": {
+        "self": "https://zenodo.org/api/records/21499482/files/7b7109d2-4472-44e2-a93a-429b6de63820",
+        "download": "https://zenodo.org/api/records/21499482/draft/files/2-PROMPTS.md/content"
+      }
+    },
+    {
+      "id": "ec022d92-3bc3-4bff-85f4-e4dd76fc2e74",
+      "filename": "2-good_bye_lenin_v3.pdf",
+      "filesize": 357440,
+      "checksum": "0aedf4154f8ada0f2d72b4aa70875312",
+      "links": {
+        "self": "https://zenodo.org/api/records/21499482/files/ec022d92-3bc3-4bff-85f4-e4dd76fc2e74",
+        "download": "https://zenodo.org/api/records/21499482/draft/files/2-good_bye_lenin_v3.pdf/content"
+      }
+    },
+    {
+      "id": "11f8c2ce-5987-4f39-bdd1-76f24463c174",
+      "filename": "Verdict on the balance-of-power school (Morgenthau → Kissinger → Brzezinski → Waltz), as published doctrine_wAI.pdf",
+      "filesize": 72596,
+      "checksum": "d56cd1071e4dd14f0c02de8561e91d0d",
+      "links": {
+        "self": "https://zenodo.org/api/records/21499482/files/11f8c2ce-5987-4f39-bdd1-76f24463c174",
+        "download": "https://zenodo.org/api/records/21499482/draft/files/Verdict%20on%20the%20balance-of-power%20school%20(Morgenthau%20%E2%86%92%20Kissinger%20%E2%86%92%20Brzezinski%20%E2%86%92%20Waltz),%20as%20published%20doctrine_wAI.pdf/content"
+      }
+    },
+    {
+      "id": "0e08905e-6c78-4912-8046-c5b1f23b3754",
+      "filename": "Priests_of_Realpolitik_Memtrioshka_ASPE-6.png",
+      "filesize": 3674944,
+      "checksum": "d3ccf13cfd900bcaea72d99f4671a5d8",
+      "links": {
+        "self": "https://zenodo.org/api/records/21499482/files/0e08905e-6c78-4912-8046-c5b1f23b3754",
+        "download": "https://zenodo.org/api/records/21499482/draft/files/Priests_of_Realpolitik_Memtrioshka_ASPE-6.png/content"
+      }
+    },
+    {
+      "id": "afc82a21-eed7-4f36-a03d-ef0029036659",
+      "filename": "Priests_of_Realpolitik_Memtrioshka_ASPE-5.png",
+      "filesize": 3951980,
+      "checksum": "a8b61e54abe2a51cd5aeb1771da74941",
+      "links": {
+        "self": "https://zenodo.org/api/records/21499482/files/afc82a21-eed7-4f36-a03d-ef0029036659",
+        "download": "https://zenodo.org/api/records/21499482/draft/files/Priests_of_Realpolitik_Memtrioshka_ASPE-5.png/content"
+      }
+    },
+    {
+      "id": "ae953d67-17c8-4e87-894a-499d9b9f3205",
+      "filename": "Priests_of_Realpolitik_Memtrioshka_ASPE-4.png",
+      "filesize": 3963175,
+      "checksum": "378c55ff44cb7f7a2546e4bcb99aa1e7",
+      "links": {
+        "self": "https://zenodo.org/api/records/21499482/files/ae953d67-17c8-4e87-894a-499d9b9f3205",
+        "download": "https://zenodo.org/api/records/21499482/draft/files/Priests_of_Realpolitik_Memtrioshka_ASPE-4.png/content"
+      }
+    },
+    {
+      "id": "d88c4bef-4931-468e-b328-3d16df76c7f9",
+      "filename": "Priests_of_Realpolitik_Memtrioshka_ASPE-3.png",
+      "filesize": 3967295,
+      "checksum": "801882fecba6415d38797ea9616869e8",
+      "links": {
+        "self": "https://zenodo.org/api/records/21499482/files/d88c4bef-4931-468e-b328-3d16df76c7f9",
+        "download": "https://zenodo.org/api/records/21499482/draft/files/Priests_of_Realpolitik_Memtrioshka_ASPE-3.png/content"
+      }
+    },
+    {
+      "id": "e951d3f2-e81d-4651-82af-b7a2951e9e7f",
+      "filename": "Priests_of_Realpolitik_Memtrioshka_ASPE-1.png",
+      "filesize": 3289277,
+      "checksum": "ce9a3d5f45d15f72332f9e77c30107a0",
+      "links": {
+        "self": "https://zenodo.org/api/records/21499482/files/e951d3f2-e81d-4651-82af-b7a2951e9e7f",
+        "download": "https://zenodo.org/api/records/21499482/draft/files/Priests_of_Realpolitik_Memtrioshka_ASPE-1.png/content"
+      }
+    },
+    {
+      "id": "5aa1db7f-83b6-4d30-8fc7-314cab89011a",
+      "filename": "Priests_of_Realpolitik_Memtrioshka_ASPE-2.png",
+      "filesize": 4397571,
+      "checksum": "469c118f14f6421d18c984afc6fc21f1",
+      "links": {
+        "self": "https://zenodo.org/api/records/21499482/files/5aa1db7f-83b6-4d30-8fc7-314cab89011a",
+        "download": "https://zenodo.org/api/records/21499482/draft/files/Priests_of_Realpolitik_Memtrioshka_ASPE-2.png/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
