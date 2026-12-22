@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sve.example/schemas/adam-ir-v0.1.schema.json",
+  "title": "Adam IR Object v0.1",
+  "type": "object",
+  "required": [
+    "adam_version",
+    "object_id",
+    "content_hash",
+    "modality",
+    "carrier",
+    "passport",
+    "raw_original"
+  ],
+  "properties": {
+    "adam_version": {
+      "const": "0.1"
+    },
+    "object_id": {
+      "type": "string"
+    },
+    "content_hash": {
+      "type": "string"
+    },
+    "modality": {
+      "type": "string",
+      "enum": [
+        "table",
+        "tensor",
+        "timeseries",
+        "text",
+        "graph",
+        "image",
+        "audio",
+        "video",
+        "geometry",
+        "code",
+        "formula",
+        "multimodal",
+        "generic"
+      ]
+    },
+    "carrier": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "shape": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "schema_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "relation_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "phase_cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "signature": {
+            "type": "string",
+            "default": "Cl(4,1)"
+          },
+          "k_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "log_scale": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            }
+          },
+          "n_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "amplitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "phase": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            }
+          },
+          "uncertainty_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "residual_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "operator_tape": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "op"
+        ],
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "LIFT",
+              "FRAME",
+              "ROTATE",
+              "SCALE",
+              "SHEAR",
+              "TRANSLATE",
+              "CONNECT",
+              "FLOW",
+              "PROJECT",
+              "BIND",
+              "MASK",
+              "MEASURE",
+              "RESIDUAL",
+              "RECONSTRUCT",
+              "CERTIFY"
+            ]
+          },
+          "params": {
+            "type": "object"
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "time": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "clock_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "epoch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "calendar": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "absolute_or_relative": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "interval": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "uncertainty_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "periodic_phases": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "passport": {
+      "type": "object",
+      "required": [
+        "provenance",
+        "evidence_status"
+      ],
+      "properties": {
+        "schema_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "units_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "frame": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gauge": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metric_family": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "missingness_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uncertainty_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "residual_contract": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "invariants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reconstruction_tests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_status": {
+          "type": "string",
+          "enum": [
+            "RAW",
+            "DERIVED",
+            "HYPOTHESIS",
+            "MEASURED",
+            "VERIFIED",
+            "FALSIFIED",
+            "SUPERSEDED",
+            "QUARANTINED"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "raw_original": {
+      "type": "object",
+      "required": [
+        "uri",
+        "sha256"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "mime_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "residuals": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}
