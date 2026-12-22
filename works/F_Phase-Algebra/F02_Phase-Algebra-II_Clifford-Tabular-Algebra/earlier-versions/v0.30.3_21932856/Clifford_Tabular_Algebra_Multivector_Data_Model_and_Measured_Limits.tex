@@ -1,0 +1,651 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Clifford Tabular Algebra: A Multivector Data Model for Relational Tables, and the Measured Limits of Geometric Reformulation},
+  pdfauthor={Artiom A. Kovnatsky},
+  pdfsubject={Data models; Clifford algebra; relational algebra; regression; numerical linear algebra},
+  pdfkeywords={Clifford algebra, geometric algebra, multivector, relational data, tabular data, functorial data model, category theory, ridge regression, effective rank, bivector, Rust, photonic computing}
+}
+
+\newcommand{\crate}{\texttt{lie\_cliffalg\_analog\_svd}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\Cl}{\mathcal{C}\ell}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\title{\vspace{-1.2cm}\textbf{Clifford Tabular Algebra:\\
+A Multivector Data Model for Relational Tables,\\
+and the Measured Limits of Geometric Reformulation}\\[2pt]
+\large (A Rust Prototype, Part II)}
+\author{Dr.\ Artiom A. Kovnatsky\\
+Independent Researcher\thanks{Licensed under SVE Meta-License v5.0 (Share-Alike, Attribution Required)}\\
+\texttt{artiomkovnatsky@pm.me}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Part~I of this work read a matrix as a network of Clifford multivectors and
+built phase-rotor solvers on that reading. This note asks whether the same
+mental model extends to the other object most computation actually runs on: a
+table. It does, but only across a boundary that turns out to be the main
+result. We give the ontology --- a column is a basis generator, a row is a
+grade-1 multivector, a schema is a blade --- and then test its consequences
+instead of asserting them. Three findings. First, the scalar part of the
+geometric product of two rows is exactly the linear kernel, so it is not new
+information; the bivector part is genuinely different, being antisymmetric and
+zero precisely on collinear rows. Second, the total bivector energy of a table,
+computed pairwise in $O(n^2d^2)$ by the prototype, has an exact closed form,
+$\tfrac12[(\operatorname{tr}G)^2-\|G\|_F^2]$ with $G=XX^\T$, equal to the
+second elementary symmetric polynomial of the covariance spectrum: it is
+computable in $O(nd^2)$, and it is an effective-rank statistic rather than
+information beyond the Gram matrix. Third, replacing the Gram matrix by a
+direct rotor factorization of $X$ --- the natural ``avoid squaring the
+condition number'' move --- fails on ordinary dense tables, by $50$--$96\%$
+reconstruction error, and we report that rather than omit it. We argue the
+resulting two-layer architecture, with discrete relational semantics kept in a
+functorial data model and geometry confined to the numeric layer, is the honest
+form of the idea, and we identify where geometry can still enter the relational
+stack: approximate joins, cardinality estimation, and missing-value completion.
+\end{abstract}
+
+\section{Introduction: one mental model, two objects}
+
+Part~I \cite{part1} described \crate{}, a Rust prototype in which a dense
+operator is read as a network of Clifford multivectors: rows and columns are
+two independent families of generators, every $2\times2$ restriction is a full
+multivector of $\Cl_{2,0}$, and SVD becomes phase locking. That reading earned
+its place by being exact where it claimed to be exact and by being tested where
+it claimed to be measured.
+
+The obvious next question is whether the same reading survives contact with the
+object that most real computation begins from --- not a matrix that someone
+handed us, but a \emph{table}: named columns, heterogeneous units, keys,
+missing values, and a schema. The appeal is easy to state. If a column were a
+generator and a row a multivector, then storage, query, learning, and hardware
+scheduling would speak one language, and the layers that currently separate a
+database from a solver from a model would collapse.
+
+This note reports what happens when that appeal is examined rather than
+declared. The short version: the ontology is coherent and one part of it is
+useful, but the interesting content is the \emph{boundary}. Some things that
+look like they should follow from the geometry do not follow, and saying
+exactly where they stop is more valuable than a vocabulary that covers
+everything and predicts nothing.
+
+\paragraph{Contributions.}
+\begin{itemize}\itemsep2pt
+  \item The tabular ontology stated precisely, with the parts that are
+        identities separated from the parts that are analogies
+        (Section~\ref{sec:ontology}).
+  \item A two-layer architecture in which discrete relational semantics stay in
+        the functorial data model of Spivak \cite{spivak2012,spivak2013}, where
+        a join is a pullback, and Clifford geometry is confined to the
+        numeric layer (Section~\ref{sec:layers}).
+  \item A closed form for the table's total bivector energy, with three
+        corollaries: an $O(n^2d^2)\to O(nd^2)$ reduction, a rank
+        characterization, and the identification of the normalized quantity as
+        an inverse participation ratio (Section~\ref{sec:adds},
+        Theorem~\ref{thm:energy}).
+  \item Two negative results, tested and kept in the test suite as running
+        assertions rather than one-time claims: the row geometric product
+        cannot supply feature-feature statistics, and the Gram-free
+        regression route fails on generic dense tables
+        (Section~\ref{sec:notadds}).
+  \item Where geometry can still enter the relational stack, and what a
+        standardized ``phase schema'' would have to carry
+        (Sections~\ref{sec:standard}--\ref{sec:future}).
+\end{itemize}
+
+\section{The shared model, in one page}
+\label{sec:recap}
+
+Everything in this note stands on four elements of Part~I, restated here so
+that this preprint can be read on its own.
+
+\paragraph{Generators.} An operator $A\in\mathbb{R}^{n\times m}$ is read as a
+weighted coupling between two independent families of generators, one per row
+and one per column, $A=\sum_{ij}a_{ij}\,e_i\otimes f_j$
+(Figure~\ref{fig:readings}a). Two-sided rotations act on the two families
+independently.
+
+\paragraph{The exact kernel.} $\mathrm{Mat}_2(\mathbb{R})\cong\Cl_{2,0}$, so a
+$2\times2$ block is a full multivector $B=E\cdot 1+F e_1+G e_2+H e_{12}$. Its
+even and odd parts form two complex phasors whose moduli are invariant under
+two-sided rotation while their phases shift independently; annihilating both
+phases is the $2\times2$ SVD, and the two conserved moduli combine into the
+singular values. One level up, the six bivectors of a $4\times4$ cell split
+under the Hodge star into two commuting chiral triples,
+$\mathfrak{so}(4)\cong\mathfrak{su}(2)_+\oplus\mathfrak{su}(2)_-$.
+
+\paragraph{The passport.} A cheap $O(n^2)$, Gram-free diagnostic ---
+\texttt{PhaseSignature} and its global companions (torsion energy, chirality
+balance, phase entropy) --- is computed \emph{before} any expensive route is
+chosen, and is what the dispatcher reads.
+
+\paragraph{The wedge identity.} Part~I's twist diagnostic rests on
+\begin{equation}
+\|x\wedge y\|^2=\|x\|^2\|y\|^2-\langle x,y\rangle^2 ,
+\label{eq:wedge}
+\end{equation}
+with $y$ a one-step cyclic delay of $x$. Equation~\eqref{eq:wedge} returns in
+Section~\ref{sec:adds} as the load-bearing step of this note's main theorem,
+which is the clearest single sign that the two parts share a model rather than
+a vocabulary.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig2_readings.pdf}
+  \caption{The same generator picture, read twice. (a)~Part~I: an operator
+  couples two generator families, and both sides can be rotated.
+  (b)~Part~II: a table has one family --- its columns --- and each row is a
+  point in the space they span. The asymmetry is not cosmetic: in (a) the two
+  index families are symmetric partners, in (b) rows and columns play
+  categorically different roles, which is the source of both results in
+  Sections~\ref{sec:adds}--\ref{sec:notadds}.}
+  \label{fig:readings}
+\end{figure}
+
+\section{The tabular ontology}
+\label{sec:ontology}
+
+Let $X\in\mathbb{R}^{n\times d}$ hold $n$ rows over $d$ numeric columns. Assign
+each column its own orthonormal generator, $e_j^2=1$, $e_j\cdot e_k=0$ for
+$j\neq k$, giving a Euclidean $\Cl_{d,0}$. Then:
+\begin{align}
+\text{row } i:\quad & x_i=\sum_{j=1}^{d}x_{ij}\,e_j
+  && \text{a grade-1 multivector,}\label{eq:row}\\
+\text{schema:}\quad & S=e_{1}\wedge e_{2}\wedge\cdots\wedge e_{d}
+  && \text{a } d\text{-blade,}\label{eq:schema}\\
+\text{table:}\quad & \{x_i\}_{i=1}^{n}
+  && \text{an ensemble of points, \emph{not} one multivector.}\label{eq:table}
+\end{align}
+
+Three points deserve emphasis because collapsing them is where this family of
+ideas usually goes wrong.
+
+\emph{The schema is a blade; the data is not.} \eqref{eq:schema} is a statement
+about which axes exist. \eqref{eq:table} is a set of measurements on those axes.
+Writing ``the table is a $k$-blade'' merges the two and quietly suggests that a
+table can be stored as a single object of $2^d$ components, which is neither
+true nor affordable.
+
+\emph{Sharing a generator is a typing statement.} If \texttt{orders.user\_id}
+and \texttt{users.id} denote the same domain, they should be assigned the same
+generator. That is a useful, checkable contract --- it is what makes cross-table
+transfer in Section~\ref{sec:future} even expressible. It is not a claim that
+two rows carrying that generator are related: $e_{\text{user}}\cdot
+e_{\text{user}}=1$ says the axis is shared, not that two particular values on
+it are equal.
+
+\emph{A generator without a unit is meaningless.} The algebra will happily
+combine $e_{\text{price,USD}}$ and $e_{\text{price,EUR}}$, or seconds and days,
+and produce a well-formed multivector with no meaning. Dimensional metadata is
+not decoration here; it is the precondition for any of the geometry being about
+anything (Section~\ref{sec:standard}).
+
+\section{Two layers, one schema}
+\label{sec:layers}
+
+The reason a purely geometric relational algebra does not close is specific and
+worth naming precisely. A join must decide, for each pair of rows, whether two
+\emph{key values} are equal, and must then produce the correct multiplicity of
+output rows. That is a discrete matching problem over a set --- the relational model has
+been explicit about this since its formulation \cite{codd1970} --- and no
+contraction over a shared generator locates matching rows without an index. The prototype's
+own record states this as deferred rather than refuted: the gap is that no
+mechanism has been proposed for index-free key matching, which is narrower than
+``the idea fails.''
+
+The constructive response is not to weaken the geometry until it covers joins,
+but to notice that the discrete layer \emph{already has} a rigorous algebraic
+foundation, and that it is not this one. In the functorial data model
+\cite{spivak2012}, a schema is a finitely presented category, an instance is a
+set-valued functor, and a schema morphism induces three data-migration functors
+that parameterize projection, union, and join; a join is a pullback. This is not
+a proposal in the same speculative register as ``join as geometric
+contraction'': it comes with an algebraic query language proved
+interimplementable with select-project-product-union relational algebra
+\cite{spivak2013}.
+
+So the architecture that survives (Figure~\ref{fig:layers}, Table~\ref{tab:ops})
+is two layers over one shared schema. The discrete layer owns keys, cardinality,
+$\mathrm{NULL}$ semantics, and referential integrity, with category-theoretic
+rather than geometric foundations. The continuous layer owns everything that is
+a number or a direction: covariance structure, effective rank, fitting,
+anomaly scoring, and rotor schedules. The two are complementary, not competing,
+and the boundary between them is where the useful engineering questions live.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Where each operation belongs, and its status in the prototype. The
+middle column is the claim; the right column is what exists.}
+\label{tab:ops}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Operation & Layer & Status \\
+\midrule
+\texttt{JOIN} on key equality & discrete (pullback) & deferred: no index-free mechanism \\
+\texttt{PROJECT} / \texttt{SELECT} columns & discrete (functorial $\Delta$) & trivial in either layer \\
+\texttt{GROUP BY} / aggregate & discrete + numeric & standard; no geometric gain shown \\
+\texttt{WHERE} on a linear predicate & continuous (half-space) & expressible; not implemented \\
+row--row similarity & continuous & Proposition~\ref{prop:kernel}: $=$ linear kernel \\
+directional spread of a table & continuous & Theorem~\ref{thm:energy}: closed form \\
+fit a target column & continuous & implemented (ridge / truncated) \\
+anomaly, drift, effective rank & continuous & passport statistics, Part~I \\
+rotor schedule for a mesh & continuous & implemented, Part~I \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig2_layers.pdf}
+  \caption{Two layers over one schema. The discrete layer keeps the relational
+  semantics that a geometric reformulation does not reach; the continuous layer
+  keeps everything numeric, where the Part~I machinery already applies. The bar
+  at the bottom states the boundary as a finding, including the three places
+  where geometry can still enter the relational stack
+  (Section~\ref{sec:future}).}
+  \label{fig:layers}
+\end{figure}
+
+\section{What the multivector reading adds}
+\label{sec:adds}
+
+The geometric product of two rows splits into a scalar and a bivector,
+$x_i x_k=\langle x_i,x_k\rangle+x_i\wedge x_k$. The two parts have very
+different standing.
+
+\begin{proposition}[The scalar part is not new]
+\label{prop:kernel}
+The matrix of scalar parts over all row pairs is exactly $XX^\T$, the linear
+kernel.
+\end{proposition}
+\noindent This is immediate, and it is stated as a proposition only because it
+is the claim most often skipped. The prototype computes it the ``multivector
+way'' and asserts equality with its existing kernel routine to $10^{-12}$, so
+the identity is a running test rather than a remark; we reproduced it
+independently on $2000$ random tables.
+
+\begin{proposition}[The bivector part is new]
+\label{prop:biv}
+$x_i\wedge x_k=-(x_k\wedge x_i)$, and $x_i\wedge x_k=0$ if and only if $x_i$
+and $x_k$ are linearly dependent, regardless of $\langle x_i,x_k\rangle$. Its
+coefficients are the $2\times2$ minors of the two rows --- the Pl\"ucker
+coordinates of the plane they span \cite{dorst2007}.
+\end{proposition}
+
+Proposition~\ref{prop:biv} is the honest core of the tabular idea: an oriented
+plane is not recoverable from a symmetric similarity score. The prototype turns
+it into a single diagnostic, the total bivector energy
+$E_\wedge(X)=\sum_{i<k}\|x_i\wedge x_k\|^2$, computed pairwise in $O(n^2d^2)$.
+That quantity, it turns out, is more familiar than it looks.
+
+\begin{theorem}[Closed form for the bivector energy]
+\label{thm:energy}
+Let $G=XX^\T$ and let $\lambda_1,\dots,\lambda_d\ge 0$ be the eigenvalues of
+$X^\T X$. Then
+\begin{equation}
+E_\wedge(X)\;=\;\tfrac12\Big[(\operatorname{tr}G)^2-\|G\|_F^2\Big]
+\;=\;\sum_{j<l}\lambda_j\lambda_l\;=\;e_2(\lambda).
+\label{eq:energy}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:wedge}, $\|x_i\wedge x_k\|^2=G_{ii}G_{kk}-G_{ik}^2$. Summing over
+$i<k$ and using $\sum_{i\neq k}G_{ii}G_{kk}=(\operatorname{tr}G)^2-\sum_i
+G_{ii}^2$ and $\sum_{i\neq k}G_{ik}^2=\|G\|_F^2-\sum_i G_{ii}^2$ gives the
+first equality; the diagonal terms cancel. Since $XX^\T$ and $X^\T X$ have the
+same nonzero spectrum \cite{horn1991}, $\operatorname{tr}G=\sum_j\lambda_j$ and
+$\|G\|_F^2=\sum_j\lambda_j^2$, which is the second.
+\end{proof}
+
+\begin{corollary}[Cost]
+$E_\wedge$ is computable in $O(nd^2)$ from $X^\T X$ rather than $O(n^2d^2)$
+pairwise --- a factor of about $n/2$ --- since \eqref{eq:energy} may be
+evaluated on either Gram matrix.
+\end{corollary}
+
+\begin{corollary}[Meaning]
+$E_\wedge(X)=0$ if and only if $\operatorname{rank}(X)\le 1$, and the
+normalized quantity satisfies
+\begin{equation}
+\widehat{E}(X)=\frac{2E_\wedge(X)}{(\operatorname{tr}G)^2}
+=1-\frac{\|\lambda\|_2^2}{\|\lambda\|_1^2}=1-\frac{1}{\mathrm{PR}},
+\qquad
+\mathrm{PR}=\frac{\big(\sum_j\lambda_j\big)^2}{\sum_j\lambda_j^2},
+\label{eq:pr}
+\end{equation}
+where $\mathrm{PR}$ is the participation ratio of the covariance spectrum. For
+a table of exact rank $r$ with equal singular values, $\widehat{E}=1-1/r$.
+\end{corollary}
+
+Figure~\ref{fig:bivector} reports both corollaries as measurements: the closed
+form agrees with the pairwise sum to $10^{-15}$ relative across $160$ random
+tables, and tables of exact rank $r$ land on the curve $1-1/r$.
+
+\begin{remark}[What this costs the original claim, and what it buys]
+The prototype's documentation describes the bivector part as ``genuinely
+different from a symmetric Gram matrix.'' Proposition~\ref{prop:biv} supports
+that for the oriented bivector. Theorem~\ref{thm:energy} shows it is
+\emph{false for the energy}: $E_\wedge$ is a function of $G$ alone, so as a
+scalar diagnostic it carries no information the Gram matrix lacks. What is
+gained in exchange is worth more than what is lost: an $O(n^2d^2)$ heuristic
+becomes an $O(nd^2)$ statistic with a standard interpretation (an
+effective-rank measure of the covariance spectrum, close in spirit to the
+entropy-based effective rank of \cite{roy2007}), and a future claim of novelty
+for it can be checked instead of debated. Genuinely new information requires
+using the bivector's \emph{orientation} --- the individual Pl\"ucker
+coordinates, not their total norm --- which no current route does.
+\end{remark}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig2_bivector.pdf}
+  \caption{Theorem~\ref{thm:energy} and its corollaries, measured.
+  (a)~The $O(nd^2)$ closed form against the $O(n^2d^2)$ pairwise sum on $160$
+  random tables of varying shape; maximum relative deviation
+  $3.5\times10^{-15}$, i.e.\ agreement at working precision.
+  (b)~Normalized bivector energy for tables of exact rank $r$, against the
+  predicted $1-1/r$ of \eqref{eq:pr}: the diagnostic is an effective-rank
+  statistic, and is exactly zero at rank one.}
+  \label{fig:bivector}
+\end{figure}
+
+\section{What it does not add}
+\label{sec:notadds}
+
+\subsection{The index argument}
+
+Regression needs feature-feature quantities: the normal equations
+$X^\T X\beta=X^\T y$ involve $\sum_i x_{ij}x_{ik}$ for each column pair
+$(j,k)$. The geometric product of two rows contracts the \emph{column} index
+and produces a sample-sample quantity (Figure~\ref{fig:indices}). These are
+different contractions of the same array, and no renaming converts one into the
+other. A single row against itself recovers only $\|x_i\|^2$; obtaining the
+column-pair sum requires accumulation over every row, and that accumulation
+\emph{is} $X^\T X$, whichever vocabulary performs it. The anticommutation
+$e_je_k=-e_ke_j$ is a fixed property of the algebra, not a place where a
+particular dataset's column correlations can be stored.
+
+\begin{remark}[The useful reading of Proposition~\ref{prop:kernel}]
+``The scalar part is only the linear kernel'' is usually heard as a
+disappointment. It is better heard as a statement about which regime the object
+is for. The $n\times n$ kernel and the $d\times d$ covariance are the dual and
+primal formulations of the same fit, and the $n\times n$ route is the efficient
+one exactly when $d>n$ --- wide tables, many engineered features, few samples
+\cite{scholkopf2002}. So the prototype's row-product route is not redundant
+machinery; it is the dual path, currently pointed at the regime where the primal
+path is cheaper. Choosing between them by table shape is a one-line dispatch
+rule and the most immediately actionable consequence of this section.
+\end{remark}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig2_indices.pdf}
+  \caption{Why the row geometric product cannot replace $X^\T X$. Both objects
+  are contractions of the same table, over different indices. The scalar part
+  of a row-row product sums over columns and yields sample-sample structure
+  (left); the normal equations need the column-pair sum over all rows (right).}
+  \label{fig:indices}
+\end{figure}
+
+\subsection{The Gram-free experiment}
+
+One well-posed question survives the index argument. Forming $X^\T X$ squares
+the condition number of $X$; Part~I's own baseline avoids $A^\T A$ for exactly
+this reason, as does standard practice \cite{golub2013}. Does routing the accumulation through a direct rotor factorization
+of $X$ --- never forming the Gram matrix --- fit better on ill-conditioned
+tables?
+
+It was implemented and tested rather than assumed, and the answer is a clean
+negative (Table~\ref{tab:regress}). On a $30\times3$ table with one
+near-duplicate column, the Gram route predicts with maximum residual below
+$10^{-4}$, while the rectangular route's own reconstruction of the same centered
+matrix is off by roughly $96\%$; a closer-to-square $20\times15$ dense case
+still shows about $51\%$. The cause is identified and specific: the rectangular
+phase-locking route of Part~I was only ever exercised on a near-diagonally
+dominant matrix, an easy case for a pairwise-rotor sweep, and does not converge
+on generic dense input. The failing route is kept in the API, and the test
+asserts the \emph{comparison} rather than a threshold, so that a future
+improvement to the rectangular solver breaks the test loudly instead of letting
+the finding go stale. Until such a solver exists, ``avoid squaring the condition
+number'' remains a correct principle with no working implementation here, and
+the Gram route is the only recommended path.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Tabular regression, measured. The fit itself is standard ridge /
+truncated-eigendecomposition regression \cite{hastie2009}; it is included
+because it is the honest scope of what the tabular module does today, and
+because the last row is the negative result of Section~\ref{sec:notadds}.}
+\label{tab:regress}
+\begin{tabular}{@{}llc@{}}
+\toprule
+Case & What is checked & Result \\
+\midrule
+noiseless linear target, $40\times2$ & recovery of known coefficients & $<10^{-8}$ \\
+exactly duplicated column, $30\times2$ & degenerate direction dropped & $\mathrm{rank}=1$, prediction $<10^{-6}$ \\
+ridge vs.\ plain, $25\times3$ & coefficient norm shrinks & confirmed \\
+near-duplicate column, $30\times3$ & Gram route prediction residual & $<10^{-4}$ \\
+same table, Gram-free route & rectangular reconstruction error & $\approx 96\%$ \\
+dense $20\times15$, Gram-free route & rectangular reconstruction error & $\approx 51\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Progress relative to Part~I}
+
+Stating the delta plainly: Part~I claimed a geometric reading of operators and
+supported it with exact identities at the $2\times2$ and $4\times4$ levels. This
+note extends the reading to tables and, in doing so, converts three previously
+rhetorical claims into decided ones --- one identity (Proposition~\ref{prop:kernel}),
+one theorem with a cost win (Theorem~\ref{thm:energy}), and one refuted
+expectation (the Gram-free route). It also sharpens a Part~I limitation into a
+concrete requirement: the rectangular route's failure here is the same gap
+Part~I flagged as ``diagnostic only,'' now with a quantified consequence and a
+test that will notice when it is fixed.
+
+\section{Standardization: what a schema would have to carry}
+\label{sec:standard}
+
+If tables are to enter this model at all, the schema is where the work is, and
+almost none of it is Clifford algebra. A generator registry needs, per column: a
+semantic domain identifier (so that the same real-world quantity in two tables
+resolves to one generator), a physical unit and scale, a domain type (positive,
+cyclic, categorical, identifier), a missingness convention, and a scaling policy.
+Cyclic columns --- time of day, angle, longitude --- deserve particular note,
+since they are the one place where a phase reading is not a metaphor: an angular
+column genuinely is a $\mathrm{U}(1)$ coordinate, and treating it as a real
+scalar is the actual modelling error that the geometric vocabulary would fix.
+
+Two bridges to what already exists are worth making explicit rather than
+reinventing. Column-level metadata of exactly this shape is what dataset
+documentation efforts already standardize \cite{gebru2021}, and a columnar
+memory format already provides the zero-copy substrate that any serious
+implementation would sit on. The right posture is to emit a schema-level
+\emph{datasheet} --- generator identity, unit, domain, plus the passport
+statistics of Section~\ref{sec:recap} and the effective rank of
+\eqref{eq:pr} --- as an artifact of ingestion, and to leave storage and query
+to systems that already do them well.
+
+\section{Future directions}
+\label{sec:future}
+
+\paragraph{Where geometry can enter the relational stack.} The join gap is
+about \emph{exact} key matching. Three neighbouring problems inside the same
+stack are numeric, and therefore in scope: approximate joins and entity
+resolution, where candidate blocking is a nearest-neighbour problem
+\cite{indyk1998}; join-cardinality estimation, where query planners already
+depend on sketches and spectral summaries \cite{alon1996}; and missing-value
+completion, which is low-rank estimation \cite{little2019} and thus squarely
+Part~I's machinery. Each is a place where a geometric method would compete on
+its merits rather than by relabelling.
+
+\paragraph{Learning.} A rotor model $\hat y=\langle RxR^\dagger\rangle_{e_y}$
+with $R\in\mathrm{Spin}(d+1)$ is, without higher-grade terms, an orthogonal
+linear model; it should be introduced with the falsifiable comparison already
+attached, against logistic or ridge regression on a public benchmark, before any
+architecture is built on it. Grade-2 terms are interaction features, and their
+value must be measured against explicit polynomial features, not assumed from
+the notation. The methodological point generalizes: state the go/no-go test
+first, run it as a script, and only then build.
+
+\paragraph{Transfer.} The one place where the generator registry earns real
+leverage: if two tables resolve overlapping columns to the same generators with
+the same units, a fitted model on the shared subspace is transportable without
+retraining, and the passport says in advance how much of the target table's
+energy lives in that shared subspace. This is a concrete, testable claim, and
+the closest thing in this note to a capability that the geometric framing makes
+easier to state than the conventional one.
+
+\paragraph{Streaming and hardware.} Online updates as small rotor steps with a
+monotone acceptance guard are a direct reuse of Part~I's accepted-rotor logic;
+an adaptive damping term should be named for what it is --- an energy-ratio gain
+--- and not as a Kalman filter unless state covariance is actually propagated.
+For the hardware path, a fitted linear rotor is one pass through a mesh of the kind
+\cite{clements2016} describes, and the compiler of Part~I already emits the
+schedule; the honest statement is that this
+covers the linear part of a tabular model, which is not yet demonstrated to be
+competitive on tabular benchmarks.
+
+\section{Limitations and non-goals}
+
+This is not a database, a query engine, or a storage format, and the tabular
+module is not a competitor to gradient-boosted trees. No \texttt{JOIN},
+\texttt{NULL}-as-nilpotent generator, or custom row encoding is implemented. The
+regression is textbook \cite{hastie2009}; its only distinguishing feature is
+reuse of an ill-conditioning-focused eigensolver. Every number reported here
+comes from unit tests and small synthetic tables, with no public-benchmark
+comparison against \texttt{scikit-learn}, DuckDB, or any tabular-ML baseline ---
+which is precisely the comparison that Section~\ref{sec:future} says must come
+before further building. Theorem~\ref{thm:energy} is elementary; we claim it as
+a correction and a cost reduction inside this project, not as new mathematics.
+The two-layer architecture is an argument, not an implementation: nothing in
+this note implements the functorial layer.
+
+\section{Conclusion}
+
+Extending a geometric reading from operators to tables produced one theorem, one
+identity, one refutation, and a boundary. The theorem replaced an $O(n^2d^2)$
+diagnostic with an $O(nd^2)$ effective-rank statistic and, in the same step,
+retired the claim that its energy carried information beyond the Gram matrix.
+The identity showed that the scalar part of a row product is the linear kernel,
+which relocates that route to the wide-table regime where it is genuinely the
+efficient one. The refutation closed a plausible route --- Gram-free fitting via
+direct rotor factorization --- with a number, and left a test that will announce
+its own reversal.
+
+The boundary is the part worth carrying forward. Relational semantics are
+discrete and already have a rigorous algebraic foundation that is categorical
+rather than geometric; the numeric layer is where multivectors, rotors, and
+phase schedules do real work. Kept on their own sides of that line, the two
+compose. The mental model of Part~I survives the move to tabular data, then, but
+what it explains is narrower and better specified than the version that motivated
+the move --- which is the outcome one should hope for from testing an ontology
+rather than announcing one.
+
+\section*{Software availability}
+
+\crate{} version 0.30.3 (Rust, Linux/CPU) is available at
+\texttt{[insert repository URL]} under the license distributed with the
+repository (SVE Meta-License v5.0). The tabular work discussed here is
+\texttt{lie\_tbl\_multivector} and \texttt{lie\_tbl\_regress}; the identities of
+Sections~\ref{sec:adds}--\ref{sec:notadds} are library unit tests, reproduced
+with \texttt{cargo test --release --lib --locked}. The independent verification
+of Propositions~\ref{prop:kernel}--\ref{prop:biv} and Theorem~\ref{thm:energy},
+and the two measured figures, are regenerated by the Python script deposited
+with this preprint. Part~I \cite{part1} is archived separately on Zenodo.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{part1}
+A.~A. Kovnatsky,
+Matrices as Clifford Multivector Networks: Phase-Rotor Methods for SVD and
+Joint Diagonalization (A Rust Prototype),
+Zenodo, 2026. DOI \texttt{10.5281/zenodo.XXXXXXX}.
+
+\bibitem{spivak2012}
+D.~I. Spivak,
+Functorial data migration,
+\emph{Information and Computation} 217 (2012) 31--51.
+
+\bibitem{spivak2013}
+D.~I. Spivak and R.~Wisnesky,
+Relational foundations for functorial data migration,
+arXiv:1212.5303 (2012).
+
+\bibitem{codd1970}
+E.~F. Codd,
+A relational model of data for large shared data banks,
+\emph{Comm. ACM} 13 (1970) 377--387.
+
+\bibitem{hastie2009}
+T.~Hastie, R.~Tibshirani, and J.~Friedman,
+\emph{The Elements of Statistical Learning}, 2nd ed., Springer, 2009,
+Section 3.4.
+
+\bibitem{scholkopf2002}
+B.~Sch\"olkopf and A.~J. Smola,
+\emph{Learning with Kernels}, MIT Press, 2002.
+
+\bibitem{golub2013}
+G.~H. Golub and C.~F. Van Loan,
+\emph{Matrix Computations}, 4th ed., Johns Hopkins University Press, 2013.
+
+\bibitem{horn1991}
+R.~A. Horn and C.~R. Johnson,
+\emph{Topics in Matrix Analysis}, Cambridge University Press, 1991.
+
+\bibitem{roy2007}
+O.~Roy and M.~Vetterli,
+The effective rank: a measure of effective dimensionality,
+\emph{Proc. EUSIPCO} (2007) 606--610.
+
+\bibitem{dorst2007}
+L.~Dorst, D.~Fontijne, and S.~Mann,
+\emph{Geometric Algebra for Computer Science}, Morgan Kaufmann, 2007.
+
+\bibitem{indyk1998}
+P.~Indyk and R.~Motwani,
+Approximate nearest neighbors: towards removing the curse of dimensionality,
+\emph{Proc. STOC} (1998) 604--613.
+
+\bibitem{alon1996}
+N.~Alon, Y.~Matias, and M.~Szegedy,
+The space complexity of approximating the frequency moments,
+\emph{Proc. STOC} (1996) 20--29.
+
+\bibitem{little2019}
+R.~J.~A. Little and D.~B. Rubin,
+\emph{Statistical Analysis with Missing Data}, 3rd ed., Wiley, 2019.
+
+\bibitem{gebru2021}
+T.~Gebru et al.,
+Datasheets for datasets,
+\emph{Comm. ACM} 64 (2021) 86--92.
+
+\bibitem{clements2016}
+W.~R. Clements, P.~C. Humphreys, B.~J. Metcalf, W.~S. Kolthammer, and
+I.~A. Walmsley,
+Optimal design for universal multiport interferometers,
+\emph{Optica} 3 (2016) 1460--1465.
+
+\end{thebibliography}
+
+\end{document}
