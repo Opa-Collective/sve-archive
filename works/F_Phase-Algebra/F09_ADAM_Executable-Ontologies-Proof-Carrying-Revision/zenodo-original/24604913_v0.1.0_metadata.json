@@ -1,0 +1,104 @@
+{
+  "created": "2026-11-27T20:49:26.003663+00:00",
+  "modified": "2026-11-27T20:49:26.479041+00:00",
+  "id": 24604913,
+  "conceptrecid": "24604912",
+  "doi": "10.5281/zenodo.24604913",
+  "conceptdoi": "10.5281/zenodo.24604912",
+  "doi_url": "https://doi.org/10.5281/zenodo.24604913",
+  "metadata": {
+    "title": "ADAM: A Unified Language for Executable Ontologies and Proof-Carrying Revision [conept; prior art]",
+    "doi": "10.5281/zenodo.24604913",
+    "publication_date": "2026-11-27",
+    "description": "<p>ADAM is proposed as a unified authoring language for programs, ontologies, contextual claims, evidence, and proof-carrying revisions within SVE. The specification defines immutable contexts, non-factive belief records, a minimal deductive fragment, ontology mappings, conservative merge obligations, and provenance-preserving Metanoia. It separates proof search, a deterministic native checker, and an optional meaning-preserving Lean interface. Five propositions with mathematical proofs clarify the conditions for soundness, proof transport, historical preservation, and finite-arena safety. A reference Python artifact passes 3,840 toy certificate cases; this tests specification primitives and does not implement or validate the full architecture. The paper explicitly declares its Scripture- and Jesus-inspired motivation while separating theological commitments from mathematical conclusions. Implementation, scalability, and practical benefits remain open research obligations.</p>\n<p>S.V.E. Meta-License v5.5;&nbsp;<a href=\"https://doi.org/10.5281/zenodo.19373736\">https://doi.org/10.5281/zenodo.19373736</a></p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "ADAM",
+      "SVE",
+      "FSIM",
+      "executable ontologies",
+      "contextual reasoning",
+      "belief revision",
+      "formal verification",
+      "proof-carrying artifacts",
+      "provenance",
+      "Lean",
+      "Phase Algebra"
+    ],
+    "version": "v0.1.0",
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.24604913",
+      "recid": 24604913
+    }
+  },
+  "title": "ADAM: A Unified Language for Executable Ontologies and Proof-Carrying Revision [conept; prior art]",
+  "links": {
+    "self": "https://zenodo.org/api/records/24604913",
+    "html": "https://zenodo.org/records/24604913",
+    "doi": "https://doi.org/10.5281/zenodo.24604913",
+    "parent_doi": "https://doi.org/10.5281/zenodo.24604912",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24604913.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24604912.svg",
+    "files": "https://zenodo.org/api/records/24604913/files",
+    "thumb250": "https://zenodo.org/record/24604913/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/24604913/thumb10",
+      "50": "https://zenodo.org/record/24604913/thumb50",
+      "100": "https://zenodo.org/record/24604913/thumb100",
+      "250": "https://zenodo.org/record/24604913/thumb250",
+      "750": "https://zenodo.org/record/24604913/thumb750",
+      "1200": "https://zenodo.org/record/24604913/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/24604913",
+    "latest_draft_html": "https://zenodo.org/deposit/24604913",
+    "publish": "https://zenodo.org/api/deposit/depositions/24604913/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/24604913/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/24604913/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/24604913/actions/newversion",
+    "record": "https://zenodo.org/api/records/24604913",
+    "record_html": "https://zenodo.org/record/24604913",
+    "latest": "https://zenodo.org/api/records/24604913/versions/latest",
+    "latest_html": "https://zenodo.org/records/24604913/latest"
+  },
+  "record_id": 24604913,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "e1ac165d-ffc6-4d92-9964-e2bfff9b6584",
+      "filename": "ADAM_Ontologies_Proof_Carrying_Revision.pdf",
+      "filesize": 404169,
+      "checksum": "09926ddf323754c54f2098c5918313e7",
+      "links": {
+        "self": "https://zenodo.org/api/records/24604913/files/e1ac165d-ffc6-4d92-9964-e2bfff9b6584",
+        "download": "https://zenodo.org/api/records/24604913/draft/files/ADAM_Ontologies_Proof_Carrying_Revision.pdf/content"
+      }
+    },
+    {
+      "id": "06e1d551-dac3-4c9f-96f7-febd03c26773",
+      "filename": "ADAM_Preprint_v0_1_Source_and_Checks.zip",
+      "filesize": 372149,
+      "checksum": "a681d26906597af1f0b78751a36b2455",
+      "links": {
+        "self": "https://zenodo.org/api/records/24604913/files/06e1d551-dac3-4c9f-96f7-febd03c26773",
+        "download": "https://zenodo.org/api/records/24604913/draft/files/ADAM_Preprint_v0_1_Source_and_Checks.zip/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
