@@ -1,0 +1,118 @@
+{
+  "created": "2025-12-31T14:55:08.592595+00:00",
+  "modified": "2026-09-06T19:08:57.435054+00:00",
+  "id": 18108946,
+  "conceptrecid": "18108945",
+  "doi": "10.5281/zenodo.18108946",
+  "conceptdoi": "10.5281/zenodo.18108945",
+  "doi_url": "https://doi.org/10.5281/zenodo.18108946",
+  "metadata": {
+    "title": "S.V.E. IV: The Beacon Protocol",
+    "doi": "10.5281/zenodo.18108946",
+    "publication_date": "2025-12-31",
+    "description": "<p>This preprint introduces the Beacon Protocol, an ethical navigation framework within the Systemic Verification Engineering (SVE) program, designed to address ethical deadlocks and situations of radical uncertainty where data-driven verification alone is insufficient.</p>\n<p>The paper proposes a geometric model of reality as a composite manifold integrating semantic, psychological, and physical spaces. Within this framework, ethical decision-making is modeled as navigation along geodesic paths that optimize long-term societal well-being under uncertainty.</p>\n<p>A central construct, the &ldquo;Christ-vector,&rdquo; is introduced in the paper as an explicit ethical process model derived from Christian moral principles. The framework does not impose belief; it formalizes these principles as a falsifiable navigational hypothesis analogous to optimization principles in physics.</p>\n<p>Applications include the deconstruction of classical ethical dilemmas (e.g., the Trolley Problem) and the concept of Geopolitical Maieutics for conflict resolution through radical transparency and verification.</p>\n<p>This publication represents a methodological and conceptual skeleton intended for public audit, critique, and long-term empirical evaluation.</p>\n<p>Status: work in progress / preprint.</p>\n<p>License: S.V.E. Public License v1.3 &nbsp;<br>Repository: https://github.com/skovnats/SVE-Systemic-Verification-Engineering</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "ethical navigation",
+      "geodesic ethics",
+      "decision-making under uncertainty",
+      "systemic verification",
+      "complex systems",
+      "applied ethics",
+      "AI-assisted reasoning"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107020",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "dates": [
+      {
+        "type": "available",
+        "description": "Generated pdf from LateX"
+      }
+    ],
+    "version": "0.6",
+    "references": [
+      "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/blob/master/Papers/SVE_universe.pdf"
+    ],
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/tree/master/Papers",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.0</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.0, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.18108946",
+      "recid": 18108946
+    }
+  },
+  "title": "S.V.E. IV: The Beacon Protocol",
+  "links": {
+    "self": "https://zenodo.org/api/records/18108946",
+    "html": "https://zenodo.org/records/18108946",
+    "doi": "https://doi.org/10.5281/zenodo.18108946",
+    "parent_doi": "https://doi.org/10.5281/zenodo.18108945",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18108946.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18108945.svg",
+    "files": "https://zenodo.org/api/records/18108946/files",
+    "thumb250": "https://zenodo.org/record/18108946/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/18108946/thumb10",
+      "50": "https://zenodo.org/record/18108946/thumb50",
+      "100": "https://zenodo.org/record/18108946/thumb100",
+      "250": "https://zenodo.org/record/18108946/thumb250",
+      "750": "https://zenodo.org/record/18108946/thumb750",
+      "1200": "https://zenodo.org/record/18108946/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/18108946",
+    "latest_draft_html": "https://zenodo.org/deposit/18108946",
+    "publish": "https://zenodo.org/api/deposit/depositions/18108946/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/18108946/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/18108946/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/18108946/actions/newversion",
+    "record": "https://zenodo.org/api/records/18108946",
+    "record_html": "https://zenodo.org/record/18108946",
+    "latest": "https://zenodo.org/api/records/18108946/versions/latest",
+    "latest_html": "https://zenodo.org/records/18108946/latest"
+  },
+  "record_id": 18108946,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "e0fa2f69-126d-4537-a2e8-ddf750f21c2f",
+      "filename": "SVE-4.pdf",
+      "filesize": 721580,
+      "checksum": "dce6d46dbfb493ce09f0a00b6ef32426",
+      "links": {
+        "self": "https://zenodo.org/api/records/18108946/files/e0fa2f69-126d-4537-a2e8-ddf750f21c2f",
+        "download": "https://zenodo.org/api/records/18108946/draft/files/SVE-4.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
