@@ -1,0 +1,231 @@
+{
+  "created": "2026-08-25T18:04:08.182897+00:00",
+  "modified": "2026-08-25T18:08:05.130586+00:00",
+  "id": 22100480,
+  "conceptrecid": "22100479",
+  "doi": "10.5281/zenodo.22100480",
+  "conceptdoi": "10.5281/zenodo.22100479",
+  "doi_url": "https://doi.org/10.5281/zenodo.22100480",
+  "metadata": {
+    "title": "Phase Algebra IV: Kernel. A Scriptural Motivation for Phase Tuning in the Singular Value Decomposition (Design Note, Part IV)",
+    "doi": "10.5281/zenodo.22100480",
+    "publication_date": "2026-08-25",
+    "description": "<p>Parts I-III of this work read matrices, matrix families and tables as networks of Clifford multivectors, and reported measured results and measured failures. This note is different in kind: it is a design note, and it is honest about where its motivation came from. Every structural decision recorded here was first reached as an image from the Gospels and only then checked against mathematics &mdash; with the checking, not the image, deciding what survived.</p>\n<p>Four images survived and became precise objects: an element that commutes with everything (the centre of the algebra, fixed only up to sign); a descent into one further dimension where asymmetry ceases to be asymmetry (unitalization, realized as the polar decomposition); a second such dimension of opposite signature, in the same equivalence class as the first, whose rotors are hyperbolic and therefore carry scale (the boost that produces the singular values); and listening in place of descending &mdash; orienting by the response to a probe rather than by a gradient, which is quantitatively better because the Rayleigh quotient is second-order accurate where a gradient is first-order.</p>\n<p>Three images were corrected by the mathematics and are reported as corrections: absorption cannot be algebraic (an absorbing element is zero); death and resurrection cannot be one ring (0 = 1 collapses it) and must be two algebras related by an embedding; and a permutation reorders correctly computed values without creating accuracy.</p>\n<p>The note gives the algebra, the four-beat algorithm, its specializations to symmetric, skew-symmetric, joint-diagonalization, separation, missing-data and streaming problems, and implementation guidance on memory layout, block sizes, placed double-double precision and logarithmic storage. Two identities are verified numerically. Nothing in the pipeline is yet implemented or benchmarked, and the note states this plainly, together with the three experiments that would decide it.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Clifford algebra",
+      "geometric algebra",
+      "singular value decomposition",
+      "phase locking",
+      "Rayleigh quotient",
+      "quaternions",
+      "Spin group",
+      "polar decomposition",
+      "hyperbolic rotor",
+      "unitalization",
+      "centre of an algebra",
+      "Wilkinson shift",
+      "spectral dichotomy",
+      "high relative accuracy",
+      "double-double arithmetic",
+      "algorithm design",
+      "theology and mathematics",
+      "Rust",
+      "research agenda",
+      "open problems",
+      "negative results",
+      "numerical diagnostics",
+      "reproducibility",
+      "bitwise reproducibility",
+      "photonic computing",
+      "Mach-Zehnder interferometer",
+      "joint diagonalization",
+      "missing data"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21947186",
+        "relation": "isNewVersionOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21932855",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21922112",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.20433697",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v1.0",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/lie_cliffalg_analog_svd",
+      "code:programmingLanguage": [
+        {
+          "id": "rust",
+          "title": {
+            "en": "Rust"
+          }
+        },
+        {
+          "id": "dockerfile",
+          "title": {
+            "en": "Dockerfile"
+          }
+        }
+      ],
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.22100480",
+      "recid": 22100480
+    }
+  },
+  "title": "Phase Algebra IV: Kernel. A Scriptural Motivation for Phase Tuning in the Singular Value Decomposition (Design Note, Part IV)",
+  "links": {
+    "self": "https://zenodo.org/api/records/22100480",
+    "html": "https://zenodo.org/records/22100480",
+    "doi": "https://doi.org/10.5281/zenodo.22100480",
+    "parent_doi": "https://doi.org/10.5281/zenodo.22100479",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22100480.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.22100479.svg",
+    "files": "https://zenodo.org/api/records/22100480/files",
+    "thumb250": "https://zenodo.org/record/22100480/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/22100480/thumb10",
+      "50": "https://zenodo.org/record/22100480/thumb50",
+      "100": "https://zenodo.org/record/22100480/thumb100",
+      "250": "https://zenodo.org/record/22100480/thumb250",
+      "750": "https://zenodo.org/record/22100480/thumb750",
+      "1200": "https://zenodo.org/record/22100480/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/22100480",
+    "latest_draft_html": "https://zenodo.org/deposit/22100480",
+    "publish": "https://zenodo.org/api/deposit/depositions/22100480/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/22100480/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/22100480/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/22100480/actions/newversion",
+    "record": "https://zenodo.org/api/records/22100480",
+    "record_html": "https://zenodo.org/record/22100480",
+    "latest": "https://zenodo.org/api/records/22100480/versions/latest",
+    "latest_html": "https://zenodo.org/records/22100480/latest"
+  },
+  "record_id": 22100480,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "725fcd91-15e8-49c6-a55b-5433911a3225",
+      "filename": "Phase_Algebra_IV_OpenProblems.pdf",
+      "filesize": 316031,
+      "checksum": "ba0fcd866448744bf1899e68de75d252",
+      "links": {
+        "self": "https://zenodo.org/api/records/22100480/files/725fcd91-15e8-49c6-a55b-5433911a3225",
+        "download": "https://zenodo.org/api/records/22100480/draft/files/Phase_Algebra_IV_OpenProblems.pdf/content"
+      }
+    },
+    {
+      "id": "65d178d7-f2ed-4c1d-9ac4-e56a1d4ca49c",
+      "filename": "infographic_gospel_svd_phase_harmonization_ENG.png",
+      "filesize": 1990123,
+      "checksum": "4fdb7f27a33e8eaca8725cdba9fa68f2",
+      "links": {
+        "self": "https://zenodo.org/api/records/22100480/files/65d178d7-f2ed-4c1d-9ac4-e56a1d4ca49c",
+        "download": "https://zenodo.org/api/records/22100480/draft/files/infographic_gospel_svd_phase_harmonization_ENG.png/content"
+      }
+    },
+    {
+      "id": "7c29fc8d-0113-4041-b225-3345a43ad611",
+      "filename": "Phase_Algebra_IV_Kernel.pdf",
+      "filesize": 477282,
+      "checksum": "09cb880c471de74f68fcd8ae78192c40",
+      "links": {
+        "self": "https://zenodo.org/api/records/22100480/files/7c29fc8d-0113-4041-b225-3345a43ad611",
+        "download": "https://zenodo.org/api/records/22100480/draft/files/Phase_Algebra_IV_Kernel.pdf/content"
+      }
+    },
+    {
+      "id": "69f25e4c-864e-401b-96ac-dd67bb27ba1b",
+      "filename": "Phase_Algebra_IV_OpenProblems.tex",
+      "filesize": 13285,
+      "checksum": "04babc6f446016e4a6d2e9f9a85190f9",
+      "links": {
+        "self": "https://zenodo.org/api/records/22100480/files/69f25e4c-864e-401b-96ac-dd67bb27ba1b",
+        "download": "https://zenodo.org/api/records/22100480/draft/files/Phase_Algebra_IV_OpenProblems.tex/content"
+      }
+    },
+    {
+      "id": "befafaeb-c766-4bfd-b1f0-59b724795e39",
+      "filename": "Phase_Algebra_IV_Kernel.tex",
+      "filesize": 29059,
+      "checksum": "a96cdc1cdc893e39791fa55d3085f0fe",
+      "links": {
+        "self": "https://zenodo.org/api/records/22100480/files/befafaeb-c766-4bfd-b1f0-59b724795e39",
+        "download": "https://zenodo.org/api/records/22100480/draft/files/Phase_Algebra_IV_Kernel.tex/content"
+      }
+    },
+    {
+      "id": "118e0da9-4287-4f94-9501-60bd998948b8",
+      "filename": "fig_maturity.pdf",
+      "filesize": 21766,
+      "checksum": "0424f3ef99c4ae16e0cc9f3b63af339c",
+      "links": {
+        "self": "https://zenodo.org/api/records/22100480/files/118e0da9-4287-4f94-9501-60bd998948b8",
+        "download": "https://zenodo.org/api/records/22100480/draft/files/fig_maturity.pdf/content"
+      }
+    },
+    {
+      "id": "e1c7cbd7-414c-4bdc-a686-ab12b65f8f3d",
+      "filename": "infographic_gospel_svd_phase_harmonization_RUS.png",
+      "filesize": 2169361,
+      "checksum": "1624ce6dda44f9623239c3bf30db9215",
+      "links": {
+        "self": "https://zenodo.org/api/records/22100480/files/e1c7cbd7-414c-4bdc-a686-ab12b65f8f3d",
+        "download": "https://zenodo.org/api/records/22100480/draft/files/infographic_gospel_svd_phase_harmonization_RUS.png/content"
+      }
+    },
+    {
+      "id": "b32bc358-b184-4b47-8581-f82430e4ab9d",
+      "filename": "PROMPTS.md",
+      "filesize": 5529,
+      "checksum": "8817a9ba38816af2800347805236f492",
+      "links": {
+        "self": "https://zenodo.org/api/records/22100480/files/b32bc358-b184-4b47-8581-f82430e4ab9d",
+        "download": "https://zenodo.org/api/records/22100480/draft/files/PROMPTS.md/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
