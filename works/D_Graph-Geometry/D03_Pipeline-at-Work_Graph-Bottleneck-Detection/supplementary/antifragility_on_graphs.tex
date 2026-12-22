@@ -1,0 +1,587 @@
+% =====================================================================
+%  Antifragility on Graphs
+%  Practitioner's note #3: the bottleneck hierarchy, the inverse
+%  problem, and an honest KPI
+%  Dr. Artiom Kovnatsky -- Independent Researcher
+%  Licence: SVE Meta-License v4.0 (Share-Alike, Attribution Required)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{multicol}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{finding}{Finding}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem{caution}{Caution}
+
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\pkg}{\texttt{graph-bottlenecks}}
+\emergencystretch=2.5em
+
+\title{\LARGE Antifragility on Graphs\\[2mm]
+\large The Bottleneck Hierarchy, the Inverse Problem, and an Honest KPI --- Measured\\[2mm]
+\normalsize Practitioner's Note with a Reference Implementation
+(\pkg{} v0.2.0)\thanks{Companion to \emph{The Pipeline at Work} (the measured cascade:
+Tarjan promotion, optional spectral pre-screen, overlap screen, greedy/Lipschitz bracket,
+exact LP confirmation) and to the consolidated note before it. Every figure in this note is
+produced by the scripts published with this record
+(\texttt{experiments/exp8\_unpeeling.py} \ldots{} \texttt{exp12\_antifragility.py} in the
+\pkg{} package); nothing is extrapolated. Timings are single-machine CPU (2 vCPU)
+wall-clock and vary about $\pm20\%$ across runs. Licensed under SVE Meta-License v4.0
+(Share-Alike, Attribution Required).}}
+
+\author{Dr.\ Artiom Kovnatsky\\
+Independent Researcher\\
+\texttt{artiomkovnatsky@pm.me}}
+
+\date{v1.0 --- July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.94\textwidth}{\footnotesize\textbf{Summary.}
+The cascade so far \emph{finds} bottlenecks. This note makes it \emph{act}: remove the
+worst bottleneck, recompute locally, repeat --- the $K$-step \emph{unpeeling} that turns a
+flat edge list into a degradation hierarchy $B_1 \succ B_2 \succ \cdots$ --- and then run
+the machine in reverse: given a budget of $K$ new edges (or a liquidity budget on existing
+ones), \emph{fortify} where it buys the most geometry. Measured outcomes on three planted
+families: (1)~unpeeling recovers the planted hierarchy exactly and agrees with a
+from-scratch audit twin in $14$ of $14$ removals, but the incremental speed-up survives
+only where zones are small ($4.6\times$ on sparse; $1.2$--$1.4\times$ on dense and
+core--periphery, where a single removal touches $45$--$85\%$ of $E$); (2)~in fortification
+every selector wins its own objective and loses the other's: curvature-greedy lifts
+min-$\kappa$ furthest, Ghosh--Boyd lifts $\lambda_2$, and \emph{random addition lands
+within $2$--$13\%$ of Ghosh--Boyd on $\lambda_2$} --- while on the sparse family
+Ghosh--Boyd drives the \emph{global} minimum curvature down ($\A_K<0$: the fortification
+made the weakest edge weaker); (3)~\emph{geometric Braess is real and everywhere}: adding
+$6$ supportive edges reduced curvature on $104$--$296$ other edges per family, worst
+single drop $-0.443$; (4)~liquidity injection \emph{into} a weak channel makes its
+curvature strictly worse (min-$\kappa$ $-5.9\to-9.96$ as the budget grows) --- the budget
+belongs \emph{around} the channel, not in it; (5)~the curvature attacker exactly matches
+the betweenness attacker on these families, the random attacker does nothing, and defence
+trades one-for-one: each added edge costs the attacker about one extra removal, no
+leverage; (6)~the Taleb test fails honestly --- fortification multiplies $\lambda_2$ by
+$2$--$4$ but every measured shock-response curve stays flat (second differences
+$\approx 0$): what the budget buys is \emph{robustness}; antifragility is a property of a
+\emph{policy loop}, not of a static topology, and a static graph cannot gain from
+volatility. The interbank family adds a governance lesson: fortifying the core does not
+move the disconnection probability at all, because random failure lives in the periphery's
+leaf banks --- the optimiser and the failure model look at different parts of the graph.}}
+\end{center}
+
+\section{What this note adds}\label{sec:adds}
+
+\emph{The Pipeline at Work} closed with a detector: cheap stages spend, expensive stages
+confirm, and the output is a set of edges with $\kappa<\tau$. Three questions follow
+naturally and none of them is answered by a set:
+
+\begin{enumerate}\itemsep2pt
+\item \textbf{Order.} Which bottleneck is \emph{first}? If the worst edge is removed (fails,
+  is attacked, is regulated away), what is the \emph{next} weakest geometry --- on the graph
+  that remains? This is the $K$-iterative unpeeling: a hierarchy, not a list
+  (\S\ref{sec:unpeel}).
+\item \textbf{Inverse.} Given the hierarchy and a budget of $K$ additions (or a capacity
+  budget on existing edges), where does fortification buy the most geometry --- and how does
+  the curvature objective compare against the classical algebraic-connectivity greedy of
+  Ghosh--Boyd and against random addition (\S\ref{sec:fortify},~\S\ref{sec:liquidity})?
+\item \textbf{Score.} Can one honest number track the improvement --- an
+  ``antifragility KPI'' --- and does it survive contact with Taleb's actual definition,
+  which demands \emph{gain} from volatility, not mere resistance
+  (\S\ref{sec:adversarial},~\S\ref{sec:kpi})?
+\end{enumerate}
+
+Everything runs on the same three planted families as before (dense two-community
+$V{=}200$, $E{=}2615$; sparse two-community $V{=}1000$, $E{=}5861$; stylised two-country
+interbank core--periphery $V{=}400$, $E{=}916$, three cross-border exposures), so every
+number here can be read against the detection numbers of the previous note.
+
+\section{The hierarchy: $K$-iterative unpeeling}\label{sec:unpeel}
+
+\texttt{k\_unpeel} does the obvious thing carefully: one full labelling pass (bracket
+certificates where they close, exact LP where they do not), then $K$ rounds of
+\emph{argmin-$\kappa$ removal} followed by \texttt{incremental\_update} on the affected
+zone only. An audit twin rebuilds all labels from scratch after every removal and must
+produce the same sequence (\texttt{k\_unpeel\_full\_rerun}).
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+family & $B_i$ (edge) & $\kappa$ & zone (\%$E$) & ms & split \\
+\midrule
+dense $V{=}200$    & $B_1=(1,101)$   & $-1.818$ & $57.8$ & $1061$ & --- \\
+                   & $B_2=(0,100)$   & $-1.856$ & $49.4$ & $893$  & $100\,|\,100$ \\
+                   & $B_3$           & \multicolumn{4}{l}{\emph{none: nothing left below the bracket certificate}} \\
+\midrule
+sparse $V{=}1000$  & $B_1=(0,500)$   & $-1.622$ & $6.1$  & $1097$ & --- \\
+                   & $B_2=(1,501)$   & $-1.660$ & $5.2$  & $866$  & $500\,|\,500$ \\
+                   & $B_3=(995,996)$ & $-1.278$ & $2.3$  & $371$  & --- \\
+                   & $B_4=(167,168)$ & $-1.243$ & $3.7$  & $589$  & --- \\
+                   & $B_5, B_6$      & $-1.208$, $-1.192$ & $3.7$, $3.4$ & $583$, $531$ & --- \\
+\midrule
+interbank $V{=}400$& $B_1=(11,208)$  & $-1.879$ & $84.6$ & $2477$ & --- \\
+                   & $B_2=(13,207)$  & $-1.849$ & $78.5$ & $2204$ & --- \\
+                   & $B_3=(10,205)$  & $-1.889$ & $83.8$ & $2316$ & $200\,|\,200$ \\
+                   & $B_4=(6,7)$     & $-0.715$ & $47.7$ & $1175$ & --- \\
+\bottomrule
+\end{tabular}
+\caption{Unpeeling sequences (\texttt{exp8}). Planted edges are exactly
+$\{B_1,B_2\}$ (dense, sparse) and $\{B_1,B_2,B_3\}$ (interbank); the split column gives
+component sizes when a removal disconnects. Full-rerun audit twin: order agreement
+$2/2$, $6/6$, $6/6$; wall-clock $3.7$ vs $5.3$\,s (dense, $1.4\times$), $18.3$ vs
+$84.0$\,s (sparse, $4.6\times$), $13.3$ vs $15.8$\,s (interbank, $1.2\times$).}
+\label{tab:unpeel}
+\end{table}
+
+\begin{finding}\label{f:hierarchy}
+The hierarchy is recovered exactly and in the right order: every planted bottleneck comes
+out before any non-planted edge, in all three families, and the incremental path agrees
+with the from-scratch audit twin in $14$ of $14$ removals. The sequence also
+\emph{self-terminates} honestly: on the dense family, after both planted bridges are gone,
+no edge remains below the bracket certificate and unpeeling stops at depth $2$ --- the
+hierarchy is as deep as the structure, not as deep as the requested $K$.
+\end{finding}
+
+\begin{finding}\label{f:locality}
+The incremental speed-up is a \emph{sparse-graph} phenomenon, again. Zones are
+$2$--$6\%$ of $E$ on the sparse family ($4.6\times$ over the audit twin) but
+$45$--$85\%$ of $E$ on the dense and core--periphery families ($1.2$--$1.4\times$): when
+the removed edge touches a dense core, ``local'' recomputation is most of the graph. The
+locality argument of the incremental-update section of the previous note transfers to
+unpeeling exactly where it held there, and nowhere else.
+\end{finding}
+
+\begin{remark}
+The unpeeling order on the interbank family is a stress narrative a regulator can read
+directly: the three cross-border exposures fail first ($\kappa\approx-1.85$ to $-1.89$),
+the system splits into two national components, and only then does the hierarchy descend
+into intra-core edges ($\kappa\approx-0.7$) --- a factor-of-two curvature gap between
+systemic and domestic risk, measured, not assumed.
+\end{remark}
+
+\section{The inverse problem: $K$-fortification}\label{sec:fortify}
+
+Three selectors, one candidate universe (non-edges between the neighbourhoods of the
+watched bottleneck endpoints, capped at $200$, same seed --- so no selector sees a richer
+menu): \textbf{curvature-greedy} adds the candidate that lifts min-$\kappa$ over the
+watched set the most (exact local evaluation per candidate); \textbf{Ghosh--Boyd}
+\cite{ghoshboyd2006} adds the candidate maximising $(f_a-f_b)^2$ in the current Fiedler
+vector, the classical algebraic-connectivity greedy; \textbf{random} adds $K$ uniform
+candidates. Budget $K{=}6$ throughout; endpoint metrics from a full exact $\kappa$ scan.
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+family & selector & min-$\kappa$(w)@6 & $\lambda_2$@6 & $\F$@6 & $\A_K$ & Braess \\
+\midrule
+dense    & base                & $-1.818$ & $0.0374$ & $-1.818$ & ---       & --- \\
+         & curvature-greedy    & $\mathbf{-1.448}$ & $0.1441$ & $\mathbf{-1.722}$ & $+0.0159$ & $258$ ($-0.078$) \\
+         & Ghosh--Boyd         & $-1.712$ & $\mathbf{0.1496}$ & $-1.792$ & $+0.0042$ & $283$ ($-0.049$) \\
+         & random $\times3$    & $-1.652\pm.013$ & $0.1470\pm.001$ & --- & --- & --- \\
+\midrule
+sparse   & base                & $-1.622$ & $0.0067$ & $-1.622$ & ---       & --- \\
+         & curvature-greedy    & $\mathbf{-1.167}$ & $0.0221$ & $\mathbf{-1.567}$ & $+0.0091$ & $104$ ($-0.214$) \\
+         & Ghosh--Boyd         & $-1.373$ & $\mathbf{0.0274}$ & $-1.693$ & $\mathbf{-0.0119}$ & $178$ ($-0.083$) \\
+         & random $\times3$    & $-1.281\pm.048$ & $0.0250\pm.001$ & --- & --- & --- \\
+\midrule
+interbank& base                & $-1.879$ & $0.0279$ & $-1.879$ & ---       & --- \\
+         & curvature-greedy    & $\mathbf{-1.604}$ & $\mathbf{0.0779}$ & $\mathbf{-1.667}$ & $+0.0354$ & $296$ ($-0.306$) \\
+         & Ghosh--Boyd         & $-1.698$ & $0.0743$ & $-1.698$ & $+0.0302$ & $231$ ($-0.443$) \\
+         & random $\times3$    & $-1.739\pm.027$ & $0.0646\pm.003$ & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\caption{Fortification at budget $K{=}6$ (\texttt{exp9}). min-$\kappa$(w) = worst
+curvature over the watched (planted) set; $\F$ = global min-$\kappa$ (full scan);
+$\A_K=(\F_{\text{after}}-\F_{\text{before}})/K$; Braess = number of edges whose curvature
+\emph{decreased} (worst drop in parentheses). Selector cost: curvature-greedy
+$23$--$51$\,s, Ghosh--Boyd $0.0$--$0.4$\,s, random free.}
+\label{tab:fortify}
+\end{table}
+
+\begin{finding}\label{f:objectives}
+Every selector wins its own objective and loses the other's, in all three families.
+Curvature-greedy lifts the watched minimum by $0.24$--$0.46$; Ghosh--Boyd manages
+$0.11$--$0.25$ on that metric while taking $\lambda_2$ marginally higher on two of three
+families. There is no free geometry: choose the objective before choosing the selector.
+\end{finding}
+
+\begin{caution}\label{c:random}
+Random addition is embarrassingly competitive on $\lambda_2$: within $2\%$ of Ghosh--Boyd
+on the dense family, $9\%$ on sparse, $13\%$ on interbank --- at zero cost and zero
+oracle. If algebraic connectivity is the only goal, the sophisticated selectors are hard
+to justify at these budgets on these families. (On min-$\kappa$ random is clearly worse
+than curvature-greedy everywhere, so the curvature objective does pay for its oracle.)
+\end{caution}
+
+\begin{finding}\label{f:braess}
+\emph{Geometric Braess is real and everywhere.} Every fortification --- including the
+successful ones --- reduced curvature on other edges: $104$--$296$ edges per family
+($4$--$32\%$ of $E$), worst single drop $-0.443$ (interbank, Ghosh--Boyd). On the sparse
+family Ghosh--Boyd's additions drove the \emph{global} minimum from $-1.622$ to $-1.693$:
+the fortification made the weakest edge weaker, $\A_K<0$. An optimiser that watches only
+its objective set and never rescans is blind to this; the honest report is the full scan,
+and the full scan costs $3$--$13$\,s per endpoint at these sizes.
+\end{finding}
+
+\begin{remark}\label{r:submodular}
+Greedy trajectories show roughly diminishing returns (dense increments: $0.076$,
+$0.070$, $0.060$, $0.055$, $0.053$, $0.056$) but not monotonically (sparse: $0.132$,
+$0.084$, $0.100$, \ldots), and Finding~\ref{f:braess} exhibits explicit non-submodularity witnesses:
+min-$\kappa$ as a set function of added edges is \emph{not} submodular, so the
+Nemhauser--Wolsey--Fisher $(1-1/e)$ guarantee \cite{nemhauser1978} does not apply. The
+greedy is a measured heuristic, not an approximation algorithm --- worth stating plainly,
+since ``greedy'' plus ``coverage-flavoured objective'' is routinely misread as implying
+the guarantee.
+\end{remark}
+
+\section{Fortification without new edges: liquidity}\label{sec:liquidity}
+
+In an interbank network one cannot always build a new exposure; one can move capacity.
+With $\mathrm{length}(e)=1/\mathrm{exposure}(e)$, a budget $B$ shortens edges:
+\emph{targeted} into the three cross-border bottlenecks, \emph{around} them (their
+adjacent bypass edges, never the bottlenecks themselves), \emph{random} $K{=}3$ edges, or
+\emph{spread} over all $E$ (\texttt{exp10}).
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$B=0.5$} & \multicolumn{2}{c}{$B=1.0$} & \multicolumn{2}{c}{$B=2.0$} \\
+mode & min & mean & min & mean & min & mean \\
+\midrule
+baseline                & $-5.925$ & $-2.413$ & $-5.925$ & $-2.413$ & $-5.925$ & $-2.413$ \\
+targeted (into the channel) & $-6.935$ & $-2.813$ & $-7.944$ & $-3.202$ & $-9.963$ & $-3.954$ \\
+around the bottlenecks  & $\mathbf{-5.918}$ & $\mathbf{-2.411}$ & $\mathbf{-5.912}$ & $\mathbf{-2.409}$ & $\mathbf{-5.898}$ & $\mathbf{-2.405}$ \\
+random $K{=}3$ ($\times3$) & $-5.925$ & $-2.412$ & $-5.925$ & $-2.411$ & $-5.925$ & $-2.410$ \\
+spread over all $E$     & $-5.925$ & $-2.413$ & $-5.926$ & $-2.413$ & $-5.928$ & $-2.414$ \\
+\bottomrule
+\end{tabular}
+\caption{Weighted curvature on the cross-border edges under liquidity injection
+(\texttt{exp10}): min and mean of $\kappa$ over the three cross-border exposures.}
+\label{tab:liquidity}
+\end{table}
+
+\begin{finding}\label{f:liquidity}
+\emph{Injecting into the weak channel makes its geometry strictly worse, linearly in the
+budget}: min-$\kappa$ over the cross-border edges falls $-5.93\to-6.94\to-7.94\to-9.96$
+as $B$ grows. The mechanism is the definition: $\kappa(x,y)=1-\W_1/d(x,y)$; shortening the
+direct edge cuts $d(x,y)$ while the transport between the two national neighbourhoods
+still has to travel the long way, so the ratio deteriorates. Only the \emph{around} mode
+moves the sign the right way, and honestly: the gain is small ($-5.925\to-5.898$ at
+$B{=}2$), because three bottleneck endpoints command only a few dozen bypass edges.
+Random and spread do nothing measurable (spread is a near-uniform rescale, to which
+$\kappa$ is invariant up to the distance-cutoff constant).
+\end{finding}
+
+\begin{remark}\label{r:regulator}
+Read as a risk indicator this is a feature, not a bug: curvature measures \emph{bypass
+capacity relative to the direct channel}. A central bank that responds to a fragile
+cross-border corridor by pumping liquidity into that corridor is increasing the system's
+dependence on it --- concentration risk up, $\kappa$ down, correctly. The geometry says:
+build or strengthen the paths \emph{around} the corridor. That the honest gain is small at
+small budgets is part of the message, not a caveat to it.
+\end{remark}
+
+\section{Attacker and defender on the same instrument}\label{sec:adversarial}
+
+If the cascade finds what to protect, it also finds what to cut. \texttt{exp11} plays
+both sides: attackers remove $K$ edges (curvature-unpeeling order; edge betweenness,
+single-shot and adaptive; random), damage is the fraction of nodes in the largest
+component; defenders fortify first (budget $3$ or $6$, both selectors), then face the
+adaptive curvature attacker.
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+family & attacker / defence & $K{=}1$ & $2$ & $3$ & $4$ & $6$ & $8$ \\
+\midrule
+sparse   & curvature            & $1.00$ & $.50$ & $.50$ & $.50$ & $.50$ & $.50$ \\
+         & betweenness (1-shot) & $1.00$ & $.50$ & $.50$ & $.50$ & $.50$ & $.50$ \\
+         & betweenness adaptive & $1.00$ & $.50$ & $.50$ & $.50$ & $.50^{3}$ & $.50^{3}$ \\
+         & random $\times3$     & $1.00$ & $1.00$ & $1.00$ & $1.00$ & $1.00$ & $1.00$ \\
+         & defended $+3$ (either selector) & $1.00$ & $1.00$ & $1.00$ & $1.00$ & $.50$ & $.50$ \\
+         & defended $+6$ (either selector) & $1.00$ & $1.00$ & $1.00$ & $1.00$ & $1.00$ & $.50$ \\
+\midrule
+interbank& curvature            & $1.00$ & $1.00$ & $.50$ & $.50$ & $.50$ & $.50$ \\
+         & betweenness (both)   & $1.00$ & $1.00$ & $.50$ & $.50$ & $.50$ & $.50$ \\
+         & random $\times3$     & $1.00$ & $1.00$ & $1.00$ & $1.00$ & $1.00$ & $1.00$ \\
+         & defended $+3$ (either selector) & $1.00$ & $1.00$ & $1.00$ & $1.00$ & $.50$ & $.50$ \\
+         & defended $+6$ (either selector) & $1.00$ & $1.00$ & $1.00$ & $1.00$ & $1.00$ & $1.00$ \\
+\bottomrule
+\end{tabular}
+\caption{Largest-component fraction after removing $K$ edges (\texttt{exp11});
+$^{3}$ = adaptive betweenness carves a third component at $K{\ge}6$. Defended rows:
+fortify first (budget $3$ or $6$; curvature-greedy and Ghosh--Boyd gave identical rows
+under this metric), then face the adaptive curvature attacker.}
+\label{tab:attack}
+\end{table}
+
+\begin{finding}\label{f:attack}
+On these families the curvature attacker and the betweenness attacker are the same
+attacker: both split the sparse graph at exactly $K{=}2$ and the interbank graph at
+exactly $K{=}3$ --- the number of planted bridges. The random attacker achieves nothing
+through $K{=}8$: the error/attack asymmetry of Albert--Jeong--Barab\'asi
+\cite{albert2000}, reproduced here at planted-family scale. Curvature buys nothing over
+betweenness \emph{as a weapon} on graphs this clean; its value (previous note) is the
+price and the failure map on graphs where betweenness misleads, not the kill itself.
+\end{finding}
+
+\begin{finding}\label{f:exchange}
+Defence trades approximately one-for-one: budget $3$ moves the sparse splitting threshold
+from $K{=}2$ to $K\in(4,6]$, budget $6$ to $K\in(6,8]$; interbank behaves alike, and
+budget $6$ holds through the whole tested range. Each added edge costs the adaptive
+attacker about one extra removal --- linear headroom, no leverage. A min--max
+\emph{certificate} in the strong sense (no attacker of budget $K$ can disconnect) is
+exactly what this arithmetic prices out: it costs what it costs, one edge per edge.
+\end{finding}
+
+\begin{caution}
+Under the coarse connectivity metric the two defenders are indistinguishable here ---
+every row is identical. The differences that Table~\ref{tab:fortify} shows (curvature vs
+$\lambda_2$ vs $\F$) are invisible to ``did it split''. Choose the damage metric with as
+much care as the selector; a binary metric will tell you any defence is as good as any
+other until the day it is not.
+\end{caution}
+
+\section{The KPI, and the Taleb test it fails}\label{sec:kpi}
+
+Definitions, kept deliberately spartan (\texttt{antifragility.py}): fragility
+$\F(G)=\min_{e}\kappa(e)$ (with the $5\%$ quantile as a less brittle companion);
+fortification score $\A_K=(\F_{\text{after}}-\F_{\text{before}})/K$ --- geometry bought
+per unit budget (Table~\ref{tab:fortify}); and the \emph{shock response}: mean damage
+under $n{=}50$ random $s$-edge-removal shocks, $s\in\{1,2,4,8,16\}$, with the Taleb test
+read off the second differences of the measured damage curve --- an antifragile system's
+response must be \emph{convex}: it must gain from increased volatility \cite{taleb2012}.
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+family & variant & $\lambda_2$ & lcc@$s{=}16$ & $p_{\text{disc}}$@$s{=}16$ & 2nd diffs \\
+\midrule
+dense     & base               & $0.0374$ & $1.000$ & $0.00$ & $+0.0000$ \\
+          & curvature-greedy $+6$ & $0.1441$ & $1.000$ & $0.00$ & $+0.0000$ \\
+          & Ghosh--Boyd $+6$   & $0.1496$ & $1.000$ & $0.00$ & $+0.0000$ \\
+\midrule
+sparse    & base               & $0.0067$ & $1.000$ & $0.00$ & $+0.0000$ \\
+          & curvature-greedy $+6$ & $0.0221$ & $1.000$ & $0.00$ & $+0.0000$ \\
+          & Ghosh--Boyd $+6$   & $0.0274$ & $1.000$ & $0.00$ & $+0.0000$ \\
+\midrule
+interbank & base               & $0.0277$ & $0.995$ & $0.90$ & $\pm0.0004$ \\
+          & curvature-greedy $+6$ & $0.0779$ & $0.994$ & $0.92$ & $\pm0.0002$ \\
+          & Ghosh--Boyd $+6$   & $0.0743$ & $0.994$ & $0.88$ & $\pm0.0004$ \\
+\bottomrule
+\end{tabular}
+\caption{Shock response (\texttt{exp12}): $\lambda_2$ before shocks; largest-component
+fraction and disconnection probability at the largest shock ($s{=}16$ of $E$ random edge
+removals, $n{=}50$ trials); second differences of the damage curve $1-\mathrm{lcc}(s)$
+(the Taleb convexity test).}
+\label{tab:kpi}
+\end{table}
+
+\begin{finding}\label{f:taleb}
+\emph{Fortification buys robustness; antifragility is not observed, anywhere.} The budget
+multiplies $\lambda_2$ by $2.7$--$4.0$, yet every measured shock-response curve is flat:
+dense and sparse families absorb $16$ random removals with zero damage in $50$ trials
+before \emph{and} after fortification, and all second differences sit at $\pm0.0004$ or
+tighter --- no convexity, no gain from volatility, nothing for Taleb to certify. This is
+not a failed experiment; it is the honest shape of the concept: a \emph{static} topology
+cannot gain from shocks, it can only resist them. Antifragility, if it lives anywhere,
+lives in the \emph{policy loop} --- detect (cascade), order (unpeeling), respond
+(fortification), re-measure --- executed \emph{between} shocks. The loop is what v0.2.0
+ships; its closed-loop measurement (a shock generator driving repeated
+unpeel-and-fortify rounds under a budget stream) is the honest next experiment, and it is
+not in this note.
+\end{finding}
+
+\begin{finding}\label{f:periphery}
+The interbank family adds the governance lesson: fortification of the core moved
+$p_{\text{disc}}$ \emph{not at all} ($0.90\to0.88$--$0.92$ at $s{=}16$, within trial
+noise), because random failure disconnects \emph{leaf banks in the periphery} --- nodes
+with one or two exposures --- while every selector spends its budget between the cores
+where the geometry is worst. The optimiser and the failure model look at different parts
+of the graph. A real fortification programme needs both books: targeted geometry for
+targeted risk, and plain degree floors ($\ge2$ independent exposures per bank) for random
+risk. The second is not geometry at all; no curvature computation is needed to find a
+degree-1 node.
+\end{finding}
+
+\begin{caution}\label{c:certificate}
+On ``regulatory antifragility certificates'': after these measurements, a certificate this
+toolkit could honestly issue reads --- \emph{under random $s$-edge shocks up to
+$s{=}16$, measured disconnection probability moved from $X$ to $Y$; under the adaptive
+curvature/betweenness attacker, the disconnection threshold moved from $K^*$ to
+$K^*{+}B$; the global minimum curvature moved by $\A_K\cdot K$; $N$ edges lost curvature
+in the process, worst $\Delta\kappa$}. Anything sold as more than that --- any unmeasured
+claim of \emph{gain} under stress --- is Finding~\ref{f:taleb} ignored, wearing a stamp.
+\end{caution}
+
+\section{What the thread had not considered}\label{sec:notthought}
+
+Beyond the hierarchy, the inverse problem, and the KPI (all proposed in the source
+discussion), the measurements above surface items the discussion did not reach:
+
+\begin{itemize}\itemsep2pt
+\item \textbf{The rival hierarchy is free.} $k$-core / onion decomposition
+  \cite{seidman1983} orders \emph{nodes} by nested resilience shells at $O(E)$ total ---
+  no transport, no LP. It answers a different question (who is deep, not which link
+  chokes), but any claim that curvature unpeeling is worth its price must first beat the
+  free hierarchy on the task at hand. That comparison belongs in the next round.
+\item \textbf{Protection is a third budget.} Between adding edges (\S\ref{sec:fortify})
+  and thickening them (\S\ref{sec:liquidity}) sits \emph{protecting} them ---
+  \texttt{shock\_response(protect=...)} already takes the argument. Guarding the three
+  cross-border edges against the random shock model costs budget $3$ and provably removes
+  the only split the curvature attacker found at $K{=}3$; pricing protection against
+  addition under one budget is an open, and practical, LP.
+\item \textbf{Non-submodularity as a feature of the threat model.} The Braess witnesses
+  (Finding~\ref{f:braess}) mean an attacker can sometimes \emph{provoke} miscalibrated
+  fortification: bait the optimiser into additions that damage curvature elsewhere. A
+  defender who rescans globally (the $3$--$13$\,s endpoint scan) is immune; one who
+  trusts the watched set is not.
+\item \textbf{Directed and multilayer remain the honest gap.} Liquidity flows one way;
+  interbank, payment, and social layers interlock. Nothing here touches directed
+  curvature or multiplex coupling --- carried over, still open, still the biggest gap
+  between these families and production data.
+\item \textbf{The GNN scheduler.} The source discussion proposed unpeel-and-fortify
+  \emph{inside} training, triggered by geometry drift. Given the previous note's honest
+  negative on SDRF-lite accuracy, that experiment needs a hyperparameter-searched
+  baseline first; shipping the transform without the measurement would be the framing
+  error this series exists to avoid.
+\end{itemize}
+
+\section{The library, v0.2.0}\label{sec:library}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+module & call & measured in \\
+\midrule
+\texttt{unpeeling}     & \texttt{k\_unpeel(G, K)} $\to$ hierarchy + splits & \texttt{exp8} \\
+                       & \texttt{k\_unpeel\_full\_rerun(G, K)} (audit twin) & \texttt{exp8} \\
+\texttt{fortify}       & \texttt{greedy\_fortify(G, K, watched)} & \texttt{exp9} \\
+                       & \texttt{ghosh\_boyd\_fortify(G, K)} \cite{ghoshboyd2006} & \texttt{exp9} \\
+                       & \texttt{random\_fortify(G, K)} & \texttt{exp9} \\
+                       & \texttt{redistribute\_weights(G, K, B, mode=...)} & \texttt{exp10} \\
+\texttt{adversarial}   & \texttt{attack(G, K, strategy=...)} & \texttt{exp11} \\
+                       & \texttt{attack\_defend(G, K, defender)} & \texttt{exp11} \\
+\texttt{antifragility} & \texttt{fragility(G)}, \texttt{antifragility\_score(...)} & \texttt{exp9} \\
+                       & \texttt{shock\_response(G, sizes, protect=...)} & \texttt{exp12} \\
+                       & \texttt{convexity\_sign(...)} (the Taleb test) & \texttt{exp12} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Everything composes with v0.1.0 (\texttt{run\_cascade},
+\texttt{incremental\_update}, generators, baselines, \texttt{CascadeRewire}); one
+end-to-end round is four lines:
+
+{\footnotesize
+\begin{verbatim}
+import graph_bottlenecks as gb
+G, truth = gb.core_periphery_interbank(seed=7)
+hier = gb.k_unpeel(G, K=6)              # who fails, in what order
+watched = [e for e, *_ in hier["sequence"][:3]]
+added, traj, sec, H = gb.greedy_fortify(G, 6, watched)
+print(gb.fragility(G), gb.fragility(H), gb.shock_response(H, [1, 2, 4, 8]))
+\end{verbatim}}
+
+\section{Not measured}\label{sec:notmeasured}
+
+Directed graphs; multilayer/multiplex coupling; real interbank or payment data (the
+core--periphery family is stylised); fortification beyond $V{=}1000$ (curvature-greedy is
+$O(|\text{cands}|\cdot K)$ exact local evaluations --- $23$--$51$\,s here, unmeasured
+above); candidate universes beyond the $200$-cap and beyond
+neighbourhood-of-bottleneck pairs; the closed-loop policy experiment of
+Finding~\ref{f:taleb}; the $k$-core comparison of \S\ref{sec:notthought}; pricing
+protection against addition; GPU anything; submodularity theory for restricted graph classes (the witnesses
+kill the general case, not every special one).
+
+\vspace{2mm}
+\begin{center}
+\fbox{\parbox{0.94\textwidth}{\footnotesize\textbf{Recipe.}
+\textbf{Hierarchy:} \texttt{k\_unpeel} with the audit twin on first contact with a new
+family; trust the incremental path afterwards only if zones are small ($\lesssim10\%$ of
+$E$). \textbf{Fortify:} pick the objective first --- min-$\kappa$ $\Rightarrow$
+curvature-greedy; $\lambda_2$ $\Rightarrow$ Ghosh--Boyd, but benchmark random before
+paying for either; \emph{always} rescan globally after (Braess). \textbf{Liquidity:}
+never into the weak channel; around it. \textbf{Defence:} price it linearly (one edge
+per attacker edge, measured); protect leaf nodes by degree floors, not geometry.
+\textbf{KPI:} report $\A_K$ with the full-scan $\F$, the shock curve, and the second
+differences --- and call it robustness, because that is what it is.}}
+\end{center}
+
+\begin{multicols}{2}
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1.5pt}
+
+\bibitem{ollivier2009} Ollivier, Y. (2009). Ricci curvature of Markov chains on metric
+spaces. \emph{Journal of Functional Analysis}, 256(3):810--864.
+
+\bibitem{ni2019} Ni, C.-C., Lin, Y.-Y., Luo, F., and Gao, J. (2019). Community detection
+on networks with Ricci flow. \emph{Scientific Reports}, 9:9984.
+
+\bibitem{topping2022} Topping, J., Di Giovanni, F., Chamberlain, B. P., Dong, X., and
+Bronstein, M. M. (2022). Understanding over-squashing and bottlenecks on graphs via
+curvature. \emph{ICLR}.
+
+\bibitem{ghoshboyd2006} Ghosh, A. and Boyd, S. (2006). Growing well-connected graphs.
+\emph{Proc.\ 45th IEEE Conference on Decision and Control}, 6605--6611.
+
+\bibitem{fiedler1973} Fiedler, M. (1973). Algebraic connectivity of graphs.
+\emph{Czechoslovak Mathematical Journal}, 23(2):298--305.
+
+\bibitem{taleb2012} Taleb, N. N. (2012). \emph{Antifragile: Things That Gain from
+Disorder}. New York: Random House.
+
+\bibitem{braess1968} Braess, D. (1968). \"Uber ein Paradoxon aus der Verkehrsplanung.
+\emph{Unternehmensforschung}, 12:258--268.
+
+\bibitem{albert2000} Albert, R., Jeong, H., and Barab\'asi, A.-L. (2000). Error and
+attack tolerance of complex networks. \emph{Nature}, 406:378--382.
+
+\bibitem{holme2002} Holme, P., Kim, B. J., Yoon, C. N., and Han, S. K. (2002). Attack
+vulnerability of complex networks. \emph{Physical Review E}, 65:056109.
+
+\bibitem{nemhauser1978} Nemhauser, G. L., Wolsey, L. A., and Fisher, M. L. (1978). An
+analysis of approximations for maximizing submodular set functions. \emph{Mathematical
+Programming}, 14:265--294.
+
+\bibitem{seidman1983} Seidman, S. B. (1983). Network structure and minimum degree.
+\emph{Social Networks}, 5(3):269--287.
+
+\bibitem{freeman1977} Freeman, L. C. (1977). A set of measures of centrality based on
+betweenness. \emph{Sociometry}, 40(1):35--41.
+
+\bibitem{boss2004} Boss, M., Elsinger, H., Summer, M., and Thurner, S. (2004). Network
+topology of the interbank market. \emph{Quantitative Finance}, 4(6):677--684.
+
+\bibitem{craig2014} Craig, B. and von Peter, G. (2014). Interbank tiering and money
+center banks. \emph{Journal of Financial Intermediation}, 23(3):322--347.
+
+\bibitem{soramaki2007} Soram\"aki, K., Bech, M. L., Arnold, J., Glass, R. J., and
+Beyeler, W. E. (2007). The topology of interbank payment flows. \emph{Physica A},
+379(1):317--333.
+
+\bibitem{hagberg2008} Hagberg, A. A., Schult, D. A., and Swart, P. J. (2008). Exploring
+network structure, dynamics, and function using NetworkX. \emph{Proc.\ SciPy 2008}.
+
+\end{thebibliography}
+\end{multicols}
+
+\vspace{2mm}
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\centering\small
+\emph{Licensed under SVE Meta-License v4.0 (Share-Alike, Attribution Required). Soli Deo
+Gloria.}}}
+\end{center}
+
+\end{document}
