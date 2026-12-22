@@ -1,0 +1,223 @@
+{
+  "created": "2026-08-14T11:48:36.074992+00:00",
+  "modified": "2026-08-14T11:56:28.461029+00:00",
+  "id": 21932856,
+  "conceptrecid": "21932855",
+  "doi": "10.5281/zenodo.21932856",
+  "conceptdoi": "10.5281/zenodo.21932855",
+  "doi_url": "https://doi.org/10.5281/zenodo.21932856",
+  "metadata": {
+    "title": "Clifford Tabular Algebra: A Multivector Data Model for Relational Tables, and the Measured Limits of Geometric Reformulation (A Rust Prototype, Part II) | [wAI ~ wErrors]",
+    "doi": "10.5281/zenodo.21932856",
+    "publication_date": "2026-08-14",
+    "description": "<h3><strong>Abstract / Description for Zenodo (v0.30.3/4)</strong></h3>\n<p><span>This note presents a multivector ontology for relational tables&mdash;mapping columns to basis generators (<span class=\"math-inline\">$e_1, \\dots, e_d$</span>) and rows to grade-1 multivectors in <span class=\"math-inline\">$\\mathcal{C}\\ell(d, 0)$</span>&mdash;alongside empirical benchmarks on numerical tabular regression</span><span><span><sup class=\"superscript\"></sup></span></span><span>.</span> </p>\n<h3><strong>Key Findings &amp; Measured Results</strong></h3>\n<ol>\n<li>\n<p><strong>Scalar vs. Bivector Geometry:</strong></p>\n<p><span>The scalar part of the geometric product of rows equals the standard linear kernel (<span class=\"math-inline\">$x_i \\cdot x_j$</span>)</span><span><span><sup class=\"superscript\"></sup></span></span><span>. The bivector component (<span class=\"math-inline\">$x_i \\wedge x_j$</span>) captures strictly antisymmetric information, vanishing if and only if rows/columns are collinear</span><span><span><sup class=\"superscript\"></sup></span></span><span>.</span> </p>\n</li>\n<li>\n<p><strong>Closed-Form Bivector Energy:</strong></p>\n<p>The pairwise bivector energy <span class=\"math-inline\">$\\frac{1}{2}\\left[(\\text{tr}\\,G)^2 - \\Vert{}G\\Vert{}_F^2\\right]$</span> (with <span class=\"math-inline\">$G = X X^T$</span>) computes in <span class=\"math-inline\">$\\mathcal{O}(n d^2)$</span> rather than <span class=\"math-inline\">$\\mathcal{O}(n^2 d^2)$</span>, functioning as an effective-rank statistic of the covariance spectrum.</p>\n</li>\n<li>\n<p><strong>Rectangular SVD vs. Gram Squaring:</strong></p>\n<p>Avoiding the squared condition number (<span class=\"math-inline\">$\\kappa^2$</span>) via direct rectangular QR reduction (<code>solve_rectangular</code>) achieves exact machine precision (<span class=\"math-inline\">$&lt; 10^{-10}$</span>). On ill-conditioned features, direct factorization outperforms the Gram-based method (<span class=\"math-inline\">$3.3 \\times 10^{-9}$</span> vs. <span class=\"math-inline\">$1.1 \\times 10^{-6}$</span> residual).</p>\n</li>\n<li>\n<p><strong>Bivector-Aware Anisotropic Regularization:</strong></p>\n<p>Using inverse pairwise wedge stress (<span class=\"math-inline\">$\\Lambda_{jj} \\propto 1 / \\text{stress}_j$</span>) penalizes collinear directions while preserving orthogonal ones, consistently outperforming isotropic Ridge regression on held-out test splits.</p>\n</li>\n</ol>\n<h3><strong>Architecture</strong></h3>\n<p>A <strong>two-layer model</strong>: discrete semantics (keys, schemas) remain in a functorial/relational layer, while multivector Clifford geometry operates directly on the numerical feature substrate.<br><br></p>\n<p><strong>NOTE</strong>: v0.30.4 <strong>WIP</strong></p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "PhaseFlow",
+      "SVD",
+      "singular value decomposition",
+      "phase locking phase",
+      "rotors Lie algebra",
+      "Clifford algebra",
+      "joint diagonalization",
+      "Phase-JADE",
+      "JADE",
+      "row-column phase signature",
+      "numerical linear algebra",
+      "matrix factorization",
+      "Rust",
+      "analog computing",
+      "photonic computing",
+      "neuromorphic hardware",
+      "Mach-Zehnder interferometer",
+      "golden angle",
+      "complex SVD",
+      "Tucker decomposition",
+      "higher-order SVD",
+      "independent component analysis",
+      "blind source separation",
+      "Lie group methods",
+      "geometric algebra",
+      "Kogbetliantz method",
+      "Jacobi rotations",
+      "multivector",
+      "bivector",
+      "relational data",
+      "tabular data",
+      "data model",
+      "functorial data model",
+      "category theory",
+      "Plücker coordinates",
+      "Gram matrix",
+      "effective rank",
+      "participation ratio",
+      "ridge regression",
+      "kernel methods",
+      "negative results",
+      "reproducibility"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21922112",
+        "relation": "continues",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.20433697",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v0.30.3",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/lie_cliffalg_analog_svd",
+      "code:programmingLanguage": [
+        {
+          "id": "rust",
+          "title": {
+            "en": "Rust"
+          }
+        },
+        {
+          "id": "dockerfile",
+          "title": {
+            "en": "Dockerfile"
+          }
+        }
+      ],
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21932856",
+      "recid": 21932856
+    }
+  },
+  "title": "Clifford Tabular Algebra: A Multivector Data Model for Relational Tables, and the Measured Limits of Geometric Reformulation (A Rust Prototype, Part II) | [wAI ~ wErrors]",
+  "links": {
+    "self": "https://zenodo.org/api/records/21932856",
+    "html": "https://zenodo.org/records/21932856",
+    "doi": "https://doi.org/10.5281/zenodo.21932856",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21932855",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21932856.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21932855.svg",
+    "files": "https://zenodo.org/api/records/21932856/files",
+    "thumb250": "https://zenodo.org/record/21932856/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/21932856/thumb10",
+      "50": "https://zenodo.org/record/21932856/thumb50",
+      "100": "https://zenodo.org/record/21932856/thumb100",
+      "250": "https://zenodo.org/record/21932856/thumb250",
+      "750": "https://zenodo.org/record/21932856/thumb750",
+      "1200": "https://zenodo.org/record/21932856/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21932856",
+    "latest_draft_html": "https://zenodo.org/deposit/21932856",
+    "publish": "https://zenodo.org/api/deposit/depositions/21932856/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21932856/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21932856/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21932856/actions/newversion",
+    "record": "https://zenodo.org/api/records/21932856",
+    "record_html": "https://zenodo.org/record/21932856",
+    "latest": "https://zenodo.org/api/records/21932856/versions/latest",
+    "latest_html": "https://zenodo.org/records/21932856/latest"
+  },
+  "record_id": 21932856,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "968020cf-7d1a-4de9-855d-05527f1367f9",
+      "filename": "Clifford_Tabular_Algebra_Multivector_Data_Model_and_Measured_Limits.pdf",
+      "filesize": 447804,
+      "checksum": "8d375b9a85be8469509367305961fc7c",
+      "links": {
+        "self": "https://zenodo.org/api/records/21932856/files/968020cf-7d1a-4de9-855d-05527f1367f9",
+        "download": "https://zenodo.org/api/records/21932856/draft/files/Clifford_Tabular_Algebra_Multivector_Data_Model_and_Measured_Limits.pdf/content"
+      }
+    },
+    {
+      "id": "4e283349-a3ce-4c5b-8069-b65ff25e6bda",
+      "filename": "fig2_bivector.pdf",
+      "filesize": 33785,
+      "checksum": "e17422f3762ee9fcf3f43011cdce1817",
+      "links": {
+        "self": "https://zenodo.org/api/records/21932856/files/4e283349-a3ce-4c5b-8069-b65ff25e6bda",
+        "download": "https://zenodo.org/api/records/21932856/draft/files/fig2_bivector.pdf/content"
+      }
+    },
+    {
+      "id": "5d0ca6fd-3565-40cd-a441-1c2c910c426a",
+      "filename": "lie_cliffalg_analog_svd_v0.30.3.zip",
+      "filesize": 525308,
+      "checksum": "a7713867a32ce95bbe492485e1f1da5e",
+      "links": {
+        "self": "https://zenodo.org/api/records/21932856/files/5d0ca6fd-3565-40cd-a441-1c2c910c426a",
+        "download": "https://zenodo.org/api/records/21932856/draft/files/lie_cliffalg_analog_svd_v0.30.3.zip/content"
+      }
+    },
+    {
+      "id": "624841be-84c4-48a3-ac99-f67d104b25ff",
+      "filename": "Clifford_Tabular_Algebra_Multivector_Data_Model_and_Measured_Limits.tex",
+      "filesize": 32615,
+      "checksum": "345de0f9e4c2dc6bd6e185018fbe9614",
+      "links": {
+        "self": "https://zenodo.org/api/records/21932856/files/624841be-84c4-48a3-ac99-f67d104b25ff",
+        "download": "https://zenodo.org/api/records/21932856/draft/files/Clifford_Tabular_Algebra_Multivector_Data_Model_and_Measured_Limits.tex/content"
+      }
+    },
+    {
+      "id": "9b80956b-9e36-4596-8f19-c9419ddbba44",
+      "filename": "make_figures2.py",
+      "filesize": 14263,
+      "checksum": "35edeff2cf639cb4f63257937e2a52be",
+      "links": {
+        "self": "https://zenodo.org/api/records/21932856/files/9b80956b-9e36-4596-8f19-c9419ddbba44",
+        "download": "https://zenodo.org/api/records/21932856/draft/files/make_figures2.py/content"
+      }
+    },
+    {
+      "id": "100ac3ae-d8e7-40a2-82bb-9c06c1aceddf",
+      "filename": "fig2_indices.pdf",
+      "filesize": 29864,
+      "checksum": "3df18adb547683b067d1ea025338e072",
+      "links": {
+        "self": "https://zenodo.org/api/records/21932856/files/100ac3ae-d8e7-40a2-82bb-9c06c1aceddf",
+        "download": "https://zenodo.org/api/records/21932856/draft/files/fig2_indices.pdf/content"
+      }
+    },
+    {
+      "id": "5c8bb344-b54e-41f1-9644-ca0b0cfa2f81",
+      "filename": "fig2_layers.pdf",
+      "filesize": 28043,
+      "checksum": "f7d0fb890b7b112556bcce2b592fec8d",
+      "links": {
+        "self": "https://zenodo.org/api/records/21932856/files/5c8bb344-b54e-41f1-9644-ca0b0cfa2f81",
+        "download": "https://zenodo.org/api/records/21932856/draft/files/fig2_layers.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
