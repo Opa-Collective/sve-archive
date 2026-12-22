@@ -1,0 +1,118 @@
+{
+  "created": "2025-12-31T14:44:31.203695+00:00",
+  "modified": "2026-09-06T19:08:23.856839+00:00",
+  "id": 18108863,
+  "conceptrecid": "18108862",
+  "doi": "10.5281/zenodo.18108863",
+  "conceptdoi": "10.5281/zenodo.18108862",
+  "doi_url": "https://doi.org/10.5281/zenodo.18108863",
+  "metadata": {
+    "title": "S.V.E. II: The Architecture of Verifiable Truth",
+    "doi": "10.5281/zenodo.18108863",
+    "publication_date": "2025-12-31",
+    "description": "<p>This preprint presents the core architectural layer of Systemic Verification Engineering (SVE),&nbsp;<br>an applied framework designed to address the structural crisis of trust in modern institutions.</p>\n<p>Building on the Disaster Prevention Theorem, the paper introduces a three-stage verification&nbsp;<br>architecture that explicitly separates factual analysis from value-based judgment.&nbsp;<br>The protocol combines AI-assisted factual boundary setting (&ldquo;Caesar&rsquo;s realm&rdquo;),&nbsp;<br>plural expert interpretation, and informed collective decision-making (&ldquo;God&rsquo;s realm&rdquo;).</p>\n<p>At its computational core lies the Epistemological Boxing Protocol and the Socratic&nbsp;<br>Investigative Process, enabling adversarial purification of narratives and reproducible&nbsp;<br>approximation of truth under conditions of uncertainty.</p>\n<p>A concrete instantiation, System-Purgatory, is presented as a transparent alternative&nbsp;<br>to traditional peer review, addressing known failure modes such as opacity and groupthink.</p>\n<p>This publication represents a methodological and architectural skeleton intended for&nbsp;<br>public audit, critique, and iterative refinement.</p>\n<p>Status: work in progress / preprint.</p>\n<p>License: S.V.E. Public License v1.3 &nbsp;<br>Repository: https://github.com/skovnats/SVE-Systemic-Verification-Engineering</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "verifiable truth",
+      "institutional integrity",
+      "systemic verification",
+      "AI-assisted governance",
+      "epistemic architecture",
+      "antifragile systems",
+      "trust engineering"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107020",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "dates": [
+      {
+        "type": "available",
+        "description": "Generated pdf from LateX"
+      }
+    ],
+    "version": "0.6",
+    "references": [
+      "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/blob/master/Papers/SVE_universe.pdf"
+    ],
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/tree/master/Papers",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<h3 class=\"PDq2pG_selectionAnchorContainer\">Plain-English License Note</h3>\n<p>This License does <strong>NOT prohibit commercial use</strong>&mdash;it <strong>encourages</strong> honest, open enterprise. You may earn as much as your users and/or agreements allow, including through recurring payments for as long as a product remains in use.</p>\n<p>The condition is <strong>radical, all-or-nothing openness</strong>. If you use SVE-licensed work, the entire resulting system must be disclosed under the same <strong>S.V.E. Meta-License v5.0</strong>: its code, models, ontologies, methods, relevant data and/or provenance, dependencies, interfaces, evaluations, and/or both positive <strong>and negative results</strong>. Nothing may be concealed in &ldquo;other&rdquo; modules, wrappers, external services, subsidiaries, and/or adjacent components.&nbsp;</p>\n<p>This is a <strong>one-bit rule</strong>: deliberately concealing even <strong>one material bit</strong> constitutes a breach of the License. <strong>Honest mistakes are permitted</strong>; deception, deliberate concealment, fabricated and/or selectively reported results, intentionally irreproducible research, secret enclosure, and/or monopolization are not.</p>\n<p>Where bad faith is reasonably suspected, accountability and audit apply. The party requesting an audit should normally be audited first under the same standards.&nbsp;</p>\n<p><strong>In short: earn as much as YOU can&mdash;openly. Make mistakes, but disclose them. Never lie, conceal, enclose, and/or monopolize. No secret layer, no hidden exception, no closed remainder.</strong></p>\n<blockquote>\n<p><strong>Live by your skills and talents&mdash;not by your secrets.</strong></p>\n</blockquote>\n<p>This note is explanatory only. If any wording conflicts with the full S.V.E. Meta-License v5.0, the full License governs.<br><br></p>\n<h1><span class=\"emoji\">🦄</span> SVE-Unicorns &mdash; Founder Mode</h1>\n<blockquote>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Build like there are almost no rules. </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Because there almost aren't.</code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">There are 6. They are the 6 you'd want every founder to keep.\nRead time: 90 seconds.  Term: 44 years.  </code></pre>\n<pre class=\"code-block\"><code class=\"chroma language-text display\">Then everything opens</code></pre>\n</blockquote>\n<h3><strong>Details</strong>:</h3>\n<p><a href=\"https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md\">https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/License/SVE-Unicorns-Patch-v1_0.md</a></p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.18108863",
+      "recid": 18108863
+    }
+  },
+  "title": "S.V.E. II: The Architecture of Verifiable Truth",
+  "links": {
+    "self": "https://zenodo.org/api/records/18108863",
+    "html": "https://zenodo.org/records/18108863",
+    "doi": "https://doi.org/10.5281/zenodo.18108863",
+    "parent_doi": "https://doi.org/10.5281/zenodo.18108862",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18108863.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18108862.svg",
+    "files": "https://zenodo.org/api/records/18108863/files",
+    "thumb250": "https://zenodo.org/record/18108863/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/18108863/thumb10",
+      "50": "https://zenodo.org/record/18108863/thumb50",
+      "100": "https://zenodo.org/record/18108863/thumb100",
+      "250": "https://zenodo.org/record/18108863/thumb250",
+      "750": "https://zenodo.org/record/18108863/thumb750",
+      "1200": "https://zenodo.org/record/18108863/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/18108863",
+    "latest_draft_html": "https://zenodo.org/deposit/18108863",
+    "publish": "https://zenodo.org/api/deposit/depositions/18108863/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/18108863/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/18108863/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/18108863/actions/newversion",
+    "record": "https://zenodo.org/api/records/18108863",
+    "record_html": "https://zenodo.org/record/18108863",
+    "latest": "https://zenodo.org/api/records/18108863/versions/latest",
+    "latest_html": "https://zenodo.org/records/18108863/latest"
+  },
+  "record_id": 18108863,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "b478873f-404c-4308-9929-7616c5b2a2a2",
+      "filename": "SVE-2.pdf",
+      "filesize": 571300,
+      "checksum": "6ecaa5ac4ebad38aac0ab9ad0bf15bce",
+      "links": {
+        "self": "https://zenodo.org/api/records/18108863/files/b478873f-404c-4308-9929-7616c5b2a2a2",
+        "download": "https://zenodo.org/api/records/18108863/draft/files/SVE-2.pdf/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
