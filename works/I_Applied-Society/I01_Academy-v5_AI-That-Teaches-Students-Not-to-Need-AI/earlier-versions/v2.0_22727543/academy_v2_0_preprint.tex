@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{multicol}
+\usepackage{ragged2e}
+\usepackage{float}
+
+\definecolor{navy}{HTML}{17324D}
+\definecolor{blue}{HTML}{2D6FA3}
+\definecolor{green}{HTML}{2E7D61}
+\definecolor{gold}{HTML}{A9781F}
+\definecolor{light}{HTML}{F4F7FA}
+\definecolor{red}{HTML}{A64242}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=green,
+  urlcolor=blue,
+  pdftitle={Academy v2.0: AI That Teaches Students Not to Need AI},
+  pdfauthor={Dr. Artiom A. Kovnatsky}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist[itemize]{leftmargin=1.35em,itemsep=0.22em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.55em,itemsep=0.22em,topsep=0.25em}
+\renewcommand{\arraystretch}{1.18}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\color{blue}}{}{0pt}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Academy v2.0 / Epistemological Gymnasium}
+\rhead{Design Preprint}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newtcolorbox{claimbox}[1][]{colback=light,colframe=blue,boxrule=0.7pt,arc=2mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,#1}
+\newtcolorbox{killbox}[1][]{colback=red!4,colframe=red,boxrule=0.7pt,arc=2mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,#1}
+
+\begin{document}
+
+\begin{center}
+{\Huge\bfseries\color{navy} Academy v2.0: AI That Teaches Students Not to Need AI}\par
+\vspace{0.3em}
+{\Large A Self-Obsoleting Epistemological Gymnasium for Critical Thinking, Collaborative Truth-Seeking, and Inventive Problem-Solving}\par
+\vspace{0.8em}
+{\large Dr. Artiom A. Kovnatsky}\par
+Independent Researcher -- Systemic Verification Engineering (S.V.E.)\par
+\texttt{artiomkovnatsky@pm.me}\par
+\vspace{0.5em}
+{\small Design preprint v2.0 -- 12 September 2026}\par
+{\small S.V.E. Meta-License v5.0 / S.V.E. Public License v1.3+ lineage}\par
+\end{center}
+
+\vspace{0.4em}
+\begin{abstract}
+Educational AI is usually optimized to answer questions, complete work, and retain engagement. Academy v2.0 inverts that objective. It treats AI as temporary cognitive scaffolding whose success is measured by a learner's increasing ability to reason, revise, collaborate, and invent \emph{without} the scaffold. The design combines four modes: Socratic-Maieutic coaching, Epistemological Boxing, Collaborative Truth-Seeking, and TRIZ Inventorship. A Triple Architect pedagogy separates logic, ethics/consequences, and empathy/readiness, while a human-verification layer prevents model output from becoming an unappealable authority. This preprint specifies the educational thesis, the four-mode curriculum, a graduation metric, child and adult deployment variants, a lean open-source implementation, integration with the wider S.V.E. research stack, and falsifiable pilot criteria. The proposed first test is deliberately small: a 4--8 week workshop with 10--25 learners, Mode 1 plus a light Mode 2, a reasoning portfolio, and a delayed tool-removal evaluation. The project should be redesigned or abandoned if it becomes an answer machine, increases teacher burden without learning gains, rewards performative concession, or fails to improve independent transfer.
+\end{abstract}
+
+\begin{claimbox}
+\textbf{Central design invariant.} Challenge the claim, not the learner. Reward uncertainty, correction, and justified concession. The platform graduates the learner when reasoning quality survives removal of AI support.
+\end{claimbox}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.31\textheight,keepaspectratio]{/mnt/data/a_wide_cinematic_highly_detailed_slightly_fanta.png}
+\caption{Academy v2.0 as a learning workshop rather than an answer platform: reasoning, making, science, art, and representation change are trained as one human activity. Concept illustration.}
+\end{figure}
+
+\section{Why an Epistemological Gymnasium?}
+
+The practical problem is not that learners lack access to answers. They increasingly have too many. A general-purpose language model can summarize, draft, solve exercises, and imitate expertise with almost no productive friction. That is useful, but it also creates a pedagogical failure mode: the learner may outsource the very operations education is supposed to build -- forming a claim, exposing assumptions, checking evidence, representing uncertainty, generating a counterargument, revising a belief, and inventing a better framing.
+
+Academy v2.0 treats these operations as trainable micro-skills. The metaphor is a gymnasium: cognitive strength should grow through progressive resistance, coaching, recovery, and transfer. The machine therefore does not primarily optimize for task completion. It is supposed to create conditions under which the learner becomes harder to fool, more willing to revise, more capable of disagreement without dehumanization, and eventually less dependent on the machine.
+
+The design grows from earlier S.V.E. educational prototypes: the Socratic Investigative Process (SIP), the seven-round Epistemological Boxing Protocol (EBP), distributed verification / ``The Ox's Weights,'' and CogOS. Earlier project proposals already framed the four modes as a platform for teaching students \emph{how to think, collaborate, and invent}, rather than merely supplying answers \cite{ebp,sip,cogos,oxweights}.
+
+\section{The Four Training Modes}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{/mnt/data/a_wide_detailed_warm_toned_cinematic_illustrati.png}
+\caption{The four-mode curriculum: Socratic inquiry, structured adversarial dialogue, collaborative truth-seeking, and invention. The modes are complementary rather than sequentially exclusive. Concept illustration.}
+\end{figure}
+
+\subsection{Mode 1: Socratic-Maieutic Coach}
+
+The learner is asked to make reasoning explicit rather than immediately receive a solution. A minimal cycle is:
+\[
+\text{claim}\rightarrow\text{assumptions}\rightarrow\text{evidence}\rightarrow\text{counterargument}\rightarrow\text{uncertainty}\rightarrow\text{revision}.
+\]
+Practice includes tagging claims as facts, models, values, hypotheses, or blind spots; probabilistic confidence (e.g. 60/80/95\%); source quality; and the question ``what would change my mind?'' The desired output is not agreement with the coach but metacognitive visibility.
+
+\subsection{Mode 2: Epistemological Boxing}
+
+EBP turns adversarial dialogue into structured truth-seeking. A match runs through thesis, strongest antithesis, cross-examination, evidence/logic audit, clarification and virtuous concession, revised closing positions, and synthesis. The key inversion is that a well-supported concession is rewarded rather than treated as defeat. A rating may track skill development, but it must never become the sole objective.
+
+For minors, public leaderboards are disabled by default. Private or team-level progression is safer than status competition. Any score must include reasons and an appeal path.
+
+\subsection{Mode 3: Collaborative Truth-Seeking}
+
+Groups or schools investigate a question for which reasonable disagreement remains possible. The shared board separates:
+\begin{center}
+\textbf{agreed facts | disputed facts | models | values | hypotheses | blind spots | ontology/frame differences.}
+\end{center}
+Consensus is not mandatory. A legitimate final state may be \texttt{AGREEMENT}, \texttt{DISAGREEMENT}, \texttt{INCOMPARABLE}, or \texttt{NEEDS-EVIDENCE}. This is important pedagogically: forcing convergence teaches conformity, not reasoning.
+
+\subsection{Mode 4: TRIZ Inventorship}
+
+Critical thinking alone can become sterile skepticism. TRIZ adds a constructive counterweight: identify a contradiction, preserve what must not worsen, and search systematically for transformations that remove the contradiction rather than merely compromise between bad options. Learners practice reframing, segmentation, asymmetry, feedback, dynamization, and small decisive experiments.
+
+\section{The Triple Architect Pedagogy}
+
+The AI role is split conceptually into three functions:
+\begin{itemize}
+\item \textbf{Socrates -- logic and falsification:} asks why, detects contradictions, demands evidence, and invites testable reformulation.
+\item \textbf{Solomon -- ethics and consequences:} asks who benefits, who pays, what is being externalized, and whether a clever solution violates a negative floor.
+\item \textbf{Ivan -- empathy and readiness:} adapts intensity, protects dignity, avoids humiliation, and delivers challenge ``by teaspoon'' when appropriate.
+\end{itemize}
+
+These are not claims about historical or theological persons as algorithms. They are memorable pedagogical roles. The architecture is intentionally incomplete: teachers, peers, evidence, and the learner's own judgment remain outside the model. AI proposes, prompts, and critiques; it does not certify itself.
+
+\begin{claimbox}
+\textbf{Pedagogical asymmetry.} Brilliance without empathy can injure. Empathy without logic can flatter. Ethics without verification can become ideology. Academy v2.0 trains the three functions together and keeps the teacher as an appealable human authority.
+\end{claimbox}
+
+\section{The Graduation Principle: Self-Obsoleting Educational AI}
+
+Most digital products treat retention as success. Academy v2.0 treats declining dependence as a desired outcome. Let a learner at time $t$ have the graduation vector
+\[
+G_t=(Q_t, C_t, S_t, R_t, U_t, D_t),
+\]
+where $Q$ is independent reasoning quality, $C$ calibration, $S$ steelmanning, $R$ revision competence, $U$ uncertainty recognition, and $D$ dependence on AI scaffolding.
+
+A learner is not ``graduating'' merely because $D_t$ falls. The target is approximately
+\[
+(Q,C,S,R,U)_{t+1}\ge (Q,C,S,R,U)_t \quad \text{while}\quad D_{t+1}<D_t,
+\]
+with transfer to a novel task after a delay. This is deliberately a vector rather than a single score. Any one-number ``Integrity Score'' is a dashboard, not a definition of epistemic quality.
+
+A decisive evaluation therefore includes an \textbf{assisted phase}, a \textbf{delayed unassisted phase}, and a \textbf{novel-transfer phase}. If students perform only while the model is present, the system has trained tool use rather than transferable reasoning.
+
+\section{Observable Skills and Learning Artifacts}
+
+The project operationalizes critical thinking through observable behaviors rather than vague aspirations.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.2cm} X X}
+\toprule
+Skill & Learner action & Observable signal \\
+\midrule
+Claim typing & Distinguishes fact, model, value, hypothesis, blind spot & Fewer category errors; better explanations \\
+Calibration & States confidence and updates it & Lower calibration error \\
+Steelmanning & States the opponent's case before replying & Lower strawman rate \\
+Virtuous concession & Revises after decisive evidence & Better revision quality, not concession count \\
+Ontology awareness & Notices when a question depends on a frame & More explicit assumptions; fewer frame-confusions \\
+Invention & Reframes a contradiction into a testable design & Higher novelty plus feasibility under review \\
+Independence & Repeats the cycle without AI prompts & Strong delayed transfer / lower scaffold use \\
+\bottomrule
+\end{tabularx}
+\caption{A multi-instrument assessment avoids turning one metric into the target.}
+\end{table}
+
+The durable output should be a \textbf{reasoning portfolio}, not a transcript dump. A compact artifact stores claim, epistemic type, confidence, assumptions, evidence, counterevidence, strongest counterargument, blind spots, revisions, and the next falsifying test.
+
+\section{Safety: Children Are Not a Benchmark}
+
+School deployment requires stronger constraints than an adult workshop. The initial design therefore uses synthetic or historical dilemmas, avoids live partisan targeting for younger learners, prohibits therapy simulation and sensitive personal probing, minimizes personal data, and keeps scoring explainable and appealable. Teacher-in-the-loop oversight is the default.
+
+Public ELO-style leaderboards are particularly dangerous for minors: they may reward status competition, create durable labels, and encourage strategic ``virtue performance.'' For young learners, the safer default is private progression, team challenges, and recognition for improvement or evidence quality rather than rank.
+
+\begin{killbox}
+\textbf{Killers.} Redesign or stop if the system becomes mainly an answer machine; increases teacher workload without commensurate benefit; makes students less willing to say ``I do not know''; produces harmful ranking dynamics; rewards performative concession; or improves assisted scores without delayed unassisted transfer.
+\end{killbox}
+
+\section{A Lean, Open, Low-Cost Implementation}
+
+The correct first product is a workshop with logging, not a large learning-management system. A browser-first application can run on one laptop or a small VPS. Routine drills can use small local open-weight models; expensive APIs are reserved for harder judging, multilingual summarization, or teacher-requested review.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.31\textheight,keepaspectratio]{/mnt/data/wide_detailed_colorful_3d_illustration_scene_of.png}
+\caption{Lean deployment concept: local/edge inference, a small server, protected student data, and optional cloud fallback. The first pilot does not require a GPU cluster. Concept illustration.}
+\end{figure}
+
+A minimal deployment is:
+\begin{verbatim}
+academy-web
+academy-api
+postgres
+backups
+ollama          # optional local practice
+litellm         # optional provider gateway
+\end{verbatim}
+
+The budget target is intentionally modest: zero-to-tens of euros per month for a workshop or single class, then tens to low hundreds for a multi-school pilot. These are design targets rather than provider quotes. Commodity VPS hosting (including Contabo-class offerings) is sufficient until real usage proves otherwise.
+
+\section{The Cheapest Decisive Pilot}
+
+The first study should not attempt the entire vision. A good first falsification is:
+\begin{itemize}
+\item 10--25 adult learners or a tightly supervised youth group;
+\item 4--8 weeks;
+\item 12 Mode-1 lessons plus four micro-boxing exercises;
+\item one mentor/teacher;
+\item pre/post plus delayed unassisted tasks;
+\item a reasoning portfolio export;
+\item qualitative teacher/learner interviews;
+\item pre-registered stop/go criteria.
+\end{itemize}
+
+An adult pilot is operationally attractive because it permits faster iteration on controversial topics, consent, scoring, and failure analysis. A school pilot remains the primary educational destination, but it should inherit guardrails validated in the adult or after-school setting rather than discover them at scale.
+
+\subsection{Primary research question}
+
+\emph{Does temporary AI scaffolding improve independent reasoning on novel tasks after the scaffold is removed?}
+
+Secondary questions ask whether calibration improves, whether learners produce better counterarguments, whether they revise for the right reasons, and whether teacher workload remains acceptable.
+
+\section{Integration with the Wider S.V.E. Stack}
+
+Academy v2.0 is the human-facing educational interface of a broader research programme, but it should not require learners to understand that stack.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.2cm} X}
+\toprule
+S.V.E. component & Academy role \\
+\midrule
+SIP & individual inquiry and uncertainty-aware revision \\
+EBP & structured adversarial dialogue \\
+VKB & fact/model/value/hypothesis/blind-spot metadata and provenance \\
+Geometry of Intelligence & detecting representation failure and trying a better frame \\
+FSIM & ontology versioning, semantic diff, anti-immunization, right to fork \\
+ANT / CANT / .antcolony & future verified, portable learning artifacts and evidence gates \\
+Systemic Geometry & stress-testing interventions and group effects \\
+Consequence Gap & asking who decides and who bears downside \\
+S.V.E. $\Omega$ & self-obsolescence: teach the skill, then remove the throne \\
+\bottomrule
+\end{tabularx}
+\caption{The research stack can enrich the platform without becoming required curriculum.}
+\end{table}
+
+The most important connection is to the Geometry of Intelligence: repeated failure may indicate not insufficient effort but an inadequate representation. Learners should eventually ask, ``What variable, distinction, coordinate, or language is missing?'' This turns critical thinking into constructive representation discovery rather than endless critique.
+
+\section{Global Collaboration Without Forced Consensus}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.31\textheight,keepaspectratio]{/mnt/data/a_wide_cinematic_highly_detailed_slightly_futur.png}
+\caption{Long-term vision for Mode 3: globally connected student teams investigating shared questions while preserving local context and explicit disagreement. Concept illustration.}
+\end{figure}
+
+A mature Academy can connect schools, universities, civic groups, and adult learning communities. The aim is not one global opinion. It is interoperability of reasoning artifacts: people should be able to see where they agree on facts, where they use different models, where values differ, and which disagreements are actually questions of ontology or evidence.
+
+This also makes the platform a research instrument. It can test whether structured cross-cultural dialogue increases understanding without flattening genuine differences, whether distributed verification outperforms isolated reasoning, and whether learners become better at declaring non-mergeable positions without hostility.
+
+\section{Research Roadmap}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.31\textheight,keepaspectratio]{/mnt/data/a_wide_colorful_cinematic_illustration_infograph.png}
+\caption{From small maker-style pilot to teacher-led classrooms, reasoning leagues, global collaboration, and ultimately a self-obsoleting open educational commons. Concept illustration.}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{H0 -- Weekend prototype:} static curriculum, prompts, local model, one workshop.
+\item \textbf{H1 -- Measured local pilot:} Mode 1, light Mode 2, delayed tool-removal test, teacher workload study.
+\item \textbf{H2 -- Reasoning League:} safe competitive formats, private-by-default youth ratings, match review.
+\item \textbf{H3 -- Collaborative inquiry:} multi-school investigations, explicit disagreement maps, multilingual support.
+\item \textbf{H4 -- Open Academy OS:} self-hosting, train-the-trainer, offline-capable modules, adult/professional track.
+\item \textbf{H5 -- S.V.E. research bridge:} VKB metadata, ontology shifts, evidence gates, executable learning artifacts.
+\item \textbf{H6 -- Graduation:} teachers and learners internalize the protocols; central platform usage becomes optional.
+\end{enumerate}
+
+\section{What Would Count as Success?}
+
+The strongest outcome is not a popular app. It is a measurable change in human competence that survives tool removal. A successful Academy should produce learners who are more likely to ask for evidence, distinguish description from value judgment, express calibrated uncertainty, steelman disagreement, revise publicly when needed, invent rather than merely criticize, and know when an AI answer should be ignored.
+
+The corresponding institutional success criterion is deliberately anti-platform:
+
+\begin{claimbox}
+\centering
+\textbf{AI that teaches students not to need AI.}
+\end{claimbox}
+
+If usage must remain permanently high for learning gains to persist, the self-obsolescence thesis has failed. If teachers can eventually run the method with paper, peers, open protocols, or a different model, the project has succeeded even if Academy v2.0 itself becomes less central.
+
+\section{Conclusion}
+
+Academy v2.0 is best understood as a public educational experiment in cognitive autonomy. Its novelty is not any single chatbot feature. It is the combination of (i) structured Socratic inquiry, (ii) adversarial truth-seeking that rewards justified concession, (iii) collaboration without forced consensus, (iv) systematic invention, and (v) a success metric that explicitly seeks declining dependence on the tool.
+
+The immediate next step is therefore modest: build the smallest version capable of being wrong. Run a short pilot, measure independent transfer, record failure cases, protect teachers and learners from metric gaming, and publish negative results. Only if those tests survive should the project expand toward multi-school networks, advanced S.V.E. integration, and a global open educational commons.
+
+\vfill
+\begin{center}
+\small \textit{Soli Deo Gloria. Build the scaffold. Teach the craft. Remove the scaffold.}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{ebp} Kovnatsky, A. A. (2025). \emph{The Epistemological Boxing Protocol: A Method for AI-Assisted Collaborative Truth-Seeking and Cognitive Training}. Zenodo. DOI: 10.5281/zenodo.18108307.
+\bibitem{sip} Kovnatsky, A. A. (2025). \emph{Socratic Investigative Process}. Zenodo. DOI: 10.5281/zenodo.18108751.
+\bibitem{cogos} Kovnatsky, A. A. (2025/2026). \emph{Cognitive Operating Systems / CogOS}. Zenodo. DOI: 10.5281/zenodo.18109172.
+\bibitem{oxweights} Kovnatsky, A. A. (2025). \emph{The Ox's Weights: Distributed Verification and Collective Intelligence}. Zenodo. DOI: 10.5281/zenodo.18109199.
+\bibitem{avt} Kovnatsky, A. A. (2025). \emph{Architecture of Verifiable Truth}. Zenodo. DOI: 10.5281/zenodo.18108863.
+\bibitem{academy} Kovnatsky, A. A. (2026). \emph{Academy v2.0 / Epistemological Gymnasium: Visual Strategy and Implementation Roadmap}. Project design materials.
+\end{thebibliography}
+
+\end{document}
