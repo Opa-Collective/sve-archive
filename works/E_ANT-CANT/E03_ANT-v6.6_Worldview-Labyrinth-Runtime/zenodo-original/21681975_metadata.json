@@ -1,0 +1,180 @@
+{
+  "created": "2026-07-29T16:01:16.429523+00:00",
+  "modified": "2026-09-14T09:14:18.873320+00:00",
+  "id": 21681975,
+  "conceptrecid": "21681974",
+  "doi": "10.5281/zenodo.21681975",
+  "conceptdoi": "10.5281/zenodo.21681974",
+  "doi_url": "https://doi.org/10.5281/zenodo.21681975",
+  "metadata": {
+    "title": "ANT v6.6: Worldview Labyrinth, Active Semantic Foraging, and Verified Model Digestion Runtime [WIP]",
+    "doi": "10.5281/zenodo.21681975",
+    "publication_date": "2026-07-29",
+    "description": "<p><strong>ANT v6.6</strong> is a code-only, falsifiable research software package for training compact tabular and text models from scratch and for actively probing, reconstructing, auditing, and selectively digesting frozen causal language models such as Qwen and other Hugging Face Transformers models.</p>\n<p>The release integrates <strong>Active Semantic Foraging</strong>, self-witnessing probes, perspective-orbit tomography, semantic geometry, causal activation experiments, graph-bottleneck candidate discovery, bounded Ariadne search, reversible model-organ replacement, and deterministic <code>.antcolony</code> / parent-bound <code>.antdelta</code> archives. Version 6.6 adds a typed <strong>Worldview Labyrinth</strong> that separates facts, model beliefs, axioms, epistemic rules, norms, preferences, response policies, definitions, predictions, and unknowns; reconstructs context-gated operational reasoning modes; and applies a <strong>Minotaur Resolution Ladder</strong> before unresolved conflicts are quarantined.</p>\n<p>The package also contains a bounded engineering adaptation of selected Cauchy&ndash;G&ouml;del&ndash;Socrates-inspired mechanisms: Socratic kernel/tail decomposition, evidence-responsibility gates, composition-gap localization, exact bisection on declared ordered domains, risk-measure declaration, Triple-Mirror substitution audits, reproducible Epistemic Passports, and repetitive-response diagnostics. These mechanisms are implemented as testable diagnostics rather than universal truth, deception, censorship, or consciousness detectors.</p>\n<p>Model self-reports, confidence, token probabilities, loop defects, curvature, Hodge components, refusal patterns, and model-jury agreement are treated only as evidence. They cannot independently certify truth, mechanism, intent, safety, or an irreversible model modification. Structural detectors may propose candidates, while separate functional, rare/OOD, provenance, serialization, and teacher-unloaded replay checks control commit or rollback.</p>\n<p>The release includes source code, command-line interfaces, examples, tests, changelogs, documentation, verification artifacts, and the original ANT v5.5 semantic-thread runner under <code>legacy/</code>. The deposited dependency-light test suite passes 34 automated tests. No completed real-Qwen compression, quality-matched speedup, exhaustive worldview reconstruction, universal hallucination detection, or moral infallibility claim is made by this release.</p>\n<p><span class=\"description\">A measured cascade for graph bottleneck detection in graphs efficiently at scale.</span><br><a href=\"https://codeberg.org/skovnats/graph_bottlenecks\">https://codeberg.org/skovnats/graph_bottlenecks</a></p>\n<div class=\"header\"><strong>S.V.E. Meta-License v4.0</strong></div>\n<div class=\"description\">[CC BY-NC-SA 4.0 + Symmetric Addendum + <strong>Share-Alike</strong>]</div>\n<div class=\"description\">\n<blockquote>\n<p>&laquo;<strong>Free for Academia, Humanity &amp; NOGO &mdash; Proprietary Constrained to Transparency-Audit &amp; Symmetry&nbsp;</strong><strong>Conditions</strong><strong>&raquo;</strong></p>\n</blockquote>\n</div>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Angular-Norm Transport",
+      "ANT",
+      "active semantic foraging",
+      "worldview reconstruction",
+      "semantic geometry",
+      "mechanistic interpretability",
+      "large language models",
+      "model compression",
+      "knowledge distillation",
+      "Qwen",
+      "Hugging Face Transformers",
+      "causal intervention",
+      "hallucination auditing",
+      "ontology discovery",
+      "model self-audit",
+      "graph bottlenecks",
+      "reproducible research",
+      "AI safety",
+      "research software"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.21676926",
+        "relation": "isDescribedBy",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.20433697",
+        "relation": "isDescribedBy",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.21628614",
+        "relation": "isDescribedBy",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "language": "eng",
+    "custom": {
+      "code:programmingLanguage": [
+        {
+          "id": "python",
+          "title": {
+            "en": "Python"
+          }
+        }
+      ],
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<p>This is experimental research infrastructure, not a certified production safety system or factuality oracle. Context clusters are operational reasoning modes and must not be interpreted as proof of literal personalities, consciousness, hidden intention, or deception. A more flexible higher-order ontology is not accepted merely because it can explain more observations; it must improve held-out predictive or causal performance enough to justify its added complexity. Human preferences are stored in holder-scoped namespaces and are not promoted to objective facts.</p>\n<p>Development used AI-assisted coding, review, and documentation. The named creator retains responsibility for release decisions, scientific claims, licensing, and deposited content.</p>",
+    "method": "<p>ANT v6.6 uses controlled families of meaning-preserving, contrastive, multilingual, role, scale, nuisance, and contradiction probes. Shared forward-pass activation fields are analyzed by multiple finite-lifetime scouts that propose invariants, equivariant operators, signed transports, low-rank residual laws, ontology boundaries, mode gates, and candidate functional organs. Candidate discoveries are evaluated using held-out transformations, leave-one-out tests, causal patching or ablation where available, rare/OOD panels, provenance checks, description-length accounting, atomic rollback, deterministic serialization, and teacher-unloaded replay. Geometry and graph bottlenecks allocate scrutiny but do not determine truth or functional necessity.</p>",
+    "upload_type": "software",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21681975",
+      "recid": 21681975
+    }
+  },
+  "title": "ANT v6.6: Worldview Labyrinth, Active Semantic Foraging, and Verified Model Digestion Runtime [WIP]",
+  "links": {
+    "self": "https://zenodo.org/api/records/21681975",
+    "html": "https://zenodo.org/records/21681975",
+    "doi": "https://doi.org/10.5281/zenodo.21681975",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21681974",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21681975.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21681974.svg",
+    "files": "https://zenodo.org/api/records/21681975/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21681975",
+    "latest_draft_html": "https://zenodo.org/deposit/21681975",
+    "publish": "https://zenodo.org/api/deposit/depositions/21681975/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21681975/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21681975/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21681975/actions/newversion",
+    "record": "https://zenodo.org/api/records/21681975",
+    "record_html": "https://zenodo.org/record/21681975",
+    "latest": "https://zenodo.org/api/records/21681975/versions/latest",
+    "latest_html": "https://zenodo.org/records/21681975/latest"
+  },
+  "record_id": 21681975,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "4203994c-1669-4698-97cc-493e8980c073",
+      "filename": "ANT_v6_9_final_debuggable_colony_code_package.zip",
+      "filesize": 247443,
+      "checksum": "6359bd408c75db7973d8eb02cafdcded",
+      "links": {
+        "self": "https://zenodo.org/api/records/21681975/files/4203994c-1669-4698-97cc-493e8980c073",
+        "download": "https://zenodo.org/api/records/21681975/draft/files/ANT_v6_9_final_debuggable_colony_code_package.zip/content"
+      }
+    },
+    {
+      "id": "4fcdd3f7-67c3-440f-a7b0-6193e8c6c504",
+      "filename": "ANT_v6_7_resumable_lifelong_digestion_code_package.zip",
+      "filesize": 736812,
+      "checksum": "0f9627e4b243857992539452c672de44",
+      "links": {
+        "self": "https://zenodo.org/api/records/21681975/files/4fcdd3f7-67c3-440f-a7b0-6193e8c6c504",
+        "download": "https://zenodo.org/api/records/21681975/draft/files/ANT_v6_7_resumable_lifelong_digestion_code_package.zip/content"
+      }
+    },
+    {
+      "id": "f65efe4d-2ce6-4a35-aff2-85a391cecf66",
+      "filename": "ANT_v6_6_worldview_labyrinth_code_package.zip",
+      "filesize": 644570,
+      "checksum": "290477fb7423c18be101a42ed130f1c1",
+      "links": {
+        "self": "https://zenodo.org/api/records/21681975/files/f65efe4d-2ce6-4a35-aff2-85a391cecf66",
+        "download": "https://zenodo.org/api/records/21681975/draft/files/ANT_v6_6_worldview_labyrinth_code_package.zip/content"
+      }
+    },
+    {
+      "id": "e7f4018d-a137-4ccf-9ee6-fe643cd20cf3",
+      "filename": "ANT_v5_5_real_model_semantic_threads_runner_v0_1.zip",
+      "filesize": 23983,
+      "checksum": "41f47772f059112adba3a16254fb1097",
+      "links": {
+        "self": "https://zenodo.org/api/records/21681975/files/e7f4018d-a137-4ccf-9ee6-fe643cd20cf3",
+        "download": "https://zenodo.org/api/records/21681975/draft/files/ANT_v5_5_real_model_semantic_threads_runner_v0_1.zip/content"
+      }
+    },
+    {
+      "id": "a8d76ea4-d5f4-4d53-8f70-73dc7eced75f",
+      "filename": "ANT_v7_0_native_geometric_runtime_code_package.zip",
+      "filesize": 264474,
+      "checksum": "bd058ecb5bb29540e3772ceb99c5e8f9",
+      "links": {
+        "self": "https://zenodo.org/api/records/21681975/files/a8d76ea4-d5f4-4d53-8f70-73dc7eced75f",
+        "download": "https://zenodo.org/api/records/21681975/draft/files/ANT_v7_0_native_geometric_runtime_code_package.zip/content"
+      }
+    },
+    {
+      "id": "fe57f0a8-51a4-48e8-946f-bdc61c7e7b89",
+      "filename": "ANT_v6_8_dialogue_bridge_code_package.zip",
+      "filesize": 236461,
+      "checksum": "ab5f738c31e46142707207251e3ef392",
+      "links": {
+        "self": "https://zenodo.org/api/records/21681975/files/fe57f0a8-51a4-48e8-946f-bdc61c7e7b89",
+        "download": "https://zenodo.org/api/records/21681975/draft/files/ANT_v6_8_dialogue_bridge_code_package.zip/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
