@@ -1,0 +1,289 @@
+{
+  "created": "2026-07-25T14:35:35.811697+00:00",
+  "modified": "2026-09-06T19:17:17.239326+00:00",
+  "id": 21559736,
+  "conceptrecid": "21559735",
+  "doi": "10.5281/zenodo.21559736",
+  "conceptdoi": "10.5281/zenodo.21559735",
+  "doi_url": "https://doi.org/10.5281/zenodo.21559736",
+  "metadata": {
+    "title": "Measurable Social Geometry",
+    "doi": "10.5281/zenodo.21559736",
+    "publication_date": "2026-07-25",
+    "description": "<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><strong>Methodological preprint. Self-contained: takes no position on the substantive social theses that have motivated geometric language, and depends on no prior work. Includes exact computation with published code.</strong></p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">Claims that social or cognitive space is \"curved\" &mdash; that some transitions are downhill and others uphill, that atomisation is a geometric property &mdash; are common, intuitive, and almost always unfalsifiable as stated. This paper does not argue for such claims; it specifies what would make them measurable, in four steps.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><em>(1) A constraint most such models violate.</em> A Riemannian metric induces a symmetric distance by an elementary argument (reversing the path parameter leaves the arc-length integrand invariant, since the metric is a quadratic form). Therefore no Riemannian metric can represent an asymmetric transition cost &mdash; cheap descent, expensive ascent &mdash; which is precisely the phenomenon these models exist to express. Three well-posed alternatives are given (Finsler metric; metric plus drift field; gradient flow), with the metric-plus-drift form recommended because it preserves the standard Riemannian toolkit for the symmetric part, separates two claims that informal models conflate, and yields a drift field estimable from panel data.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><em>(2) A derived rather than posited metric.</em> If population states are probability distributions over measured behaviours, the Fisher information matrix supplies a metric that is not chosen by the modeller, is unique up to scale among metrics invariant under sufficient statistics, and is estimable from data. A worked closed-form case shows the substantive consequence: an equal eight-percentage-point change is 2.24 times larger a move in the space of distributions near a floor (0.10 &rarr; 0.02) than mid-range (0.50 &rarr; 0.42), so percentage-point arithmetic systematically understates change in populations whose rates approach a boundary.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><em>(3) A computable rather than gestural curvature.</em> Ollivier&ndash;Ricci curvature on empirical graphs is already validated as a fragility indicator on weighted financial networks, where curvature declines precede crashes.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\"><em>(4) A worked counterexample that refutes the naive hypothesis.</em> Two graphs are constructed with identical node count, identical edge count, and hence identical density, differing only in that one contains a cut edge. Exact Ollivier&ndash;Ricci curvature is computed with the 1-Wasserstein distance solved as a linear program.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">Result: mean curvature does not distinguish the fragile graph and points weakly in the <em>wrong</em> direction (+0.1970 robust versus +0.2121 fragile); average clustering also points the wrong way (0.562 versus 0.750); only the lower tail identifies the difference, with the bridge attaining exactly the theoretical extremum &kappa; = &minus;1.000 against &minus;0.500 for its counterpart. Fragility is a local property of the weakest connection, and averaging destroys it. Consequently any hypothesis of the form \"curvature declines as social structure degrades\" must pre-specify the functional &mdash; minimum, low quantile, or mass below zero &mdash; and never the mean; hypotheses that do not are not yet testable, and a study reporting mean curvature can return a null while the structure it sought is plainly present.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">Three limits of ensemble inference follow, each with its constructive fix: strong dependence, where non-convergence near criticality becomes a second measurement via early-warning signals; the ecological fallacy, whose fix is multilevel modelling rather than a caveat; and reflexivity, which makes every prediction time-indexed and regime-conditional. Five pre-registrable predictions are stated with named falsifiers, including a machine-side test runnable without any demographic panel.</p>\n<p class=\"my-2 [&amp;+p]:mt-4 [&amp;_strong:has(+br)]:inline-block [&amp;_strong:has(+br)]:align-top\">The paper closes with a governance proposal &mdash; indicators of this family must be published as diagnostics, aggregate-only, with open code, and must never be used as optimisation objectives, since the cheapest way to raise a curvature tail statistic is to engineer the ties it counts rather than the resilience it was built to detect &mdash; and with four openings for attack that the author does not answer.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "Computational Social Science",
+      "Information Geometry",
+      "Fisher–Rao Metric",
+      "Ollivier–Ricci Curvature",
+      "Discrete Curvature",
+      "Finsler Geometry",
+      "Network Fragility",
+      "Optimal Transport",
+      "Early-Warning Signals",
+      "Ecological Fallacy",
+      "Multilevel Models",
+      "Reflexivity",
+      "Falsifiability",
+      "Goodhart's Law",
+      "AI Safety"
+    ],
+    "version": "v1.0",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "notes": "<p>[wAI ~ (prhps) wErrors]</p>",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.21559736",
+      "recid": 21559736
+    }
+  },
+  "title": "Measurable Social Geometry",
+  "links": {
+    "self": "https://zenodo.org/api/records/21559736",
+    "html": "https://zenodo.org/records/21559736",
+    "doi": "https://doi.org/10.5281/zenodo.21559736",
+    "parent_doi": "https://doi.org/10.5281/zenodo.21559735",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21559736.svg",
+    "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.21559735.svg",
+    "files": "https://zenodo.org/api/records/21559736/files",
+    "thumb250": "https://zenodo.org/record/21559736/thumb250",
+    "thumbs": {
+      "10": "https://zenodo.org/record/21559736/thumb10",
+      "50": "https://zenodo.org/record/21559736/thumb50",
+      "100": "https://zenodo.org/record/21559736/thumb100",
+      "250": "https://zenodo.org/record/21559736/thumb250",
+      "750": "https://zenodo.org/record/21559736/thumb750",
+      "1200": "https://zenodo.org/record/21559736/thumb1200"
+    },
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/21559736",
+    "latest_draft_html": "https://zenodo.org/deposit/21559736",
+    "publish": "https://zenodo.org/api/deposit/depositions/21559736/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/21559736/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/21559736/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/21559736/actions/newversion",
+    "record": "https://zenodo.org/api/records/21559736",
+    "record_html": "https://zenodo.org/record/21559736",
+    "latest": "https://zenodo.org/api/records/21559736/versions/latest",
+    "latest_html": "https://zenodo.org/records/21559736/latest"
+  },
+  "record_id": 21559736,
+  "owner": 1503754,
+  "files": [
+    {
+      "id": "8f34b186-10f3-4026-85ca-0076a9296bd8",
+      "filename": "controlled_diffusion_note.docx",
+      "filesize": 69245,
+      "checksum": "91f9c336896a2c5a33b5a2f46114941d",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/8f34b186-10f3-4026-85ca-0076a9296bd8",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/controlled_diffusion_note.docx/content"
+      }
+    },
+    {
+      "id": "b3ccc15f-e568-415c-9208-ff0e68e2d8d3",
+      "filename": "bottleneck_benchmark3.py",
+      "filesize": 6043,
+      "checksum": "83fd30faf9d28fe8b63fb76b4c0f8787",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/b3ccc15f-e568-415c-9208-ff0e68e2d8d3",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/bottleneck_benchmark3.py/content"
+      }
+    },
+    {
+      "id": "ef738d99-6da5-4d97-9d57-87044db9777a",
+      "filename": "lp_bracket_note.pdf",
+      "filesize": 290397,
+      "checksum": "71e0b372ee681ed69ae988812374027d",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/ef738d99-6da5-4d97-9d57-87044db9777a",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/lp_bracket_note.pdf/content"
+      }
+    },
+    {
+      "id": "2168e77c-a8ff-44a2-b24b-7db7ef6d13e9",
+      "filename": "screening_update.pdf",
+      "filesize": 268446,
+      "checksum": "8bdcb69f847f911d830a788a385725a9",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/2168e77c-a8ff-44a2-b24b-7db7ef6d13e9",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/screening_update.pdf/content"
+      }
+    },
+    {
+      "id": "63aca428-28ec-41c3-bd9a-d32c3553b6a5",
+      "filename": "controlled_diffusion_note.tex",
+      "filesize": 25870,
+      "checksum": "d3cf79cddbe097aa28dde263cf83d731",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/63aca428-28ec-41c3-bd9a-d32c3553b6a5",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/controlled_diffusion_note.tex/content"
+      }
+    },
+    {
+      "id": "4f68dd69-c4c8-4853-b030-74b277a9d5e8",
+      "filename": "measurable_social_geometry.tex",
+      "filesize": 27114,
+      "checksum": "5974972ac2a95eb099a41e1c3d8279c7",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/4f68dd69-c4c8-4853-b030-74b277a9d5e8",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/measurable_social_geometry.tex/content"
+      }
+    },
+    {
+      "id": "1094d05e-3996-4870-b578-510eb2b89279",
+      "filename": "lp_bracket_note.zip",
+      "filesize": 295365,
+      "checksum": "57bb9be3514c490dcf01fe4f55623d68",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/1094d05e-3996-4870-b578-510eb2b89279",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/lp_bracket_note.zip/content"
+      }
+    },
+    {
+      "id": "997d0c15-ccc5-4a09-abbc-a3845ac3021e",
+      "filename": "screening_update.zip",
+      "filesize": 275925,
+      "checksum": "4c51d044de14f43739110a4dcff1c8cf",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/997d0c15-ccc5-4a09-abbc-a3845ac3021e",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/screening_update.zip/content"
+      }
+    },
+    {
+      "id": "95848131-e6d7-45d0-b1ba-7f512c8bc0ee",
+      "filename": "controlled_diffusion_note.pdf",
+      "filesize": 332598,
+      "checksum": "873f3452cb1d220b76b866d1ed7c35d0",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/95848131-e6d7-45d0-b1ba-7f512c8bc0ee",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/controlled_diffusion_note.pdf/content"
+      }
+    },
+    {
+      "id": "e11416e1-65f3-4405-a3d2-62921e99784f",
+      "filename": "measurable_social_geometry.pdf",
+      "filesize": 300143,
+      "checksum": "941762edb81f10243aed3fee935673aa",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/e11416e1-65f3-4405-a3d2-62921e99784f",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/measurable_social_geometry.pdf/content"
+      }
+    },
+    {
+      "id": "7919cfa3-d064-43dd-8724-2f878e5e5a36",
+      "filename": "curvature_output.txt",
+      "filesize": 1326,
+      "checksum": "742ee91a4d7d73bd4935356a59e46bdd",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/7919cfa3-d064-43dd-8724-2f878e5e5a36",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/curvature_output.txt/content"
+      }
+    },
+    {
+      "id": "49ea7365-2776-4b4a-b1d8-93b4e2d06fcc",
+      "filename": "bottleneck_note.tex",
+      "filesize": 21650,
+      "checksum": "e0fbea1fe307650695e7db391e7e9fee",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/49ea7365-2776-4b4a-b1d8-93b4e2d06fcc",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/bottleneck_note.tex/content"
+      }
+    },
+    {
+      "id": "a79ec6ea-6343-4d04-afc2-dc1d6189629b",
+      "filename": "compute_curvature.py",
+      "filesize": 3921,
+      "checksum": "947dacfc43a3372b984ec967d21618b5",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/a79ec6ea-6343-4d04-afc2-dc1d6189629b",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/compute_curvature.py/content"
+      }
+    },
+    {
+      "id": "f431a3ab-3d6e-4fd4-8d19-85f6770b7b87",
+      "filename": "bottleneck_benchmark_output.txt",
+      "filesize": 5823,
+      "checksum": "48bbda5b96cb9826e00ca8faf240407d",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/f431a3ab-3d6e-4fd4-8d19-85f6770b7b87",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/bottleneck_benchmark_output.txt/content"
+      }
+    },
+    {
+      "id": "470714ae-8a07-4806-a42c-7fde3661e828",
+      "filename": "bottleneck_benchmark.py",
+      "filesize": 5755,
+      "checksum": "72d8db6040490d682a6c71cc4621bfe8",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/470714ae-8a07-4806-a42c-7fde3661e828",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/bottleneck_benchmark.py/content"
+      }
+    },
+    {
+      "id": "511dc790-d084-48d4-acab-6fdfe55f66f3",
+      "filename": "bottleneck_note.pdf",
+      "filesize": 293201,
+      "checksum": "4a42e197d86886d2fb7a749611ebbe7a",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/511dc790-d084-48d4-acab-6fdfe55f66f3",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/bottleneck_note.pdf/content"
+      }
+    },
+    {
+      "id": "c9175592-8d1e-42bc-a738-e993c08cbf6e",
+      "filename": "bottleneck_benchmark2.py",
+      "filesize": 4523,
+      "checksum": "d77f9cf8db10aa4b0ec5849a927b2c8e",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/c9175592-8d1e-42bc-a738-e993c08cbf6e",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/bottleneck_benchmark2.py/content"
+      }
+    },
+    {
+      "id": "c8f1e07b-7473-4f87-ab16-5bbd614baa2a",
+      "filename": "pipeline_final.pdf",
+      "filesize": 249629,
+      "checksum": "5f4106eb13678e87189a3300f77bbf90",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/c8f1e07b-7473-4f87-ab16-5bbd614baa2a",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/pipeline_final.pdf/content"
+      }
+    },
+    {
+      "id": "42aef12b-8779-4c45-bffb-c7768155c96f",
+      "filename": "pipeline_final.zip",
+      "filesize": 255776,
+      "checksum": "25dabfdeae4e223a1a1836fd084b576b",
+      "links": {
+        "self": "https://zenodo.org/api/records/21559736/files/42aef12b-8779-4c45-bffb-c7768155c96f",
+        "download": "https://zenodo.org/api/records/21559736/draft/files/pipeline_final.zip/content"
+      }
+    }
+  ],
+  "state": "done",
+  "submitted": true
+}
