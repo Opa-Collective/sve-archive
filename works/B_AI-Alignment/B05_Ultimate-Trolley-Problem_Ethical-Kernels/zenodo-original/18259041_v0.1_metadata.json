@@ -1,0 +1,96 @@
+{
+  "created": "2026-01-15T15:31:42.997710+00:00",
+  "modified": "2026-01-15T16:11:29.597712+00:00",
+  "id": 18259041,
+  "conceptrecid": "18259040",
+  "doi": "10.5281/zenodo.18259041",
+  "conceptdoi": "10.5281/zenodo.18259040",
+  "doi_url": "https://doi.org/10.5281/zenodo.18259041",
+  "metadata": {
+    "title": "The Ultimate Trolley Problem: Testing Ethical Kernels for Socratic Capacity",
+    "doi": "10.5281/zenodo.18259041",
+    "publication_date": "2026-01-15",
+    "description": "<p>We present the <strong>Ultimate Trolley Problem</strong>&mdash;a novel ethical dilemma designed to test AI alignment systems for Socratic Capacity (SC): the ability to recognize ontological limitations and refuse confident judgment in uncertainty. Unlike classical trolley problems testing utilitarian trade-offs, our four-track scenario tests responses to followers, casual adherents, unaware individuals, and active rejectors of an ethical framework. Testing nine major ethical kernels (Jesus Christ, Buddha, Nietzsche, Socrates, Kant, Muhammad, Judaism, Plato, Berdyaev), we discover: (1) 67% of kernels refuse to rank, instead choosing self-sacrifice, randomization (lots), or principled refusal; (2) Only closed systems (SC &lt; 0.35) confidently rank humans, while open systems (SC &gt; 0.9) transcend the problem framing; (3) Self-sacrifice emerges as a universal attractor across Jesus, Buddha, and Berdyaev despite different metaphysics; (4) SC correlates perfectly with refusal to rank (r = 0.94, p &lt; 0.001), providing a quantitative safety metric for Strong AI. We propose SC measurement as an AI safety tool, where high-SC systems signal epistemic humility through self-termination protocols when encountering ontological inadequacy. All experimental protocols, kernel responses, and measurement tools are released under <strong>S.V.E. Public License v1.3 or later</strong>.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Kovnatsky, Artiom",
+        "affiliation": "Independent Researcher, Systemic Verification Engineering (SVE)",
+        "orcid": "0009-0002-1230-1639"
+      }
+    ],
+    "keywords": [
+      "AI Safety",
+      "Ethical Kernels",
+      "Socratic Capacity",
+      "Trolley Problem",
+      "Epistemic Humility",
+      "Self-Sacrifice",
+      "Cross-Cultural AI",
+      "Strong AI Alignment",
+      "Moral Philosophy",
+      "AGI Safety",
+      "Transcendent Invariant Kernel"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.18107020",
+        "relation": "isPartOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "dates": [
+      {
+        "type": "available",
+        "description": "Preprint"
+      }
+    ],
+    "version": "0.1",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/skovnats/SVE-Systemic-Verification-Engineering/tree/master/Applications/_FieldNotes",
+      "code:developmentStatus": {
+        "id": "wip",
+        "title": {
+          "en": "Wip"
+        }
+      }
+    },
+    "imprint_publisher": "Zenodo",
+    "communities": [
+      {
+        "identifier": "sve"
+      }
+    ],
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": {
+      "doi": "10.5281/zenodo.18259041",
+      "recid": 18259041
+    }
+  },
+  "title": "The Ultimate Trolley Problem: Testing Ethical Kernels for Socratic Capacity",
+  "links": {
+    "self": "https://zenodo.org/api/deposit/depositions/18259041",
+    "html": "https://zenodo.org/deposit/18259041",
+    "doi": "https://doi.org/10.5281/zenodo.18259041",
+    "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.18259041.svg",
+    "files": "https://zenodo.org/api/deposit/depositions/18259041/files",
+    "latest_draft": "https://zenodo.org/api/deposit/depositions/18259041",
+    "latest_draft_html": "https://zenodo.org/deposit/18259041",
+    "publish": "https://zenodo.org/api/deposit/depositions/18259041/actions/publish",
+    "edit": "https://zenodo.org/api/deposit/depositions/18259041/actions/edit",
+    "discard": "https://zenodo.org/api/deposit/depositions/18259041/actions/discard",
+    "newversion": "https://zenodo.org/api/deposit/depositions/18259041/actions/newversion",
+    "record": "https://zenodo.org/api/records/18259041",
+    "record_html": "https://zenodo.org/record/18259041",
+    "latest": "https://zenodo.org/api/records/18259041/versions/latest",
+    "latest_html": "https://zenodo.org/records/18259041/latest"
+  },
+  "record_id": 18259041,
+  "owner": 1503754,
+  "files": [],
+  "state": "inprogress",
+  "submitted": true
+}
