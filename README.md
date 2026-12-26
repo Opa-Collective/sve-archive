@@ -4,8 +4,11 @@
 **Author:** Artiom Kovnatsky · ORCID [0009-0002-1230-1639](https://orcid.org/0009-0002-1230-1639)  · [OpenAlex](https://openalex.org/authors/A5038602183) · Independent Researcher  
 **Archive edition:** 1.0 · 2026-12-21 · source: Zenodo backup of **26 November 2026**
 
+**🌐 [sve-t.com](https://sve-t.com/)** · **💬 [Ask the archive (NotebookLM)](https://notebook.google.com/notebook/d918f78f-dbed-48d4-aa72-5ff717127a44)** · **⚖️ [License v6.0](https://codeberg.org/skovnats/sve-archive/src/branch/master/sve-license-registry)**  
+🚧 *Under construction: public MCP server for AI agents, Telegram contact, code releases on [Gitea](https://gitea.com/skovnats) and [Hugging Face](https://huggingface.co/skovnats).*
+
 > **Why this archive exists.** All works below were published on Zenodo (community `zenodo.org/communities/sve`) between **31 Dec 2025 and 27 Nov 2026**. On **19 Dec 2026** the author's Zenodo account was suspended and nearly all records became inaccessible. An appeal has been filed with Zenodo support; the correspondence will be published openly at: [zenodo-case](https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/Community/zenodo/zenodo-case).
-> This archive republishes these 68 works as **one publication**, from the backup of 26 Nov 2026, with every **original DOI**, date and description preserved. Three records published after the backup are not included. Details: [NOTICE_ZENODO.md](NOTICE_ZENODO.md).
+> This archive republishes these 68 works as **one publication**, from the backup of 26 Nov 2026, with every **original DOI**, date and description preserved. Three records published after the backup are not included, and five works (C08, E03, E05, L03, L04) have descriptions only. Details: [NOTICE_ZENODO.md](NOTICE_ZENODO.md).
 
 > **Status of the programme.** The theoretical phase is complete. No further theoretical preprints are planned; the focus is now **practice and implementation**. See [AUTHOR_STATEMENT.md](AUTHOR_STATEMENT.md).
 
@@ -72,6 +75,7 @@ works/<track>/<code>_<title>/
     earlier-versions/              files of earlier versions that differ from the latest
     zenodo-original/               original Zenodo description + full metadata of every version, unchanged
     README.md                      summary, DOIs, versions, usage, original description
+sve-license-registry/     SVE Meta-License: all license information in one place
 prior-art/                Zenodo prior-art manifest (original files and dates) as a zip
 ```
 
@@ -79,13 +83,13 @@ Every file can be traced to its Zenodo origin: `FILE_INDEX.csv` gives the origin
 
 ### How to cite
 
-Cite the **original Zenodo DOI** of the work (listed in each work's README and in CATALOG). Cite this archive as the access copy:
+Cite the **original Zenodo DOI** of the work (listed in each work's README and in CATALOG) **together with this archive**, because most of those DOIs do not open while the Zenodo account is suspended:
 
 > Kovnatsky, A. (2026). *S.V.E. — Systemic Verification Engineering: Complete Research Archive 2025–2026* (Edition 1.0) [Data set]. https://doi.org/10.17605/OSF.IO/9U7S2
 
 ### License
 
-From **22 Dec 2026, 21:22 CET** the **SVE Meta-License v6.0** (with all addenda) applies to the whole corpus; until then v5.5. Rights already granted under earlier licenses (including CC-BY 4.0) are unaffected. See [LICENSE.md](LICENSE.md).
+From **22 Dec 2026, 21:22 CET** the **SVE Meta-License v6.0** (with all addenda) applies to the whole corpus; until then v5.5. Rights already granted under earlier licenses (including CC-BY 4.0) are unaffected. See [LICENSE.md](LICENSE.md) and the [license registry](https://codeberg.org/skovnats/sve-archive/src/branch/master/sve-license-registry).
 
 ### Note on method
 
