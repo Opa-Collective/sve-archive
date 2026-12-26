@@ -8,10 +8,12 @@
 
 - **Who:** a natural person, liable personally and without limit (§2).
 - **What you may do:** use, change, share and sell anything in the Corpus, without asking (§3). Using it means accepting the license (§1.2).
-- **What you owe:** keep everything you build on it open, as a whole (§4, §5). AI models trained on it must be opened too (§4.5). Commercial use owes a revenue share (§10).
+- **Share-alike:** whatever you build on it and pass on stays under the same license (§4.1), open as a whole (§4.2, §5). AI models trained on it must be opened too (§4.5).
+- **Reproducible and honest:** publish your research method and results, negative ones included (§9.2). Do not withhold what others need to reproduce a claimed result (§9.3).
+- **Money:** commercial use needs no permission. A revenue share is due under §10, on the tiers of [Appendix B](03_Meta-License_v4.0_Appendices/README.md) (11 to 44 % of verified value). The parties may change the percentage by mutual written consent, made public (Appendix B §7).
 - **For whom:** offer it to everyone on Earth on the same terms, or to no one (§6.2, §6.3).
 - **Never:** autonomous lethal weapons, mass covert surveillance, large-scale manipulation, exploitation of minors (§6.1).
-- **Test:** the results must do good, and whoever demands an audit accepts the same audit (§8).
+- **Good fruits:** the results must do good (§8.1, §8.2). On suspicion anyone may start an audit, but must pass through the same audit first or at the same time, never after (§8.3).
 - **Companies today:** they may not operate a product under the license, because no country meets the equality test yet. People may, in their own name (§6.9.15).
 
 [Section-by-section summary, with §6.9.15 explained](08_License_v6.0/README.md#the-license-in-plain-words). Both summaries have no legal force. The signed text decides.
@@ -86,13 +88,30 @@ Validate signatures by opening the `.asice` in [DigiDoc4](https://www.id.ee/en/a
 
 ## Links
 
-These addresses are quoted from the original files. They were not opened during the audit.
+**Public copies on the Internet Archive** (all pages existed on 2026-12-26):
 
-- Codeberg: https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering
-- Zenodo community: https://zenodo.org/communities/sve
-- v5.0: https://doi.org/10.5281/zenodo.19373736 and https://archive.org/details/sve-meta-license-v-5-0
-- Framework DOI in the old README: https://doi.org/10.5281/zenodo.18109244
-- Open-Door Principle, earlier public record: https://doi.org/10.5281/zenodo.24710586
+| No. | Page |
+|---|---|
+| 01 | [SVE Public License v1.3](https://archive.org/details/sve_public_license_v1.3) |
+| 02, 03 | [Meta-License v4.0 and Appendices](https://archive.org/details/sve-v4.0) |
+| 05 | [SVE-Unicorns Patch v1.0 (Founder Mode)](https://archive.org/details/archive-SVE-Unicorns-Patch-v1.0) |
+| 06 | [Meta-License v5.0](https://archive.org/details/sve-meta-license-v-5-0) |
+| 07 | [Meta-License v5.5](https://archive.org/details/sve-meta-license-v-5-5) |
+| 08, 09, 10 | [**License v6.0 (operative)**, Declaration No. 0, Jurisdictional Table](https://archive.org/details/sve-meta-license-v-6-0) |
+| 11, 12 | [v6.0 Public Comment Supplement: Anti-Enclosure Declaration No. 1, Manifesto](https://archive.org/details/sve-meta-license-v-6-0-public-comment-supplement) |
+| 13 | [Manifesto Addendum I](https://archive.org/details/sve-manifesto-addendum-i-open-door-principle) |
+| — | [Complete research archive 2025–2026 (68 works)](https://archive.org/details/sve-research-archive-2025-2026_202612) |
+
+The files behind the v1.3 and v4.0 pages match the copies in `archive/` (MD5). The other pages were matched by title and date, and their zips were not opened. The Interpretive Guidance (04) has no page of its own.
+
+**Git:** https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering (not opened during the audit)
+
+**Ex-Zenodo.** The Author's Zenodo account was suspended on 19 December 2026, so these addresses may not open. They are kept as identifiers and as a record of publication dates. v6.0 names the Zenodo community as its prior-art registry (§1.1) and requires copies to keep that link (§4.3).
+
+- Community: https://zenodo.org/communities/sve
+- v5.0: 10.5281/zenodo.19373736
+- Framework: 10.5281/zenodo.18109244
+- Open-Door Principle, earlier record: 10.5281/zenodo.24710586
 
 ## Open items
 
