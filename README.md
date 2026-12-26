@@ -83,13 +83,26 @@ Every file can be traced to its Zenodo origin: `FILE_INDEX.csv` gives the origin
 
 ### How to cite
 
-Cite the **original Zenodo DOI** of the work (listed in each work's README and in CATALOG) **together with this archive**, because most of those DOIs do not open while the Zenodo account is suspended:
+Cite **this archive** and name the work. Add its original DOI (listed in each work's README and in CATALOG) as an identifier, marked "ex-Zenodo", because most of those DOIs do not open while the Zenodo account is suspended:
 
 > Kovnatsky, A. (2026). *S.V.E. — Systemic Verification Engineering: Complete Research Archive 2025–2026* (Edition 1.0) [Data set]. https://doi.org/10.17605/OSF.IO/9U7S2
 
 ### License
 
-From **22 Dec 2026, 21:22 CET** the **SVE Meta-License v6.0** (with all addenda) applies to the whole corpus; until then v5.5. Rights already granted under earlier licenses (including CC-BY 4.0) are unaffected. See [LICENSE.md](LICENSE.md) and the [license registry](https://codeberg.org/skovnats/sve-archive/src/branch/master/sve-license-registry).
+From **22 Dec 2026, 21:22 CET** the **SVE Meta-License v6.0** (with all addenda) applies to the whole corpus; until then v5.5. Rights already granted under earlier licenses (including CC-BY 4.0) are unaffected.
+
+**In short** (the signed text decides, this summary has no legal force):
+
+- **Share-alike.** Use, change, share and sell without asking (§3). Whatever you build on it and pass on stays under the same license (§4.1).
+- **Open.** The whole work stays open, not just a part of it (§4.2, §5). This includes AI models trained on it (§4.5).
+- **Reproducible, negative results included.** Publish your research method and all results, also the failed ones (§9.2). Do not withhold what others need to reproduce a claimed result (§9.3).
+- **Good fruits.** The results must do good (§8.1, §8.2). On suspicion anyone may start an audit, but whoever starts it passes through the same audit first or at the same time, never after (§8.3).
+- **Money.** Commercial use needs no permission. §10 provides for a revenue share on the tiers of Appendix B (11 to 44 % of verified value). The parties may change the percentage by mutual written consent, made public (Appendix B §7).
+- **Who and for whom.** Only a natural person can be a licensee (§2.1). Companies may not operate products on it for now (§6.9.15). What you offer must be open to everyone on the same terms (§6.2). Autonomous weapons, mass surveillance, large-scale manipulation and exploitation of minors are never allowed (§6.1).
+
+Public copies: [License v6.0](https://archive.org/details/sve-meta-license-v-6-0) and its [Public Comment Supplement](https://archive.org/details/sve-meta-license-v-6-0-public-comment-supplement) on the Internet Archive. Earlier versions: [v5.5](https://archive.org/details/sve-meta-license-v-5-5) · [v5.0](https://archive.org/details/sve-meta-license-v-5-0) · [v4.0](https://archive.org/details/sve-v4.0) · [v1.3](https://archive.org/details/sve_public_license_v1.3). Also: [Unicorns Patch](https://archive.org/details/archive-SVE-Unicorns-Patch-v1.0) · [Manifesto Addendum I](https://archive.org/details/sve-manifesto-addendum-i-open-door-principle).
+
+See [LICENSE.md](LICENSE.md) and the [license registry](https://codeberg.org/skovnats/sve-archive/src/branch/master/sve-license-registry).
 
 ### Note on method
 
@@ -104,7 +117,8 @@ Many works are marked `[wAI ~ wErrors]`: written with AI assistance and openly e
 
 [![DOI OSF](https://img.shields.io/badge/DOI_(OSF)-10.17605%2FOSF.IO%2F9U7S2-blue?style=flat-square)](https://doi.org/10.17605/OSF.IO/9U7S2)
 [![DOI Hugging Face](https://img.shields.io/badge/DOI_(Hugging_Face)-10.57967%2Fhf%2F12658-FFD21E?style=flat-square)](https://doi.org/10.57967/hf/12658)
-[![DOI Zenodo](https://img.shields.io/badge/DOI_(Zenodo)-10.5281%2Fzenodo.25495780-1682D4?style=flat-square)](https://doi.org/10.5281/zenodo.25495780)
+
+<sub>Ex-Zenodo (account suspended 19 Dec 2026, may not open): 10.5281/zenodo.25495780 · community `zenodo.org/communities/sve`</sub>
 
 ### Git repositories
 
@@ -118,9 +132,8 @@ Many works are marked `[wAI ~ wErrors]`: written with AI assistance and openly e
 
 ### Data & cloud mirrors
 
-[![Zenodo](https://img.shields.io/badge/Zenodo-25495780-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://zenodo.org/records/25495780)
+[![Internet Archive](https://img.shields.io/badge/Internet_Archive-sve--archive-222222?style=flat-square&logo=internetarchive&logoColor=white)](https://archive.org/details/sve-research-archive-2025-2026_202612)
 [![Hugging Face](https://img.shields.io/badge/Hugging_Face-sve--archive-FFD21E?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/datasets/skovnats/sve-archive)
-[![Internet Archive](https://img.shields.io/badge/Internet_Archive-sve--archive-222222?style=flat-square&logo=internetarchive&logoColor=white)](https://archive.org/download/sve-research-archive-2025-2026_202612/)
 [![Mega](https://img.shields.io/badge/Mega-sve--archive-D9272E?style=flat-square&logo=mega&logoColor=white)](https://mega.nz/folder/w9ZEmKSD#hewvRkjIH3mfF1_efyqgUw)
 [![Proton Drive](https://img.shields.io/badge/Proton_Drive-sve--archive-8B8FFF?style=flat-square&logo=proton&logoColor=white)](https://drive.proton.me/urls/HYVY56MB6G#fKEz9CEps3tR)
 [![Google Drive 1](https://img.shields.io/badge/Google_Drive-Mirror_1-4285F4?style=flat-square&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1Kf7Wu1NSSY--TkCOX7TVYiP40SCUw9xP?usp=sharing)
