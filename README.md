@@ -5,12 +5,25 @@
 **Archive edition:** 1.0 · 2026-12-21 · source: Zenodo backup of **26 November 2026**
 
 **🌐 [sve-t.com](https://sve-t.com/)** · **💬 [Ask the archive (NotebookLM)](https://notebook.google.com/notebook/d918f78f-dbed-48d4-aa72-5ff717127a44)** · **⚖️ [License v6.0](https://codeberg.org/skovnats/sve-archive/src/branch/master/sve-license-registry)**  
-🚧 *Under construction: public MCP server for AI agents, Telegram contact, code releases on [Gitea](https://gitea.com/skovnats) and [Hugging Face](https://huggingface.co/skovnats).*
+💻 Code: sve-t on [Gitea](https://gitea.com/skovnats/sve-t) and [Hugging Face](https://huggingface.co/skovnats/sve-t) · 💬 Questions to the author: chat on [sve-t.com](https://sve-t.com/)
 
 > **Why this archive exists.** All works below were published on Zenodo (community `zenodo.org/communities/sve`) between **31 Dec 2025 and 27 Nov 2026**. On **19 Dec 2026** the author's Zenodo account was suspended and nearly all records became inaccessible. An appeal has been filed with Zenodo support; the correspondence will be published openly at: [zenodo-case](https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/Community/zenodo/zenodo-case).
 > This archive republishes these 68 works as **one publication**, from the backup of 26 Nov 2026, with every **original DOI**, date and description preserved. Three records published after the backup are not included, and five works (C08, E03, E05, L03, L04) have descriptions only. Details: [NOTICE_ZENODO.md](NOTICE_ZENODO.md).
 
 > **Status of the programme.** The theoretical phase is complete. No further theoretical preprints are planned; the focus is now **practice and implementation**. See [AUTHOR_STATEMENT.md](AUTHOR_STATEMENT.md).
+
+### Read the archive from an AI app
+
+A public MCP server lets Claude and other AI apps search and read the works, their code and the license registry, and open the original PDF page. Read-only, no sign-in, queries and IP addresses are not logged:
+
+    https://mcp.sve-t.com/mcp
+
+- **Claude (web, desktop):** [Customize → Connectors](https://claude.ai/customize/connectors) → Add → Add custom connector, paste the address. If asked about
+  authentication, choose "No sign-in".
+- **Claude Code:** `claude mcp add --transport http sve https://mcp.sve-t.com/mcp`
+- **Other apps:** add a remote server, transport "Streamable HTTP", no authentication.
+
+Tools and examples: [MCP server page](https://github.com/Opa-Collective/sve-t/tree/master/mcp).
 
 ### At a glance
 
