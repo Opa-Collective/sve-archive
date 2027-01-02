@@ -2,7 +2,7 @@
 
 Sections 2, 4, 5, 6 and 7 repeat the disclosure texts of the packages word for word, apart from removed file links. Each package also holds the status of every claim, its limits, the conditions that would refute it, and known related work.
 
-No exhaustive novelty search was made, and no claim to be first is made. Nothing was built or measured. Paths refer to `SVE-PRIOR-ART_ALL-VERSIONS_2027-01-02.zip`.
+No exhaustive novelty search was made, and no claim to be first is made. Nothing was built or measured. Paths refer to the folder `SVE-prior-art`, which the archive parts form when unpacked.
 
 **Search terms:** Mach-Zehnder interferometer mesh, optical matrix multiplication, photonic neural network, analog in-memory computing, processing using DRAM, Freivalds check, instance calibration passport, hardware-aware training, Clifford algebra Cl(8,1), geometric algebra accelerator, rotor weight format, balanced heater program, per-detector gain, Byzantine fault tolerant home cluster, erasure coding, threshold logic, peg board computer, processor-free classifier, 3D-printed optics, microwave matrix multiplier, piezo phase shifter.
 
