@@ -67,6 +67,7 @@ Raw data: [`zenodo-stats-18-12-2026.zip`](./zenodo-stats-18-12-2026.zip)
 | **H** | Theology, meaning and the Logos | H02 High Priests' Axiom 2.2 |
 | **I** | Education, science policy, applied system design | I01 Academy v5 |
 | **L** | Licensing, master roadmap, repository releases | L02 Register & Roadmap · L01 Meta-License |
+| **N** | Research notes, feedback and open questions: attention, will, ignorance, joy and the Logos (Dec 2026, not on Zenodo) | N01 Feedback & Open Questions |
 
 **Find by need** ("I need X → read these → code is here"): see the table at the top of [CATALOG.md](CATALOG.md).
 
