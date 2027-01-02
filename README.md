@@ -53,7 +53,7 @@ Tools and examples: [MCP server page](https://github.com/Opa-Collective/sve-t/tr
 
 Raw data: [`zenodo-stats-18-12-2026.zip`](./zenodo-stats-18-12-2026.zip)
 
-### Ten tracks
+### Eleven tracks
 
 | Track | Theme | Start here |
 |---|---|---|
