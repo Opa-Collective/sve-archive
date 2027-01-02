@@ -9,7 +9,7 @@ This folder is a technical disclosure for researchers, patent examiners and cour
 
 | File | What it is |
 |---|---|
-| **`SVE-PRIOR-ART_ALL-VERSIONS_2027-01-02.zip`** | everything in one archive: all versions, unpacked, with the original file dates |
+| **`SVE-PRIOR-ART_2027-01-02_part1of4.zip`** to **`part4of4`** | the archive with all versions and the original file dates, in 4 parts. Each part opens on its own; unpack all of them in the same place and they form one folder, `SVE-prior-art` |
 | [`DISCLOSURES.md`](DISCLOSURES.md) | full text of every disclosed arrangement, and the index of drawings |
 | `index.html` | this page and the disclosures as one offline page (download, then open) |
 | `ZENODO_PRIOR-ART-MANIFEST_2026-12-20.zip` | the earlier Zenodo manifest, unchanged, [see below](#zenodo-manifest-of-2026-12-20) |
@@ -54,13 +54,13 @@ Later packages include earlier ones where they build on them. `ORIGIN.csv` lists
 
 ```
 sha256sum -c SHA256SUMS.txt        # this folder
-unzip SVE-PRIOR-ART_ALL-VERSIONS_2027-01-02.zip
+for f in SVE-PRIOR-ART_2027-01-02_part*.zip; do unzip -o "$f"; done
 python3 SVE-prior-art/verify.py
 ```
 
-`verify.py` first puts back large files that are identical in several versions and are stored once (`SHARED.csv`), then checks every package against its own `SHA256SUMS`.
+`verify.py` needs all parts. It first puts back large files that are identical in several versions and are stored once (`SHARED.csv`), then checks every package against its own `SHA256SUMS`.
 
-**What proves the date.** Dates inside files prove nothing. The evidence is external: the history of the public repositories, independent copies, and the OpenTimestamps proof `SVE-PRIOR-ART_ALL-VERSIONS_2027-01-02.zip.ots`, if it lies next to the archive. Check it with `ots verify`. For G01 and G02 the evidence is the Zenodo and DataCite registration listed in the manifest below.
+**What proves the date.** Dates inside files prove nothing. The evidence is external: the history of the public repositories, independent copies, and the OpenTimestamps proof `SHA256SUMS.txt.ots`, if it lies in this folder. It covers every part, because `SHA256SUMS.txt` lists their hashes. Check it with `ots verify SHA256SUMS.txt.ots`. For G01 and G02 the evidence is the Zenodo and DataCite registration listed in the manifest below.
 
 ## License
 
@@ -78,7 +78,7 @@ It contains:
 - `SHA256SUMS.txt` and the OpenTimestamps proofs (`*.ots`)
 - `README.md` and the build scripts
 
-Verify the timestamps with `ots verify SHA256SUMS.txt.ots`. Also mirrored on [Codeberg](https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/sve-zenodo-prior-art).
+Verify its timestamps with `ots verify SHA256SUMS.txt.ots` inside the unpacked manifest. Also mirrored on [Codeberg](https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/sve-zenodo-prior-art).
 
 The 68 research works themselves are in the [SVE Research Archive](https://codeberg.org/skovnats/sve-archive), [doi.org/10.17605/OSF.IO/9U7S2](https://doi.org/10.17605/OSF.IO/9U7S2).
 
