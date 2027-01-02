@@ -99,9 +99,11 @@ device described here has been built or measured.</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong><code>SVE-PRIOR-ART_ALL-VERSIONS_2027-01-02.zip</code></strong></td>
-<td>everything in one archive: all versions, unpacked, with the original
-file dates</td>
+<td><strong><code>SVE-PRIOR-ART_2027-01-02_part1of4.zip</code></strong>
+to <strong><code>part4of4</code></strong></td>
+<td>the archive with all versions and the original file dates, in 4
+parts. Each part opens on its own; unpack all of them in the same place
+and they form one folder, <code>SVE-prior-art</code></td>
 </tr>
 <tr class="even">
 <td><a href="#what-is-disclosed"><code>DISCLOSURES.md</code></a></td>
@@ -257,16 +259,18 @@ v4.4. Colours changed for readability</em></p>
 <p><em>Peg chip, circuit board drawing, v3.30</em></p>
 <h2 id="how-to-verify">How to verify</h2>
 <pre><code>sha256sum -c SHA256SUMS.txt        # this folder
-unzip SVE-PRIOR-ART_ALL-VERSIONS_2027-01-02.zip
+for f in SVE-PRIOR-ART_2027-01-02_part*.zip; do unzip -o &quot;$f&quot;; done
 python3 SVE-prior-art/verify.py</code></pre>
-<p><code>verify.py</code> first puts back large files that are identical
-in several versions and are stored once (<code>SHARED.csv</code>), then
-checks every package against its own <code>SHA256SUMS</code>.</p>
+<p><code>verify.py</code> needs all parts. It first puts back large
+files that are identical in several versions and are stored once
+(<code>SHARED.csv</code>), then checks every package against its own
+<code>SHA256SUMS</code>.</p>
 <p><strong>What proves the date.</strong> Dates inside files prove
 nothing. The evidence is external: the history of the public
 repositories, independent copies, and the OpenTimestamps proof
-<code>SVE-PRIOR-ART_ALL-VERSIONS_2027-01-02.zip.ots</code>, if it lies
-next to the archive. Check it with <code>ots verify</code>. For G01 and
+<code>SHA256SUMS.txt.ots</code>, if it lies in this folder. It covers
+every part, because <code>SHA256SUMS.txt</code> lists their hashes.
+Check it with <code>ots verify SHA256SUMS.txt.ots</code>. For G01 and
 G02 the evidence is the Zenodo and DataCite registration listed in the
 manifest below.</p>
 <h2 id="license">License</h2>
@@ -296,8 +300,8 @@ record IDs and 706 file rows, with DOIs, exact creation timestamps, MD5
 (<code>*.ots</code>)</li>
 <li><code>README.md</code> and the build scripts</li>
 </ul>
-<p>Verify the timestamps with
-<code>ots verify SHA256SUMS.txt.ots</code>. Also mirrored on <a href="https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/sve-zenodo-prior-art">Codeberg</a>.</p>
+<p>Verify its timestamps with <code>ots verify SHA256SUMS.txt.ots</code>
+inside the unpacked manifest. Also mirrored on <a href="https://codeberg.org/skovnats/SVE-Systemic-Verification-Engineering/src/branch/master/sve-zenodo-prior-art">Codeberg</a>.</p>
 <p>The 68 research works themselves are in the <a href="https://codeberg.org/skovnats/sve-archive">SVE Research
 Archive</a>, <a href="https://doi.org/10.17605/OSF.IO/9U7S2">doi.org/10.17605/OSF.IO/9U7S2</a>.</p>
 <h2 id="кратко-по-русски">Кратко по-русски</h2>
@@ -314,8 +318,9 @@ word for word, apart from removed file links. Each package also holds
 the status of every claim, its limits, the conditions that would refute
 it, and known related work.</p>
 <p>No exhaustive novelty search was made, and no claim to be first is
-made. Nothing was built or measured. Paths refer to
-<code>SVE-PRIOR-ART_ALL-VERSIONS_2027-01-02.zip</code>.</p>
+made. Nothing was built or measured. Paths refer to the folder
+<code>SVE-prior-art</code>, which the archive parts form when
+unpacked.</p>
 <p><strong>Search terms:</strong> Mach-Zehnder interferometer mesh,
 optical matrix multiplication, photonic neural network, analog in-memory
 computing, processing using DRAM, Freivalds check, instance calibration
